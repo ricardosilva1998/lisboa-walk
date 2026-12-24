@@ -458,7 +458,8 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
     byHand = false,
     seen = true,
     near = [], // for each of them: did that picture start at your feet?
-    close = true, // water seen in such a picture
+    close = true, // water seen in two such pictures in a row
+    wet = true, // and in the last one
     busy = false,
     main = false;
   river.onBeforeRender = (renderer, _, camera) => {
@@ -525,7 +526,10 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
     const all = queries.slice(0, drawn);
     if (!all.every((q) => gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE))) return;
     seen = all.some((q) => gl.getQueryParameter(q, gl.QUERY_RESULT));
-    close = all.some((q, i) => near[i] && gl.getQueryParameter(q, gl.QUERY_RESULT));
+    // at the steps, facing the houses, a hair of water shows in 3 of 120 pictures, and each kept the mirror on for a second
+    const now = all.some((q, i) => near[i] && gl.getQueryParameter(q, gl.QUERY_RESULT));
+    close = now && wet;
+    wet = now;
     waiting = false;
     drawn = 0;
   }
@@ -539,13 +543,13 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
     M = new THREE.Matrix4(),
     plane = new THREE.Vector4(),
     size = new THREE.Vector2();
-  // a mirrored ray starts at the water and runs away from you: with no water on the way to a thing, it never shows in the mirror. True when you and all of it stand more than 20 m inland of the shore between; not where the size is unknown or children hang on it
-  function inland(o) {
+  // a mirrored ray starts at the water and runs away from you: with no water on the way to a thing, it never shows in the mirror. True when you and all of it stand more than 20 m inland of the shore between (when you are far, its middle: all that is left of a square then are its quay edges, and their reflection lies on the river's side); not where the size is unknown or children hang on it
+  function inland(o, far) {
     if (!o.isMesh || !o.frustumCulled || o.children.length) return false;
     const ball = o.boundingSphere === undefined ? o.geometry.boundingSphere : o.boundingSphere;
     if (!ball) return false;
     Y.copy(ball.center).applyMatrix4(o.matrixWorld);
-    const r = ball.radius * o.matrixWorld.getMaxScaleOnAxis(),
+    const r = far ? 0 : ball.radius * o.matrixWorld.getMaxScaleOnAxis(),
       { x, z } = u.eye.value,
       south = Math.min(-z, -Y.z - r) - 20,
       west = Math.min(x, Y.x - r),
@@ -553,7 +557,7 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
     return south > shoreAt(west) && south > shoreAt(east) && SHORE.every(([a, b]) => a < west || a > east || b < south);
   }
   let turn = 0;
-  function hidden(what, then, dry = false) {
+  function hidden(what, then, dry = 0) {
     if (dry) turn = (turn + 1) % 40;
     // draw the scene without water, sky and see-through things
     // 'shade' also leaves out sheets with cut-out holes (the far ground over the river): the shadow drawing would fill the holes
@@ -561,7 +565,7 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
     const off = [], cut = [], holes = (map, below) => { lookDown.uniforms.cut.value = map; lookDown.uniforms.holes.value = below; lookDown.uniformsNeedUpdate = true; };
     scene.traverseVisible((o) => {
       if (o === river || o === sky || (what && (o.isLight || !o.material ? false : o.material.transparent || o.material.isShaderMaterial || o.geometry?.isInstancedBufferGeometry)) || (what === 'shade' && o.material?.alphaTest && o.material.map && !o.isInstancedMesh)) off.push(o);
-      else if (dry && o.id % 40 !== turn && inland(o)) off.push(o); // a fortieth of them in every picture: what the card draws in the mirror for the first time must not all come at once by the shore
+      else if (dry && o.id % 40 !== turn && inland(o, dry > 150)) off.push(o); // a fortieth of them in every picture: what the card draws in the mirror for the first time must not all come at once by the shore
       else if (what === 'solid' && o.material?.alphaTest && o.material.map && !o.isInstancedMesh) cut.push([o, o.onBeforeRender, o.onAfterRender]);
     });
     for (const [o] of cut) { o.onBeforeRender = () => holes(o.material.map, o.material.alphaTest); o.onAfterRender = () => holes(null, 0); }
@@ -689,7 +693,7 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
     queries = [];
     drawn = 0;
     asked = waiting = false;
-    seen = close = true;
+    seen = close = wet = true;
     charts.forEach((c) => c.forget());
   }
   const earlier = scene.onBeforeRender;
@@ -800,7 +804,7 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
       if (!every) age = Infinity;
       else if (stale(camera, every)) {
         // the unseen pictures keep what stands inland, they are there to draw everything once
-        reflect(renderer, camera, u.mirrorOn.value > 0 && !covered);
+        reflect(renderer, camera, u.mirrorOn.value > 0 && !covered ? off : 0);
         moved = true;
       }
       fresh = false;

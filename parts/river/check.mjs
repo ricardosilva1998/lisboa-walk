@@ -122,6 +122,23 @@ try {
         ok = true;
         throw 'done';
       }
+      if (process.env.BACK) {
+        // away from the river again, facing the houses: does the mirror go off while the walk goes on drawing? With cache/why-debug.js it says why it is on
+        const why = async (name) => console.log(name.padEnd(26), JSON.stringify(await run('(() => { const w = window.WHY; window.WHY = undefined; return w ?? null; })()')), 'draws', await run('city.stats().calls'));
+        for (const from of ['cais', 's_arch', 's_square']) {
+          const [pos, look, fov] = VIEWS[from], houses = [pos[0], pos[1] + 60, pos[2]];
+          await go(pos, houses, fov), await ready(), await go(pos, look, fov, 2500), await why(`${from} at the river`);
+          await go(pos, houses, fov, 1300), await why(`${from} back, first 1.3 s`);
+          for (const s of [1, 2]) (await sleep(2000), await why(`${from} standing ${s}`));
+          await run("city.keys.add('f')"), await sleep(2000), await why(`${from} walking 1`), await sleep(1500), await why(`${from} walking 2`), await run('city.keys.clear()'), await picture(`back-${from}`);
+          await go(pos, houses, fov, 1500), await why(`${from} set back`);
+          for (let i = 0; i < 40; i++) { const a = Math.PI / 2 + 0.6 * Math.sin(i / 40 * 2 * Math.PI); await go(pos, [pos[0] + 60 * Math.cos(a), pos[1] + 60 * Math.sin(a), pos[2]], fov, 60); }
+          await why(`${from} looking round`);
+        }
+        assert.deepEqual(errors, []);
+        ok = true;
+        throw 'done';
+      }
       if (process.env.LIMITS) {
         // over each limit of the mirror in small steps: 150 m from the shore, 600 to 500 m, and 60 to 40 m above the river
         const lines = { near: [...Array(8).keys()].map((i) => [[62, -648 - 2 * i, -4.7], [30, -900, -9]]), far: [...Array(8).keys()].map((i) => [[21, -190 - 15 * i, 28], [21, -900, -10]]), down: [...Array(8).keys()].map((i) => [[21, -170, 56 - 4 * i], [21, -900, -10]]) };
@@ -176,12 +193,12 @@ try {
         console.log('mirror in the 8 pictures', seen.join(' '), JSON.stringify(await run(sum)));
       }
       // a quick turn: from the houses to the water
-      for (const from of ['cais', 's_arch', 's_square']) {
+      for (const from of (process.env.TURNFROM ?? 'cais,s_arch,s_square').split(',')) {
       const [pos, look, fov] = VIEWS[from];
       await go(pos, [pos[0], pos[1] + 60, pos[2]], fov), await ready(), await run(sum);
       await run(`(() => { const d = (p) => [p[0], p[1], (p[2] ?? (city.town.under(p[0], p[1], 200)?.z ?? 0) + 1.62) - city.town.drop(p[1])]; city.jump({ pos: d(${JSON.stringify(pos)}), look: d(${JSON.stringify(look)}) }); window.turned = log.length; })()`);
       for (let i = 0; i < 4; i++) await picture(`move-turn-${from}-${i}`);
-      console.log(from, 'quick turn: mirror per frame after it', JSON.stringify(await run('log.slice(turned, turned + 12).map((l) => l[1])')));
+      console.log(from, 'quick turn: mirror per frame after it', JSON.stringify(await run('log.slice(turned, turned + 20).map((l) => l[1])')));
       await go(pos, [pos[0], pos[1] + 60, pos[2]], fov, 2500);
       console.log('back to the houses, 2.5 s later: mirror', await run('city.town.river.material.uniforms.mirrorOn.value'), JSON.stringify(await run('city.bench(2).then(() => city.stats().calls)')), 'draws');
       }
@@ -207,6 +224,11 @@ try {
       if (process.env.SITE) console.log(' '.repeat(8), 'mirror pictures so far', JSON.stringify(await run('MIR')));
       if (o.still) (await sleep(5000), await picture(`walk-${v}-still1`), await sleep(700), await picture(`walk-${v}-still2`)); // nobody asks for a picture: the water must move by itself
       console.log(v.padEnd(8), JSON.stringify(await run(`(async () => (city.bench(2), await new Promise(r => setTimeout(r, 1500)), await city.bench(1), await new Promise(r => setTimeout(r, 1500)), { river: city.town.river?.inView ?? null, mirror: city.town.river?.material.uniforms.mirrorOn.value, millions: +(city.stats().triangles / 1e6).toFixed(2), calls: city.stats().calls, six: await (async () => { const c = []; for (let i = 0; i < 6; i++) (await city.bench(1), c.push(city.stats().calls)); return c; })(), ms: await (async () => { const t = []; for (let i = 0; i < 5; i++) t.push((await city.bench(20)).msPerFrame); return +t.sort((a, b) => a - b)[2].toFixed(2); })() }))()`)));
+      if (process.env.LIST) { // the same moment with and without the rule: the waves stand still, only the mirror's contents change
+        await run('window.FROZEN = 1');
+        for (const [i, full] of [0, 0, 1, 1, 0].entries()) (await run(`window.FULL = ${full}`), await run('city.bench(12)'), await sleep(400), await run('city.bench(6)'), await picture(`frozen-${v}-${i}`));
+        await run('window.FROZEN = window.FULL = 0');
+      }
       if (process.env.LIST) { // with cache/light2-debug.js as NEXT: what the mirror still draws
         await run('window.WANTLIST = 1'), await run('city.bench(8)');
         writeFileSync(join(o.shot, `kept-${v}.json`), JSON.stringify(await run('window.KEPT ?? []')));

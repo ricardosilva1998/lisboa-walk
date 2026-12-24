@@ -230,13 +230,14 @@ YARDHOUSE = Polygon([(-396.5, -527.), (-386.8, -501.2), (-384.4, -494.7), (-387.
 def low():
     c = np.array(shapely.orient_polygons(LOW).exterior.coords); C = COLOUR['museum']; n = 0
     for a, b in zip(c, c[1:]):
-        w = Wall(a, b); z = [float(v) for v in V.Z(np.array([w.p(t, 0, .4)[:2] for t in np.linspace(0, w.L, max(2, int(w.L/2)))]))]; foot = min(z) - .8
+        w = Wall(a, b); z = [float(v) for v in V.Z(np.array([w.p(t, 0, .4)[:2] for t in np.linspace(0, w.L, max(2, int(w.L/2)))]))]; foot = min(z) - .8; stops.append([*a, *b, foot, 33.5])      # every side: until 24 December one could walk in through the short ones
         if w.L < 24 or w.out[0] < .5: w.rect(0, w.L, foot, 33., 0, W, C); continue
         m = 7; e = w.L/m; holes = []
         for i in range(m):
             t = (i + .5)*e; g = float(V.Z(np.array([w.p(t, 0, .4)[:2]]))[0]); holes.append(w.window(t, 1.3 if i in (2, 5) else 2.3, round(g + (.02 if i in (2, 5) else .55), 3), 30.5, False, .17, 'door' if i in (2, 5) else 'window')); n += 1
             if i not in (2, 5): w.face([(t - 1.5, 30.95, .03), (t + 1.5, 30.95, .03), (t + 1.5, 30.2, 1.25), (t - 1.5, 30.2, 1.25)], (0, 1, 1), 'sc_iron'); w.face([(t - 1.5, 30.93, .03), (t + 1.5, 30.93, .03), (t + 1.5, 30.18, 1.25), (t - 1.5, 30.18, 1.25)], (0, -1, -1), 'sc_iron'); w.rect(t - 1.5, t + 1.5, 29.98, 30.2, 1.25, 'sc_iron'); w.rect(t - 1.5, t + 1.5, 29.98, 30.2, 1.24, 'sc_iron', n=(0, 0, -1))
-        w.sheet(0, w.L, foot, 33., holes, W, C); w.cornice(0, w.L, 32.2, .22, .3); w.box(-.05, w.L + .05, 33., 33.1, -.3, .06, CUTSTONE, STONE); w.rect(-.05, w.L + .05, 32.6, 33.1, -.3, CUTSTONE, STONE, (0, 0, -1)); stops.append([*a, *b, foot, 33.5])
+        w.sheet(0, w.L, foot, 33., holes, W, C); w.cornice(0, w.L, 32.2, .22, .3); w.box(-.05, w.L + .05, 33., 33.1, -.3, .06, CUTSTONE, STONE); w.rect(-.05, w.L + .05, 32.6, 33.1, -.3, CUTSTONE, STONE, (0, 0, -1))
+    for k in (.08, .16, .24): q = np.array(shapely.orient_polygons(LOW.buffer(-k, join_style='mitre')).exterior.coords); stops.extend([*np.round(a, 2).tolist(), *np.round(b, 2).tolist(), 26.3, 33.5] for a, b in zip(q, q[1:]))      # 30 cm thick: to the walk a line is 10 cm wide and a step 10 cm long, so where walls meet one could slip through (Sky, 24 December)
     roof(LOW, 32.65, 0., over=0., mat=BLOCK); n += plain(YARDHOUSE, None, 35., [(h, h + 1.95, 1.1, False) for h in (32.1, 28.9, 25.7, 22.5, 19.4)], COLOUR['luiz'], 3.4); g = np.array(shapely.orient_polygons(YARDHOUSE).exterior.coords); stops.extend([*a, *b, 14., 35.] for a, b in zip(g, g[1:])); return n
 def skirt():      # upright faces along our outline where our ground and the simple city's stand at different heights, parapets where it falls away: skirt.py
     d = json.loads((HERE/'data/skirt.json').read_text()); C = COLOUR['museum']

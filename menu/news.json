@@ -1,5 +1,19 @@
 [
  {
+  "version": 11.2,
+  "date": "2026-12-24",
+  "when": "24 December, late night",
+  "title": "A calmer walk, and trams that stop for you",
+  "picture": "news-112.webp",
+  "lines": [
+   "Trams and buses brake for you and wait while you stand in their way.",
+   "The tram 15 no longer waits across the arch.",
+   "Far fewer short pauses between Rossio and the river.",
+   "The river's reflections are lighter work for your graphics card.",
+   "The floor and the tram rails by the São Carlos theatre are repaired."
+  ]
+ },
+ {
   "version": 11.1,
   "date": "2026-12-24",
   "when": "24 December, night",

@@ -390,6 +390,7 @@ function boxAround(o) {
     boxes.set(o, (b = [Math.min(...o.map((p) => p[0])), Math.min(...o.map((p) => p[1])), Math.max(...o.map((p) => p[0])), Math.max(...o.map((p) => p[1]))]));
   return b;
 }
+const within = new WeakMap(); // triangles of a tile -> outline -> 1 for each that lies inside
 const inside = (x, y, o) => {
   const [w, s, e, n] = boxAround(o);
   if (x < w || x > e || y < s || y > n) return false; // most points are nowhere near: cheaper than walking the outline
@@ -680,7 +681,7 @@ export async function openFar(scene, { hide = false, base = '/far/', houses = tr
   }
   function kept(t, drawn = false) {
     // first corners of the triangles that are shown: without hidden streets and areas. null: all of them. drawn: also without what a landmark covers
-    const { idx, runs, p } = t.data ?? t.ground,
+    const { idx, runs, p, stay } = t.data ?? t.ground, // stay: pieces of a triangle whose middle lay outside the area (cutlines.py): it hides them no more than it hid the whole
       areas = list.areas
         .filter((a) => a.only !== 'trees')
         .map((a) => a.outline)
@@ -692,12 +693,23 @@ export async function openFar(scene, { hide = false, base = '/far/', houses = tr
     if (!hides && !drawn) return null;
     const out = [],
       mid = (i, k) => (p[4 * idx[i] + k] + p[4 * idx[i + 1] + k] + p[4 * idx[i + 2] + k]) / 300 - S / 2;
+    // which triangles lie inside an outline is worked out once: each place that opened did it again for all the others, 1 s of standing still on the way to Camões
+    if (!within.has(idx)) within.set(idx, new Map());
+    const known = within.get(idx),
+      marks = !hides
+        ? []
+        : areas.map((o) => {
+            if (!known.has(o)) {
+              const m = new Uint8Array(idx.length / 3);
+              for (let i = 0; i < idx.length; i += 3) m[i / 3] = inside(mid(i, 0) + t.x, mid(i, 1) + t.y, o);
+              known.set(o, m);
+            }
+            return known.get(o);
+          });
     for (const [way, , a, n] of runs)
       if ((!hides || !isGone(way)) && !(drawn && standing.some((q) => q.ids.includes(String(way)))))
         for (let i = 3 * a; i < 3 * (a + n); i += 3) {
-          const x = mid(i, 0) + t.x,
-            y = mid(i, 1) + t.y;
-          if (!(hides && areas.some((o) => inside(x, y, o))) && !(drawn && covered(x, y))) out.push(i);
+          if (!(hides && !stay?.has(i / 3) && marks.some((m) => m[i / 3])) && !(drawn && covered(mid(i, 0) + t.x, mid(i, 1) + t.y))) out.push(i);
         }
     return out;
   }
@@ -907,7 +919,7 @@ export async function openFar(scene, { hide = false, base = '/far/', houses = tr
     bytes += packed.byteLength;
     const raw = await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),
       h = new DataView(raw).getUint32(0, true),
-      { n, m, runs, far: few = m / 3 } = JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 4, h)));
+      { n, m, runs, far: few = m / 3, stay } = JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 4, h)));
     let o = 4 + h;
     const p = new Uint16Array(raw, o, 4 * n),
       slope = new Int8Array(raw, (o += 8 * n), 2 * n),
@@ -915,7 +927,7 @@ export async function openFar(scene, { hide = false, base = '/far/', houses = tr
       down = new Uint8Array(raw, (o += n), n),
       idx = n > 65535 ? new Uint32Array(raw.slice(o + n)) : new Uint16Array(raw.slice(o + n));
     if (idx.length !== m) throw new Error(`tile ${t.id} is damaged`);
-    return { p, slope, kind, down, idx, runs, few };
+    return { p, slope, kind, down, idx, runs, few, stay: stay && new Set(stay.flatMap(([a, k]) => Array.from({ length: k }, (_, i) => a + i))) };
   }
   async function load(t, close) {
     // close: with its real ground. A tile that already stands with the coarse one keeps standing until the real one is there
@@ -934,7 +946,7 @@ export async function openFar(scene, { hide = false, base = '/far/', houses = tr
         loaded.add(t);
         return;
       }
-      const { p, slope, kind, down, idx, runs, few } = await groundOf(t);
+      const { p, slope, kind, down, idx, runs, few, stay } = await groundOf(t);
       if (t.state !== 'coming') return;
       const g = new THREE.BufferGeometry(),
         b = new THREE.InterleavedBuffer(p, 4),
@@ -949,7 +961,7 @@ export async function openFar(scene, { hide = false, base = '/far/', houses = tr
       mesh.matrixAutoUpdate = false;
       mesh.matrix.set(0.01, 0, 0, t.x - S / 2, 0, 0, 0.004, -20, 0, -0.01, 0, -(t.y - S / 2), 0, 0, 0, 1);
       t.box = boxOf(t);
-      lay(t, mesh, { p, kind, idx, runs, few });
+      lay(t, mesh, { p, kind, idx, runs, few, stay });
       t.state = 'here';
       t.tries = 0;
       resift(t); // hidden parts may have been switched while it was coming

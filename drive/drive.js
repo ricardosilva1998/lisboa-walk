@@ -692,6 +692,7 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
       car.update(dt, { handbrake: true });
       asleep = hypot(...car.v) < 0.02 ? asleep + dt : 0;
     }
+    if (!inside && frames % 4 === 0 && world.traffic?.(car.p[0], car.p[1], 3).length) asleep = 0; // a tram or bus is about to touch it: asleep it would be driven through
     if (frames % 4 === 0) {
       // a place opened here and its floor lies higher than the simple one before it: up with the car, its wheels would find nothing under them and fall through
       const up = ground(car.p[0], car.p[1], car.p[2] + 1)?.z - (car.p[2] - cg);

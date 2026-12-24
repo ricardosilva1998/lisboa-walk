@@ -103,6 +103,8 @@ const VIEWS = {
   s_augusta: [[32, -330, null], [24, -800, -3], 50],
   s_arch: [[27, -598, null], [21, -860, -6], 50],
   s_square: [[62, -648, null], [30, -880, -9], 50],
+  s_near: [[30, -770, null], [20, -900, -10], 50], // about 30 m inland of the shore's line
+  s_near2: [[-20, -740, null], [60, -900, -10], 50],
   v_castle: [[433, -150, 83.44], [250, -1000, -10], 50], // null: eye height above the ground there
   v_castle2: [[424, -346, 78.65], [180, -900, -10], 50], // the viewpoint over the city, Praça de Armas
   v_tower: [[477, -112.56, 96.07], [300, -900, -10], 50], // on top of the castle

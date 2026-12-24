@@ -120,18 +120,23 @@ dark = unary_union([d for d in dark if not d.is_empty]).buffer(0)
 kerb = raised.buffer(0).difference(raised.buffer(-.28)).intersection(road.buffer(.29)); # RAMP: car park under Camões, 1 in 7 down to the west
 RAMP = [(-433.2, -217.0), (-433.0, -213.7), (-452.5, -210.1), (-453.1, -213.4)]; pit = Polygon(RAMP); STAIR = np.array([(-342.2, -273.2), (-337.3, -277.2), (-331.8, -270.5), (-332.7, -269.1), (-333.8, -268.0), (-335.2, -267.1), (-336.6, -266.5)]); into = (STAIR[6] - STAIR[0]) / math.dist(STAIR[6], STAIR[0]); side = np.array([into[1], -into[0]]); at = STAIR[:2].mean(0) - into; half = abs((STAIR[1] - STAIR[:2].mean(0)) @ side)      # HOLE of monuments.py, b_metro
 metro = Polygon([at - side * half, at + side * half, *STAIR[2:]]); assert metro.is_valid; hole = metro.union(pit); dark = dark.difference(kerb).difference(hole); light = raised.difference(kerb).difference(dark).difference(hole)
-rails = []
+rails = []; JOIN = json.loads((HERE / 'data/seam_carlos.json').read_text()); C_ = np.array(JOIN['track']); U_ = np.array(JOIN['dir']) / np.linalg.norm(JOIN['dir'])
+apron = np.load(HERE / 'cache/border.npz')['sett']; apron = apron[np.linalg.norm(apron.mean(1)[:, :2] - C_, axis=1) < 2.5]; apron = unary_union([Polygon(q) for q in apron[..., :2]]).buffer(.004).buffer(-.004)      # walk.py's strip at our border: cobbles in an asphalt street, and the rails stopped before it. Here it becomes asphalt with rails; build.py leaves those cobbles out
+def joined(g):      # one rail: its last 5 m bend into Sao Carlos' line and end where its rails begin. Their steel and groove together are 12 cm wide with the middle 42.5 cm from the track's: ours comes from 45 cm
+    if g.distance(Point(C_)) > 1: return g
+    V_ = np.array([U_[1], -U_[0]]); c = shapely.get_coordinates(g); near = np.argmin(np.linalg.norm(c - C_, axis=1)); E = C_ + V_ * .425 * np.sign((c[near] - C_) @ V_); f = shapely.get_coordinates(shapely.segmentize(g, .5)); far_ = c[(c - C_) @ U_ >= 6]; f = f[(f - C_) @ U_ < 6]
+    first = np.linalg.norm(c[0] - C_) < np.linalg.norm(c[-1] - C_); c = np.concatenate([f, far_] if first else [far_, f]); s = (c - C_) @ U_; t = np.clip(1 - s / 5, 0, 1); t = (t * t * (3 - 2 * t))[:, None]; c = (c * (1 - t) + (E + s[:, None] * U_) * t)[s > .05]; return LineString([E, *c] if first else [*c, E])
 for k, w in W.items():
     if w['tags'].get('railway') == 'tram' and 'tunnel' not in w['tags']:
         l = LineString(w['p']).intersection(free)
         for g in getattr(l, 'geoms', [l]):
-            if g.length > 1: rails += [g.offset_curve(o).buffer(.055, cap_style='flat') for o in (-.45, .45)]
-rails = unary_union(rails).intersection(free); groove = rails.buffer(-.036) if not rails.is_empty else rails; zebra = []
+            if g.length > 1: rails += [joined(g.offset_curve(o)).buffer(.055, cap_style='flat') for o in (-.45, .45)]
+rails = unary_union(rails).intersection(unary_union([free, apron.buffer(.12)])); groove = rails.buffer(-.036) if not rails.is_empty else rails; zebra = []
 for (x, y), d, n in (((-261.3, -278.3), (-.99, .13), 7), ((-182.6, -282.9), (-.99, .13), 8), ((-146.4, -287.5), (-.99, .13), 7), ((-152.5, -281.5), (-.15, -.99), 6), ((-482.2, -231.9), (.1, .99), 7), ((-118.2, -284.7), (-.99, .1), 8)):      # white stones in the setts: (middle, direction of the bars' row, how many)
     for i in range(n): m = (i - (n - 1) / 2) * 1.0; zebra.append(band([(x + d[0] * m - d[1] * 1.6, y + d[1] * m + d[0] * 1.6), (x + d[0] * m + d[1] * 1.6, y + d[1] * m - d[0] * 1.6)], .5))
 zebra = unary_union(zebra).intersection(road).difference(rails); light = light.difference(rails); dark = dark.difference(rails); kerb = kerb.difference(rails); setts = road.difference(rails).difference(zebra)
 drive = lambda *kinds: unary_union([LineString(w['p']).buffer(9 if 'asphalt' in kinds else 5, cap_style='flat') for w in W.values() if w['tags'].get('surface') in kinds and w['tags'].get('highway') in ('residential', 'tertiary', 'secondary', 'tertiary_link', 'pedestrian') and len(w['p']) > 1])      # asphalt as mapped (Alecrim, Loreto, Serpa Pinto ...); at crossings the setts win
-black = drive('asphalt').difference(drive('sett')).buffer(-.6).buffer(.6); asphalt = setts.intersection(black); setts = setts.difference(black)
+black = drive('asphalt').difference(drive('sett')).buffer(-.6).buffer(.6); asphalt = unary_union([setts.intersection(black), apron.difference(rails)]); setts = setts.difference(black)
 # ---- triangles: every surface cut into a 2 m grid (it follows the hill), its corners lifted
 def clip(g, *b):
     try: return shapely.make_valid(shapely.clip_by_rect(g, *b))
@@ -191,7 +196,7 @@ roads = [(LineString(w['p']), w['p']) for w in W.values() if w['tags'].get('high
 seg = [(LineString([p, q]), math.atan2(q[1] - p[1], q[0] - p[0])) for _, l in roads for p, q in zip(l, l[1:]) if math.dist(p, q) > 4]; tree = shapely.STRtree([g for g, _ in seg]); turn = np.array([t for _, t in seg])
 T['sett_turn'] = turn[tree.nearest(shapely.points(T['sett'][:, :, :2].mean(1)))]; shapely.prepare(built); line = road.boundary; shapely.prepare(line)
 for k in ('light', 'dark', 'sett', 'asphalt', 'kerb'): p = shapely.points(T[k][..., :2].reshape(-1, 2)); T[k + '_wall'] = shapely.distance(p, built).astype(np.float32).reshape(-1, 3); T[k + '_edge'] = shapely.distance(p, line).astype(np.float32).reshape(-1, 3)
-simple = lambda g: g.simplify(.15); T['far_light'] = np.concatenate([tris(simple(raised.difference(hole)), 0, 5.), walls(raised.simplify(.15), 0, KERB + .1)]); T['far_sett'] = np.concatenate([tris(simple(road.difference(black)), KERB, 5.), ramp_tris()]); T['far_asphalt'] = tris(simple(road.intersection(black)), KERB, 5.); T['far_dark'] = tris(rim, -.012, 8.); T['far_wall'] = np.concatenate([T['wall2'], T['wall']])
+simple = lambda g: g.simplify(.15); T['far_light'] = np.concatenate([tris(simple(raised.difference(hole)), 0, 5.), walls(raised.simplify(.15), 0, KERB + .1)]); T['far_sett'] = np.concatenate([tris(simple(road.difference(black)), KERB, 5.), ramp_tris()]); T['far_asphalt'] = np.concatenate([tris(simple(road.intersection(black)), KERB, 5.), tris(apron, KERB, 5.)]); T['apron'] = np.array(apron.buffer(.02).bounds); T['far_dark'] = tris(rim, -.012, 8.); T['far_wall'] = np.concatenate([T['wall2'], T['wall']])
 np.savez_compressed(HERE / 'cache/floor.npz', **T); area = unary_union([free] + [h for k, h in houses.items() if h.representative_point().within(Polygon(HULL).buffer(12)) and h.buffer(.3).intersects(free)]); area = area.buffer(.6).buffer(-.6); area = max(getattr(area, 'geoms', [area]), key=lambda g: g.area)
 (HERE / 'data/outline.json').write_text(json.dumps(dict(wall=[[round(float(v), 2) for v in (*a, b, c)] for a, b, c in zip(q, lo_, hi_)], floor=[[round(v, 2) for v in q] for q in free.exterior.simplify(.05).coords[:-1]], holes=[[[round(v, 2) for v in q] for q in r.coords[:-1]] for r in free.interiors], raised=[[[[round(v, 2) for v in q] for q in r.simplify(.03).coords[:-1]] for r in (g.exterior, *g.interiors)] for g in getattr(raised, 'geoms', [raised])], cuts=CUTS)))
 from PIL import Image, ImageDraw

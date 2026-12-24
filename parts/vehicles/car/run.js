@@ -78,9 +78,9 @@ export function traffic({ lines, follow, shared, clash }) {
     const wide = HALF + (visitor[2] ?? .35);
     const T = tracks[t.line], { front, back } = T.size, [x, y] = T.at(t.s);
     if (Math.hypot(visitor[0] - x, visitor[1] - y) > LOOK + front + 3) return Infinity;
-    const { at: [a, b], u } = nose(T, t.s), f = visitor[0] - a, g = visitor[1] - b, along = f * u[0] + g * u[1];
-    if (along <= 0 && along > -front - back && Math.abs(f * u[1] - g * u[0]) < wide) return Infinity; // already behind the nose, within the body: it does not wait for them, they would lock each other
-    for (let d = 0; d <= LOOK; d += .5) { const { at: [p, q] } = nose(T, t.s + d); if (Math.hypot(visitor[0] - p, visitor[1] - q) < wide) return d; }
+    const { hold } = T.size, long = hold[1] < 0 ? front + back : front - hold[1] + 2.5, seen = (s) => { const { at: [a, b], u } = nose(T, s), f = visitor[0] - a, g = visitor[1] - b; return [f * u[0] + g * u[1], Math.abs(f * u[1] - g * u[0])]; }, [along, off] = seen(t.s), beside = along <= 0 && along > -front - back && off < wide; // long: its front body, of one without a joint all of it: the tail swings out too
+    if (beside && off < HALF) return Infinity; // already within the body: it does not wait for them, they would lock each other
+    for (let d = 0; d <= LOOK; d += .5) { const [f, g] = seen(t.s + d); if ((!beside && Math.hypot(f, g) < wide) || (f <= 0 && f > -long && g < HALF)) return d; } // the nose, or in a bend its side, which swings in behind the nose
     return Infinity;
   }
 
@@ -119,7 +119,8 @@ let next = null; // only the first one that is not its own yet: who holds the se
       for (const z of here[t.line]) { const d = lead(T, t.s, z.a); if (d < LOOK && d >= 0 && !mine(t, z)) room = Math.min(room, d + SPACE - 1); } // it stops one metre before the meeting place
       const next = t.stop < 0 ? Infinity : lead(T, t.s, T.stops[t.stop]), end = T.loop ? Infinity : T.length - t.s, i = Math.max(0, Math.min(T.most.length - 1, Math.floor(t.s)));
       const most = Math.min(T.most[i], roomFor(next, brake), roomFor(room - SPACE, brake), roomFor(end, brake), roomFor(who - SPACE, 1.4));
-      t.v += Math.max(-(who < Infinity ? hard : brake * 1.5) * dt, Math.min(pull * dt, most - t.v));
+      const onFoot = who < LOOK ? guests.reduce((d, g) => (g[2] === undefined ? Math.min(d, one(t, g)) : d), Infinity) : Infinity, need = onFoot < Infinity ? t.v * t.v / 2 / Math.max(.01, onFoot - .5) : 0; // who runs across right in front of it: it stops as hard as it must, or they were inside it
+      t.v += Math.max(-(who < Infinity ? Math.max(hard, need) : brake * 1.5) * dt, Math.min(pull * dt, most - t.v));
       if (t.v < 1e-3) t.v = 0;
       t.s += t.v * dt;
       t.went += t.v * dt;

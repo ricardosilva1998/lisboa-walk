@@ -59,6 +59,8 @@ export const neighbours = (open, height) => open.filter(([ax, ay, bx, by]) => be
 
 // Moves the floor's corners near an open border to the height of the ground beyond it. open: [ax, ay, bx, by]...
 export function meet(floor, open, height) {
+  // each border with the box round everything nearer than BLEND to it: most corners lie outside all of them, and 49 ms of a walker's picture went into measuring them (São Roque, 24 December)
+  const near = open.map(([ax, ay, bx, by]) => ({ ax, ay, dx: bx - ax, dy: by - ay, x0: Math.min(ax, bx) - BLEND, x1: Math.max(ax, bx) + BLEND, y0: Math.min(ay, by) - BLEND, y1: Math.max(ay, by) + BLEND }));
   let moved = 0;
   floor.updateMatrixWorld(true);
   floor.traverse((o) => {
@@ -72,10 +74,9 @@ export function meet(floor, open, height) {
         y = -v.z;
       let best = BLEND,
         at = null;
-      for (const [ax, ay, bx, by] of open) {
-        const dx = bx - ax,
-          dy = by - ay,
-          t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy))),
+      for (const { ax, ay, dx, dy, x0, x1, y0, y1 } of near) {
+        if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+        const t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy))),
           d = Math.hypot(ax + t * dx - x, ay + t * dy - y);
         if (d < best) ((best = d), (at = [ax + t * dx, ay + t * dy, dx, dy]));
       }

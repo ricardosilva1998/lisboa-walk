@@ -1,20 +1,47 @@
 # Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Chiado's own ground -> part.blend, glb/floor.glb, glb/floor_light.glb. After floor.py and tex.py:
 python3 tools/slot.py blender -b --factory-startup -P parts/chiado/build.py"""
-import math, pathlib
+import json, math, pathlib
 import bpy, numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; T = dict(np.load(HERE / 'cache/floor.npz')); (HERE / 'glb').mkdir(exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene
 for k, q in np.load(HERE / 'cache/border.npz').items():      # strip along the border, from walk.py
+    if k == 'sett': q = q[~((q[..., :2] > T['apron'][:2]) & (q[..., :2] < T['apron'][2:])).all((1, 2))]      # floor.py lays these as asphalt with rails
     T[k] = np.concatenate([T[k], q]); T['far_' + k] = np.concatenate([T['far_' + k], q]); far_off = np.full((len(q), 3), 9., np.float32)
     for e in ('_wall', '_edge'): T[k + e] = np.concatenate([T[k + e], far_off])
     if k == 'sett': T['sett_turn'] = np.concatenate([T['sett_turn'], np.zeros(len(q))])
+J = json.loads((HERE / 'data/seam_carlos.json').read_text()); step, true = np.array(J['step']), np.array(J['z'])      # Sao Carlos' roadway lies up to 8 cm higher at our seam: ours comes up to it over 5 m, the pavements stay
+def finer(k):      # edges over 60 cm within 2 m of the seam are halved, the same edge in every triangle, so no gap opens: 6 m long ones could not follow Sao Carlos' road, 2.5 cm too high in the middle
+    more = [e for e in (k + '_wall', k + '_edge') if e in T]
+    while True:
+        t = T[k]; m = (t + np.roll(t, -1, 1)) / 2; cut = (np.linalg.norm(np.roll(t, -1, 1) - t, axis=2) > .6) & (np.linalg.norm(m[:, :, None, :2] - true[None, None, :, :2], axis=3).min(2) < 2) if len(t) else np.zeros((0, 3), bool); hit = np.flatnonzero(cut.any(1))
+        if not len(hit): return
+        parts, src = [], []
+        for n in hit:      # corners as weights of the old three, so shades are halved with them
+            i = int(np.argmax(np.where(cut[n], np.linalg.norm(np.roll(t[n], -1, 0) - t[n], axis=1), 0))); e = np.eye(3); h = (e[i] + e[(i + 1) % 3]) / 2; o = e[(i + 2) % 3]; parts += [np.array([e[i], h, o]), np.array([h, e[(i + 1) % 3], o])]; src += [n, n]
+        w, src, stay = np.array(parts), np.array(src), np.setdiff1d(np.arange(len(t)), hit)
+        T[k] = np.concatenate([t[stay], w @ t[src]])
+        for e in more: T[e] = np.concatenate([T[e][stay], (w @ T[e][src][..., None])[..., 0]])
+        if k == 'sett': T['sett_turn'] = np.concatenate([T['sett_turn'][stay], T['sett_turn'][src]])
+for k in ('sett', 'asphalt', 'far_sett', 'far_asphalt'): finer(k)
+for k, up in dict(sett=0, asphalt=0, rail=.004, groove=-.002, zebra=0, far_sett=0, far_asphalt=0).items():
+    p = T[k].reshape(-1, 3).astype(float); i = np.flatnonzero(np.linalg.norm(p[:, :2] - true[:, :2].mean(0), axis=1) < 12); q = p[i]
+    def mix(J): d = np.linalg.norm(q[:, None, :2] - J[None, :, :2], axis=2); w = 1 / (d + .02) ** 2; return (w * J[:, 2]).sum(1) / w.sum(1), d.min(1)
+    if len(q): soft = lambda t: t * t * (3 - 2 * t); a, d = mix(step); b, e = mix(true); q[:, 2] += a * soft(np.clip(1 - d / 5, 0, 1)); q[:, 2] += (b + up - q[:, 2]) * soft(np.clip((.9 - e) / .5, 0, 1)); p[i] = q; T[k] = p.reshape(-1, 3, 3)      # within 40 cm exactly theirs: they bend their big triangles to our corners, one 6 cm off buried their rail
 def skirts():      # the strip's pavement is higher than its roadway and had no upright face: where the two meet one of 25 cm, turned to the roadway
     t = np.load(HERE / 'cache/border.npz')['light']; e = np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]); road = np.concatenate([T['sett'], T['asphalt']])[..., :2]; L = np.linalg.norm(e[:, 1, :2] - e[:, 0, :2], axis=1); a, b = [], []
     for (p, q), l in zip(e[L > .02], L[L > .02]): c = np.linspace(p, q, int(np.ceil(l)) + 1); a.append(c[:-1]); b.append(c[1:])
     a, b = np.concatenate(a), np.concatenate(b); u = (b - a)[:, :2]; u /= np.linalg.norm(u, axis=1)[:, None]; m = (a + b)[:, :2] / 2 + np.c_[u[:, 1], -u[:, 0]] * .04; lo, hi = road.min(1), road.max(1)
     def on(x): v = road[((lo <= x) & (hi >= x)).all(1)]; w = np.roll(v, -1, 1) - v; c = w[..., 0] * (x[1] - v[..., 1]) - w[..., 1] * (x[0] - v[..., 0]); return ((c > 0).all(1) | (c < 0).all(1)).any()
     k = np.array([on(x) for x in m]); a, b, d = a[k], b[k], np.array([0, 0, .25]); return np.concatenate([np.stack([a - d, b - d, b], 1), np.stack([a - d, b, a], 1)])
-q = skirts(); T['kerb'], T['far_light'] = np.concatenate([T['kerb'], q]), np.concatenate([T['far_light'], q])
+def front():      # the end of our pavement stands 13 to 15 cm above Sao Carlos' and had no face: one looked under it. (x, y, how far down)
+    out = []
+    for down, line in ((.3, [(-378.331, -294.585), (-378.309, -294.617), (-378.297, -294.631), (-378.283, -294.647), (-378.255, -294.674), (-378.224, -294.698), (-378.19, -294.719), (-378.155, -294.737), (-378.119, -294.751), (-378.081, -294.762), (-378.042, -294.768), (-378.0, -294.774), (-376.661, -294.938)]), (.15, [(-378.62, -294.75), (-376.67, -294.94), (-376.52, -294.97), (-376.502, -294.943)])):
+        v = np.concatenate([T['light'], T['kerb']]).reshape(-1, 3); top = []
+        for c in line: d = np.linalg.norm(v[:, :2] - c, axis=1); n = v[d < .004]; assert len(n), c; top.append(n[n[:, 2].argmax()])
+        t = np.array(top); a, b, d = t[:-1], t[1:], np.array([0, 0, down]); out += [np.stack([a - d, b - d, b], 1), np.stack([a - d, b, a], 1)]
+    return np.concatenate(out)
+KERBS = False      # skirts(), 1,188 faces all round Chiado's edge: wanted, but never looked at in the page (cams.json kerb_a, kerb_b); True after that
+q = np.concatenate([front(), skirts()]) if KERBS else front(); T['kerb'], T['far_light'] = np.concatenate([T['kerb'], q]), np.concatenate([T['far_light'], q])
 for e in ('_wall', '_edge'): T['kerb' + e] = np.concatenate([T['kerb' + e], np.full((len(q), 3), 9., np.float32)])
 rng = np.random.default_rng(4); K = rng.normal(0, 1, (3, 24, 2)); PH = rng.uniform(0, 6.28, (3, 24))
 def noise(p, size, i): k = K[i] * 2.2 / size; return np.sin(p @ k.T + PH[i]).mean(-1) * 2.2      # soft patches, about -1..1
