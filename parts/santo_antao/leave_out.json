@@ -1,0 +1,56 @@
+{
+ "objects": [
+  "coliseu_back",
+  "coliseu_dome",
+  "coliseu_inner",
+  "alentejo_inner",
+  "alentejo_roof: only behind its ridge, 6 m"
+ ],
+ "leaves": "Casa do Alentejo, entrance at y 10.9 of its front: both dark door leaves",
+ "bodies": {
+  "out": [
+   96192098,
+   96299647
+  ],
+  "shorter": {
+   "96390844": [
+    [
+     -22.0,
+     343.0
+    ],
+    [
+     2.51,
+     351.68
+    ],
+    [
+     19.51,
+     303.68
+    ],
+    [
+     -5.0,
+     295.0
+    ]
+   ]
+  }
+ },
+ "gaps": [
+  {
+   "what": "street door of the Casa do Alentejo",
+   "middle": [
+    11.49,
+    241.14
+   ],
+   "wide": 1.72
+  },
+  {
+   "what": "passage to the Patio do Tronco, in front 96192098a: upright sides to 2.45 m, then a round arch",
+   "middle": [
+    -50.18,
+    399.22
+   ],
+   "wide": 3.6,
+   "foot": 2.7,
+   "top": 6.8
+  }
+ ]
+}

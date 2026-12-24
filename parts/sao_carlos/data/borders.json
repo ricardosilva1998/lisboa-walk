@@ -1,0 +1,13 @@
+[
+{"name": "Rua dos Duques de Bragança", "at": [-423.3, -558.7], "z": 16.24, "to": "simple city"},
+{"name": "Rua Anchieta", "at": [-266.8, -304.7], "z": 24.99, "to": "chiado"},
+{"name": "Rua Ivens", "at": [-194.9, -310.8], "z": 21.84, "to": "chiado"},
+{"name": "Calçada de São Francisco", "at": [-126.0, -498.1], "z": -4.68, "to": "simple city"},
+{"name": "Travessa do Ferragial", "at": [-341.0, -580.6], "z": 9.66, "to": "simple city"},
+{"name": "Rua Paiva de Andrada", "at": [-340.4, -299.9], "z": 28.64, "to": "chiado"},
+{"name": "Rua do Ferragial", "at": [-362.5, -578.3], "z": 6.7, "to": "simple city"},
+{"name": "Rua António Maria Cardoso", "at": [-373.7, -297.0], "z": 31.04, "to": "chiado"},
+{"name": "service", "at": [-286.1, -590.6], "z": 15.15, "to": "simple city"},
+{"name": "Calçada Nova de São Francisco", "at": [-192.0, -361.4], "z": 22.99, "to": "simple city"},
+{"name": "Rua Serpa Pinto", "at": [-303.2, -310.7], "z": 25.57, "to": "chiado"}
+]

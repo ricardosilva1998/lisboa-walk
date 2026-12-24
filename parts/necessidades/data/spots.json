@@ -1,0 +1,62 @@
+{
+ "niche statues of the chapel, foot": [
+  [
+   -2872.82,
+   119.14,
+   25.82
+  ],
+  [
+   -2870.86,
+   113.79,
+   25.82
+  ]
+ ],
+ "front of the chapel, middle of the terrace over the porch": [
+  -2873.98,
+  115.68,
+  24.17
+ ],
+ "fountain, middle, first step under the basin": [
+  -2912.6,
+  103.0,
+  17.05
+ ],
+ "masks, middle, and where they look (degrees)": [
+  [
+   -2908.76,
+   104.29,
+   18.03,
+   18.63
+  ],
+  [
+   -2913.89,
+   106.84,
+   18.03,
+   108.63
+  ],
+  [
+   -2916.44,
+   101.71,
+   18.03,
+   198.63
+  ],
+  [
+   -2911.31,
+   99.16,
+   18.03,
+   288.63
+  ]
+ ],
+ "garden urns, foot of the pillar": [
+  [
+   -2886.5,
+   114.0,
+   16.7
+  ],
+  [
+   -2889.0,
+   105.6,
+   16.8
+  ]
+ ]
+}

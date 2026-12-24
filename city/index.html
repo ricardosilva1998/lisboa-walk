@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rua Augusta, Lisboa</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #8fa9bd; overflow: hidden }
+  canvas { display: block; width: 100vw; height: 100vh; outline: none }
+  p { position: fixed; margin: 0; font: 13px/1.4 system-ui, sans-serif; color: #fff; text-shadow: 0 0 4px #0009; pointer-events: none }
+  #help { left: 50%; bottom: 28px; translate: -50%; transition: opacity 1.5s; text-align: center }
+  #help.off { opacity: 0 }
+  #credit { right: 10px; bottom: 8px; font-size: 11px; opacity: .75; pointer-events: auto }
+  #credit a { color: inherit }
+  #stats { left: 10px; top: 8px; white-space: pre; font-family: ui-monospace, monospace }
+</style>
+<canvas tabindex="0" aria-label="Walkable view of Rua Augusta. Click, then use W A S D or the arrow keys to walk and the mouse to look."></canvas>
+<p id="help" role="status">Loading…</p>
+<p id="credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+<p id="stats" hidden></p>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="/city/main.js"></script>
+</html>

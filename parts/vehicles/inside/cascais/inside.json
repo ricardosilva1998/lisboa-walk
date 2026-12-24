@@ -1,0 +1,189 @@
+{
+ "car": "body_3_0",
+ "cars": {
+  "body_2_0": {
+   "z": -19.52,
+   "turned": false
+  },
+  "body_3_0": {
+   "z": -0.0,
+   "turned": false
+  },
+  "body_4_0": {
+   "z": 19.645,
+   "turned": true
+  }
+ },
+ "seats": [
+  {
+   "eye": [
+    1.1,
+    2.461,
+    3.46
+   ],
+   "turn": 10,
+   "stand": false
+  },
+  {
+   "eye": [
+    1.1,
+    2.461,
+    5.06
+   ],
+   "turn": 8,
+   "stand": false
+  },
+  {
+   "eye": [
+    -1.1,
+    2.461,
+    -1.74
+   ],
+   "turn": -10,
+   "stand": false
+  },
+  {
+   "eye": [
+    -0.745,
+    2.461,
+    -0.94
+   ],
+   "turn": 12,
+   "stand": false
+  },
+  {
+   "eye": [
+    1.1,
+    2.461,
+    0.94
+   ],
+   "turn": 150,
+   "stand": false
+  },
+  {
+   "eye": [
+    -1.1,
+    2.461,
+    3.34
+   ],
+   "turn": 205,
+   "stand": false
+  },
+  {
+   "eye": [
+    0.05,
+    2.881,
+    6.1
+   ],
+   "turn": 4,
+   "stand": true
+  },
+  {
+   "eye": [
+    0.62,
+    2.881,
+    -1.2
+   ],
+   "turn": -60,
+   "stand": true
+  }
+ ],
+ "doors": [
+  {
+   "at": -7.2,
+   "side": "right"
+  },
+  {
+   "at": 1.2,
+   "side": "right"
+  },
+  {
+   "at": 7.2,
+   "side": "right"
+  },
+  {
+   "at": 7.2,
+   "side": "left"
+  },
+  {
+   "at": -1.2,
+   "side": "left"
+  },
+  {
+   "at": -7.2,
+   "side": "left"
+  }
+ ],
+ "walk": [
+  [
+   -0.28,
+   -8.3,
+   0.28,
+   9.05
+  ],
+  [
+   0.2,
+   6.95,
+   1.0,
+   7.45
+  ],
+  [
+   0.2,
+   -1.45,
+   1.0,
+   -0.95
+  ],
+  [
+   0.2,
+   -7.45,
+   1.0,
+   -6.95
+  ],
+  [
+   -1.0,
+   -7.45,
+   -0.2,
+   -6.95
+  ],
+  [
+   -1.0,
+   0.95,
+   -0.2,
+   1.45
+  ],
+  [
+   -1.0,
+   6.95,
+   -0.2,
+   7.45
+  ]
+ ],
+ "floors": [
+  [
+   -99,
+   1.261
+  ]
+ ],
+ "glass": [
+  "train_glass"
+ ],
+ "hide": [
+  "room_2_0",
+  "room_3_0",
+  "room_4_0"
+ ],
+ "file": "out/train.glb",
+ "skin": [
+  [
+   -1.6,
+   0.9,
+   -9.95
+  ],
+  [
+   1.6,
+   3.75,
+   9.95
+  ]
+ ],
+ "note": "All places in the frame of body_3_0: x right, y up from the rail, z back. Each top node of inside.glb hangs on the node of the same name, so the three cars bend apart in curves. room_*_0 do not exist in the present file yet: split.py shows the cut in train.py. cars: where they stand on a straight track, for tests only."
+}

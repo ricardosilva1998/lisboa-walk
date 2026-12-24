@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Loading screen alone</title><style>html, body { margin: 0; background: #000 }</style><div id="host"></div>
+<script type="module">
+  // the loading screen without the city: ?p=.5 (share loaded), ?t=9500 (milliseconds into the show, stands still), ?look=real, drawn, or next (next.json: a page that is not in the game yet)
+  import { BOARD, makeBoard } from '../loading.js'; const q = new URLSearchParams(location.search), root = document.querySelector('#host').attachShadow({ mode: 'open' });
+  root.innerHTML = `<link rel="stylesheet" href="../menu.css"><div class="dialog">${BOARD('<span><kbd>W A S D</kbd> Walk</span><span><kbd>Shift</kbd> Run</span><span><kbd>Click</kbd> Look with the mouse</span><span><kbd>Esc</kbd> Menu</span>')}</div>`;
+  const el = root.querySelector('.board'), board = makeBoard(el, { back() {}, again() {}, look: q.get('look') ?? undefined }); board.open(); board.set(+(q.get('p') ?? .5)); window.board = board;
+  if (q.has('t')) setTimeout(() => el.getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = +q.get('t'); }), 700);
+</script>

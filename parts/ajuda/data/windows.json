@@ -1,0 +1,20 @@
+{
+ "note": "Panes of the palace windows, counted in photos 18 and 20: across, up. The tall ones have a dark red bar above the fourth row from below. Places: mesh ajuda_palace_glass in palace.glb, one bare rectangle each.",
+ "ground_floor": [
+  4,
+  6
+ ],
+ "main_floor": [
+  4,
+  6
+ ],
+ "low_upper_floor": [
+  4,
+  3
+ ],
+ "tower_storey": [
+  4,
+  6
+ ],
+ "bar_above_row": 4
+}

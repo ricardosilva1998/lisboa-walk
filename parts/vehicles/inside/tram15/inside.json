@@ -1,0 +1,259 @@
+{
+ "seats": [
+  {
+   "eye": [
+    -0.883,
+    1.826,
+    -9.04
+   ],
+   "turn": 24,
+   "stand": false,
+   "body": "articulado_front_0"
+  },
+  {
+   "eye": [
+    -0.883,
+    1.562,
+    -4.68
+   ],
+   "turn": 45,
+   "stand": false,
+   "body": "articulado_front_0"
+  },
+  {
+   "eye": [
+    0.883,
+    1.826,
+    -9.04
+   ],
+   "turn": -45,
+   "stand": false,
+   "body": "articulado_front_0"
+  },
+  {
+   "eye": [
+    -0.883,
+    1.84,
+    -0.37
+   ],
+   "turn": 45,
+   "stand": false,
+   "body": "articulado_middle_0"
+  },
+  {
+   "eye": [
+    -0.883,
+    1.826,
+    8.09
+   ],
+   "turn": 45,
+   "stand": false,
+   "body": "articulado_rear_0"
+  },
+  {
+   "eye": [
+    0.0,
+    1.886,
+    11.14
+   ],
+   "turn": 0,
+   "stand": false,
+   "body": "articulado_rear_0"
+  },
+  {
+   "eye": [
+    0,
+    2.246,
+    -9.95
+   ],
+   "turn": 0,
+   "stand": true,
+   "body": "articulado_front_0"
+  },
+  {
+   "eye": [
+    0.1,
+    1.982,
+    -3.3
+   ],
+   "turn": 12,
+   "stand": true,
+   "body": "articulado_front_0"
+  },
+  {
+   "eye": [
+    0,
+    1.982,
+    0
+   ],
+   "turn": 0,
+   "stand": true,
+   "body": "articulado_middle_0"
+  },
+  {
+   "eye": [
+    0.1,
+    1.982,
+    5.2
+   ],
+   "turn": 0,
+   "stand": true,
+   "body": "articulado_rear_0"
+  }
+ ],
+ "doors": [
+  {
+   "at": 3.603,
+   "side": "right",
+   "leaves": [
+    "articulado_door_front1_1_0",
+    "articulado_door_front1_2_0"
+   ]
+  },
+  {
+   "at": 6.852,
+   "side": "right",
+   "leaves": [
+    "articulado_door_front2_1_0",
+    "articulado_door_front2_2_0"
+   ]
+  },
+  {
+   "at": -3.603,
+   "side": "right",
+   "leaves": [
+    "articulado_door_rear1_1_0",
+    "articulado_door_rear1_2_0"
+   ]
+  },
+  {
+   "at": -6.852,
+   "side": "right",
+   "leaves": [
+    "articulado_door_rear2_1_0",
+    "articulado_door_rear2_2_0"
+   ]
+  }
+ ],
+ "walk": [
+  [
+   -0.12,
+   -10.05,
+   0.12,
+   -7.92,
+   "articulado_front_0"
+  ],
+  [
+   -0.12,
+   -7.92,
+   0.12,
+   -7.55,
+   "articulado_front_0"
+  ],
+  [
+   -0.1,
+   -7.55,
+   0.45,
+   -2.067,
+   "articulado_front_0"
+  ],
+  [
+   0.45,
+   -7.45,
+   0.95,
+   -6.25,
+   "articulado_front_0"
+  ],
+  [
+   0.45,
+   -4.2,
+   0.95,
+   -3.0,
+   "articulado_front_0"
+  ],
+  [
+   -0.12,
+   -2.067,
+   0.12,
+   2.067,
+   "articulado_middle_0"
+  ],
+  [
+   -0.1,
+   2.067,
+   0.45,
+   7.55,
+   "articulado_rear_0"
+  ],
+  [
+   -0.12,
+   7.55,
+   0.12,
+   7.92,
+   "articulado_rear_0"
+  ],
+  [
+   0.45,
+   3.0,
+   0.95,
+   4.2,
+   "articulado_rear_0"
+  ],
+  [
+   0.45,
+   6.25,
+   0.95,
+   7.45,
+   "articulado_rear_0"
+  ],
+  [
+   -0.12,
+   7.92,
+   0.12,
+   10.3,
+   "articulado_rear_0"
+  ]
+ ],
+ "floors": [
+  [
+   -12,
+   0.626
+  ],
+  [
+   -7.92,
+   0.494
+  ],
+  [
+   -7.66,
+   0.362
+  ],
+  [
+   7.66,
+   0.494
+  ],
+  [
+   7.92,
+   0.626
+  ]
+ ],
+ "joints": [
+  -2.067,
+  2.067
+ ],
+ "bogie": 9.28,
+ "hide": [
+  "articulado_inside_front_0",
+  "articulado_inside_middle_0",
+  "articulado_inside_rear_0"
+ ],
+ "glass": [
+  "l15_glass",
+  "l15_glass_screen",
+  "glass_inside"
+ ],
+ "bodies": [
+  "articulado_front_0",
+  "articulado_middle_0",
+  "articulado_rear_0"
+ ]
+}

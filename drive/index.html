@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisboa, driving</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #a9c3d6; overflow: hidden; font: 14px/1.45 system-ui, sans-serif }
+  canvas { display: block; width: 100vw; height: 100vh; outline: none }
+  .over { position: fixed; margin: 0; color: #fff; text-shadow: 0 0 4px #000b; pointer-events: none }
+  #street { left: 50%; top: 14px; translate: -50%; font-size: 18px; text-align: center }
+  #help { left: 50%; bottom: 40px; translate: -50%; text-align: center; background: #101315d9; padding: 7px 14px; max-width: 80vw; box-sizing: border-box; text-wrap: balance }
+  #credit { right: 10px; bottom: 8px; font-size: 11px; pointer-events: auto } #credit a { color: inherit }
+  #stats { left: 10px; top: 8px; white-space: pre; font-family: ui-monospace, monospace; font-size: 12px }
+  dialog { border: 0; border-radius: 10px; padding: 22px 26px; width: min(560px, 86vw); box-sizing: border-box; background: #fffdf8; color: #222 } dialog::backdrop { background: #1236 }
+  h1 { margin: 0 0 2px; font-size: 22px } dialog p { margin: 0 0 14px; color: #555 }
+  #places { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px }
+  button { font: inherit; padding: 10px 12px; min-height: 44px; border: 1px solid #c9bfa9; border-radius: 7px; background: #f3ecdd; color: #222; cursor: pointer; text-align: left } button:hover { background: #e8dcc2 } button:focus-visible { outline: 3px solid #1f6fb2 }
+</style>
+<canvas tabindex="0" aria-label="View of Lisbon's streets. Drive with W A S D or the arrow keys, Space is the handbrake, C changes the camera, E gets out of and into the car."></canvas>
+<p class="over" id="street" aria-live="polite"></p>
+<p class="over" id="help" role="status">Loading…</p>
+<p class="over" id="credit">Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · Heights: Direção-Geral do Território, CC BY 4.0 · CM Lisboa, CC0</p>
+<p class="over" id="stats" hidden></p>
+<dialog id="menu" aria-labelledby="title"><h1 id="title">Lisboa</h1><p>Where do you want to start? You can come back here with M.</p><div id="places"></div></dialog>
+<script>if (!new URLSearchParams(location.search).get("place")) history.replaceState(null, "", "?place=rossio" + (location.search && "&" + location.search.slice(1)));      // far/main.js would open its list of places</script>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="main.js"></script>
+</html>

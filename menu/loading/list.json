@@ -1,0 +1,240 @@
+{
+ "title": "title.svg",
+ "pictures": [
+  {
+   "back": "sky-green.svg",
+   "front": "pigeon.svg",
+   "fit": {
+    "x": "2%",
+    "y": "-5%",
+    "w": "90%",
+    "h": "108%"
+   }
+  },
+  {
+   "back": "river-blue.svg",
+   "front": "bridge.svg",
+   "fit": {
+    "x": "-4%",
+    "y": "40%",
+    "w": "108%",
+    "h": "56%"
+   }
+  },
+  {
+   "back": "houses-pink.svg",
+   "mid": "rails.svg",
+   "front": "tram.svg",
+   "fit": {
+    "x": "4%",
+    "y": "14%",
+    "w": "94%",
+    "h": "84%",
+    "mid": "42%"
+   }
+  },
+  {
+   "back": "sky-violet.svg",
+   "front": "fountain.svg",
+   "fit": {
+    "x": "8%",
+    "y": "2%",
+    "w": "84%",
+    "h": "72%"
+   }
+  },
+  {
+   "back": "rays-red.svg",
+   "front": "nata.svg",
+   "fit": {
+    "x": "10%",
+    "y": "4%",
+    "w": "82%",
+    "h": "88%"
+   }
+  },
+  {
+   "back": "sky-teal.svg",
+   "front": "lift.svg",
+   "fit": {
+    "x": "-11%",
+    "y": "-2%",
+    "w": "110%",
+    "h": "100%"
+   }
+  },
+  {
+   "back": "sky-blue.svg",
+   "front": "cristo.svg",
+   "fit": {
+    "x": "2%",
+    "y": "-8%",
+    "w": "96%",
+    "h": "104%"
+   }
+  },
+  {
+   "back": "roofs-violet.svg",
+   "front": "grandmother.svg",
+   "fit": {
+    "x": "-4%",
+    "y": "1%",
+    "w": "108%",
+    "h": "102%"
+   }
+  },
+  {
+   "back": "sky-green.svg",
+   "front": "carmo.svg",
+   "fit": {
+    "x": "-6%",
+    "y": "-4%",
+    "w": "112%",
+    "h": "82%"
+   }
+  },
+  {
+   "back": "river-orange.svg",
+   "front": "torre.svg",
+   "fit": {
+    "x": "4%",
+    "y": "-2%",
+    "w": "94%",
+    "h": "100%"
+   }
+  },
+  {
+   "back": "sky-red.svg",
+   "front": "column.svg",
+   "fit": {
+    "x": "6%",
+    "y": "-9%",
+    "w": "88%",
+    "h": "106%"
+   }
+  },
+  {
+   "back": "sky-orange.svg",
+   "front": "castle.svg",
+   "fit": {
+    "x": "-2%",
+    "y": "-4%",
+    "w": "104%",
+    "h": "103%"
+   }
+  },
+  {
+   "back": "sky-blue.svg",
+   "front": "arch.svg",
+   "fit": {
+    "x": "2%",
+    "y": "-5%",
+    "w": "98%",
+    "h": "103%"
+   }
+  },
+  {
+   "back": "sky-violet.svg",
+   "front": "cais.svg",
+   "fit": {
+    "x": "-6%",
+    "y": "-6%",
+    "w": "112%",
+    "h": "96%"
+   }
+  },
+  {
+   "back": "sky-teal.svg",
+   "front": "padrao.svg",
+   "fit": {
+    "x": "-6%",
+    "y": "-4%",
+    "w": "112%",
+    "h": "100%"
+   }
+  },
+  {
+   "back": "rays-pink.svg",
+   "front": "tower.svg",
+   "fit": {
+    "x": "3%",
+    "y": "4%",
+    "w": "88%",
+    "h": "94%"
+   }
+  },
+  {
+   "back": "sky-teal.svg",
+   "front": "aqueduct.svg",
+   "fit": {
+    "x": "-4%",
+    "y": "-4%",
+    "w": "108%",
+    "h": "101%"
+   }
+  },
+  {
+   "back": "sky-blue.svg",
+   "front": "climb.svg",
+   "fit": {
+    "x": "0%",
+    "y": "-5%",
+    "w": "102%",
+    "h": "104%"
+   }
+  },
+  {
+   "back": "sky-green.svg",
+   "front": "flock.svg",
+   "fit": {
+    "x": "-6%",
+    "y": "-6%",
+    "w": "112%",
+    "h": "96%"
+   }
+  },
+  {
+   "back": "rays-red.svg",
+   "front": "tray.svg",
+   "fit": {
+    "x": "8%",
+    "y": "2%",
+    "w": "86%",
+    "h": "92%"
+   }
+  }
+ ],
+ "figures_waiting": [],
+ "lines": [
+  "Polishing 4 million paving stones",
+  "Asking the tram 28 to wait for you",
+  "Hiding the pastel de nata from the pigeons",
+  "Tuning the fado",
+  "Looking for a parking space in Alfama",
+  "Your calves are not ready for these hills",
+  "Hanging the laundry between the windows",
+  "Pouring the morning bica",
+  "Convincing the seagulls to pose",
+  "Straightening the azulejos",
+  "Filling the Tagus",
+  "Turning the fountains back on",
+  "Waiting for the lift to Santa Justa",
+  "Teaching the pigeons to share the square",
+  "Grilling a few sardines for later",
+  "Painting the shutters green",
+  "Winding the cobbles into waves",
+  "Opening the café parasols",
+  "Counting the steps up to the castle",
+  "Ringing the tram bell, just once",
+  "Putting the sun at the right angle",
+  "Sweeping jacaranda petals off the pavement",
+  "Giving the bridge another coat of red",
+  "Finding a free table at the kiosk",
+  "Folding the map of the seven hills",
+  "Warming up the roof tiles",
+  "Letting the river breeze in",
+  "Asking the neighbours about the view",
+  "Saving you a spot at the miradouro",
+  "Almost there: it is only one more hill"
+ ]
+}

@@ -1,0 +1,76 @@
+"""Plain house rows round the square, Pink Street and Rua do Alecrim: map + my ground + facts from photos -> data/houses.json, built by parts/chiado/rows.js. After plan.py.
+uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio python parts/cais_do_sodre/houses.py"""
+import json, math, pathlib, sys
+import numpy as np, shapely
+from shapely.geometry import Point, Polygon
+HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.path[:0] = [str(HERE), str(ROOT / 'far'), str(ROOT / 'parts/chiado')]
+import plan, fronts
+G = np.load(HERE / 'cache/ground.npz'); T = G['T0']; T = T[np.abs(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])[:, 2]) > 1e-3]; TREE = shapely.STRtree(shapely.polygons(T[:, :, :2]))
+OUTSIDE = set('w96358435 w96358477 w96358489 w96358494 w96356478 w96356477 w96356482 w96356476'.split())      # keep their simple house: no street of ours in front, or a public building
+# Facts from photos c244, c336 (square), c563, c538 (Pink Street), c478; what no photo shows is dealt out by rows.js
+H = {
+    'w96358446': dict(plaster='e6b9b4', upper=4, dorm=[0, 2, 4], joinery='green', quoin=1), 'w96322595': dict(plaster='bcd3df', upper=5, dorm=[0, 2, 4], joinery='white', age='fresh', quoin=1),
+    'w96322611': dict(plaster='e3bfb6', upper=4, joinery='white'), 'w96322589': dict(plaster='e4ddcb', upper=4), 'w96322627': dict(plaster='ddcdb4', upper=4), 'w96319741': dict(plaster='ebe8e0', upper=5, joinery='white', dorm=[0, 1, 2]), 'w96319695': dict(plaster='ebe8e0', upper=5, joinery='white'), 'w96319761': dict(plaster='e9e5da', upper=5, joinery='white'),
+    'w310182764': dict(plaster='7ea9c4', upper=5, joinery='white', age='fresh', quoin=1), 'w96321672': dict(plaster='d99a92', upper=4, joinery='white'), 'w96358442': dict(plaster='cfcabf', upper=5), 'w96358465': dict(plaster='d9cba0', upper=5, age='streaks', wear=.6), 'w96358448': dict(plaster='b9bcb6', upper=5), 'w96358452': dict(plaster='e6dcc4', upper=5), 'w96358443': dict(plaster='e2d6bb', upper=5), 'tri': dict(plaster='d8bf86', upper=4),
+}
+ON_RAMP = ('w96321715_0', 'w310182764_1', 'tri_2')      # their foot is on Rua do Alecrim, not on the lane under the arch
+SQUARE = ('w96358446_0', 'w96358446_1', 'w96322595_0', 'w96322611_0', 'w96322589_0', 'w96322627_0', 'w96319741_1', 'w96319695_0', 'w96319761_0', 'w96358465_0')      # photo c244: big dormers, iron balconies and awnings on the first floor
+PINK_SW = ('w96358465_1', 'w96358448_0', 'w96358442_2')                # long dark green awnings on the Rio Grande side (photos c543, c575), no lettering: the name would be a brand
+PINK_ALL = PINK_SW + ('w96358443_2', 'w96321672_0', 'w310182764_0', 'tri_0')      # balconies almost all along (photo c563)
+def dress(f):
+    """Floors, dormers and awnings in the words of parts/chiado/rows.js, which else deals them out by chance."""
+    k, L, z = f['id'], math.dist(f['a'], f['b']), f['z']; n = max(1, round(L / 3.1))
+    if k not in SQUARE + PINK_ALL: return
+    eave = f['top'] - f.get('base', max((max(z) + min(z)) / 2, max(z) - 1.22)); up = f.get('upper') or max(1, round((eave - 4.72) / 3.3)); step = (eave - 4.87) / up; bal = (0,) if k in SQUARE else (0, 1)
+    floors = []
+    for i in range(up):
+        tall = step > 2.9 if i in bal else step > 3.25 and not (i == up - 1 and up > 2)
+        floors.append([round(4.12 + (.28 if tall else .85 if step > 2.9 else .6) + i * step, 2), 'fr' if tall else 're' if step > 2.9 else 'sg', 'c' if i in bal and tall else None, 'lace'])
+    f['floors'] = floors
+    if k in SQUARE: f.update(roof='mansard', dorm=list(range(0, n, 2)))
+    if k in PINK_SW or k.startswith(('w96358446', 'w96322611')):
+        cloth = '1f3d2c' if k in PINK_SW else 'e8e2d4'
+        f['shops'] = [[round((i + .5) * L / n, 2), round(min(2.2, L / n - .85), 2), 3.2, ('cafe', 'display', 'clothesd')[i % 3], None, 'awning', 1.1, cloth] for i in range(n)]
+def ground(x, y):
+    z = [np.linalg.solve(np.c_[T[i][:, :2], np.ones(3)], T[i][:, 2]) @ [x, y, 1] for i in TREE.query(Point(x, y), predicate='dwithin', distance=.4)]; return float(min(z)) if z else math.nan      # the lower one: beside the ramp the house stands on the lane
+def main():
+    B = plan.buildings(); out = Polygon(plan.OUT); far = json.loads((ROOT / 'far/data/houses.json').read_text())['houses']; mine = {}
+    for k, g in B.items():
+        if k in plan.OURS or k in OUTSIDE or not g.centroid.within(out) or g.centroid.y < -676 or g.area < 90 or g.centroid.x < -680: continue
+        mine[k] = shapely.geometry.polygon.orient(g if g.geom_type == 'Polygon' else max(g.geoms, key=lambda q: q.area))
+    ring = lambda g: [[round(a, 2), round(b, 2)] for a, b in g.exterior.coords]; allb = {k: g for k, g in B.items() if k not in mine and k != 'w708571908' and g.geom_type == 'Polygon'}
+    from osm import load
+    A = load(); M = {k: dict(p=ring(g), tags={'building': 'yes'}) for k, g in {**mine, **allb}.items()}; M['tri'] = dict(p=ring(shapely.geometry.polygon.orient(Polygon(plan.TRIANGLE))), tags={'building': 'yes'})
+    for i, t in A[3].items():
+        if 'highway' in t and i in A[4] and A[4][i].intersects(out): M[f's{i}'] = dict(p=[list(p) for p in A[4][i].coords], tags=t)
+    fronts.M, fronts.ground, fronts.HERE, own = M, ground, HERE, set(mine) | {'tri'}; (HERE / 'data').mkdir(exist_ok=True)
+    fronts.OWN = [list(p) for p in out.buffer(1).exterior.coords[:-1]]; rows = [f for f in fronts.main() if f['house'] in own]; res = []
+    for f in rows:      # its middle is more than 11 m from a mapped street (the square lies before it), so fronts.py left out 16 m of it; fronts.check.py looks for more
+        if f['id'] == 'w96358485_0': a, b = np.array((-677.62, -598.78)), np.array(f['b']); d = (b - a) / math.dist(a, b); f.update(a=tuple(a.tolist()), z=[round(ground(*(a + (b - a) * t / 8 + .3 * np.array((d[1], -d[0])))), 2) for t in range(9)])
+    for f in rows:
+        k = f['house']
+        if k == 'w96322595' and math.dist(f['a'], f['b']) < 4: continue      # a light well
+        if f['id'] in ON_RAMP: f['z'] = [round(float(plan.ramp_z([[a + (b - a) * t / 8 for a, b in zip(f['a'], f['b'])]])[0]) + .12, 2) for t in range(9)]
+        z = [v for v in f['z'] if v == v]
+        if len(z) < 9: print('no ground', f['id'], f['a'], f['b'], len(z)); continue
+        res.append(dict(id=f['id'], a=f['a'], b=f['b'], z=f['z'], top=round((far[k][3] if k in far else 12.9) + .2, 2), **H.get(k, {})))
+    for f in res:                                                    # a right-angled corner of one house: mouldings and roof run round it
+        for g in res:
+            if f is not g and f['id'].rsplit('_', 1)[0] == g['id'].rsplit('_', 1)[0] and f['b'] == g['a']:
+                (a, b), (c, d) = ([(q['b'][i] - q['a'][i]) / math.dist(q['a'], q['b']) for i in (0, 1)] for q in (f, g))
+                if a * d - b * c > .8: f.setdefault('corner', [False, False])[1] = True; g.setdefault('corner', [False, False])[0] = True
+    base = {}
+    for f in res: base.setdefault(f['id'].rsplit('_', 1)[0], []).extend(f['z'])
+    for f in res:
+        z = base[f['id'].rsplit('_', 1)[0]]
+        if max(z) - min(z) < 2.4: f['base'] = round(max((max(z) + min(z)) / 2, max(z) - 1.22), 2)
+    for f in res: dress(f)
+    # w96321717 stays the simple house, whose foot ends at the old ground 2 m over the lowered lane: a front of ours 30 cm before it, down to the street
+    a, b = np.array((-545.5, -559.8)), np.array((-528.5, -574.4)); d = (b - a) / math.dist(a, b); n = np.array((d[1], -d[0])); a, b = a + n * .3, b + n * .3
+    z = [round(ground(*(a + (b - a) * t / 8 + n * .1)), 2) for t in range(9)]; assert all(v == v for v in z), z
+    res.append(dict(id='w96321717_skin', a=a.round(2).tolist(), b=b.round(2).tolist(), z=z, top=round(far['w96321717'][3] + .2, 2), base=round((max(z) + min(z)) / 2, 2), deep=.6, plaster='d9c08a',
+        shops=[[round((i + .5) * math.dist(a, b) / 7, 2), 1.3, 3.0, 'house'] for i in range(7)]))      # doors only: a shop window is deeper than 30 cm and showed the wall behind
+    (HERE / 'data/houses.json').write_text(json.dumps(res, separators=(',', ':'))); (HERE / 'data/fronts.json').unlink(missing_ok=True); json.dump(sorted(own - {'tri'}), open(HERE / 'cache/rows.json', 'w')); return res
+if __name__ == '__main__':
+    o = main(); print(len(o), 'fronts of', len({f['id'].rsplit('_', 1)[0] for f in o}), 'houses')
+    for f in o: print(f['id'], round(math.dist(f['a'], f['b']), 1), [round(v) for v in f['a'] + f['b']], f['z'][0], f['z'][-1], f['top'], f.get('base'), f.get('corner', ''))

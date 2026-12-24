@@ -1,0 +1,119 @@
+[
+ {
+  "version": 9,
+  "date": "2026-12-24",
+  "when": "24 December, morning",
+  "title": "Bica, Praça do Município and Santa Apolónia",
+  "picture": "news-9.webp",
+  "lines": [
+   "Bica with its lift, Rua do Alecrim from top to bottom, and Praça de São Paulo with its church and fountain.",
+   "Praça do Município with the town hall, the twisted column and the patterned paving.",
+   "Cais do Sodré in finer detail, and the riverside Ribeira das Naus with its old navy dock.",
+   "Santa Apolónia station: walk into the hall, up to the trains, and look back at the Panteão on its hill.",
+   "Rua das Portas de Santo Antão with the Coliseu and the courtyard of the Casa do Alentejo.",
+   "The Madalena church, Rua dos Fanqueiros, Rua da Conceição and the ponds on the Avenida.",
+   "Much shorter stops while you walk, most of all on your first visit."
+  ]
+ },
+ {
+  "version": 8,
+  "date": "2026-12-23",
+  "when": "23 December, night",
+  "title": "Buses, and the ferry at the dock",
+  "picture": "news-8.webp",
+  "lines": [
+   "City buses run through the Baixa and up to Marquês de Pombal. They stop when you stand in front of them.",
+   "The ferry lies at its dock in Cais do Sodré, beside the station with its platforms.",
+   "Largo de São Domingos stands in detail, with a lane of steps up the hill.",
+   "The theatre in Rossio has steps you can climb.",
+   "More detail along the Avenida and in Restauradores, and shorter stops while you walk."
+  ]
+ },
+ {
+  "version": 7,
+  "date": "2026-12-23",
+  "when": "23 December, evening",
+  "title": "Down to the river",
+  "picture": "news-7.webp",
+  "lines": [
+   "Walk from Rossio through the Baixa to Praça do Comércio and along the water.",
+   "On to Cais do Sodré, with its station by the river.",
+   "Praça da Figueira, Martim Moniz and Restauradores stand in detail.",
+   "Up the Avenida da Liberdade to Marquês de Pombal.",
+   "Trams on their lines, and a new front for the theatre in Rossio."
+  ]
+ },
+ {
+  "version": 6,
+  "date": "2026-12-23",
+  "when": "23 December, afternoon",
+  "title": "Chiado opens",
+  "picture": "news-6.webp",
+  "lines": [
+   "Chiado, the quarter above Rossio, stands in detail: walk up to its squares and shops.",
+   "The café in Rossio has its terrace.",
+   "A new loading screen, with trams, monuments and a pigeon in charge.",
+   "Fewer stops while you walk."
+  ]
+ },
+ {
+  "version": 5,
+  "date": "2026-12-23",
+  "when": "23 December, morning",
+  "title": "Cristo Rei, across the river",
+  "picture": "news-5.webp",
+  "lines": [
+   "Cristo Rei stands in detail on the far bank.",
+   "Go up to the platform at his feet and look back at Lisbon.",
+   "The river has new water."
+  ]
+ },
+ {
+  "version": 4,
+  "date": "2026-12-23",
+  "when": "23 December, early",
+  "title": "The lift and the convent",
+  "picture": "news-4.webp",
+  "lines": [
+   "The Elevador de Santa Justa stands in detail.",
+   "So does the Convento do Carmo, with its open nave.",
+   "Rossio stays in view when you look back from the streets round it."
+  ]
+ },
+ {
+  "version": 3,
+  "date": "2026-12-23",
+  "when": "23 December, night",
+  "title": "Straight into Rossio",
+  "picture": "news-3.webp",
+  "lines": [
+   "PLAY takes you into Rossio.",
+   "You land when the whole square is there.",
+   "Far fewer things change round you after you land."
+  ]
+ },
+ {
+  "version": 2,
+  "date": "2026-12-22",
+  "when": "22 December, evening",
+  "title": "All of Rossio",
+  "picture": "news-2.webp",
+  "lines": [
+   "All four sides of the square stand.",
+   "Walk on into Rua Augusta.",
+   "The rest of the city, as far as the bridge, is there in a simple form."
+  ]
+ },
+ {
+  "version": 1,
+  "date": "2026-12-22",
+  "when": "22 December",
+  "title": "First steps online",
+  "picture": "news-1.webp",
+  "lines": [
+   "Lisbon from above.",
+   "Choose a street and drop into it.",
+   "The first detailed places open after the drop."
+  ]
+ }
+]

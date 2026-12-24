@@ -1,0 +1,9 @@
+[
+  {"name": "main door, square to train hall", "path": [[1299.67, -476.31], [1359.58, -440.11]]},
+  {"name": "left platform, out of the hall", "path": [[1354.55, -431.78], [1422.56, -389.64], [1482.47, -353.44]]},
+  {"name": "right platform, out of the hall", "path": [[1364.64, -448.47], [1433.11, -407.1], [1460.65, -390.81], [1493.85, -372.27]]},
+  {"name": "across the square", "path": [[1293.47, -450.58], [1316.74, -489.09]]},
+  {"name": "river road", "path": [[1316.85, -524.08], [1356.29, -492.66], [1395.72, -461.24]]},
+  {"name": "gate of the museum", "path": [[1262, -458], [1240, -471.7]]},
+  {"name": "river corner to Terreiro do Trigo", "path": [[1110.5, -738.9], [1130.7, -725.9]]}
+]

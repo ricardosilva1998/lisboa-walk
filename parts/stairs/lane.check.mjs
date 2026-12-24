@@ -1,0 +1,11 @@
+// node parts/stairs/lane.check.mjs [name]      a measured lane as stairs: walked up and down in the middle and on both sides, by the walking rule of the page. No browser.
+import assert from 'node:assert'; import { readFileSync } from 'node:fs'; import { flight, lane, walker, written } from './shapes.js'; import { visitor } from './walk.mjs';
+const name = process.argv[2] ?? 'duque', d = JSON.parse(readFileSync(new URL(`data/${name}.json`, import.meta.url))), S = lane(d);
+const f = flight({ stations: S, kind: 'calcada', sides: 'house', rise: .15, rails: [{ side: 'middle', kind: 'double', runs: true }] }), up = walker(f.floors), len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+let steps = 0; for (let i = 1; i < S.length; i++) steps += (S[i].z - S[i - 1].z) < .02 ? 0 : Math.max(1, Math.round((S[i].z - S[i - 1].z) / .15)); const W = S.map(s => len(s.l, s.r));
+console.log(name, S.length, 'lines,', steps, 'steps, width', Math.min(...W).toFixed(1), 'to', Math.max(...W).toFixed(1), 'landings', S.filter((s, i) => i && s.z - S[i - 1].z < .02).length, Object.entries(f.parts).map(([m, p]) => m + ' ' + p.idx.length / 3).join(', '));
+const at = (u, s) => { const w = len(s.l, s.r), t = u === .5 ? .42 : u ? 1 - .5 / w : .5 / w; return [s.l[0] + (s.r[0] - s.l[0]) * t, s.l[1] + (s.r[1] - s.l[1]) * t]; };      // beside the handrail, half a metre from either side
+let worst = 0; { let k = 0, D = 0; const L = d.line; for (let i = 1; i < L.length; i++) { const l = len(L[i - 1], L[i]); for (let t = .25; t < l; t += .5) { const z = up(L[i - 1][0] + (L[i][0] - L[i - 1][0]) * t / l, L[i - 1][1] + (L[i][1] - L[i - 1][1]) * t / l), m = d.z[Math.round((D + t) / d.step)]; if (z && m !== undefined) { k++; worst = Math.max(worst, Math.abs(z.z - m)); } } D += l; } assert(k > 100); }
+assert(worst < .6, `${worst.toFixed(2)} m from the laser`); const go = visitor((x, y) => up(x, y), f.walls);
+for (const u of [0, .5, 1]) for (const [word, T] of [['up', S], ['down', [...S].reverse()]]) { const p = T.map(s => at(u, s)); p[0] = p[0].map((v, k) => v + (p[1][k] - v) * .1); const e = go(p[0], p.slice(1)); assert(e.there && e.jump < .28, `${word}, side ${u}: stops at ${e.x.toFixed(1)}, ${e.y.toFixed(1)}, ${e.z.toFixed(1)}, jump ${e.jump.toFixed(2)}`); }
+console.log(`OK: walked up and down on three lines, at most ${worst.toFixed(2)} m from the laser`);

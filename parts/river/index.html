@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River test page</title>
+<link rel="icon" href="data:,">
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+  // The simple city as it is, with the new water in place of its own. ?old keeps the old river, ?steps leaves the stand-in steps out, ?view=shore|above|steps|air
+  const page = new DOMParser().parseFromString(await (await fetch('/far/index.html')).text(), 'text/html');
+  document.head.append(...page.querySelectorAll('style'));
+  document.body.append(...page.querySelectorAll('canvas, .over, dialog'));
+  await import('./test.js');
+</script>
+</html>

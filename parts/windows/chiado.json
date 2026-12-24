@@ -1,0 +1,8 @@
+{
+ "parts/chiado/near.js": [
+  [
+   "addRows(scene, houses, { near: 14, dense: true, street: 11 })",
+   "addRows(scene, houses, { near: 14, dense: true, street: 11, windows: 11 })"
+  ]
+ ]
+}

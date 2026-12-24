@@ -1,0 +1,5 @@
+[{"name": "covered stairs", "path": [[503, -724], [501.6, -718], [501.5, -704.6]]},
+ {"name": "river road, station to museum", "path": [[1121, -598], [1092, -605], [1048, -614], [1003, -623], [955, -640], [885, -653]]},
+ {"name": "river road, museum to customs", "path": [[885, -653], [832, -675], [752, -711], [691, -737]]},
+ {"name": "river road, customs to Cebolas", "path": [[691, -737], [641, -752], [604, -740], [556, -733], [490, -735]]},
+ {"name": "promenade along the quay", "path": [[726, -745.7], [791, -719.7]]}]

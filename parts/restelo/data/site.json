@@ -1,0 +1,3055 @@
+{
+"trees": [
+{
+"x": -5978.2,
+"y": 271.0,
+"z": 3.4,
+"h": 4.0,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5978.3,
+"y": 251.7,
+"z": 2.1,
+"h": 10.6,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5959.7,
+"y": 267.3,
+"z": 3.1,
+"h": 12.2,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5960.4,
+"y": 317.2,
+"z": 6.7,
+"h": 8.3,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6001.0,
+"y": 423.0,
+"z": 14.2,
+"h": 2.8,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5948.8,
+"y": 147.3,
+"z": -2.7,
+"h": 9.7,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5956.8,
+"y": 183.0,
+"z": -1.5,
+"h": 9.5,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5957.8,
+"y": 414.0,
+"z": 13.7,
+"h": 8.1,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6005.9,
+"y": 429.6,
+"z": 14.5,
+"h": 1.8,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5978.1,
+"y": 281.9,
+"z": 4.2,
+"h": 8.6,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6011.7,
+"y": 436.6,
+"z": 14.6,
+"h": 2.4,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6127.4,
+"y": 484.9,
+"z": 16.0,
+"h": 4.8,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5992.4,
+"y": 442.9,
+"z": 14.7,
+"h": 1.9,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6031.9,
+"y": 456.2,
+"z": 14.9,
+"h": 10.2,
+"kind": "Tilia cordata",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6118.4,
+"y": 485.0,
+"z": 15.9,
+"h": 5.2,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5949.7,
+"y": 478.9,
+"z": 19.9,
+"h": 7.1,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6031.9,
+"y": 516.0,
+"z": 18.1,
+"h": 0.0,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6039.6,
+"y": 461.5,
+"z": 15.0,
+"h": 5.4,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6109.5,
+"y": 484.9,
+"z": 15.8,
+"h": 4.2,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5975.1,
+"y": 191.6,
+"z": -1.2,
+"h": 10.8,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5958.6,
+"y": 191.7,
+"z": -1.3,
+"h": 8.9,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5978.5,
+"y": 292.1,
+"z": 4.9,
+"h": 5.5,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5954.9,
+"y": 438.4,
+"z": 16.0,
+"h": 10.1,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6099.4,
+"y": 484.3,
+"z": 15.7,
+"h": 3.3,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6054.8,
+"y": 470.7,
+"z": 15.0,
+"h": 8.5,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6090.2,
+"y": 482.6,
+"z": 15.5,
+"h": 2.8,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6063.1,
+"y": 474.2,
+"z": 15.1,
+"h": 5.8,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5959.3,
+"y": 227.9,
+"z": 0.5,
+"h": 10.1,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5998.7,
+"y": 450.6,
+"z": 14.8,
+"h": 3.9,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6047.0,
+"y": 466.1,
+"z": 15.0,
+"h": 5.8,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5932.3,
+"y": 610.8,
+"z": 33.1,
+"h": 0.4,
+"kind": "Tipuana tipu",
+"place": "Avenida da Ilha da Madeira"
+},
+{
+"x": -5945.2,
+"y": 521.9,
+"z": 24.5,
+"h": 7.9,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5975.3,
+"y": 200.3,
+"z": -1.0,
+"h": 9.2,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5978.1,
+"y": 232.5,
+"z": 0.7,
+"h": 10.3,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5943.7,
+"y": 535.7,
+"z": 25.9,
+"h": 8.9,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6081.7,
+"y": 480.8,
+"z": 15.4,
+"h": 3.7,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6071.7,
+"y": 477.7,
+"z": 15.3,
+"h": 7.0,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6005.8,
+"y": 458.2,
+"z": 15.0,
+"h": 1.5,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5979.1,
+"y": 320.4,
+"z": 6.9,
+"h": 8.5,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6085.7,
+"y": 501.0,
+"z": 15.8,
+"h": 0.3,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6076.0,
+"y": 498.6,
+"z": 15.9,
+"h": 2.1,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6056.7,
+"y": 492.9,
+"z": 15.8,
+"h": 7.1,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5978.3,
+"y": 241.7,
+"z": 1.3,
+"h": 9.9,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5959.4,
+"y": 237.8,
+"z": 1.2,
+"h": 12.4,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6146.2,
+"y": 503.4,
+"z": 16.4,
+"h": 5.1,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6066.2,
+"y": 495.9,
+"z": 15.9,
+"h": 10.4,
+"kind": "Tilia sp.",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5951.4,
+"y": 464.1,
+"z": 18.6,
+"h": 7.7,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5979.1,
+"y": 330.5,
+"z": 7.9,
+"h": 8.5,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5946.0,
+"y": 511.6,
+"z": 23.4,
+"h": 8.3,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5978.2,
+"y": 261.5,
+"z": 2.8,
+"h": 6.1,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6095.8,
+"y": 502.9,
+"z": 15.8,
+"h": 0.1,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5950.8,
+"y": 156.5,
+"z": -2.5,
+"h": 10.6,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5959.8,
+"y": 258.0,
+"z": 2.6,
+"h": 10.9,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5959.0,
+"y": 199.6,
+"z": -0.9,
+"h": 11.6,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5952.8,
+"y": 165.1,
+"z": -2.1,
+"h": 8.7,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5978.7,
+"y": 300.2,
+"z": 5.4,
+"h": 6.7,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5960.1,
+"y": 297.3,
+"z": 5.3,
+"h": 8.4,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5978.9,
+"y": 310.0,
+"z": 6.2,
+"h": 7.4,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5980.2,
+"y": 362.7,
+"z": 9.9,
+"h": 11.2,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6018.0,
+"y": 443.4,
+"z": 14.8,
+"h": 2.8,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6146.8,
+"y": 484.6,
+"z": 16.4,
+"h": 3.8,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6137.1,
+"y": 484.6,
+"z": 16.2,
+"h": 7.5,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5955.7,
+"y": 427.9,
+"z": 15.1,
+"h": 7.4,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5960.9,
+"y": 356.9,
+"z": 9.5,
+"h": 10.7,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5946.9,
+"y": 503.1,
+"z": 22.5,
+"h": 9.1,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5984.0,
+"y": 516.4,
+"z": 23.0,
+"h": 0.0,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5974.3,
+"y": 517.0,
+"z": 23.7,
+"h": 0.1,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6024.6,
+"y": 450.0,
+"z": 14.9,
+"h": 2.3,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5975.4,
+"y": 208.8,
+"z": -0.6,
+"h": 7.4,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5959.1,
+"y": 209.4,
+"z": -0.5,
+"h": 10.7,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5989.1,
+"y": 399.5,
+"z": 13.0,
+"h": 10.4,
+"kind": "Tilia cordata",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5933.5,
+"y": 600.6,
+"z": 32.1,
+"h": 5.9,
+"kind": "Robinia pseudoacacia",
+"place": "Avenida da Ilha da Madeira"
+},
+{
+"x": -5960.1,
+"y": 307.3,
+"z": 5.9,
+"h": 10.3,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5981.6,
+"y": 372.6,
+"z": 10.7,
+"h": 10.0,
+"kind": "Não identificada",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6136.3,
+"y": 503.5,
+"z": 16.3,
+"h": 6.6,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6013.4,
+"y": 465.2,
+"z": 15.1,
+"h": 3.7,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6126.3,
+"y": 503.6,
+"z": 16.1,
+"h": 0.1,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5953.2,
+"y": 449.3,
+"z": 17.1,
+"h": 9.2,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6116.2,
+"y": 504.0,
+"z": 16.0,
+"h": 0.1,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6029.4,
+"y": 477.5,
+"z": 15.2,
+"h": 3.0,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5977.9,
+"y": 223.9,
+"z": 0.4,
+"h": 9.1,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5959.2,
+"y": 218.2,
+"z": -0.2,
+"h": 9.7,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6003.3,
+"y": 516.6,
+"z": 21.5,
+"h": 0.0,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5993.2,
+"y": 515.9,
+"z": 22.4,
+"h": 0.0,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5960.6,
+"y": 337.6,
+"z": 8.2,
+"h": 6.0,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5979.2,
+"y": 341.7,
+"z": 8.5,
+"h": 8.7,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6023.4,
+"y": 515.8,
+"z": 19.0,
+"h": 0.0,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6014.9,
+"y": 515.5,
+"z": 20.5,
+"h": 0.1,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5979.5,
+"y": 352.4,
+"z": 9.2,
+"h": 6.0,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5960.7,
+"y": 347.1,
+"z": 8.8,
+"h": 10.5,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -6009.4,
+"y": 474.0,
+"z": 17.3,
+"h": 6.3,
+"kind": "Ceratonia siliqua",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5977.8,
+"y": 455.7,
+"z": 19.3,
+"h": 8.0,
+"kind": "Ceratonia siliqua",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5977.2,
+"y": 460.4,
+"z": 19.5,
+"h": 7.7,
+"kind": "Olea europaea",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5975.6,
+"y": 462.6,
+"z": 19.5,
+"h": 7.7,
+"kind": "Olea europaea",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5991.6,
+"y": 457.7,
+"z": 17.5,
+"h": 6.7,
+"kind": "Ceratonia siliqua",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5987.8,
+"y": 452.9,
+"z": 17.4,
+"h": 6.7,
+"kind": "Olea europaea",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5998.2,
+"y": 458.9,
+"z": 15.8,
+"h": 6.0,
+"kind": "Olea europaea",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6002.7,
+"y": 468.4,
+"z": 17.5,
+"h": 7.1,
+"kind": "Olea europaea",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6018.7,
+"y": 479.4,
+"z": 17.7,
+"h": 7.7,
+"kind": "Olea europaea",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5978.2,
+"y": 454.1,
+"z": 18.5,
+"h": 8.0,
+"kind": "Ceratonia siliqua",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5978.5,
+"y": 452.7,
+"z": 18.4,
+"h": 4.8,
+"kind": "Ceratonia siliqua",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6022.8,
+"y": 481.7,
+"z": 16.8,
+"h": 8.1,
+"kind": "Olea europaea",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6020.8,
+"y": 480.6,
+"z": 16.4,
+"h": 8.3,
+"kind": "Olea europaea",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6005.8,
+"y": 470.7,
+"z": 17.6,
+"h": 7.1,
+"kind": "Olea europaea",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6025.9,
+"y": 483.4,
+"z": 16.2,
+"h": 4.6,
+"kind": "Ceratonia siliqua",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5974.7,
+"y": 473.9,
+"z": 20.2,
+"h": 6.0,
+"kind": "Olea europaea",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5972.7,
+"y": 485.1,
+"z": 20.4,
+"h": 2.1,
+"kind": "Ceratonia siliqua",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5998.7,
+"y": 465.6,
+"z": 18.7,
+"h": 7.2,
+"kind": "Ceratonia siliqua",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6032.3,
+"y": 486.1,
+"z": 16.2,
+"h": 7.2,
+"kind": "Olea europaea",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6004.3,
+"y": 469.6,
+"z": 18.2,
+"h": 7.1,
+"kind": "Olea europaea",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5970.9,
+"y": 494.8,
+"z": 21.2,
+"h": 1.0,
+"kind": "Ceratonia siliqua",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5997.3,
+"y": 464.2,
+"z": 18.1,
+"h": 7.5,
+"kind": "Ceratonia siliqua",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6012.8,
+"y": 476.1,
+"z": 18.1,
+"h": 5.7,
+"kind": "Ceratonia siliqua",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5977.5,
+"y": 458.3,
+"z": 19.5,
+"h": 8.0,
+"kind": "Ceratonia siliqua",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5989.1,
+"y": 454.7,
+"z": 17.7,
+"h": 7.4,
+"kind": "Olea europaea",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5976.2,
+"y": 465.3,
+"z": 19.7,
+"h": 4.7,
+"kind": "Ceratonia siliqua",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5972.3,
+"y": 487.2,
+"z": 20.9,
+"h": 0.6,
+"kind": "Ceratonia siliqua",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6106.2,
+"y": 503.8,
+"z": 15.9,
+"h": 0.2,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -6021.3,
+"y": 471.9,
+"z": 15.1,
+"h": 4.4,
+"kind": "Jacaranda mimosifolia",
+"place": "Avenida do Restelo"
+},
+{
+"x": -5975.5,
+"y": 216.4,
+"z": -0.2,
+"h": 2.2,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5949.2,
+"y": 489.9,
+"z": 21.2,
+"h": 8.9,
+"kind": "Tilia cordata",
+"place": "Rua dos Jerónimos"
+},
+{
+"x": -5934.6,
+"y": 590.9,
+"z": 30.9,
+"h": 6.1,
+"kind": "Aesculus x carnea",
+"place": "Avenida da Ilha da Madeira"
+},
+{
+"x": -5954.8,
+"y": 174.1,
+"z": -1.9,
+"h": 1.0,
+"kind": "Tilia argentea",
+"place": "Rua dos Jerónimos"
+}
+],
+"houses": [
+{
+"id": 138040296,
+"centre": [
+-5944.2,
+208.2
+],
+"m2": 1589,
+"foot": [
+-2.7,
+4.4
+],
+"roof": 11.8,
+"ridge": 14.8,
+"pts": [
+[
+-5939.91,
+143.57
+],
+[
+-5929.2,
+143.67
+],
+[
+-5929.86,
+205.04
+],
+[
+-5945.62,
+204.9
+],
+[
+-5946.36,
+275.52
+],
+[
+-5956.97,
+275.42
+],
+[
+-5956.12,
+196.25
+],
+[
+-5956.09,
+193.06
+],
+[
+-5940.43,
+193.2
+],
+[
+-5939.91,
+143.57
+]
+],
+"tags": {
+"building": "apartments",
+"building:levels": "3",
+"height": "10",
+"roof:levels": "1",
+"roof:shape": "hipped"
+}
+},
+{
+"id": 760790799,
+"centre": [
+-5932.7,
+535.9
+],
+"m2": 111,
+"foot": [
+25.8,
+29.7
+],
+"roof": 39.9,
+"ridge": 41.2,
+"pts": [
+[
+-5938.73,
+531.51
+],
+[
+-5937.61,
+541.48
+],
+[
+-5929.51,
+540.56
+],
+[
+-5926.6,
+540.23
+],
+[
+-5927.73,
+530.26
+],
+[
+-5938.73,
+531.51
+]
+],
+"tags": {
+"building": "yes",
+"height": "13",
+"source": "Result of an automatic process from Esri Portugal to calculate the height of buildings using LIDAR data from the Instituto da Conservacao da Natureza e das Florestas - ICNF, Projeto AGIL LiDAR",
+"source:type": "aerial imagery"
+}
+},
+{
+"id": 760790800,
+"centre": [
+-5933.7,
+527.0
+],
+"m2": 86,
+"foot": [
+25.1,
+27.5
+],
+"roof": 39.6,
+"ridge": 40.5,
+"pts": [
+[
+-5939.6,
+523.77
+],
+[
+-5938.73,
+531.51
+],
+[
+-5927.73,
+530.26
+],
+[
+-5928.6,
+522.51
+],
+[
+-5939.6,
+523.77
+]
+],
+"tags": {
+"building": "yes",
+"height": "13",
+"source": "Result of an automatic process from Esri Portugal to calculate the height of buildings using LIDAR data from the Instituto da Conservacao da Natureza e das Florestas - ICNF, Projeto AGIL LiDAR",
+"source:type": "aerial imagery"
+}
+},
+{
+"id": 760790801,
+"centre": [
+-5934.9,
+515.8
+],
+"m2": 164,
+"foot": [
+23.3,
+26.4
+],
+"roof": 39.8,
+"ridge": 41.2,
+"pts": [
+[
+-5941.26,
+509.04
+],
+[
+-5939.6,
+523.77
+],
+[
+-5928.6,
+522.51
+],
+[
+-5930.25,
+507.79
+],
+[
+-5941.26,
+509.04
+]
+],
+"tags": {
+"building": "yes",
+"height": "15",
+"source": "Result of an automatic process from Esri Portugal to calculate the height of buildings using LIDAR data from the Instituto da Conservacao da Natureza e das Florestas - ICNF, Projeto AGIL LiDAR",
+"source:type": "aerial imagery"
+}
+},
+{
+"id": 760790802,
+"centre": [
+-5936.6,
+501.0
+],
+"m2": 166,
+"foot": [
+22.3,
+24.2
+],
+"roof": 38.2,
+"ridge": 39.0,
+"pts": [
+[
+-5942.95,
+494.12
+],
+[
+-5941.26,
+509.04
+],
+[
+-5930.25,
+507.79
+],
+[
+-5931.93,
+492.87
+],
+[
+-5942.95,
+494.12
+]
+],
+"tags": {
+"building": "yes",
+"height": "14",
+"source": "Result of an automatic process from Esri Portugal to calculate the height of buildings using LIDAR data from the Instituto da Conservacao da Natureza e das Florestas - ICNF, Projeto AGIL LiDAR",
+"source:type": "aerial imagery"
+}
+},
+{
+"id": 760790803,
+"centre": [
+-5938.2,
+486.6
+],
+"m2": 155,
+"foot": [
+20.5,
+23.1
+],
+"roof": 36.4,
+"ridge": 37.5,
+"pts": [
+[
+-5944.51,
+480.26
+],
+[
+-5942.95,
+494.12
+],
+[
+-5931.93,
+492.87
+],
+[
+-5933.5,
+479.01
+],
+[
+-5944.51,
+480.26
+]
+],
+"tags": {
+"building": "yes",
+"height": "14",
+"source": "Result of an automatic process from Esri Portugal to calculate the height of buildings using LIDAR data from the Instituto da Conservacao da Natureza e das Florestas - ICNF, Projeto AGIL LiDAR",
+"source:type": "aerial imagery"
+}
+},
+{
+"id": 760790804,
+"centre": [
+-5939.7,
+473.3
+],
+"m2": 141,
+"foot": [
+19.5,
+21.0
+],
+"roof": 34.9,
+"ridge": 36.1,
+"pts": [
+[
+-5945.93,
+467.63
+],
+[
+-5944.51,
+480.26
+],
+[
+-5933.5,
+479.01
+],
+[
+-5934.93,
+466.38
+],
+[
+-5945.93,
+467.63
+]
+],
+"tags": {
+"building": "yes",
+"height": "13",
+"source": "Result of an automatic process from Esri Portugal to calculate the height of buildings using LIDAR data from the Instituto da Conservacao da Natureza e das Florestas - ICNF, Projeto AGIL LiDAR",
+"source:type": "aerial imagery"
+}
+},
+{
+"id": 760790805,
+"centre": [
+-5941.2,
+460.4
+],
+"m2": 148,
+"foot": [
+18.3,
+20.5
+],
+"roof": 33.1,
+"ridge": 34.4,
+"pts": [
+[
+-5947.42,
+454.37
+],
+[
+-5945.93,
+467.63
+],
+[
+-5934.93,
+466.38
+],
+[
+-5936.42,
+453.12
+],
+[
+-5947.42,
+454.37
+]
+],
+"tags": {
+"building": "yes",
+"height": "12",
+"source": "Result of an automatic process from Esri Portugal to calculate the height of buildings using LIDAR data from the Instituto da Conservacao da Natureza e das Florestas - ICNF, Projeto AGIL LiDAR",
+"source:type": "aerial imagery"
+}
+},
+{
+"id": 760790806,
+"centre": [
+-5942.8,
+447.0
+],
+"m2": 152,
+"foot": [
+17.0,
+19.3
+],
+"roof": 31.8,
+"ridge": 33.2,
+"pts": [
+[
+-5938.06,
+439.62
+],
+[
+-5936.42,
+453.12
+],
+[
+-5947.42,
+454.37
+],
+[
+-5949.36,
+440.95
+],
+[
+-5938.06,
+439.62
+]
+],
+"tags": {
+"building": "yes",
+"height": "6"
+}
+},
+{
+"id": 760790807,
+"centre": [
+-5930.5,
+545.3
+],
+"m2": 99,
+"foot": [
+27.4,
+30.6
+],
+"roof": 33.6,
+"ridge": 34.8,
+"pts": [
+[
+-5929.51,
+540.56
+],
+[
+-5923.8,
+544.32
+],
+[
+-5926.01,
+552.19
+],
+[
+-5937.11,
+545.5
+],
+[
+-5937.71,
+544.67
+],
+[
+-5938.15,
+543.83
+],
+[
+-5938.47,
+542.61
+],
+[
+-5938.59,
+541.59
+],
+[
+-5937.61,
+541.48
+],
+[
+-5929.51,
+540.56
+]
+],
+"tags": {
+"addr:street": "Rua das Pedreiras",
+"addr:suburb": "Belém",
+"amenity": "lavoir",
+"building": "roof",
+"description": "Lavadouros Públicos",
+"drinking_water": "yes",
+"historic": "wash_house",
+"man_made": "water_tap",
+"operator": "Câmara Municipal de Lisboa",
+"shelter": "yes",
+"source": "dadosabertos.cm-lisboa.pt"
+}
+},
+{
+"id": 760790808,
+"centre": [
+-5944.6,
+433.6
+],
+"m2": 155,
+"foot": [
+15.6,
+18.7
+],
+"roof": 32.3,
+"ridge": 33.8,
+"pts": [
+[
+-5939.67,
+426.27
+],
+[
+-5951.21,
+427.6
+],
+[
+-5949.36,
+440.95
+],
+[
+-5938.06,
+439.62
+],
+[
+-5939.67,
+426.27
+]
+],
+"tags": {
+"building": "yes",
+"height": "3"
+}
+},
+{
+"id": 760790809,
+"centre": [
+-5946.3,
+420.2
+],
+"m2": 159,
+"foot": [
+14.4,
+17.9
+],
+"roof": 31.3,
+"ridge": 32.6,
+"pts": [
+[
+-5941.25,
+412.76
+],
+[
+-5939.67,
+426.27
+],
+[
+-5951.21,
+427.6
+],
+[
+-5953.07,
+414.21
+],
+[
+-5941.25,
+412.76
+]
+],
+"tags": {
+"building": "yes",
+"height": "5"
+}
+},
+{
+"id": 760790810,
+"centre": [
+-5948.0,
+406.5
+],
+"m2": 168,
+"foot": [
+13.1,
+16.5
+],
+"roof": 30.1,
+"ridge": 30.8,
+"pts": [
+[
+-5942.92,
+398.72
+],
+[
+-5941.25,
+412.76
+],
+[
+-5953.07,
+414.21
+],
+[
+-5954.64,
+400.1
+],
+[
+-5942.92,
+398.72
+]
+],
+"tags": {
+"building": "yes",
+"height": "4"
+}
+},
+{
+"id": 760790811,
+"centre": [
+-5950.1,
+354.5
+],
+"m2": 286,
+"foot": [
+8.8,
+12.6
+],
+"roof": 26.1,
+"ridge": 27.5,
+"pts": [
+[
+-5955.52,
+366.18
+],
+[
+-5956.26,
+366.17
+],
+[
+-5956.19,
+342.68
+],
+[
+-5945.64,
+342.96
+],
+[
+-5943.85,
+343.1
+],
+[
+-5944.09,
+366.27
+],
+[
+-5955.52,
+366.18
+]
+],
+"tags": {
+"building": "yes",
+"height": "4"
+}
+},
+{
+"id": 760790812,
+"centre": [
+-5950.1,
+372.9
+],
+"m2": 152,
+"foot": [
+11.1,
+13.8
+],
+"roof": 26.5,
+"ridge": 27.6,
+"pts": [
+[
+-5955.97,
+380.14
+],
+[
+-5955.52,
+366.18
+],
+[
+-5944.09,
+366.27
+],
+[
+-5944.42,
+378.81
+],
+[
+-5955.97,
+380.14
+]
+],
+"tags": {
+"building": "yes",
+"height": "3"
+}
+},
+{
+"id": 760790813,
+"centre": [
+-5949.9,
+384.7
+],
+"m2": 124,
+"foot": [
+12.0,
+14.6
+],
+"roof": 26.4,
+"ridge": 28.1,
+"pts": [
+[
+-5955.65,
+390.52
+],
+[
+-5955.97,
+380.14
+],
+[
+-5944.42,
+378.81
+],
+[
+-5943.76,
+389.44
+],
+[
+-5955.65,
+390.52
+]
+],
+"tags": {
+"building": "yes",
+"height": "3"
+}
+},
+{
+"id": 760790814,
+"centre": [
+-5949.3,
+394.7
+],
+"m2": 112,
+"foot": [
+12.3,
+15.3
+],
+"roof": 27.0,
+"ridge": 28.5,
+"pts": [
+[
+-5954.64,
+400.1
+],
+[
+-5955.65,
+390.52
+],
+[
+-5943.76,
+389.44
+],
+[
+-5942.92,
+398.72
+],
+[
+-5954.64,
+400.1
+]
+],
+"tags": {
+"building": "yes",
+"height": "3"
+}
+},
+{
+"id": 760790815,
+"centre": [
+-5950.8,
+333.0
+],
+"m2": 209,
+"foot": [
+7.3,
+10.1
+],
+"roof": 19.2,
+"ridge": 20.5,
+"pts": [
+[
+-5956.02,
+323.04
+],
+[
+-5956.19,
+342.68
+],
+[
+-5945.64,
+342.96
+],
+[
+-5945.35,
+323.23
+],
+[
+-5956.02,
+323.04
+]
+],
+"tags": {
+"building": "yes",
+"height": "4"
+}
+},
+{
+"id": 760790816,
+"centre": [
+-5950.6,
+313.5
+],
+"m2": 207,
+"foot": [
+6.1,
+7.7
+],
+"roof": 18.1,
+"ridge": 19.0,
+"pts": [
+[
+-5955.84,
+303.82
+],
+[
+-5956.02,
+323.04
+],
+[
+-5945.35,
+323.23
+],
+[
+-5945.05,
+303.91
+],
+[
+-5955.84,
+303.82
+]
+],
+"tags": {
+"building": "yes",
+"height": "3"
+}
+},
+{
+"id": 760790817,
+"centre": [
+-5950.3,
+293.7
+],
+"m2": 219,
+"foot": [
+4.4,
+6.2
+],
+"roof": 16.5,
+"ridge": 17.7,
+"pts": [
+[
+-5944.76,
+283.7
+],
+[
+-5955.66,
+283.6
+],
+[
+-5955.84,
+303.82
+],
+[
+-5945.05,
+303.91
+],
+[
+-5944.76,
+283.7
+]
+],
+"tags": {
+"building": "yes",
+"height": "4"
+}
+},
+{
+"id": 1053110308,
+"centre": [
+-6139.4,
+733.3
+],
+"m2": 9,
+"foot": [
+43.1,
+43.2
+],
+"roof": 44.4,
+"ridge": 45.2,
+"pts": [
+[
+-6139.84,
+735.53
+],
+[
+-6137.47,
+734.56
+],
+[
+-6138.91,
+731.13
+],
+[
+-6141.25,
+732.1
+],
+[
+-6139.84,
+735.53
+]
+],
+"tags": {
+"building": "yes"
+}
+},
+{
+"id": 1053110310,
+"centre": [
+-6135.5,
+742.2
+],
+"m2": 9,
+"foot": [
+45.4,
+45.5
+],
+"roof": 51.4,
+"ridge": 51.5,
+"pts": [
+[
+-6136.07,
+744.36
+],
+[
+-6133.59,
+743.38
+],
+[
+-6134.93,
+740.07
+],
+[
+-6137.35,
+741.07
+],
+[
+-6136.07,
+744.36
+]
+],
+"tags": {
+"building": "yes"
+}
+},
+{
+"id": 1053110312,
+"centre": [
+-5965.9,
+754.4
+],
+"m2": 9,
+"foot": [
+40.7,
+40.7
+],
+"roof": 46.0,
+"ridge": 46.0,
+"pts": [
+[
+-5968.24,
+753.62
+],
+[
+-5966.87,
+752.15
+],
+[
+-5963.56,
+755.19
+],
+[
+-5964.98,
+756.69
+],
+[
+-5968.24,
+753.62
+]
+],
+"tags": {
+"building": "yes"
+}
+},
+{
+"id": 1064398112,
+"centre": [
+-6158.9,
+767.9
+],
+"m2": 110,
+"foot": [
+54.6,
+55.1
+],
+"roof": 55.2,
+"ridge": 57.6,
+"pts": [
+[
+-6160.34,
+772.97
+],
+[
+-6166.77,
+771.69
+],
+[
+-6164.88,
+762.28
+],
+[
+-6158.37,
+763.58
+],
+[
+-6158.7,
+765.19
+],
+[
+-6148.36,
+767.26
+],
+[
+-6149.25,
+771.6
+],
+[
+-6159.65,
+769.52
+],
+[
+-6160.34,
+772.97
+]
+],
+"tags": {
+"building": "yes",
+"height": "2",
+"source": "Result of an automatic process from Esri Portugal to calculate the height of buildings using LIDAR data from the Instituto da Conservacao da Natureza e das Florestas - ICNF, Projeto AGIL LiDAR",
+"source:type": "aerial imagery"
+}
+},
+{
+"id": 1064398113,
+"centre": [
+-6148.7,
+775.5
+],
+"m2": 14,
+"foot": [
+55.0,
+55.1
+],
+"roof": 58.5,
+"ridge": 60.0,
+"pts": [
+[
+-6148.78,
+773.41
+],
+[
+-6148.11,
+773.48
+],
+[
+-6147.5,
+773.77
+],
+[
+-6147.0,
+774.24
+],
+[
+-6146.67,
+774.83
+],
+[
+-6146.56,
+775.49
+],
+[
+-6146.65,
+776.17
+],
+[
+-6146.95,
+776.77
+],
+[
+-6147.44,
+777.25
+],
+[
+-6148.09,
+777.58
+],
+[
+-6148.81,
+777.67
+],
+[
+-6149.52,
+777.5
+],
+[
+-6150.13,
+777.11
+],
+[
+-6150.58,
+776.53
+],
+[
+-6150.8,
+775.84
+],
+[
+-6150.79,
+775.11
+],
+[
+-6150.52,
+774.44
+],
+[
+-6150.04,
+773.89
+],
+[
+-6149.45,
+773.54
+],
+[
+-6148.78,
+773.41
+]
+],
+"tags": {
+"building": "yes"
+}
+},
+{
+"id": 1064398114,
+"centre": [
+-6153.5,
+774.7
+],
+"m2": 14,
+"foot": [
+55.1,
+55.1
+],
+"roof": 57.4,
+"ridge": 59.8,
+"pts": [
+[
+-6153.55,
+772.57
+],
+[
+-6152.88,
+772.64
+],
+[
+-6152.26,
+772.93
+],
+[
+-6151.77,
+773.39
+],
+[
+-6151.45,
+773.99
+],
+[
+-6151.33,
+774.66
+],
+[
+-6151.42,
+775.33
+],
+[
+-6151.72,
+775.93
+],
+[
+-6152.2,
+776.42
+],
+[
+-6152.86,
+776.75
+],
+[
+-6153.58,
+776.83
+],
+[
+-6154.29,
+776.67
+],
+[
+-6154.9,
+776.27
+],
+[
+-6155.35,
+775.69
+],
+[
+-6155.57,
+775.01
+],
+[
+-6155.55,
+774.28
+],
+[
+-6155.29,
+773.6
+],
+[
+-6154.81,
+773.05
+],
+[
+-6154.22,
+772.71
+],
+[
+-6153.55,
+772.57
+]
+],
+"tags": {
+"building": "yes"
+}
+},
+{
+"id": 1064398115,
+"centre": [
+-6158.1,
+773.7
+],
+"m2": 14,
+"foot": [
+55.1,
+55.2
+],
+"roof": 59.6,
+"ridge": 59.9,
+"pts": [
+[
+-6158.23,
+771.61
+],
+[
+-6157.55,
+771.68
+],
+[
+-6156.94,
+771.97
+],
+[
+-6156.44,
+772.43
+],
+[
+-6156.12,
+773.03
+],
+[
+-6156.0,
+773.7
+],
+[
+-6156.09,
+774.37
+],
+[
+-6156.4,
+774.97
+],
+[
+-6156.87,
+775.45
+],
+[
+-6157.53,
+775.79
+],
+[
+-6158.25,
+775.87
+],
+[
+-6158.96,
+775.71
+],
+[
+-6159.58,
+775.31
+],
+[
+-6160.02,
+774.73
+],
+[
+-6160.24,
+774.05
+],
+[
+-6160.23,
+773.32
+],
+[
+-6159.96,
+772.63
+],
+[
+-6159.48,
+772.09
+],
+[
+-6158.89,
+771.75
+],
+[
+-6158.23,
+771.61
+]
+],
+"tags": {
+"building": "yes",
+"height": "5",
+"source": "Result of an automatic process from Esri Portugal to calculate the height of buildings using LIDAR data from the Instituto da Conservacao da Natureza e das Florestas - ICNF, Projeto AGIL LiDAR",
+"source:type": "aerial imagery"
+}
+},
+{
+"id": 1266496434,
+"centre": [
+-6048.0,
+689.0
+],
+"m2": 17262,
+"foot": [
+27.2,
+47.0
+],
+"roof": 42.8,
+"ridge": 44.3,
+"pts": [
+[
+-6092.14,
+591.01
+],
+[
+-6106.76,
+586.35
+],
+[
+-6130.61,
+579.6
+],
+[
+-6132.71,
+586.74
+],
+[
+-6133.45,
+591.89
+],
+[
+-6134.1,
+597.33
+],
+[
+-6135.89,
+687.6
+],
+[
+-6136.1,
+703.89
+],
+[
+-6135.73,
+709.03
+],
+[
+-6134.79,
+714.09
+],
+[
+-6134.05,
+718.62
+],
+[
+-6130.76,
+729.17
+],
+[
+-6127.43,
+736.15
+],
+[
+-6123.59,
+742.96
+],
+[
+-6118.81,
+749.04
+],
+[
+-6113.61,
+754.64
+],
+[
+-6106.58,
+760.55
+],
+[
+-6101.19,
+764.52
+],
+[
+-6094.25,
+768.35
+],
+[
+-6087.54,
+771.8
+],
+[
+-6079.74,
+774.66
+],
+[
+-6072.51,
+776.81
+],
+[
+-6065.05,
+778.29
+],
+[
+-6061.5,
+778.79
+],
+[
+-6057.15,
+779.4
+],
+[
+-6041.98,
+779.71
+],
+[
+-6038.13,
+779.34
+],
+[
+-6035.03,
+779.04
+],
+[
+-6026.54,
+777.7
+],
+[
+-6020.29,
+776.08
+],
+[
+-6019.36,
+775.83
+],
+[
+-6011.38,
+773.11
+],
+[
+-6008.35,
+771.77
+],
+[
+-6004.22,
+769.94
+],
+[
+-5997.55,
+766.6
+],
+[
+-5992.27,
+763.05
+],
+[
+-5991.31,
+762.41
+],
+[
+-5984.78,
+757.23
+],
+[
+-5979.64,
+752.11
+],
+[
+-5974.29,
+745.91
+],
+[
+-5970.05,
+739.28
+],
+[
+-5965.99,
+731.6
+],
+[
+-5963.0,
+721.86
+],
+[
+-5961.9,
+716.9
+],
+[
+-5961.18,
+711.73
+],
+[
+-5960.45,
+706.45
+],
+[
+-5958.18,
+600.25
+],
+[
+-5958.44,
+594.72
+],
+[
+-5959.31,
+589.25
+],
+[
+-5961.06,
+582.6
+],
+[
+-5987.96,
+590.31
+],
+[
+-5988.44,
+588.65
+],
+[
+-5999.79,
+592.69
+],
+[
+-5998.39,
+597.98
+],
+[
+-5998.03,
+601.66
+],
+[
+-5998.27,
+612.19
+],
+[
+-6000.23,
+695.66
+],
+[
+-6000.47,
+705.8
+],
+[
+-6001.96,
+713.12
+],
+[
+-6004.4,
+718.31
+],
+[
+-6008.64,
+724.14
+],
+[
+-6013.38,
+728.66
+],
+[
+-6020.56,
+733.2
+],
+[
+-6028.87,
+736.69
+],
+[
+-6036.33,
+738.36
+],
+[
+-6043.87,
+739.47
+],
+[
+-6051.69,
+739.26
+],
+[
+-6061.35,
+738.02
+],
+[
+-6068.9,
+735.71
+],
+[
+-6076.46,
+732.38
+],
+[
+-6080.72,
+729.84
+],
+[
+-6085.8,
+725.75
+],
+[
+-6090.02,
+720.36
+],
+[
+-6093.69,
+713.3
+],
+[
+-6094.94,
+709.07
+],
+[
+-6095.93,
+705.08
+],
+[
+-6094.23,
+611.5
+],
+[
+-6094.1,
+603.2
+],
+[
+-6093.65,
+596.86
+],
+[
+-6092.14,
+591.01
+]
+],
+"tags": {
+"building": "yes",
+"leisure": "bleachers"
+}
+},
+{
+"id": 1266496435,
+"centre": [
+-6045.4,
+568.0
+],
+"m2": 1443,
+"foot": [
+23.3,
+27.4
+],
+"roof": 28.3,
+"ridge": 30.1,
+"pts": [
+[
+-6000.37,
+590.56
+],
+[
+-5989.37,
+586.42
+],
+[
+-5991.98,
+580.97
+],
+[
+-5995.88,
+575.01
+],
+[
+-6000.21,
+570.02
+],
+[
+-6005.5,
+565.69
+],
+[
+-6012.31,
+561.36
+],
+[
+-6019.98,
+558.0
+],
+[
+-6027.3,
+555.55
+],
+[
+-6037.01,
+553.59
+],
+[
+-6045.63,
+552.85
+],
+[
+-6053.23,
+553.17
+],
+[
+-6061.53,
+554.32
+],
+[
+-6070.01,
+556.7
+],
+[
+-6081.15,
+561.47
+],
+[
+-6089.0,
+566.87
+],
+[
+-6095.92,
+573.87
+],
+[
+-6100.7,
+581.16
+],
+[
+-6102.08,
+583.8
+],
+[
+-6090.92,
+588.13
+],
+[
+-6087.88,
+582.58
+],
+[
+-6083.81,
+577.94
+],
+[
+-6077.82,
+573.28
+],
+[
+-6070.61,
+569.71
+],
+[
+-6063.59,
+567.22
+],
+[
+-6055.93,
+565.45
+],
+[
+-6051.68,
+564.79
+],
+[
+-6040.45,
+564.93
+],
+[
+-6028.69,
+567.2
+],
+[
+-6019.93,
+570.59
+],
+[
+-6012.47,
+574.81
+],
+[
+-6006.82,
+579.81
+],
+[
+-6002.49,
+585.73
+],
+[
+-6000.37,
+590.56
+]
+],
+"tags": {
+"building": "stadium"
+}
+},
+{
+"id": 1266496453,
+"centre": [
+-6086.5,
+774.9
+],
+"m2": 367,
+"foot": [
+44.3,
+50.7
+],
+"roof": 41.7,
+"ridge": 48.5,
+"pts": [
+[
+-6106.58,
+760.55
+],
+[
+-6110.69,
+766.56
+],
+[
+-6107.21,
+769.24
+],
+[
+-6102.28,
+772.45
+],
+[
+-6097.77,
+775.03
+],
+[
+-6094.12,
+776.92
+],
+[
+-6089.11,
+778.99
+],
+[
+-6082.27,
+781.47
+],
+[
+-6077.83,
+782.49
+],
+[
+-6071.08,
+784.17
+],
+[
+-6065.51,
+785.2
+],
+[
+-6062.45,
+785.61
+],
+[
+-6061.5,
+778.79
+],
+[
+-6065.05,
+778.29
+],
+[
+-6072.51,
+776.81
+],
+[
+-6079.74,
+774.66
+],
+[
+-6087.54,
+771.8
+],
+[
+-6094.25,
+768.35
+],
+[
+-6101.19,
+764.52
+],
+[
+-6106.58,
+760.55
+]
+],
+"tags": {
+"building": "stadium"
+}
+},
+{
+"id": 1266496454,
+"centre": [
+-6028.7,
+781.0
+],
+"m2": 114,
+"foot": [
+40.2,
+47.1
+],
+"roof": 41.5,
+"ridge": 45.3,
+"pts": [
+[
+-6038.13,
+779.34
+],
+[
+-6037.49,
+785.48
+],
+[
+-6033.29,
+785.07
+],
+[
+-6028.68,
+784.34
+],
+[
+-6023.65,
+783.2
+],
+[
+-6018.78,
+781.89
+],
+[
+-6020.29,
+776.08
+],
+[
+-6026.54,
+777.7
+],
+[
+-6035.03,
+779.04
+],
+[
+-6038.13,
+779.34
+]
+],
+"tags": {
+"building": "stadium"
+}
+},
+{
+"id": 1266496455,
+"centre": [
+-5998.6,
+770.5
+],
+"m2": 116,
+"foot": [
+39.4,
+43.9
+],
+"roof": 41.5,
+"ridge": 42.8,
+"pts": [
+[
+-6008.35,
+771.77
+],
+[
+-6005.69,
+777.37
+],
+[
+-6000.53,
+775.06
+],
+[
+-5996.44,
+773.1
+],
+[
+-5991.46,
+770.08
+],
+[
+-5989.05,
+768.33
+],
+[
+-5992.27,
+763.05
+],
+[
+-5997.55,
+766.6
+],
+[
+-6004.22,
+769.94
+],
+[
+-6008.35,
+771.77
+]
+],
+"tags": {
+"building": "stadium"
+}
+}
+]
+}

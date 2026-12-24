@@ -1,0 +1,17 @@
+// From the start screen by MAP and a click to any spot, as a visitor does, and what is under the feet there: [ROOT=site] [OUT=folder] [MBIT=30] node fly.mjs name:x,y,z ...      z: true height of the ground there, for the aim. Each spot from an empty cache
+// CHROME: draws on the MacBook
+import {URL0,sleep,D,tell,until} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';
+const out=D+'fly/', MBIT=+(process.env.MBIT||30); fs.mkdirSync(out,{recursive:true}); const b=await launch();
+for(const a of process.argv.slice(2)){ const [name,at]=a.split(':'), [x,y,z=0]=at.split(',').map(Number), errs=[], c=await b.newContext({viewport:{width:1920,height:1080}}), p=await c.newPage(), cdp=await c.newCDPSession(p); tell(p,errs); p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
+  await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:20,downloadThroughput:MBIT*125000,uploadThroughput:1250000});
+  const t0=Date.now(), s=()=>+((Date.now()-t0)/1000).toFixed(1), shot=n=>p.screenshot({path:out+name+'-'+n+'.jpg',type:'jpeg',quality:82}).catch(()=>{});
+  await p.goto(URL0,{waitUntil:'commit'}); await until(p,()=>window.menu?.open&&menu.screen=='start'&&window.walk&&!document.querySelector('.loading'),300000); console.log(name,'start screen',s());
+  await p.evaluate(()=>document.querySelector('#lisboa-menu').shadowRoot.querySelector('[data-do=map]').click()); await until(p,()=>menu.screen=='map'||menu.screen=='aim',60000); await sleep(2500);
+  const px=()=>p.evaluate(([x,y,z])=>{ const C=walk.camera; C.updateMatrixWorld(); const v=C.position.clone().set(x,z,-y).project(C); return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight] },[x,y,z]), inside=q=>q[0]>450&&q[0]<1750&&q[1]>150&&q[1]<900;
+  await p.mouse.move(1000,540); let q=await px(); for(let i=0;i<12&&!inside(q);i++){ await p.mouse.wheel(0,300); await sleep(900); q=await px() }
+  for(let i=0;i<4;i++){ await p.mouse.move(...q); await p.mouse.wheel(0,-300); await sleep(900); const n=await px(); if(!inside(n)) break; q=n } q=await px();
+  await p.mouse.move(...q); await sleep(600); await shot('0-map'); console.log(name,'click at',q.map(Math.round),s()); const clicked=s(); await p.mouse.click(...q); await p.evaluate(()=>{ window.__said=[]; setInterval(()=>{ const r=document.querySelector('#lisboa-menu')?.shadowRoot, w=r&&[...r.querySelectorAll('.wait,.stuck')].filter(e=>e.checkVisibility()).map(e=>e.textContent.trim()).join(' | '); if(w&&__said.at(-1)!=w) __said.push(w) },200) });
+  const ms=await until(p,()=>!menu.open,240000); if(ms<0){ await shot('never'); console.log(name,'NEVER LANDED',JSON.stringify(await p.evaluate(()=>({screen:menu.screen,said:__said})))); await c.close(); continue }
+  await shot('1-landing'); const under=()=>p.evaluate(()=>{ const w=walk.where(); return [+w.x.toFixed(1),+w.y.toFixed(1),+w.z.toFixed(2),+(walk.spot(w.x,w.y)?.z??NaN).toFixed(2)] }), seen=[]; for(let i=0;i<40;i++){ seen.push([s(),...await under()]); await sleep(500) } await shot('2-after20');
+  const zs=seen.map(v=>v[3]); console.log(name,'click to street s',+(seen[0][0]-clicked).toFixed(1),'first [s, x, y, feet, ground]',JSON.stringify(seen[0]),'last',JSON.stringify(seen.at(-1)),'feet lowest',Math.min(...zs),'highest',Math.max(...zs),'most below the ground',+Math.max(...seen.map(v=>v[4]===null||isNaN(v[4])?0:v[4]-v[3])).toFixed(2),'the menu said',JSON.stringify(await p.evaluate(()=>__said)),'errors',JSON.stringify([...new Set(errs)].slice(0,4))); await c.close() }
+await b.close(); process.exit(0);

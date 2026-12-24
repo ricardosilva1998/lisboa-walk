@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Docas in the city, test page</title>
+<link rel="icon" href="data:,">
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+// The page /far/ with the water of parts/river/ and both versions of the docks, for view.mjs --page city.html. ?far: without the near version. The simple ground and piers in the basin are cut away here as hide.json asks; far/ itself is not touched.
+const page = new DOMParser().parseFromString(await (await fetch('/far/index.html')).text(), 'text/html'), q = new URLSearchParams(location.search), json = async (f) => (await fetch('/parts/docas/' + f)).json(), began = performance.now();
+document.head.append(...page.querySelectorAll('style')); document.body.append(...page.querySelectorAll('canvas, .over, dialog'));
+const { addRiver } = await import('/parts/river/water.js'), THREE = await import('three'); await import('/far/main.js');
+const { far, scene, camera, renderer, go } = window.far, was = scene.children.find((o) => o.geometry?.type === 'CircleGeometry' && o.material.isShaderMaterial), sky = scene.children.find((o) => o.material?.uniforms?.clouds);
+const river = addRiver(scene, { level: -10, toSun: sky.material.uniforms.toSun.value, sky, cull: far.cull }); scene.remove(was); document.querySelectorAll('.over').forEach((p) => (p.style.visibility = 'hidden'));
+const { addFarDocas } = await import('./far.js'), { addNearDocas } = await import('./near.js'), docas = await addFarDocas(scene), near = q.has('far') ? null : addNearDocas(scene, docas, { file: q.get('file') ?? 'part.glb' }); near?.join(far);
+const quay = (await json('map.json')).quay, views = await json('views.json'), photos = (await json('cameras.json')).cameras, areas = [(await json('hide.json')).areas[0].outline, quay.slice(quay.findIndex((p) => Math.abs(p[0] + 3535.9) < 0.3 && p[1] < -590), quay.findIndex((p) => Math.abs(p[0] + 3789.5) < 0.3) + 1)];
+const inside = (x, y) => areas.some((a) => a.reduce((n, p, i) => { const b = a.at(i - 1); return n ^ (p[1] > y !== b[1] > y && x < ((b[0] - p[0]) * (y - p[1])) / (b[1] - p[1]) + p[0]); }, 0)), cutDone = new WeakSet(); let gone = 0;
+function cut() { for (const { mesh } of far.tiles.values()) { if (!mesh || cutDone.has(mesh)) continue; cutDone.add(mesh); const g = mesh.geometry, P = g.attributes.position, v = new THREE.Vector3(), at = [...(g.index?.array ?? Array(P.count).keys())], keep = []; mesh.updateMatrixWorld(true);
+  for (let i = 0; i < at.length; i += 3) { let x = 0, y = 0; for (const k of [0, 1, 2]) { mesh.localToWorld(v.fromBufferAttribute(P, at[i + k])); x += v.x / 3; y -= v.z / 3; } if (inside(x, y)) gone++; else keep.push(at[i], at[i + 1], at[i + 2]); } if (keep.length < at.length) g.setIndex(keep); } }
+const before = scene.onBeforeRender; scene.onBeforeRender = (...a) => { near?.follow(camera.position); before?.(...a); };
+const T = (5.7248 * Math.PI) / 180, W = (o, u, z) => [-3778.63 + u * Math.cos(T) + o * Math.sin(T), -436.114 + u * Math.sin(T) - o * Math.cos(T), z], sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function shot(c) {
+  let wide = 1.5;
+  if (typeof c === 'string') { const { cam: [u, v, z0, yaw, pit, roll, f], size: [w, h] } = photos[c], z = z0 + (c === '37' ? 1.04 : 0), a = [-Math.cos(yaw) * Math.cos(pit), Math.sin(yaw) * Math.cos(pit), Math.sin(pit)]; wide = w / h; camera.fov = 2 * Math.atan(h / w / 2 / f) * 57.2958; go({ pos: W(-v, u, z), look: W(-v + a[0] * 50, u + a[1] * 50, z + a[2] * 50) }); }
+  else { camera.fov = 2 * Math.atan(12 / c.mm) * 57.2958; go({ pos: W(...c.eye), look: W(...c.look) }); }
+  for (let i = 0; i < 100 && (!window.far.ready || (near?.ready && !near.group)); i++) await sleep(200);
+  await near?.ready; cut(); await window.far.bench(3); cut(); renderer.setSize(innerWidth, Math.round(innerWidth / wide)); camera.aspect = wide; camera.updateProjectionMatrix(); await sleep(400); await window.far.bench(4);
+  const i = renderer.info; return { triangles: i.render.triangles, draws: i.render.calls, textures: i.memory.textures, near: near?.group?.visible, gone, jpg: renderer.domElement.toDataURL('image/jpeg', 0.9) };
+}
+// Real steps with the keys of the page: from o, u towards o, u for s seconds; gives the end in the row frame and the height of the feet
+async function walk(from, to, s) { go({ pos: W(...from).slice(0, 2), look: W(...to).slice(0, 2) }); await sleep(1500); cut(); const [x, y, z] = await window.far.walk('f', s), a = x + 3778.63, b = y + 436.114; return [a * Math.sin(T) - b * Math.cos(T), a * Math.cos(T) + b * Math.sin(T), z].map((n) => +n.toFixed(2)); }
+window.view = { near, docas, river, far, scene, camera, renderer, views, shot, walk, bench: window.far.bench, sleep, took: performance.now() - began };
+</script>
+</html>

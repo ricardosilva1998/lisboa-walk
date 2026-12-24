@@ -1,0 +1,174 @@
+{
+ "train_sodre": {
+  "pos": [
+   -832.62,
+   -641.88,
+   -4.8
+  ],
+  "look": [
+   -804.7,
+   -646.9,
+   -5.6
+  ],
+  "mm": 26,
+  "do": "wind(0, (t) => t.trains.some((o) => o.q.leg.way === 'out' && o.q.at === 'Cais do Sodré' && o.q.doors === 1))",
+  "wait": 3
+ },
+ "train_santos": {
+  "pos": [
+   -1590.81,
+   -382.51,
+   -4.48
+  ],
+  "look": [
+   -1558.75,
+   -379.08,
+   -5.22
+  ],
+  "mm": 28,
+  "do": "wind(0, (t) => t.trains.some((o) => o.q.leg.way === 'out' && o.q.at === 'Santos' && o.q.doors === 1))",
+  "wait": 3
+ },
+ "train_side": {
+  "pos": [
+   -1567.13,
+   -384.5,
+   -4.51
+  ],
+  "look": [
+   -1570.72,
+   -378.25,
+   -5.21
+  ],
+  "mm": 24,
+  "do": "wind(0, (t) => t.trains.some((o) => o.q.leg.way === 'out' && o.q.at === 'Santos' && o.q.doors === 1))",
+  "wait": 3
+ },
+ "train_far": {
+  "pos": [
+   -1745.45,
+   -402.1,
+   -4.22
+  ],
+  "look": [
+   -1588.69,
+   -377.36,
+   -5.08
+  ],
+  "mm": 35,
+  "do": "wind(0, (t) => t.trains.some((o) => o.q.leg.way === 'out' && o.q.at === 'Santos' && o.q.doors === 1))",
+  "wait": 3
+ },
+ "ferry_dock": {
+  "pos": [
+   -838,
+   -816.5,
+   -7.15
+  ],
+  "look": [
+   -858,
+   -823,
+   -6.8
+  ],
+  "mm": 24,
+  "do": "wind(1, (f) => f.boats.some((o) => o.q.at === 'Cais do Sodré' && o.q.doors === 1))",
+  "wait": 4
+ },
+ "ferry_quay": {
+  "pos": [
+   -905,
+   -775,
+   -5
+  ],
+  "look": [
+   -857,
+   -823,
+   -6
+  ],
+  "mm": 35,
+  "do": "wind(1, (f) => f.boats.some((o) => o.q.at === 'Cais do Sodré' && o.q.doors === 1))",
+  "wait": 3
+ },
+ "ferry_sails": {
+  "pos": [
+   -838,
+   -816.5,
+   -7.15
+  ],
+  "look": [
+   -940,
+   -900,
+   -6.5
+  ],
+  "mm": 35,
+  "do": "wind(1, (f) => f.boats.some((o) => o.q.s > 110 && o.q.s < 130))",
+  "wait": 2
+ },
+ "bus_rossio": {
+  "pos": [
+   37.27,
+   49.69
+  ],
+  "look": [
+   33.06,
+   38.65
+  ],
+  "mm": 26,
+  "do": "put('736', 1654, 0).stands = 3",
+  "wait": 2
+ },
+ "bus_avenida": {
+  "pos": [
+   -213.94,
+   610.07,
+   11.75
+  ],
+  "look": [
+   -213.31,
+   593.59,
+   11.2
+  ],
+  "mm": 26,
+  "do": "put('736', 2300, 3)",
+  "wait": 1.2
+ },
+ "bus_long": {
+  "pos": [
+   68.83,
+   -656.53
+  ],
+  "look": [
+   51.98,
+   -651.65
+  ],
+  "mm": 26,
+  "do": "put('728', 883, 0).stands = 3",
+  "wait": 2
+ },
+ "bus_long_side": {
+  "pos": [
+   310.55,
+   -734.49
+  ],
+  "look": [
+   301.63,
+   -732.94
+  ],
+  "mm": 26,
+  "do": "up.run.trams.filter(t => t.line === '728' && t.s > 3150 && t.s < 3400).forEach(t => { t.s += 300; }); put('728', 1181.5, 0).stands = 3",
+  "wait": 2
+ },
+ "bus_behind": {
+  "pos": [
+   40.66,
+   -647.51
+  ],
+  "look": [
+   54.59,
+   -651.68
+  ],
+  "mm": 26,
+  "do": "put('759', 1023, 0).stands = 3",
+  "wait": 2
+ }
+}

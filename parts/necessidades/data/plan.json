@@ -1,0 +1,7 @@
+{"name": "Palácio das Necessidades",
+ "add": "addNecessidades",
+ "outline": [[-2930, 60], [-2880, 20], [-2852, 6], [-2800, -30], [-2765, 20], [-2740, 30], [-2700, 70], [-2662, 160], [-2718, 235], [-2800, 215], [-2860, 215], [-2885, 180], [-2945, 160], [-2950, 120]],
+ "ways": [[-2897, 20, "Rampa das Necessidades"], [-2938, 125, "Calçada do Livramento"], [-2885, 196, "Rua Capitão Afonso Pala"], [-2862, 92, "Largo das Necessidades"], [-2795, -22, "Rua das Necessidades"], [-2803, 48, "Travessa do Tesouro"], [-2735, 40, "Largo do Rilvas"], [-2690, 78, "Rua Emb. Teixeira de Sampaio"], [-2815, 205, "Tapada gate (closed, view in)"], [-2845, -12, "Rua dos Contrabandistas"], [-2712, 150, "palace gardens (closed, view in)"]],
+ "marks": [[-2800, 118, "1"], [-2850, 122, "2"], [-2857, 140, "3"], [-2913, 103, "4"], [-2880, 70, "5"], [-2770, 180, "6"], [-2815, 62, "7"], [-2905, 60, "8"]],
+ "own": ["r12988834", "r12988833", "r12988912", "r12988939"],
+ "views": {}}

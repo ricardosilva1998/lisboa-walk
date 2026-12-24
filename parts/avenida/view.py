@@ -1,0 +1,10 @@
+"""Cameras from avenue directions. One: python view.py s u eye s2 u2 height2  prints --pos and --look for tools/render.py. All for view.mjs: python view.py --cams  writes cams.json
+(heights over the floor; uv run -q --with numpy python parts/avenida/view.py ...)"""
+import json, pathlib, sys
+import numpy as np
+HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); from map import xy
+d = np.load(HERE / 'cache/height.npz'); f = lambda s, u: float(d['z'][int((s + 110) * 2), int((u + 125) * 2)])
+CAMS = dict(path=(60, 13.5, 1.7, 100, 34, 1.5), pond=(30, 28, 1.7, 80, 26, 1.5), road=(20, 3, 1.7, 120, 5, 4), south=(-60, 5, 1.7, 20, 10, 6), kiosk=(98, 27, 1.7, 112, 35, 1.6), grotto=(94, 26, 1.7, 110, 25.6, 1.4), memorial=(286, -3, 1.7, 297, -17, 4), lane=(60, 37, 1.7, 120, 46, 8), west=(90, -36, 1.7, 160, -44, 9), middle=(420, 4, 1.7, 520, 6, 6), north=(840, 4, 1.7, 930, 4, 8), above=(150, 5, 60, 420, 5, 0), marques=(985, -5, 1.7, 1060, -2, 16), ring=(1012, -66, 1.7, 1075, 20, 6), square=(1165, -4, 68, 1010, -2, 0), theatre=(372, 24, 1.7, 372, 50, 9), m1=(200, 37, 1.7, 240, 46.0, 9), m2=(230, -36, 1.7, 270, -44, 9), m3=(330, 13.5, 1.7, 370, 34, 1.5), m4=(330, 37, 1.7, 370, 46.0, 9), m5=(350, -36, 1.7, 390, -44, 9), m6=(450, 37, 1.7, 495, 46.0, 9), n1=(480, -36, 1.7, 530, -44, 9), n2=(530, 37, 1.7, 575, 46.0, 9), n3=(550, -36, 1.7, 590, -44, 9), n4=(650, 37, 1.7, 695, 46.0, 9), n5=(700, -36, 1.7, 750, -44, 9), n6=(720, -14, 1.7, 760, -34, 1.5), r1=(800, -36, 1.7, 850, -44, 9), r2=(860, 37, 1.7, 930, 46.0, 9))
+def at(c): a, b = xy(c[0], c[1]), xy(c[3], c[4]); return [round(float(v), 2) for v in (*a, f(c[0], c[1]) + .1 + c[2])], [round(float(v), 2) for v in (*b, f(c[3], c[4]) + .1 + c[5])]
+if '--cams' in sys.argv: F = HERE / 'cams.json'; F.write_text(json.dumps({**(json.loads(F.read_text()) if F.exists() else {}), **{k: [*at(c), 28] for k, c in CAMS.items()}}, indent=0))      # keeps the cameras added by hand
+else: p, l = at([float(v) for v in sys.argv[1:7]]); print('--pos=' + ','.join(map(str, p)), '--look=' + ','.join(map(str, l)))

@@ -1,0 +1,104 @@
+{
+ "city/look.js": [
+  [
+   "import * as THREE from 'three';\n",
+   "import * as THREE from 'three';\nimport { paneShader } from '../parts/windows/glass.js';\n"
+  ],
+  [
+   "export function pane() {",
+   "// The other upstairs panes, for rows that ask for them (parts/windows): rooms, curtains and the houses opposite, computed. alook.w is the window's number.\nexport function windows(across) {\n  const m = new THREE.MeshPhysicalMaterial({ roughness: .04 }); m.defines.OPAQUE = '';\n  return hook(m, s => put(UV2(s), '#include <common>', '#include <common>\\nattribute vec4 acol, alook; flat varying vec2 vPane;', '#include <begin_vertex>', '#include <begin_vertex>\\n vPane = vec2(acol.r, alook.w);'),\n    s => paneShader(s, { at: 'vUv2 * vec2(1.25, 2.2)', size: 'vec2(1.25, 2.2)', id: 'vPane.y', pane: 'vPane.y + vPane.x * 7.' }, 'varying vec2 vUv2; flat varying vec2 vPane;'), { winAcross: { value: across } }, 'citywindows');\n}\nexport function pane() {"
+  ]
+ ],
+ "city/build.js": [
+  [
+   "import * as THREE from 'three';\n",
+   "import * as THREE from 'three';\nimport { windowId } from '../parts/windows/glass.js';\n"
+  ],
+  [
+   "list.push({ name, m, look: [...tint, r()], at:",
+   "const own = r(); list.push({ name, m, look: [...tint, f.windows && WIN[name] ? windowId(f.id, y, z) : own], at:"
+  ],
+  [
+   "s = new Shape(L, f.eave), col = hex(f.plaster)",
+   "s = new Shape(L, f.eave), wins = [], col = hex(f.plaster)"
+  ],
+  [
+   "flat(.04, y - w / 2, y + w / 2, z, z + h, dark); flat(.05, y - .05, y + .05, z, z + h, stone);",
+   "wins.push({ at: s.pos.length / 3, from: s.idx.length, w, h, id: windowId(f.id, y, z, f.joinery) }); flat(.04, y - w / 2, y + w / 2, z, z + h, dark); flat(.05, y - .05, y + .05, z, z + h, stone);      // wins: where farMesh() of rows.js can draw rooms, without the bar\n   "
+  ],
+  [
+   "const m = s.done(); return { geometry: m, M };",
+   "const m = s.done(); return { geometry: m, M, wins };"
+  ]
+ ],
+ "parts/chiado/rows.js": [
+  [
+   "import { B, hex, random, loadPieces",
+   "import { flatWindows } from '../windows/glass.js';\nimport { B, hex, random, loadPieces"
+  ],
+  [
+   "export function farMesh(list, defines) {",
+   "const asked = new URLSearchParams(globalThis.location?.search ?? '').has('windows');      // ?windows: the new windows in every row, to look at\nexport function farMesh(list, defines, across = 0) {      // across: metres to the houses opposite: windows with rooms, frames and depth (parts/windows); 0: dark squares"
+  ],
+  [
+   "const pos = [], nor = [], col = [], idx = [],",
+   "const pos = [], nor = [], col = [], idx = [], win = [], wid = [],"
+  ],
+  [
+   "const { geometry: g, M } = distant(raised(f)), b",
+   "const { geometry: g, M, wins } = distant(raised(f)), b"
+  ],
+  [
+   "for (const i of g.index.array) idx.push(n0 + i); g.dispose(); }",
+   "if (across) { const a = win.length; for (let i = 0; i < p.count; i++) { win.push(0, 0, 0, 0); wid.push(0); } for (const q of wins) for (let k = 0; k < 4; k++) { const i = q.at + k; win.splice(a + 4 * i, 4, k === 1 || k === 2 ? q.w : 0, k > 1 ? q.h : 0, q.w, q.h); wid[a / 4 + i] = q.id; } }\n    const bars = new Set(across ? wins.map(q => q.from + 6) : []); g.index.array.forEach((v, i) => idx.push(n0 + (bars.has(i - i % 6) ? 0 : v))); g.dispose(); }      // the painted bars shrink to a point: who counts triangles per house still counts right"
+  ],
+  [
+   "vertexColors: true, roughness: .85 })); Object.assign(m.material.defines, defines); m.name = 'rows_far';",
+   "vertexColors: true, roughness: .85 })); Object.assign(m.material.defines, defines); if (across) { g.setAttribute('awin', new THREE.Float32BufferAttribute(win, 4)); g.setAttribute('awid', new THREE.Float32BufferAttribute(wid, 1)); flatWindows(m.material, across); } m.name = 'rows_far';"
+  ],
+  [
+   "dress = null, street = 0",
+   "dress = null, street = 0, windows = asked ? street || 11 : 0"
+  ],
+  [
+   "street: metres to the houses opposite, which",
+   "windows: metres to the houses opposite, for the upstairs windows of parts/windows, 0 = the old glass. street: metres to the houses opposite, which"
+  ],
+  [
+   "list = prepare(fronts), far =",
+   "list = windows ? prepare(fronts).map(f => ({ ...f, windows })) : prepare(fronts), far ="
+  ],
+  [
+   "farMesh(list, defines), group",
+   "farMesh(list, defines, windows), group"
+  ],
+  [
+   "h.painted = farMesh([f], defines);",
+   "h.painted = farMesh([f], defines, windows);"
+  ],
+  [
+   "const { solid, glass, shared, sign } =",
+   "const { solid, glass, windows, shared, sign } ="
+  ],
+  [
+   "glass: here(glass()), pane }",
+   "glass: here(glass()), pane }, windows: across => here(windows(across))"
+  ],
+  [
+   "c = !street ? all : { ...all, looks: { ...all.looks, ...(mirrors ??=",
+   "c = { ...all, looks: { ...all.looks, ...(windows && { glass: panes ??= all.windows(windows) }), ...(street && (mirrors ??="
+  ],
+  [
+   "import.meta.url).href)) }) } }",
+   "import.meta.url).href)) })) } }"
+  ],
+  [
+   "mirrors = null",
+   "mirrors = null, panes = null"
+  ],
+  [
+   "for (const m of Object.values(mirrors ?? {})) m.dispose(); }",
+   "for (const m of Object.values(mirrors ?? {})) m.dispose(); panes?.dispose(); }"
+  ]
+ ]
+}

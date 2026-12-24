@@ -1,0 +1,15 @@
+<!doctype html><script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+<script type="module">
+  // Do all shaders compile? Draws nothing, so it needs no turn in the queue: node parts/river/compile.mjs
+  import * as THREE from 'three';
+  const { addRiver } = await import(new URLSearchParams(location.search).has('next') ? './water-next.js' : './water.js');
+  const renderer = new THREE.WebGLRenderer({ reversedDepthBuffer: true }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(), g = new THREE.PlaneGeometry(), errors = [];
+  console.error = (...a) => errors.push(a.join(' '));
+  const river = addRiver(scene, { toSun: new THREE.Vector3(0, 1, 0), sky: new THREE.Mesh(g, new THREE.ShaderMaterial()) });
+  river.material.defines = { FAR_DEPTH: '0.', REVERSED: 1 };
+  for (const m of [...river.steps, new THREE.MeshLambertMaterial(), new THREE.MeshStandardMaterial()]) scene.add(new THREE.Mesh(g, m));
+  scene.add(new THREE.DirectionalLight());
+  renderer.compile(scene, camera);
+  for (const p of renderer.info.programs) p.getUniforms();
+  document.title = errors.length ? 'BAD ' + errors.join('\n') : `OK ${renderer.info.programs.length} programs`;
+</script>

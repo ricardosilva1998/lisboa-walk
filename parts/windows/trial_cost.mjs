@@ -1,0 +1,4 @@
+// python3 tools/slot.py --web node parts/windows/trial_cost.mjs      milliseconds per frame, old glass against new, the same views, three times in turn; the last pixel is read back, so the graphics card has really finished
+import { spawnSync } from 'node:child_process'; const ms = { old: {}, new: {} };
+for (let i = 0; i < 3; i++) for (const kind of ['old', 'new']) { const r = spawnSync('node', ['parts/windows/trial_view.mjs', '--out', process.argv[2], '--cams', 'parts/windows/cache/fan.json', '--place', 'fanqueiros', '--res', '1920x1080', '--more', 'frames=200', ...(kind === 'new' ? ['--windows'] : [])], { encoding: 'utf8' }); if (r.status) { console.log(r.stdout, r.stderr); process.exit(1); } for (const m of r.stdout.matchAll(/^(\w+) .*"ms":"([\d.]+)"/gm)) (ms[kind][m[1]] ??= []).push(+m[2]); }
+for (const v in ms.old) console.log(v, 'old', ms.old[v].join(' '), 'new', ms.new[v].join(' '));

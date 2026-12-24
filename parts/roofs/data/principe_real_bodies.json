@@ -1,0 +1,5 @@
+[
+{"id": "principe_real_faria_tower", "z": 88.9, "ring": [[-665.96, 431.19], [-662.19, 433.04], [-664.04, 436.81], [-667.81, 434.96]], "sides": "eeee", "pitch": 1.05, "foot": 88.5, "metal": true, "sheet": "565a60", "chimney": []},
+{"id": "principe_real_faria_front", "z": 83.5, "ring": [[-673.0, 417.6], [-651.4, 428.06], [-655.15, 435.8], [-676.75, 425.34]], "sides": "eeee", "pitch": 0.2, "foot": 83.1, "metal": "all", "sheet": "565a60", "chimney": [], "mansard": [1.9, 0.6]},
+{"id": "principe_real_faria_back", "z": 82.6, "ring": [[-670.11, 426.78], [-654.27, 434.45], [-660.77, 447.86], [-676.61, 440.19]], "sides": "eeee", "pitch": 0.2, "foot": 82.2, "metal": "all", "sheet": "565a60", "chimney": [], "mansard": [1.9, 0.6]}
+]

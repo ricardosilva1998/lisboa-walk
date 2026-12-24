@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praça do Comércio, test page</title>
+<link rel="icon" href="data:,">
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+  // The simple city with this square in it. ?near also loads the near version, ?river the new water
+  const page = new DOMParser().parseFromString(await (await fetch('/far/index.html')).text(), 'text/html');
+  document.head.append(...page.querySelectorAll('style'));
+  document.body.append(...page.querySelectorAll('canvas, .over, dialog'));
+  await import('./test.js');
+</script>
+</html>

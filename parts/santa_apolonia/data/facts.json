@@ -1,0 +1,9 @@
+{
+"5100703026001": {"plaster": "dfe3ea", "tiles": [2, "7d92b8"], "style": "", "roof": "parapet", "upper": 5, "pitch": 2.6, "floors": [[4.4, "fr", "c", "lace"], [7.54, "fr", "low", "lace"], [10.68, "fr", "low", "lace"], [13.82, "fr", "low", "lace"], [16.96, "fr", "c", "lace"]], "stone": "e6e1d6", "joinery": "white"},
+"5100703101001": {"plaster": "dde4f0", "tiles": [4, "3f5f9a"], "style": "", "roof": "parapet", "upper": 5, "pitch": 2.6, "floors": [[4.4, "fr", "e", "lace"], [8.1, "lo", null], [10.95, "lo", null], [13.4, "fr", "c", "lace"], [16.65, "sg", null]], "joinery": "green"},
+"5100703098001": {"plaster": "dadfd8", "tiles": [3, "8a9f98"], "roof": "tile", "upper": 3, "pitch": 3.14, "floors": [[4.4, "fr", "low", "lace"], [8.1, "fr", "low", "lace"], [11.95, "fr", "c", "lace"]], "joinery": "white", "dorm": [1, 3]},
+"5100703041003": {"plaster": "9b8a72", "upper": 2, "pitch": 2.5, "age": "patches", "wear": 0.9, "joinery": "green"},
+"5100703041002": {"plaster": "dcaea6", "upper": 2, "pitch": 2.4, "dorm": [1], "wear": 0.5},
+"5100703041001": {"plaster": "d9a192", "upper": 2, "pitch": 3.1, "dorm": [0], "wear": 0.4},
+"5100703007001": {"plaster": "d99c80", "upper": 2, "pitch": 2.9, "dorm": [1, 3, 5], "wear": 0.35}
+}

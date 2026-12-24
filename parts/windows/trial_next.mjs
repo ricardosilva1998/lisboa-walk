@@ -1,0 +1,6 @@
+// CHROME: glass.js and leadlight.js in eleven places, one place of the queue. python3 tools/slot.py --pics node parts/windows/trial_next.mjs <folder>
+import { spawnSync } from 'node:child_process'; const run = (cams, place) => spawnSync('node', ['parts/windows/trial_view.mjs', '--out', process.argv[2], '--cams', `parts/windows/cache/${cams}.json`, '--place', place, '--more', 'next'], { stdio: 'inherit' }).status;
+const rows = () => spawnSync('node', ['parts/windows/trial_view.mjs', '--out', process.argv[2], '--cams', 'parts/windows/cache/n_rows.json', '--windows', '--rows', '/parts/windows/cache/next_rows.json'], { stdio: 'inherit' }).status;      // Principe Real, museum, Casa da Severa, lane doors
+const only = process.argv[3]?.split(',');      // n_antao,n_carlos: only these
+if (only) process.exit(only.map(n => run(n, { n_antao: 'santo_antao', n_carlos: 'sao_carlos', n_arte: 'arte_antiga', n_congressos: 'congressos' }[n])).some(Boolean) ? 1 : 0);
+process.exit([rows(), run('n_antao', 'santo_antao'), run('n_rocha', 'rocha'), run('n_carlos', 'sao_carlos'), run('n_arte', 'arte_antiga'), run('n_belem', 'belem_palace'), run('n_ajuda', 'ajuda'), run('n_bento', 'sao_bento'), run('n_congressos', 'congressos'), run('n_necess', 'necessidades')].some(Boolean) ? 1 : 0);

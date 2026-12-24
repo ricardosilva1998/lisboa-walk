@@ -1,0 +1,18 @@
+"""Does the packer (publish/build.py) find every file our places need? Runs its own rules for one place, writes nothing: python3 parts/baixa_cross/pack.check.py [place ...]      exit 1 if one is missing"""
+import json, os, pathlib, re, sys
+ROOT = pathlib.Path(__file__).resolve().parents[2]; src = (ROOT / 'publish/build.py').read_text(); g = {'ROOT': ROOT, 're': re, 'json': json, 'pathlib': pathlib, 'os': os}
+exec(src[src.index('def data_of('):src.index('for name in PLACES:')], g); bad = 0
+for name in sys.argv[1:] or ['cross_justa', 'cross_vitoria', 'cross_assuncao', 'cross_assuncao_east', 'duque']:
+    got, todo, text = {f'parts/{name}/place.json'}, [f'parts/{name}/near.js'], ''
+    while todo:      # as the loop over PLACES there
+        f = todo.pop(); t = (ROOT / f).read_text(); own = f.startswith(f'parts/{name}/')
+        if f in got: continue
+        got.add(f); n = f.split('/')[1]
+        if own: text += t
+        if own or f.startswith('parts/') and not f.endswith('/near.js'): got |= {f'parts/{n}/{d}' for d in g['data_of'](n, t)}
+        todo += [os.path.normpath(pathlib.Path(f).parent / m) if m[0] == '.' else m[1:] for m in re.findall(r"from '((?:\.\.?|/parts)/[^']+\.js)'", t)]
+    try: got |= {f'parts/{m}.glb' for m in json.loads((ROOT / f'parts/{name}/place.json').read_text()).get('files') or []} | {f'parts/{m}.glb' for m in g['models'](name, text)}
+    except AssertionError as e: print('PACKER STOPS', e); bad = 1
+    need = {f'parts/{name}/{d}' for d in ('floor.glb', 'part.glb', 'data/houses.json', 'data/roofs.json', 'data/walls.json', 'data/things.json', 'data/stairs.json') if (ROOT / f'parts/{name}/{d}').exists()}
+    miss = sorted(need - got); bad |= bool(miss); print(name, len(got), 'files;', 'MISSING ' + ' '.join(miss) if miss else 'nothing missing')
+sys.exit(bad)

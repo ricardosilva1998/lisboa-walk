@@ -1,0 +1,7 @@
+{"name": "Centro de Congressos de Lisboa",
+ "add": "addCongressos",
+ "outline": [{"follow": "junqueira", "x": [-4335, -4044]}, [-4040, -340], [-4075, -335], [-4085, -248], [-4170, -262], [-4335, -295]],
+ "ways": [[-4190, -436, "Avenida da Índia"], [-4090, -420, "Praça das Indústrias"], [-4138, -318, "Travessa da Guarda"], [-4062, -310, "Travessa do Pinto"], [-4240, -277, "Rua da Junqueira"], [-4125, -442, "footbridge (Junqueira)"], [-4342, -320, "west yard"]],
+ "marks": [[-4240, -395, "1"], [-4163, -375, "2"], [-4255, -422, "3"], [-4240, -330, "4"], [-4320, -380, "5"], [-4092, -384, "6"], [-4090, -329, "7"], [-4156, -298, "8"]],
+ "own": ["r17352961", 1263282823, 1263282820],
+ "views": {}}

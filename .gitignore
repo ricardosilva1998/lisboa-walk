@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+.DS_Store
+.public/
+parts/*/cache/
+parts/*/*.blend
+parts/*/*.glb
+parts/*/tex/
+assets/
+reference/
+menu/music/*.mp3
+.made-by-github-py

@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><title>Docas, test page</title><style>body{margin:0;background:#000}canvas{display:block}</style><canvas></canvas>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+// /parts/docas/view.html?file=part.glb      the near version in the light of the page /far/, where it will stand (page from parts/maat/view.html). Not part of the walk. Views in the row frame (views.json) or a photo number (cameras.json).
+import * as THREE from 'three'; 
+const q = new URLSearchParams(location.search), json = u => fetch(u).then(r => r.json()), L = await json('/layout.json'), B = (x, y, z) => new THREE.Vector3(x, z, -y), toSun = B(...L.sun.to_sun_xyz).normalize();
+const canvas = document.querySelector('canvas'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, alpha: false }); renderer.setSize(innerWidth, innerHeight); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.5;
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, .1, 3000), sun = new THREE.DirectionalLight(new THREE.Color(1, .87, .68), 5); sun.castShadow = true; sun.shadow.mapSize.setScalar(4096); sun.shadow.normalBias = .045; sun.shadow.bias = .0002; scene.add(sun, sun.target);
+scene.add(new THREE.HemisphereLight(new THREE.Color(.8, .88, 1), new THREE.Color(.52, .43, .33), 1.2)); scene.background = new THREE.Color(.33, .50, .78);
+const O = [-3778.63, -436.114], turn = 5.7248 * Math.PI / 180, W = (o, u, z) => B(O[0] + u * Math.cos(turn) + o * Math.sin(turn), O[1] + u * Math.sin(turn) - o * Math.cos(turn), z);
+const began = performance.now(), { addFarDocas } = await import('./far.js'), far = await addFarDocas(scene), near = (await import('./near.js')).addNearDocas(scene, far, { file: q.get('file') ?? 'part.glb' });
+near.follow(W(5, 100, -5)); if (!(await near.ready)) throw Error('no near version'); near.follow(W(5, 100, -5));
+const land = (z, c, r, pts) => { const s = new THREE.Shape(pts.map(p => new THREE.Vector2(...p))), m = new THREE.Mesh(new THREE.ShapeGeometry(s), new THREE.MeshStandardMaterial({ color: new THREE.Color(...c), roughness: r })); m.rotation.x = -Math.PI / 2; m.position.y = z; m.receiveShadow = true; scene.add(m); }, uv = (o, u) => { const p = W(o, u, 0); return [p.x, -p.z]; };
+land(-10, [.035, .06, .06], .12, [[-6000, -2500], [-1500, -2500], [-1500, 100], [-6000, 100]]); // the same simple ground and water as preview.py
+land(-6.75, [.27, .25, .22], .9, [uv(10.5, -400), uv(10.5, 700), uv(-500, 700), uv(-500, -400)]); land(-6.9, [.27, .25, .22], .9, [[-4200, -570], [-3793, -565], [-3770, -541], [-3761, -448], [-4200, -448]]); land(-6.8, [.27, .25, .22], .9, [[-3489, -449], [-3533, -596], [-3100, -640], [-3100, -380], [-3502, -422]]); land(-7, [.27, .25, .22], .9, [[-3790, -568], [-3694, -577], [-3684, -571], [-3682, -562], [-3688, -554], [-3757, -543]]);
+Object.assign(sun.shadow.camera, { left: -75, right: 75, top: 75, bottom: -75, near: 10, far: 400 }); sun.shadow.camera.updateProjectionMatrix();
+const photos = (await json('./cameras.json')).cameras;
+function stand(eye, look, mm) { camera.aspect = innerWidth / innerHeight; camera.position.copy(W(...eye)); camera.lookAt(W(...look)); camera.fov = 2 * Math.atan(12 / mm) * 57.2958; camera.updateProjectionMatrix(); }
+function photo(n) { // a solved camera: along the row, across it (to the city), height, yaw, pitch, roll in radians, focal length in picture widths
+  const { cam: [u, v, z0, yaw, pit, roll, f], size: [w, h] } = photos[n], z = z0 + (n === '37' ? 1.04 : 0); camera.position.copy(W(-v, u, z)); const a = [-Math.cos(yaw) * Math.cos(pit), Math.sin(yaw) * Math.cos(pit), Math.sin(pit)]; camera.lookAt(W(-v + a[0], u + a[1], z + a[2])); camera.rotateZ(-roll); camera.fov = 2 * Math.atan(h / w / 2 / f) * 57.2958; camera.aspect = w / h; camera.updateProjectionMatrix(); return w / h; }
+window.view = { near, far, scene, camera, renderer, THREE, W, took: performance.now() - began, shot(c) {
+  const wide = typeof c === 'string' ? photo(c) : (stand(c.eye, c.look, c.mm), 1.5); renderer.setSize(innerWidth, Math.round(innerWidth / wide)); near.follow(camera.position); const ahead = camera.position.clone().addScaledVector(camera.getWorldDirection(new THREE.Vector3()).setY(0).normalize(), 45); sun.target.position.copy(ahead); sun.position.copy(ahead).addScaledVector(toSun, 200); scene.updateMatrixWorld(); for (let k = 0; k < 3; k++) renderer.render(scene, camera);
+  const i = renderer.info; return { triangles: i.render.triangles, draws: i.render.calls, textures: i.memory.textures, jpg: canvas.toDataURL('image/jpeg', .9) }; } };
+</script>

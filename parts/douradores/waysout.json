@@ -1,0 +1,314 @@
+[
+{
+"name": "from Figueira",
+"path": [
+[
+145.3,
+-112
+],
+[
+145.15,
+-121.3
+]
+]
+},
+{
+"name": "to Santa Justa",
+"path": [
+[
+144.7,
+-160
+],
+[
+144.51,
+-169.3
+]
+]
+},
+{
+"name": "on over Santa Justa",
+"path": [
+[
+144.4,
+-178
+],
+[
+144.19,
+-187.3
+]
+]
+},
+{
+"name": "Santa Justa to Fanqueiros",
+"path": [
+[
+146,
+-181
+],
+[
+155.3,
+-181.0
+]
+]
+},
+{
+"name": "Santa Justa from Fanqueiros",
+"path": [
+[
+168,
+-181
+],
+[
+158.7,
+-181.0
+]
+]
+},
+{
+"name": "Santa Justa to Prata",
+"path": [
+[
+142,
+-181
+],
+[
+125.7,
+-181.0
+]
+]
+},
+{
+"name": "Santa Justa from Prata",
+"path": [
+[
+118,
+-181
+],
+[
+134.3,
+-181.0
+]
+]
+},
+{
+"name": "over Assuncao, south",
+"path": [
+[
+143.4,
+-250
+],
+[
+143.25,
+-259.3
+]
+]
+},
+{
+"name": "over Assuncao, north",
+"path": [
+[
+143,
+-274
+],
+[
+143.15,
+-264.7
+]
+]
+},
+{
+"name": "over Vitoria",
+"path": [
+[
+142.3,
+-322
+],
+[
+142.11,
+-331.3
+]
+]
+},
+{
+"name": "Vitoria to Fanqueiros",
+"path": [
+[
+143,
+-340
+],
+[
+152.29,
+-340.34
+]
+]
+},
+{
+"name": "Vitoria from Fanqueiros",
+"path": [
+[
+166,
+-341
+],
+[
+156.71,
+-340.6
+]
+]
+},
+{
+"name": "Vitoria to Prata",
+"path": [
+[
+142,
+-340
+],
+[
+122.7,
+-340.0
+]
+]
+},
+{
+"name": "Vitoria from Prata",
+"path": [
+[
+116,
+-340.9
+],
+[
+135.3,
+-340.97
+]
+]
+},
+{
+"name": "Assuncao to Prata",
+"path": [
+[
+140,
+-261
+],
+[
+123.7,
+-261.0
+]
+]
+},
+{
+"name": "Assuncao from Prata",
+"path": [
+[
+118,
+-261
+],
+[
+134.3,
+-261.0
+]
+]
+},
+{
+"name": "over Sao Nicolau, south",
+"path": [
+[
+140.9,
+-396
+],
+[
+140.75,
+-405.3
+]
+]
+},
+{
+"name": "over Sao Nicolau, north",
+"path": [
+[
+140,
+-450
+],
+[
+140.15,
+-440.7
+]
+]
+},
+{
+"name": "over Conceicao",
+"path": [
+[
+139.6,
+-470
+],
+[
+139.29,
+-479.29
+]
+]
+},
+{
+"name": "from Conceicao",
+"path": [
+[
+139,
+-494
+],
+[
+139.22,
+-484.7
+]
+]
+},
+{
+"name": "Madalena: past the repaired wall",
+"path": [
+[
+175.6,
+-325
+],
+[
+175.51,
+-334.3
+]
+]
+},
+{
+"name": "Madalena: past the corner house",
+"path": [
+[
+217,
+-627
+],
+[
+216.86,
+-636.3
+]
+]
+},
+{
+"name": "Church: up to the portal",
+"path": [
+[
+227.7,
+-493.5
+],
+[
+234.64,
+-499.69
+]
+]
+},
+{
+"name": "Church: along the front",
+"path": [
+[
+246,
+-495
+],
+[
+239.81,
+-501.94
+]
+]
+}
+]

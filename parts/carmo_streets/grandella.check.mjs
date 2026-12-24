@@ -1,0 +1,8 @@
+// node parts/carmo_streets/grandella.check.mjs      the Grandella front: size, place, nothing in the way of the pavement
+import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { grandella } from './grandella.js';
+const f = JSON.parse(readFileSync(new URL('data/special.json', import.meta.url))).find((h) => h.id === 'E7'), g = grandella(f, { glass: new THREE.MeshBasicMaterial(), stone: {} }), L = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]);
+g.updateMatrixWorld(true); assert(g.matrix.determinant() > .999 && g.matrix.determinant() < 1.001, 'not mirrored');
+const p = new THREE.Vector3(), at = (s, o) => new THREE.Vector3(s, 0, o).applyMatrix4(g.matrix); assert(at(0, 0).distanceTo(new THREE.Vector3(f.a[0], 0, -f.a[1])) < 1e-6); assert(at(L, 0).distanceTo(new THREE.Vector3(f.b[0], 0, -f.b[1])) < 1e-6); assert(at(L / 2, 5).x < (f.a[0] + f.b[0]) / 2, 'the street lies to the west');
+let low = 0, tall = 0; for (const o of g.children) { const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) { p.fromBufferAttribute(a, i); assert([p.x, p.y, p.z].every(Number.isFinite), o.name); const t = Math.min(1, Math.max(0, p.x / L)) * (f.z.length - 1), z = f.z[Math.floor(t)]; if (p.y > z + .1 && p.y < z + 2.2) low = Math.max(low, p.z); tall = Math.max(tall, p.y); } console.log(o.name, Math.round(a.count / 3), 'triangles'); }
+console.log('reaches', low.toFixed(2), 'm over the pavement, top', tall.toFixed(1), 'm, together', g.userData.triangles); assert(low < .3);      // the carved wreaths hang down to head height at the upper end, as in photo 0
+ assert(tall < 38); assert(g.userData.triangles < 90000); console.log('ok');

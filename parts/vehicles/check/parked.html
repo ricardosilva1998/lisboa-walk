@@ -1,0 +1,18 @@
+<!doctype html><title>vehicle check</title><style>body{margin:0}#t{position:fixed;font:12px monospace;padding:6px;background:#fffb}</style><div id=t></div>
+<script type=importmap>{"imports":{"three":"./nm/three/build/three.module.js","three/addons/":"./nm/three/examples/jsm/"}}</script>
+<script type=module>
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {EXRLoader} from 'three/addons/loaders/EXRLoader.js';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.toneMapping=THREE.AgXToneMapping;r.toneMappingExposure=1.4;r.shadowMap.enabled=true;document.body.append(r.domElement);
+const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.05,200);
+const e=await new EXRLoader().loadAsync('sky/sky.exr');e.mapping=THREE.EquirectangularReflectionMapping;s.environment=e;s.background=e;
+const sun=new THREE.DirectionalLight(0xfff5e6,4.2);sun.position.set(-7.66,6.43,.25).multiplyScalar(2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});sun.shadow.normalBias=.02;s.add(sun);
+const g=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0x777472,roughness:.9}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;s.add(g);
+const out={};window.cars={};let x=0;
+for(const n of ['megane']){const o=(await new GLTFLoader().loadAsync(n+'.glb')).scene;o.position.x=x;x+=3.6;s.add(o);cars[n]=o;const mats=new Set();o.traverse(m=>{if(m.isMesh){m.castShadow=!m.material.transparent;m.receiveShadow=true;mats.add(m.material.type+':'+m.material.name+(m.material.transparent?':a'+m.material.opacity.toFixed(2):''))}});out[n]=[...mats]}
+window.lod=k=>{for(const n in cars)cars[n].traverse(m=>{const q=/_(\d)$/.exec(m.name);if(q&&m.parent&&(m.parent===cars[n]))m.visible=+q[1]===k})};
+window.turn=(steer,spin)=>{for(const n in cars)cars[n].traverse(m=>{if(/_steer/.test(m.name))m.rotation.y=steer;if(/_wheel/.test(m.name))m.rotation.x=spin})};
+window.view=(p,l)=>{c.position.set(...p);c.lookAt(...l);r.info.reset();r.render(s,c);t.textContent=`calls ${r.info.render.calls} tris ${r.info.render.triangles}`};
+window.out=out;lod(0);view([-6.5,1.65,6.2],[-1.4,.7,.3]);document.title='ready';
+</script>

@@ -1,0 +1,222 @@
+{
+ "bicos-front": {
+  "at": [
+   375.6,
+   -711,
+   -5.0
+  ],
+  "to": [
+   387.7,
+   -684,
+   0.6
+  ],
+  "lens": 1180,
+  "photo": "reference/refs/ceb-a1385-s.jpg"
+ },
+ "bicos-side": {
+  "at": [
+   402,
+   -712,
+   -5.2
+  ],
+  "to": [
+   372,
+   -683,
+   0.6
+  ],
+  "lens": 760,
+  "photo": "reference/refs/ceb-a1354-s.jpg"
+ },
+ "yellow-row": {
+  "at": [
+   377,
+   -700,
+   -5.2
+  ],
+  "to": [
+   410,
+   -693,
+   2.5
+  ],
+  "lens": 700,
+  "photo": "reference/refs/ceb-a1358-s.jpg"
+ },
+ "church-front": {
+  "at": [
+   249.6,
+   -678.6,
+   -5.2
+  ],
+  "to": [
+   254.0,
+   -664.6,
+   1.2
+  ],
+  "lens": 430,
+  "photo": "reference/refs/ceb-c973-s.jpg"
+ },
+ "alfandega-church": {
+  "at": [
+   281,
+   -687.5,
+   -5.2
+  ],
+  "to": [
+   250,
+   -673,
+   -0.5
+  ],
+  "lens": 760,
+  "photo": "reference/refs/ceb-c992-s.jpg"
+ },
+ "alfandega-east": {
+  "at": [
+   215,
+   -664.5,
+   -4.9
+  ],
+  "to": [
+   300,
+   -689,
+   -1.5
+  ],
+  "lens": 640,
+  "photo": "reference/refs/ceb-c997-s.jpg"
+ },
+ "corner-house": {
+  "at": [
+   318,
+   -712,
+   -5.3
+  ],
+  "to": [
+   296,
+   -680,
+   1.5
+  ],
+  "lens": 760,
+  "photo": "reference/refs/ceb-c999-s.jpg"
+ },
+ "square-pines": {
+  "at": [
+   361,
+   -770,
+   -3.8
+  ],
+  "to": [
+   383,
+   -738,
+   -3.8
+  ],
+  "lens": 640,
+  "photo": "reference/refs/ceb-a1427-s.jpg"
+ },
+ "arch": {
+  "at": [
+   415,
+   -711,
+   -5.2
+  ],
+  "to": [
+   421,
+   -699,
+   -4
+  ],
+  "lens": 700
+ },
+ "square-wide": {
+  "at": [
+   337,
+   -703,
+   -5.2
+  ],
+  "to": [
+   385,
+   -690,
+   -0.5
+  ],
+  "lens": 600,
+  "photo": "reference/refs/ceb-a1356-s.jpg"
+ },
+ "from-river": {
+  "at": [
+   352,
+   -790,
+   -3.6
+  ],
+  "to": [
+   372,
+   -690,
+   2.5
+  ],
+  "lens": 700,
+  "photo": "reference/refs/ceb-a1445-s.jpg"
+ },
+ "climbing-stones": {
+  "at": [
+   340.5,
+   -690,
+   -5.2
+  ],
+  "to": [
+   335,
+   -684,
+   -5.0
+  ],
+  "lens": 800,
+  "photo": "reference/refs/ceb-a1420-s.jpg"
+ },
+ "halls": {
+  "at": [
+   372,
+   -783,
+   -4.0
+  ],
+  "to": [
+   404,
+   -752,
+   -1.5
+  ],
+  "lens": 760,
+  "photo": "reference/refs/ceb-a1419-s.jpg"
+ },
+ "dock-front": {
+  "at": [
+   383,
+   -834,
+   -5.0
+  ],
+  "to": [
+   440,
+   -822,
+   -5.2
+  ],
+  "lens": 600
+ },
+ "dock-restaurant": {
+  "at": [
+   392,
+   -826,
+   -5.0
+  ],
+  "to": [
+   362,
+   -852,
+   -4.6
+  ],
+  "lens": 620
+ },
+ "terrace": {
+  "at": [
+   390.5,
+   -701,
+   -5.3
+  ],
+  "to": [
+   417,
+   -707,
+   -5.4
+  ],
+  "lens": 700
+ }
+}

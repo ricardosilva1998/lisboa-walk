@@ -1,0 +1,5 @@
+// CHROME: bad pixels of the glass, counted by the graphics card: python3 tools/slot.py --pics node parts/windows/nan.mjs [another glass.js]
+import { spawn } from 'node:child_process'; import { launch } from '../sky/usability/s5lib.mjs';
+const port = 41000 + process.pid % 8000, server = spawn('python3', ['tools/serve.py', port, process.cwd()], { stdio: 'ignore' }), all = [...process.argv.slice(2), '/parts/windows/glass.js']; process.on('exit', () => server.kill()); await new Promise(r => setTimeout(r, 1500)); const b = await launch(); let bad = 0;
+for (const f of all) { const p = await b.newPage(); p.on('pageerror', e => { console.log('error', e.message.slice(0, 300)); process.exit(1); }); await p.goto(`http://127.0.0.1:${port}/parts/windows/nan.html?glass=${f}`); await p.waitForFunction(() => window.OUT, null, { timeout: 120000 }); const o = await p.evaluate(() => OUT); console.log(f, JSON.stringify(o)); if (f === all.at(-1)) bad = o.error ? 1 : Object.values(o).reduce((s, q) => s + q.nan + q.negative + q.opaque, 0); await p.close(); }
+await b.close(); console.log(bad ? 'nan: BAD' : 'nan: ok'); process.exit(bad ? 1 : 0);

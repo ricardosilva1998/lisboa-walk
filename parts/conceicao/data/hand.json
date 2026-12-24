@@ -1,0 +1,576 @@
+{
+ "1396208": {
+  "plaster": "ecebe6",
+  "joinery": "white",
+  "ground": "smooth",
+  "head": "straight",
+  "age": "fresh",
+  "wear": 0.3,
+  "floors": [
+   [
+    4.55,
+    "fr",
+    "c",
+    "bars"
+   ],
+   [
+    9.1,
+    "re"
+   ],
+   [
+    12.6,
+    "sg"
+   ],
+   [
+    15.9,
+    "lo",
+    "c",
+    "bars"
+   ]
+  ],
+  "eave": 18.4,
+  "roof": "mansard",
+  "openings": ["shutter", "", "board", 0, "3b3d3f"]
+ },
+ "97035333": {
+  "plaster": "cdb283",
+  "joinery": "green",
+  "head": "straight",
+  "age": "streaks",
+  "floors": [
+   [
+    4.55,
+    "fr",
+    "e",
+    "turned"
+   ],
+   [
+    9.4,
+    "re"
+   ],
+   [
+    13.2,
+    "re"
+   ],
+   [
+    16.45,
+    "sg"
+   ]
+  ]
+ },
+ "97035249": {
+  "plaster": "ecd48c",
+  "joinery": "white",
+  "head": "cut",
+  "age": "patches"
+ },
+ "97035303": {
+  "plaster": "dfe1dc",
+  "tiles": [
+   20,
+   "293d70",
+   "293d70"
+  ],
+  "joinery": "white",
+  "ground": "",
+  "head": "straight",
+  "floors": [
+   [
+    4.55,
+    "fr",
+    "e",
+    "turned"
+   ],
+   [
+    9.1,
+    "fr",
+    "e",
+    "bars"
+   ],
+   [
+    12.9,
+    "sg"
+   ],
+   [
+    15.9,
+    "lo",
+    "c",
+    "bars"
+   ]
+  ],
+  "eave": 18.5
+ },
+ "96319770": {
+  "plaster": "c0ae97",
+  "joinery": "white",
+  "ground": "plaster",
+  "head": "straight",
+  "age": "streaks",
+  "floors": [
+   [
+    4.55,
+    "fr",
+    "e",
+    "turned"
+   ],
+   [
+    9.4,
+    "re"
+   ],
+   [
+    13.2,
+    "lo"
+   ]
+  ],
+  "eave": 15.9
+ },
+ "689733363": {
+  "plaster": "f1f0eb",
+  "joinery": "white",
+  "ground": "smooth",
+  "head": "straight",
+  "age": "fresh",
+  "wear": 0.35,
+  "floors": [
+   [
+    4.55,
+    "re"
+   ],
+   [
+    8.9,
+    "re"
+   ],
+   [
+    12.7,
+    "sg"
+   ]
+  ],
+  "arch": 0.45,
+  "slim": [
+   1.5,
+   3.5
+  ],
+  "openings": "cafe"
+ },
+ "689733363_ÁE": {
+  "floors": [
+   [
+    4.55,
+    "fr",
+    "e",
+    "turned"
+   ],
+   [
+    8.9,
+    "re"
+   ],
+   [
+    12.7,
+    "sg"
+   ]
+  ]
+ },
+ "689733365": {
+  "plaster": "c9d3d8",
+  "joinery": "white"
+ },
+ "689733352": {
+  "plaster": "ebe0be",
+  "joinery": "green",
+  "ground": "smooth",
+  "head": "straight",
+  "age": "streaks",
+  "floors": [
+   [
+    4.55,
+    "re"
+   ],
+   [
+    9.1,
+    "re"
+   ],
+   [
+    12.9,
+    "re"
+   ],
+   [
+    16.15,
+    "lo",
+    "c",
+    "bars"
+   ]
+  ],
+  "eave": 18.65,
+  "roof": "tile",
+  "arch": 0.45,
+  "slim": [
+   1.5,
+   3.5
+  ]
+ },
+ "97476163": {
+  "plaster": "e6dcc6",
+  "joinery": "white",
+  "head": "cut",
+  "age": "soot",
+  "floors": [
+   [
+    4.55,
+    "re"
+   ],
+   [
+    9.3,
+    "re"
+   ],
+   [
+    13.1,
+    "re"
+   ],
+   [
+    16.4,
+    "sg"
+   ]
+  ]
+ },
+ "96319736": {
+  "plaster": "ecebe6",
+  "joinery": "green",
+  "head": "straight",
+  "age": "streaks",
+  "floors": [
+   [
+    4.55,
+    "fr",
+    "e",
+    "turned"
+   ],
+   [
+    8.8,
+    "fr",
+    "e",
+    "turned"
+   ],
+   [
+    12.6,
+    "fr",
+    "e",
+    "bars"
+   ],
+   [
+    16.1,
+    "lo",
+    "",
+    "bars"
+   ],
+   [
+    18.9,
+    "sg"
+   ]
+  ]
+ },
+ "689733368": {
+  "plaster": "f1f0eb",
+  "head": "straight"
+ },
+ "431591515": {
+  "plaster": "ecd48c",
+  "joinery": "green"
+ },
+ "102305385": {
+  "plaster": "f1f0eb",
+  "joinery": "green",
+  "head": "cut"
+ },
+ "97779153": {
+  "plaster": "ecebe6",
+  "ground": "smooth",
+  "joinery": "white",
+  "head": "straight",
+  "age": "fresh",
+  "wear": 0.25,
+  "roof": "mansard",
+  "openings": ["shutter", "", "board", 0, "3b3d3f"]
+ },
+ "97035225": {
+  "plaster": "dddcd8",
+  "joinery": "white",
+  "ground": "smooth",
+  "head": "cut",
+  "age": "fresh",
+  "wear": 0.25,
+  "roof": "mansard",
+  "arch": 0.45
+ },
+ "1396217": {
+  "plaster": "d9d3c6",
+  "ground": "smooth",
+  "joinery": "iron",
+  "head": "cut",
+  "age": "fresh",
+  "wear": 0.3,
+  "floors": [
+   [
+    4.55,
+    "fr",
+    "c",
+    "bars"
+   ],
+   [
+    9.1,
+    "re"
+   ],
+   [
+    12.9,
+    "lo"
+   ]
+  ],
+  "eave": 16.2,
+  "roof": "mansard",
+  "openings": ["shutter"],
+  "arch": 0.45
+ },
+ "19291170": {
+  "plaster": "f4f3ee",
+  "ground": "smooth",
+  "joinery": "green",
+  "head": "cut",
+  "age": "soot",
+  "wear": 0.4,
+  "floors": [
+   [
+    4.55,
+    "fr",
+    "c",
+    "bars"
+   ],
+   [
+    9.1,
+    "re"
+   ],
+   [
+    12.9,
+    "re"
+   ],
+   [
+    16.15,
+    "lo",
+    "c",
+    "bars"
+   ]
+  ],
+  "eave": 18.65,
+  "roof": "mansard"
+ },
+ "97035239": {
+  "plaster": "958d77",
+  "floors": [
+   [
+    4.55,
+    "fr",
+    "c",
+    "bars"
+   ],
+   [
+    9.4,
+    "re"
+   ],
+   [
+    13.200000000000001,
+    "re"
+   ],
+   [
+    16.45,
+    "lo",
+    "",
+    "bars"
+   ],
+   [
+    19.5,
+    "sg"
+   ]
+  ],
+  "eave": 21.9,
+  "roof": "mansard",
+  "ground": "plaster",
+  "head": "cut",
+  "joinery": "white",
+  "age": "damp",
+  "wear": 1
+ },
+ "96319674": {
+  "plaster": "cbbd90",
+  "floors": [
+   [
+    4.55,
+    "fr",
+    "e",
+    "turned"
+   ],
+   [
+    9.4,
+    "re"
+   ],
+   [
+    13.200000000000001,
+    "re"
+   ],
+   [
+    16.45,
+    "sg"
+   ]
+  ],
+  "eave": 18.9,
+  "roof": "mansard",
+  "ground": "smooth",
+  "head": "straight",
+  "joinery": "wine",
+  "age": "patches",
+  "wear": 0.81
+ },
+ "97035249_CS": {
+  "shops": [
+   [
+    1.49,
+    2.13,
+    3.2,
+    "cafed",
+    "RESTAURANTE",
+    "board",
+    1.22,
+    "7a1f1c"
+   ],
+   [
+    4.47,
+    2.13,
+    3.2,
+    "cafed"
+   ],
+   [
+    7.45,
+    1.3,
+    3.2,
+    "house"
+   ],
+   [
+    10.43,
+    3,
+    3.1,
+    "display"
+   ],
+   [
+    13.41,
+    2.13,
+    3.2,
+    "shutter"
+   ]
+  ]
+ },
+ "97035303_CS": {
+  "shops": [
+   [
+    1.63,
+    2.2,
+    3.2,
+    "cafed",
+    "RESTAURANTE",
+    "stone"
+   ],
+   [
+    4.9,
+    1.3,
+    3.2,
+    "house"
+   ],
+   [
+    8.17,
+    2.2,
+    3.2,
+    "cafe",
+    "CAFÉ",
+    "board"
+   ],
+   [
+    11.43,
+    2.2,
+    3.2,
+    "cafe"
+   ],
+   [
+    14.7,
+    3,
+    3.1,
+    "display"
+   ],
+   [
+    17.97,
+    2.2,
+    3.2,
+    "cafe"
+   ]
+  ]
+ },
+ "96313040": {
+  "plaster": "f0ead8",
+  "floors": [
+   [
+    4.55,
+    "fr",
+    "e",
+    "turned"
+   ],
+   [
+    9.1,
+    "re",
+    "",
+    "",
+    ""
+   ],
+   [
+    12.9,
+    "lo",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "eave": 15.5,
+  "roof": "parapet",
+  "ground": "smooth",
+  "head": "cut",
+  "joinery": "green",
+  "age": "streaks",
+  "wear": 0.35
+ },
+ "96313041": {
+  "plaster": "f0e6c2",
+  "floors": [
+   [
+    4.55,
+    "fr",
+    "e",
+    "turned"
+   ],
+   [
+    9.1,
+    "re",
+    "",
+    "",
+    ""
+   ],
+   [
+    12.9,
+    "lo",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "eave": 15.5,
+  "roof": "parapet",
+  "ground": "smooth",
+  "head": "cut",
+  "joinery": "green",
+  "age": "patches",
+  "wear": 0.35
+ }
+}

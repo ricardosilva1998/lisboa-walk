@@ -1,0 +1,42 @@
+{
+ "689733366": {
+  "eave": 21.9,
+  "plaster": "e0dcd0",
+  "roof": "tile",
+  "dorm": [],
+  "wear": 0.3
+ },
+ "97035310": {
+  "plaster": "a3927e",
+  "joinery": "white",
+  "wear": 0.75,
+  "age": "patches",
+  "roof": "mansard",
+  "dorm": "all"
+ },
+ "97032422": {
+  "plaster": "a63c40",
+  "joinery": "white",
+  "wear": 0.15,
+  "age": "fresh",
+  "roof": "mansard",
+  "dorm": "all"
+ },
+ "97032424": {
+  "plaster": "e9e6de",
+  "joinery": "white",
+  "wear": 0.3
+ },
+ "96321668": {
+  "plaster": "e4d8ae",
+  "joinery": "white",
+  "wear": 0.2,
+  "age": "fresh"
+ },
+ "97035231": {
+  "plaster": "bdb6a8",
+  "joinery": "white",
+  "wear": 0.35,
+  "head": "straight"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "prata_stop": {"pos": [107.2, -507.5], "look": [102.6, -516], "mm": 24, "do": "put('25', 175.5, 0).stands = 3", "wait": 2},
+ "prata_side": {"pos": [111, -352], "look": [106.3, -355.5], "mm": 20, "do": "put('25', 335, 4)", "wait": 1},
+ "prata_street": {"pos": [110.2, -338], "look": [106.2, -362], "mm": 28, "do": "put('25', 325, 4.5)", "wait": 2},
+ "figueira": {"pos": [141, -103], "look": [152, -95.2], "mm": 24, "do": "put('25', 636, 0).stands = 3", "wait": 2},
+ "figueira_12": {"pos": [186, -108], "look": [172, -97], "mm": 26, "do": "put('12', 2098, 2)", "wait": 1.5},
+ "comercio_25": {"pos": [12, -664], "look": [2, -657.5], "mm": 26, "do": "put('25', 1376, 3)", "wait": 1.5},
+ "comercio_15": {"pos": [-29, -663], "look": [-13, -657.2], "mm": 24, "do": "put('15_west', 40.8, 0).stands = 3", "wait": 2},
+ "conceicao": {"pos": [41.5, -503.2], "look": [54, -499.6], "mm": 26, "do": "put('28_west', 3586.2, 0).stands = 3", "wait": 2},
+ "conceicao_side": {"pos": [66, -505.2], "look": [66.5, -499.7], "mm": 22, "do": "put('28_west', 3563, 4)", "wait": 1},
+ "ground": {"pos": [62, -503.4], "look": [57, -499.8, -4.4], "mm": 28, "do": "put('28_west', 3586.2, 0).stands = 3", "wait": 2}
+}

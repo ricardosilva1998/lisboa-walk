@@ -1,0 +1,18 @@
+<!doctype html><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script><script type="module">
+// straight: 14 degrees wide, as every window hangs out of true by up to 6 degrees and the mirror's own normal counts; 120 windows
+// how many pixels of a pane seen straight on, flat or at a very low angle are no number, negative or over-opaque
+import * as THREE from 'three';
+const glass = new URLSearchParams(location.search).get('glass'); if (!/^\/parts\/windows\/(?!.*\.\.)[\w.\/-]+\.js$/.test(glass)) throw new Error('glass: only files under /parts/windows/');
+const { glaze } = await import(glass), S = 1024, r = new THREE.WebGLRenderer(), out = {}; r.debug.onShaderError = (gl, p, v, f) => { out.error = gl.getShaderInfoLog(f); };
+for (const [name, place] of Object.entries({ straight: null, straight_clear: null, lying: [0, 3, 0], low: [0, 1, 0], low_clear: [0, 1, 0] })) {
+  let nan = 0, negative = 0, opaque = 0; for (let k = 0; k < (name.startsWith('straight') ? 120 : 24); k++) {
+    const scene = new THREE.Scene(), a = k * .2617 + .013, g = new THREE.PlaneGeometry(1.2, 2.2); g.rotateY(a); if (name === 'lying') { g.copy(new THREE.PlaneGeometry(1.2, 2.2).rotateX(-Math.PI / 2)); }
+    const m = new THREE.MeshPhysicalMaterial({ name: 'x_glass', roughness: .04 }), o = new THREE.Mesh(g, m); o.position.set(-224 + k, 2, 276); scene.add(o, new THREE.HemisphereLight(0xffffff, 0x888888, 2)); const sun = new THREE.DirectionalLight(0xffffff, 3); sun.position.set(1, 2, 1); scene.add(sun); scene.updateMatrixWorld(true);
+    glaze(scene, { match: /x_glass/, across: 12, clear: name.endsWith('clear') ? 'white' : '' });
+    const n = new THREE.Vector3(Math.sin(a), 0, Math.cos(a)), u = new THREE.Vector3(Math.cos(a), 0, -Math.sin(a)), eye = new THREE.PerspectiveCamera(name.startsWith('straight') ? 14 : 60, 1, .01, 100), p = o.position; eye.position.copy(p);
+    if (name.startsWith('straight')) eye.position.addScaledVector(n, 6); else if (name === 'lying') eye.position.y += 3; else eye.position.addScaledVector(n, .02 + .002 * k).addScaledVector(u, 1.5);
+    if (name === 'lying') eye.up.set(0, 0, 1); eye.lookAt(p); const t = new THREE.WebGLRenderTarget(S, S, { type: THREE.FloatType }), b = new Float32Array(4 * S * S); r.setRenderTarget(t); r.setClearColor(0, 1); r.render(scene, eye); r.readRenderTargetPixels(t, 0, 0, S, S, b);
+    for (let i = 0; i < b.length; i += 4) { if (![0, 1, 2, 3].every(q => Number.isFinite(b[i + q]))) nan++; else if (Math.min(b[i], b[i + 1], b[i + 2]) < 0) negative++; if (b[i + 3] > 1.0001) opaque++; } t.dispose(); g.dispose(); }
+  out[name] = { nan, negative, opaque }; }
+window.OUT = out;
+</script>

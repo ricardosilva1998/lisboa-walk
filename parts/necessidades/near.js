@@ -1,0 +1,4 @@
+// Palácio das Necessidades: palace, chapel, square with the obelisk fountain. Built by parts/arte_antiga/stand.py + site.py.
+import { withThings } from '../arte_antiga/things.js';
+import { necessidades } from '../windows/zones.js';
+export const addNecessidades = (scene, kit) => withThings(scene, kit, 'necessidades', { trees: 'trees_lamps/trees_necessidades.glb', instead: ['plane', 'pine', 'jacaranda', 'nettle', 'olive', 'young', 'palm'], hide: /^riv_(carved|standin)$/, windows: necessidades, tiles: ['c8765a', 'b86c56'] });

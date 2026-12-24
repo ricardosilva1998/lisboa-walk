@@ -1,0 +1,466 @@
+{
+"527792": {
+"plaster": "f1f2f3",
+"stone": "bfbcb4",
+"joinery": "white",
+"age": "fresh",
+"wear": 0.08,
+"dorm": [
+1,
+2,
+3,
+4,
+5
+],
+"kinds": [
+[
+"re",
+null
+],
+[
+"re",
+null
+],
+[
+"re",
+null
+],
+[
+"re",
+null
+]
+]
+},
+"527802": {
+"plaster": "f1d8b7",
+"stone": "ece6d8",
+"joinery": "white",
+"age": "fresh",
+"wear": 0.08,
+"roof": "mansard",
+"dorm": [
+0,
+1,
+2
+],
+"balustrade": true,
+"kinds": [
+[
+"fr",
+"e"
+],
+[
+"re",
+null
+]
+]
+},
+"527789": {
+"plaster": "7fa9aa",
+"tiles": [
+2,
+"3f8f96"
+],
+"stone": "e6e1d4",
+"joinery": "white",
+"age": "fresh",
+"wear": 0.12,
+"dorm": [
+0,
+2,
+4
+],
+"kinds": [
+[
+"fr",
+"c",
+"lace"
+],
+[
+"fr",
+"c",
+"lace"
+],
+[
+"fr",
+"c",
+"lace"
+],
+[
+"fr",
+"c",
+"lace"
+]
+]
+},
+"527827": {
+"plaster": "c4c1ae",
+"tiles": [
+1,
+"b9b8a6"
+],
+"stone": "d8d1c2",
+"joinery": "white",
+"age": "streaks",
+"wear": 0.15,
+"kinds": [
+[
+"fr",
+"e",
+"lace"
+],
+[
+"fr",
+"e",
+"lace"
+],
+[
+"fr",
+"e",
+"lace"
+],
+[
+"re",
+null
+]
+]
+},
+"527793": {
+"plaster": "d2c2ac",
+"stone": "d8cfbd",
+"joinery": "white",
+"age": "fresh",
+"wear": 0.12,
+"pitch": 3.2,
+"kinds": [
+[
+"sg",
+null
+],
+[
+"fr",
+"e",
+"bars"
+],
+[
+"sg",
+null
+]
+]
+},
+"662953": {
+"plaster": "d2c2ac",
+"stone": "d8cfbd",
+"joinery": "green",
+"age": "fresh",
+"wear": 0.12,
+"pitch": 3.4,
+"kinds": [
+[
+"sg",
+null
+],
+[
+"fr",
+"e",
+"bars"
+]
+]
+},
+"390101": {
+"plaster": "e8bf4e",
+"stone": "eae4d6",
+"joinery": "green",
+"age": "fresh",
+"wear": 0.12,
+"pitch": 3.0,
+"quoin": 1,
+"kinds": [
+[
+"re",
+null
+],
+[
+"fr",
+"e",
+"bars"
+],
+[
+"fr",
+"e",
+"bars"
+],
+[
+"re",
+null
+]
+]
+},
+"099516": {
+"plaster": "e8e4da",
+"stone": "d8d2c4",
+"joinery": "white",
+"age": "fresh",
+"wear": 0.08,
+"dorm": [
+0,
+2,
+4,
+6
+],
+"kinds": [
+[
+"fr",
+"e",
+"bars"
+],
+[
+"fr",
+"e",
+"bars"
+],
+[
+"re",
+null
+],
+[
+"re",
+null
+]
+]
+},
+"301711": {
+"plaster": "f1e9cc",
+"stone": "e9e5da",
+"joinery": "white",
+"age": "fresh",
+"wear": 0.08,
+"pitch": 2.8,
+"balustrade": true,
+"kinds": [
+[
+"re",
+null
+],
+[
+"re",
+null
+],
+[
+"re",
+null
+]
+]
+},
+"662974": {
+"plaster": "b8976c",
+"stone": "cfc8b8",
+"joinery": "white",
+"age": "patches",
+"wear": 0.45,
+"kinds": [
+[
+"re",
+null
+],
+[
+"fr",
+"e",
+"bars"
+],
+[
+"re",
+null
+]
+]
+},
+"662984": {
+"plaster": "b8976c",
+"stone": "cfc8b8",
+"joinery": "white",
+"age": "patches",
+"wear": 0.45,
+"kinds": [
+[
+"re",
+null
+],
+[
+"fr",
+"e",
+"bars"
+],
+[
+"re",
+null
+]
+]
+},
+"662971": {
+"plaster": "edcf7b",
+"stone": "d8d1c2",
+"joinery": "white",
+"age": "fresh",
+"wear": 0.15,
+"kinds": [
+[
+"fr",
+"c",
+"bars"
+],
+[
+"fr",
+"c",
+"bars"
+]
+]
+},
+"494637": {
+"plaster": "b0606a",
+"stone": "ddd8cf",
+"joinery": "white",
+"age": "streaks",
+"wear": 0.25,
+"kinds": [
+[
+"fr",
+"e",
+"bars"
+],
+[
+"fr",
+"e",
+"bars"
+]
+]
+},
+"390102": {
+"plaster": "b5626b",
+"stone": "ddd8cf",
+"joinery": "white",
+"age": "streaks",
+"wear": 0.3,
+"pitch": 2.9,
+"kinds": [
+[
+"fr",
+"e",
+"lace"
+],
+[
+"fr",
+"e",
+"lace"
+],
+[
+"re",
+null
+]
+]
+},
+"494542": {
+"plaster": "dbe6e3",
+"stone": "e2dccb",
+"joinery": "green",
+"age": "fresh",
+"wear": 0.1,
+"quoin": 1,
+"kinds": [
+[
+"re",
+null
+],
+[
+"fr",
+"c",
+"lace"
+],
+[
+"re",
+null
+]
+]
+},
+"494533": {
+"plaster": "e6c6bd",
+"stone": "e4ded2",
+"joinery": "white",
+"age": "fresh",
+"wear": 0.12,
+"pitch": 3.1,
+"quoin": 1,
+"balustrade": true,
+"kinds": [
+[
+"fr",
+"e",
+"lace"
+],
+[
+"fr",
+"c",
+"bars"
+]
+]
+},
+"494622": {
+"plaster": "e3e1c4",
+"stone": "dfe3e3",
+"joinery": "white",
+"age": "fresh",
+"wear": 0.1,
+"quoin": 1,
+"balustrade": true,
+"kinds": [
+[
+"fr",
+"e",
+"lace"
+],
+[
+"fr",
+"e",
+"lace"
+]
+]
+},
+"494510": {
+"plaster": "d8937d",
+"stone": "e8e4da",
+"joinery": "white",
+"age": "fresh",
+"wear": 0.1,
+"quoin": 1,
+"balustrade": true,
+"kinds": [
+[
+"fr",
+"e",
+"lace"
+],
+[
+"fr",
+"e",
+"lace"
+]
+]
+},
+"494616": {
+"plaster": "cfc6b6",
+"stone": "cfc8b8",
+"joinery": "white",
+"age": "soot",
+"wear": 0.5,
+"pitch": 3.3,
+"kinds": [
+[
+"re",
+null
+],
+[
+"re",
+null
+]
+]
+}
+}

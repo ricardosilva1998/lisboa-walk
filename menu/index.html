@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisboa</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23235a97'/%3E%3Cpath d='M5 27V8h22v19h-6v-7a5 5 0 0 0-10 0v7zM8 6V4h16v2z' fill='%23f0c465'/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; height: 100%; background: #101315; overflow: hidden } body > canvas { display: block; width: 100vw; height: 100vh; outline: 0 } .over, #street, #menu { display: none }
+  /* the loading screen's title and bar stand in the page itself, so they show before any script. The same places and sizes as .cover-title and .meter in menu.css (check.mjs compares them); menu.js takes them away */
+  #first { position: fixed; inset: 0; z-index: 8; overflow: hidden; background: #000 }
+  #first img { position: absolute; left: 47%; top: calc(50% - 25px); translate: -50% -50%; rotate: -3deg; width: min(50vw, 92vh); aspect-ratio: 1400 / 780 } @media (max-aspect-ratio: 1) { #first img { left: 50%; width: 94vw } }
+  #first i { position: absolute; left: 0; right: 0; bottom: 42px; height: 8px; overflow: hidden; background: #f5f4ef33 } #first i::after { content: ""; position: absolute; inset: 0 80% 0 0; background: #f5f4ef80; animation: seek 1.4s ease-in-out infinite } @keyframes seek { from { translate: -100% 0 } to { translate: 500% 0 } } @media (prefers-reduced-motion: reduce) { #first i::after { display: none } }
+  #first p { display: none; position: absolute; left: 50%; bottom: 62px; translate: -50%; box-sizing: border-box; width: max-content; max-width: calc(100vw - 40px); margin: 0; padding: 10px 18px; background: #101315; color: #f5f4ef; font: 600 20px/1.35 "Avenir Next Condensed", "Roboto Condensed", Bahnschrift, "HelveticaNeue-CondensedBold", "Arial Narrow", sans-serif-condensed, sans-serif; text-align: center }
+  @media (max-height: 480px) { #first p { bottom: 54px; padding: 4px 14px; font-size: 16px } }
+  #first button { font: inherit; border: 0; background: #f8b90f; color: #101315; padding: 6px 14px; margin: 4px 0 0 10px; min-height: 40px; cursor: pointer } #first button:focus-visible { outline: 3px solid #f5f4ef; outline-offset: 3px } #first.bad p { display: block } #first.bad i { display: none }
+</style>
+<link rel="preload" href="/menu/menu.css" as="style">
+<link rel="modulepreload" href="/menu/menu.js"><link rel="modulepreload" href="/menu/flight.js"><link rel="modulepreload" href="/menu/map.js">
+<div id="first"><img alt="Lisboa" src="/menu/loading/title.svg" fetchpriority="high"><i></i><p role="alert">The city could not load. Check your connection. <button onclick="location.reload()">Try again</button></p></div>
+<!-- Workshop page: the start from above over the simple city. ?share=.4 stops loading there, ?seconds=8 loads that long, ?fail lets it fail, ?walking begins in the street -->
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+  const q = new URLSearchParams(location.search), where = history.state; if (!q.has('place')) { q.set('place', 'rossio'); history.replaceState(where, '', '?' + q); }      // the simple city would open its own list otherwise
+  const walk = {}, { addMenu } = await import('/menu/menu.js').catch(e => { document.querySelector('#first').classList.add('bad'); throw e; }); Object.assign(window, { walk, menu: addMenu(walk, { above: !q.has('walking') }) });      // the menu first: the city and its 3D library take far longer
+  import('/app/game.js').then(m => m.game(walk), e => { walk.failed = String(e); console.error(e); });
+</script>
+</html>

@@ -1,0 +1,8 @@
+{
+ "parts/bairro_alto/near.js": [
+  [
+   "{ near: 12, dense: true, street: 7, reach: 115 }",
+   "{ near: 12, dense: true, street: 7, windows: 7, reach: 115 }"
+  ]
+ ]
+}

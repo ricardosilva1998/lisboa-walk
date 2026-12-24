@@ -1,0 +1,16 @@
+[
+{"id": "belem_palace_west", "z": 12.0, "ring": [[-5629.9, -17.5], [-5621.0, -18.2], [-5619.43, 1.74], [-5628.33, 2.44]], "sides": "eeee", "pitch": 0.866, "foot": 11.6, "colour": "9a5c4a", "chimney": []},
+{"id": "belem_palace_west_low", "z": 10.4, "ring": [[-5638.0, -15.2], [-5629.9, -15.85], [-5628.46, 2.09], [-5636.56, 2.74]], "sides": "eeee", "pitch": 0.679, "foot": 10.0, "colour": "9a5c4a", "chimney": []},
+{"id": "belem_palace_mid_w", "z": 12.9, "ring": [[-5620.9, -15.2], [-5608.7, -16.2], [-5607.15, 2.74], [-5619.35, 3.74]], "sides": "eeee", "pitch": 0.317, "foot": 12.5, "colour": "9a5c4a", "chimney": []},
+{"id": "belem_palace_middle", "z": 15.2, "ring": [[-5608.7, -13.7], [-5598.1, -14.6], [-5596.66, 2.34], [-5607.26, 3.24]], "sides": "eeee", "pitch": 0.584, "foot": 14.8, "colour": "9a5c4a", "chimney": []},
+{"id": "belem_palace_mid_e", "z": 12.4, "ring": [[-5598.3, -17.2], [-5585.5, -18.2], [-5583.94, 1.74], [-5596.74, 2.74]], "sides": "eeee", "pitch": 0.303, "foot": 12.0, "colour": "8f5040", "chimney": []},
+{"id": "belem_palace_east", "z": 12.2, "ring": [[-5585.7, -21.9], [-5576.6, -22.65], [-5574.71, 0.27], [-5583.81, 1.02]], "sides": "eeee", "pitch": 0.809, "foot": 11.8, "colour": "9a5c4a", "chimney": []},
+{"id": "belem_palace_east_low", "z": 10.8, "ring": [[-5576.6, -20.9], [-5570.8, -21.4], [-5568.91, 0.52], [-5574.71, 1.02]], "sides": "eeee", "pitch": 0.968, "foot": 10.4, "colour": "8f5040", "chimney": []},
+{"id": "belem_palace_garden_w", "z": 12.6, "ring": [[-5635.3, 3.2], [-5616.6, 2.0], [-5615.1, 37.1], [-5627.7, 46.2]], "sides": "eeee", "pitch": 0.313, "foot": 12.2, "colour": "8f5040", "chimney": []},
+{"id": "belem_palace_garden_n", "z": 16.5, "ring": [[-5628.2, 46.2], [-5615.1, 36.6], [-5598.1, 39.5], [-5602.2, 48.7]], "sides": "eeee", "pitch": 0.772, "foot": 16.1, "colour": "85493b", "chimney": []},
+{"id": "belem_palace_garden_e", "z": 9.8, "ring": [[-5588.8, 1.8], [-5568.9, 0.2], [-5567.2, 16.4], [-5584.6, 17.7]], "sides": "eeee", "pitch": 0.313, "foot": 9.4, "colour": "85493b", "chimney": []},
+{"id": "belem_palace_wing_1903", "z": 12.6, "ring": [[-5568.4, 6.0], [-5526.1, 0.4], [-5524.3, 14.2], [-5566.9, 18.2]], "sides": "eeee", "pitch": 0.409, "foot": 12.2, "metal": true, "sheet": "565a60", "chimney": []},
+{"id": "belem_palace_riding_front", "z": 2.9, "ring": [[-5561.9, -91.5], [-5518.9, -95.8], [-5517.7, -85.6], [-5560.7, -81.3]], "sides": "eeee", "pitch": 0.337, "foot": 2.5, "colour": "b8714a", "chimney": []},
+{"id": "belem_palace_riding_hall", "z": 4.6, "ring": [[-5528.3, -84.6], [-5522.0, -25.8], [-5542.9, -23.6], [-5549.5, -82.2]], "sides": "eeee", "pitch": 0.386, "foot": 4.2, "colour": "b8714a", "chimney": []},
+{"id": "belem_palace_riding_east", "z": 3.3, "ring": [[-5517.7, -85.6], [-5510.5, -22.9], [-5522.0, -21.6], [-5529.2, -84.4]], "sides": "eeee", "pitch": 0.27, "foot": 2.9, "colour": "b4683f", "chimney": []}
+]

@@ -1,0 +1,16 @@
+// node parts/ground/strew.check.mjs <floor.glb> <regex of the floor's materials> <file.js> [export]     lays the strips of a list on the real floor, without a browser: how much of each lies, on what
+// the export is { model: [shapes] } or a function (ground) => that
+import { readFileSync } from 'node:fs'; import { resolve } from 'node:path'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'; import { floorOf } from '../../app/places.js'; import { strips } from './strew.js';
+export async function floorFrom(file, only) {      // the ground() the page makes, without pictures
+  const b = readFileSync(file), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n)); for (const m of j.materials ?? []) { for (const k of ['normalTexture', 'occlusionTexture', 'emissiveTexture', 'extensions']) delete m[k]; if (m.pbrMetallicRoughness) for (const k of ['baseColorTexture', 'metallicRoughnessTexture']) delete m.pbrMetallicRoughness[k]; } for (const k of ['images', 'textures', 'samplers']) delete j[k]; for (const k of ['extensionsUsed', 'extensionsRequired']) if (j[k]) j[k] = j[k].filter(e => !/texture/.test(e));
+  let t = Buffer.from(JSON.stringify(j)); t = Buffer.concat([t, Buffer.alloc((4 - t.length % 4) % 4, 32)]); const rest = b.subarray(20 + n), head = Buffer.alloc(20); head.write('glTF'); [2, 20 + t.length + rest.length, t.length, 0x4E4F534A].forEach((v, i) => head.writeUInt32LE(v, 4 + 4 * i)); const all = Buffer.concat([head, t, rest]);
+  const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(all.buffer.slice(all.byteOffset, all.byteOffset + all.length), ''), kinds = {}; scene.traverse(o => { if (o.isMesh) kinds[o.material.name] = o.material.name; }); return floorOf(scene, only, kinds);
+}
+const area = p => { let a = 0; for (let i = 0; i < p.length; i += 9) a += Math.abs((p[i + 3] - p[i]) * (p[i + 8] - p[i + 2]) - (p[i + 5] - p[i + 2]) * (p[i + 6] - p[i])) / 2; return a; };
+if (process.argv[1].endsWith('strew.check.mjs')) {
+  const [, , file, only, code, name = 'default'] = process.argv, ground = await floorFrom(file, new RegExp(only)), mod = (await import(resolve(code)))[name], list = typeof mod === 'function' ? mod(ground) : mod; let all = 0;
+  for (const [model, shapes] of Object.entries(list)) for (const s of shapes) { const long = s.path.slice(1).reduce((n, q, i) => n + Math.hypot(q[0] - s.path[i][0], q[1] - s.path[i][1]), 0), made = strips(ground, [{ ...s, wear: 0 }]), on = {}; all += made.position.length / 9;
+    for (let i = 0; i <= 200; i++) { let d = long * i / 200, k = 0; for (;; k++) { const l = Math.hypot(s.path[k + 1][0] - s.path[k][0], s.path[k + 1][1] - s.path[k][1]); if (d <= l + 1e-6 || k + 2 >= s.path.length) { const t = Math.min(1, d / l), g = ground(s.path[k][0] + (s.path[k + 1][0] - s.path[k][0]) * t, s.path[k][1] + (s.path[k + 1][1] - s.path[k][1]) * t, s.top); on[g?.kind ?? 'nothing'] = (on[g?.kind ?? 'nothing'] ?? 0) + .5; break; } d -= l; } }
+    console.log(model.padEnd(8), `${Math.round(100 * area(made.position) / (long * s.width))} % lies`.padEnd(12), `${long.toFixed(1)} x ${s.width} m`.padEnd(16), JSON.stringify(on)); }
+  console.log(`${all} triangles, ${Object.keys(list).length} draws`);
+}

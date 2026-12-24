@@ -1,0 +1,9 @@
+// Cost of the views from the air, not capped by the screen: ROOT=site node air.mjs      only with tools/slot.py --web, online and new by turns (airrun below in release-list.md). The start screen as it opens, then the city from three heights over Cais do Sodre as on the drop, and one over Rossio
+import {URL0,sleep,tell,until,places} from './lib.mjs'; import {launch} from './s5lib.mjs'; import {loadavg} from 'os';
+const errs=[], b=await launch(), c=await b.newContext({viewport:{width:1920,height:1080}}), p=await c.newPage(); tell(p,errs); p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
+const VIEWS={'sodre-600':[[-598,-1100,600],[-594,-656,0]],'sodre-250':[[-598,-900,250],[-594,-656,0]],'sodre-80':[[-598,-760,80],[-594,-656,0]],'rossio-250':[[0,-250,250],[0,0,0]]};
+await p.goto(URL0,{waitUntil:'commit'}); await until(p,()=>window.menu?.open&&menu.screen=='start'&&window.walk&&!document.querySelector('.loading'),180000); await sleep(15000);
+const read=async n=>{ const ms=[]; let s; await p.evaluate(()=>(window.C??=window.city??window.joined.city).bench(30)); for(let i=0;i<3;i++){ s=await p.evaluate(()=>C.bench(90)); ms.push(s.msPerFrame) } ms.sort((x,y)=>x-y); console.log(n.padEnd(12),ms[1].toFixed(1)+' ms a frame ('+ms.map(v=>v.toFixed(1)).join(', ')+'),',(s.triangles/1e6).toFixed(1)+' M triangles,',s.calls+' calls, load',loadavg()[0].toFixed(1)) };
+await read('start screen'); await p.evaluate(()=>document.querySelector('#lisboa-menu').shadowRoot.querySelector('[data-do=play]').click()); if(await until(p,()=>!menu.open,300000)<0) throw new Error('never landed'); await sleep(5000);
+for(const [n,[pos,look]] of Object.entries(VIEWS)){ await p.evaluate(v=>C.setCamera(v),{pos,look,mm:28}); await sleep(12000); await read(n) }
+console.log('places',JSON.stringify(await p.evaluate(places)),'errors',JSON.stringify([...new Set(errs)].slice(0,4))); await b.close(); process.exit(0);

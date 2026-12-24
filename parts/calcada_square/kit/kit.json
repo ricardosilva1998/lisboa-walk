@@ -1,0 +1,116 @@
+{
+ "tiles": {
+  "white": {
+   "size": [
+    3,
+    3
+   ],
+   "pictures": [
+    "white_c.webp",
+    "white_n.webp",
+    "white_r.webp"
+   ]
+  },
+  "black": {
+   "size": [
+    3,
+    3
+   ],
+   "pictures": [
+    "black_c.webp",
+    "black_n.webp",
+    "black_r.webp"
+   ]
+  },
+  "grey": {
+   "size": [
+    3,
+    3
+   ],
+   "pictures": [
+    "grey_c.webp",
+    "grey_n.webp",
+    "grey_r.webp"
+   ]
+  },
+  "marques": {
+   "size": [
+    8.25,
+    5.0
+   ],
+   "pictures": [
+    "marques_c.webp",
+    "marques_n.webp",
+    "marques_r.webp"
+   ]
+  },
+  "ship": {
+   "size": [
+    9.6,
+    12.8
+   ],
+   "pictures": [
+    "ship_c.webp",
+    "ship_n.webp",
+    "ship_r.webp"
+   ]
+  },
+  "star": {
+   "size": [
+    10,
+    7
+   ],
+   "pictures": [
+    "star_c.webp",
+    "star_n.webp",
+    "star_r.webp"
+   ]
+  }
+ },
+ "cells": {
+  "crest": {
+   "tile": "marques",
+   "middle": [
+    2.3,
+    2.5
+   ],
+   "size": [
+    4.6,
+    5.0
+   ]
+  },
+  "fleur": {
+   "tile": "marques",
+   "middle": [
+    6.45,
+    0.9
+   ],
+   "size": [
+    3.4,
+    1.66
+   ]
+  },
+  "wheel": {
+   "tile": "marques",
+   "middle": [
+    6.45,
+    3.4
+   ],
+   "size": [
+    2.2,
+    2.2
+   ]
+  },
+  "ship": {
+   "tile": "ship",
+   "middle": [
+    4.8,
+    6.4
+   ],
+   "size": [
+    9.6,
+    12.8
+   ]
+  }
+ }
+}

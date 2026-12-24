@@ -1,0 +1,109 @@
+{
+"forecourt": [
+-5000.7,
+916.7
+],
+"portico": [
+-5021.4,
+922.7,
+79
+],
+"courtyard": [
+-5082.4,
+940.3,
+79
+],
+"west square": [
+-5130.4,
+954.1,
+79.6
+],
+"museum stair foot": [
+-5150.6,
+891.2,
+72.4
+],
+"west square south end": [
+-5143.2,
+913.5,
+79.5
+],
+"king": [
+-4958,
+901
+],
+"Travessa above the Largo": [
+-4925,
+925
+],
+"Torre do Galo": [
+-4900,
+945
+],
+"Alameda north": [
+-4938,
+1025
+],
+"road south of the lawn": [
+-5030,
+808
+],
+"Calcada south end": [
+-5206,
+790
+],
+"Calcada north end": [
+-5141,
+1060
+],
+"garden gate": [
+-5195,
+812
+],
+"lower terrace": [
+-5300,
+850,
+62
+],
+"fountain": [
+-5332,
+846,
+62.5
+],
+"lower terrace west": [
+-5398,
+850,
+62
+],
+"upper terrace": [
+-5300,
+905,
+68.3
+],
+"upper terrace west": [
+-5400,
+935,
+68
+],
+"great stair landing": [
+-5319.9,
+895.6,
+64.9
+],
+"garden south edge": [
+-5300,
+800
+],
+"Jardim das Damas": [
+-5090,
+1040
+],
+"lawn north of the palace": [
+-5058.1,
+1006.5
+],
+"south foot of the palace": [
+-5097.1,
+871.1
+]
+}
