@@ -388,7 +388,10 @@ export function createCar({ ground, solid = () => [], traffic, data: D = MEGANE 
     // → { n, pen, at } the contact, and a push from the side when the wheel rubs along a kerb
     const R = D.radius,
       top = hub[2] + 0.05,
-      g = ground(hub[0], hub[1], top);
+      here = ground(hub[0], hub[1], top),
+      // off a step and in under its edge there is no floor to be found: the wheel stands on the lower one it came from, or it would drop without end and pull the car over
+      g = here ?? (w.under && hub[2] < w.under.z + 1 && ground(hub[0], hub[1], top + 1.5) ? w.under : null);
+    w.under = g;
     if (!g) {
       w.level = null;
       return null;
@@ -686,6 +689,14 @@ export function createCar({ ground, solid = () => [], traffic, data: D = MEGANE 
       car.scrape = max(car.scrape, min(1, N / 6000) * min(1, flat / 3));
     }
 
+    // At walking pace a real car lies down with its belly on a step or a bank and does not roll over. The belly here is six points and finds no edge, so past 26 degrees something holds it. Fast it can still turn over
+    const hold = u[2] > 0.2 ? clamp((0.9 - u[2]) * 10, 0, 1) * clamp((14 - air) / 5, 0, 1) : 0;
+    if (hold) {
+      const n = hypot(u[0], u[1]);
+      put(M, [u[1] / n, -u[0] / n, 0], 9000 * hold);
+      put(M, [W[0], W[1], 0], -2500 * hold);
+    }
+
     // ----- move
     const A = [F[0] / D.mass, F[1] / D.mass, F[2] / D.mass];
     put(A, u, up / sprung);
@@ -730,20 +741,24 @@ export function createCar({ ground, solid = () => [], traffic, data: D = MEGANE 
       lean = [clamp(f[2], -0.3, 0.3), clamp(l[2], -0.05, 0.05)],
       under = ground(cx, cy, cz + 1),
       stands = under && abs(under.z - cz) < 0.6,
+      flat = under && hypot(under.sx, under.sy) < STEEP && cz - under.z < 1.2 && under,
+      // how high the street would be there. With a wheel up the bank the car leans and rises with it and nothing would ever be too high: the street under the middle counts
+      level = (X, Y) => (flat ? min(cz, flat.z + 0.1) + flat.sx * X + flat.sy * Y : cz + (lean[0] * (X * f[0] + Y * f[1]) + lean[1] * (Y * f[0] - X * f[1])) / fl),
       goesOn = (x, y, ux, uy, by) => {
         // folds and cracks of the simple city are no banks: a metre further up, or 2.5 m further down, the ground must still be that much above or below the car
         const X = x + ux - cx,
           Y = y + uy - cy,
-          g = ground(X + cx, Y + cy, cz + 3),
-          plane = cz + (lean[0] * (X * f[0] + Y * f[1]) + lean[1] * (Y * f[0] - X * f[1])) / fl;
+          g = ground(X + cx, Y + cy, cz + 3) ?? (by > 0 ? ground(X + cx, Y + cy, cz + 9) : null), // far in a steep bank it is much higher
+          plane = by > 0 ? level(X, Y) : cz + (lean[0] * (X * f[0] + Y * f[1]) + lean[1] * (Y * f[0] - X * f[1])) / fl;
         return g ? (g.z - plane) * sign(by) > abs(by) : by < 0;
       };
     for (const [a, b] of [...ring, [Z.front - ahead, 0], [-Z.back - ahead, 0], [0, Z.half], [0, -Z.half]]) {
       const x = cx + (f[0] * a - f[1] * b) / fl,
         y = cy + (f[1] * a + f[0] * b) / fl,
-        g = ground(x, y, cz + 1),
-        s = g ? hypot(g.sx, g.sy) : 0;
-      if (s > STEEP && g.z > cz + lean[0] * a + lean[1] * b + 0.1 && goesOn(x, y, g.sx / s, g.sy / s, 0.45)) bump({ x, y, nx: -g.sx / s, ny: -g.sy / s, depth: 0.01 });
+        g = ground(x, y, cz + 2) ?? ground(x, y, cz + 6),
+        s = g ? hypot(g.sx, g.sy) : 0,
+        over = g ? g.z - level(x - cx, y - cy) - 0.1 : 0;
+      if (s > STEEP && over > 0 && goesOn(x, y, g.sx / s, g.sy / s, 0.45)) bump({ x, y, nx: -g.sx / s, ny: -g.sy / s, depth: clamp(over / s, 0.01, 0.3) });
       else if (g && stands && g.z < cz + lean[0] * a + lean[1] * b - (s > STEEP ? 0.4 : 1.2)) {
         const d = hypot(a, b);
         if (goesOn(x, y, (2.5 * (x - cx)) / d, (2.5 * (y - cy)) / d, s > STEEP ? -0.6 : -1.2)) bump({ x, y, nx: (cx - x) / d, ny: (cy - y) / d, depth: 0.01 });

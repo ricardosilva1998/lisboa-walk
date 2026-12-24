@@ -1,5 +1,38 @@
 [
  {
+  "version": 11,
+  "date": "2026-12-24",
+  "when": "24 December, evening",
+  "title": "Up to the castle, and three viewpoints",
+  "picture": "news-11.webp",
+  "lines": [
+   "Castelo de São Jorge: walk through the gate, along its walls, and look over the city.",
+   "Two more viewpoints: São Pedro de Alcântara and Santa Catarina.",
+   "Campo das Cebolas with the Casa dos Bicos, the river station and the quays.",
+   "Mouraria, the Lavra lift with its steep street, and the stairs of Calçada do Duque.",
+   "Bairro Alto, Largo de São Roque and Largo de São Carlos.",
+   "Rua dos Douradores, Rua Nova do Almada and the cross streets of the Baixa.",
+   "West along the river: Santos and Rocha.",
+   "The river costs your graphics card less, so walking is smoother."
+  ]
+ },
+ {
+  "version": 10.1,
+  "date": "2026-12-24",
+  "when": "24 December, afternoon",
+  "title": "Smoother out of Rossio, and easier controls",
+  "picture": "news-101.webp",
+  "lines": [
+   "The longest stop on the way from Rossio to the river is about half as long.",
+   "The arch of Rua Augusta stays in view when you walk up to it.",
+   "The keys appear one by one when you start.",
+   "Press K at any time to see all controls.",
+   "At a stop the game tells you when the next tram or bus comes, and when to press E.",
+   "Choose a stop on the map and go straight there.",
+   "A new Releases page on this website."
+  ]
+ },
+ {
   "version": 10,
   "date": "2026-12-24",
   "when": "24 December, midday",
@@ -10,7 +43,7 @@
    "The city buses take you along too.",
    "Inside you can sit, stand up and walk about while the street goes by.",
    "All stops are on the map, with the number of the line.",
-   "Fewer short stops while you walk.",
+   "Shorter stops on the way from Rua da Madalena to the city hall.",
    "Full screen with Alt+Enter, and Space to jump.",
    "A new loading screen from the first second.",
    "A roadmap on this website, and the code is open source."

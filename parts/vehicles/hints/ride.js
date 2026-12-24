@@ -96,6 +96,12 @@ export function riding({ all, run, tick, pose, ready }) {
       return list.sort((a, b) => a.seconds - b.seconds);
     },
     get(o) { on = o; want = false; o.t.rider = true; from = moved = o.t.went; since = performance.now(); me.sit(RIDES[o.n]); seat(); },
+    // somebody at x, y stands in the way of what comes to the stop there: it halts 4 m before them and never gets to the stop. The line's name, or null
+    blocked(x, y, line) {
+      const T = tracks[line], { front } = T.size, i = T.loop ? T.length : 0, stop = T.stops.find((s) => { const [a, b] = T.at(s); return Math.hypot(a - x, b - y) < 20; }); if (stop === undefined) return false;
+      return all.some((o) => { if (!o.p || o.t.line !== line || o.t.stands > 0) return false; const left = i ? (((stop - o.t.s) % i) + i) % i : stop - o.t.s; if (left < .1 || left > 40) return false;
+        for (let d = 0; d < Math.min(25, left + 4); d += .5) { const [a, b] = T.at(o.t.s + front + d); if (Math.hypot(a - x, b - y) < 1.8) return true; } return false; }); // 1.8: half a vehicle, half a person, and what the nose swings out in a bend
+    },
     // the line of one that drives by, close enough to be noticed: '28', or null
     passing(x, y) { const o = all.find((o) => can(o) && o.t.v > 1 && seen(o, x, y).far < 25); return o ? title(o.t.line, o.t.s).split(' ')[0] : null; },
     name: (o) => title(o.t.line, o.t.s),

@@ -5,6 +5,7 @@ Olive and broad trees (oak) are the shared ones of parts/props/trees.py; the old
 import json, math, pathlib, sys
 import bpy, numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent/'props')); import trees
+OUT = pathlib.Path(sys.argv[sys.argv.index('--') + 1]).resolve() if '--' in sys.argv else HERE      # ... -- folder: write there and leave the files of a release alone
 unit = trees.unit; Z = np.array([0, 0, 1.])
 KINDS = {      # maker and its measures (metres), near the middle sizes of trees.json; pine: pine() below
     'pine': None, 'olive': (trees.olive, dict(height=7.6, spread=6.2, trunk=.26, leaf=(.120, .146, .088))),
@@ -46,16 +47,19 @@ def sheet():
     nt.links.new(c.outputs[0], i[0]); nt.links.new(v.outputs[0], i[1]); nt.links.new([q for q in x.outputs if q.type == 'RGBA'][0], b.inputs['Base Color']); g.operation = 'GREATER_THAN'; g.inputs[1].default_value = .42; nt.links.new(c.outputs[1], g.inputs[0]); nt.links.new(g.outputs[0], b.inputs['Alpha'])
 GREEN = np.array([.74, .66, .92])       # the sheet's leaves are a light yellow green; a cypress is dark and bluish
 def cypress(level, seed=0, height=14., half=1.75, dim=1.):
-    """A closed dark green column of small upright tufts; the body under them is closed too, so there is nothing hollow in it."""
-    rnd = np.random.default_rng(70 + seed); q = trees.Quads(); rows, cols = {'near': (18, 14), 'mid': (9, 8), 'far': (6, 7)}[level]; ph = rnd.uniform(0, 6.3, 4)
+    """A closed dark green column of small upright tufts down to 40 cm over the ground, its lowest ones hanging; the body under them is closed too, so there is nothing hollow in it."""
+    low = .40; rnd = np.random.default_rng(70 + seed); q = trees.Quads(); rows, cols = {'near': (18, 14), 'mid': (9, 8), 'far': (6, 7)}[level]; ph = rnd.uniform(0, 6.3, 4)
     wide = lambda z, a: half*np.clip((1 - z), 0, 1)**.60*np.minimum(1, .5 + z*3.5)*(1 + .07*np.sin(3*a + ph[0] + 5*z) + .06*np.sin(5*a + ph[1] - 9*z) + .05*np.sin(11*z + ph[2]))
-    at = lambda z, a, k=1.: np.stack([wide(z, a)*k*np.cos(a), wide(z, a)*k*np.sin(a), 1.1 + z*(height - 1.1)], -1); z = np.linspace(0, .995, rows + 1); a = np.linspace(0, 2*np.pi, cols + 1); ZZ, A = np.meshgrid(z, a, indexing='ij'); P = at(ZZ, A, .74); out = np.stack([np.cos(A), np.sin(A), np.full_like(A, .25)], -1); out /= np.linalg.norm(out, axis=-1, keepdims=True)
+    at = lambda z, a, k=1.: np.stack([wide(z, a)*k*np.cos(a), wide(z, a)*k*np.sin(a), low + z*(height - low)], -1); z = np.linspace(0, .995, rows + 1); a = np.linspace(0, 2*np.pi, cols + 1); ZZ, A = np.meshgrid(z, a, indexing='ij'); P = at(ZZ, A, .74); out = np.stack([np.cos(A), np.sin(A), np.full_like(A, .25)], -1); out /= np.linalg.norm(out, axis=-1, keepdims=True)
     tone = lambda k: np.full(3, k*dim); u = rnd.uniform(.52, .74, (rows, cols, 1)); w = rnd.uniform(.52, .74, (rows, cols, 1)); cut = lambda b: np.stack([b[:-1, :-1], b[:-1, 1:], b[1:, 1:], b[1:, :-1]], 2).reshape(-1, 4, b.shape[-1]); du, dv = (.22, .24)
-    uv = np.stack([np.concatenate([u, w], -1), np.concatenate([u + du, w], -1), np.concatenate([u + du, w + dv], -1), np.concatenate([u, w + dv], -1)], 2).reshape(-1, 4, 2); q.add(cut(P), cut(out), uv, np.repeat(tone(.60)[None]*GREEN, 4, 0)); r = wide(0, a)*.9
-    foot = np.stack([np.c_[r*np.cos(a), r*np.sin(a), np.full(cols + 1, 1.1)], np.tile([0, 0, .55], (cols + 1, 1))]); q.add(cut(foot)[:, ::-1], -Z, uv[:cols], tone(.35)); q.tube([(0, 0, -.4), (0, 0, .5), (0, 0, 1.6)], [.24, .19, .16], 7, np.array([.55, .42, .32])*dim, 1)      # strip 1 lies in the closed green, tinted brown
+    uv = np.stack([np.concatenate([u, w], -1), np.concatenate([u + du, w], -1), np.concatenate([u + du, w + dv], -1), np.concatenate([u, w + dv], -1)], 2).reshape(-1, 4, 2); q.add(cut(P), cut(out), uv, np.repeat(tone(.60)[None]*GREEN, 4, 0)); r = wide(0, a)*.74
+    foot = np.stack([np.c_[r*np.cos(a), r*np.sin(a), np.full(cols + 1, low)], np.tile([0, 0, low + .3], (cols + 1, 1))]); q.add(cut(foot)[:, ::-1], cut(np.stack([out[0], out[0]]))[:, ::-1], uv[:cols], tone(.45)*GREEN)
+    q.tube([(0, 0, -.4), (0, 0, .25), (0, 0, .95)], [.25, .20, .17], 9, np.array([[.30, .18, .19], [.44, .26, .28], [.36, .22, .23]])*dim, v=(0, 1)); t = q.uv[-1]; q.uv[-1] = np.stack([.166 + .152*t[..., 1], .047 + .074*(t[..., 0] - .02)/.46], -1)      # bark: the closed blades of the fescue on the same sheet, tinted brown, so that the tree stays one mesh
     n = {'near': 6800, 'mid': 620, 'far': 90}[level]; big = {'near': .52, 'mid': 1.0, 'far': 2.3}[level]
     if n:
         i = np.arange(n); z = ((i + .5)/n)**1.05*.97; b = i*2.39996 + rnd.normal(0, .2, n); p = at(z, b, 1.)*np.c_[(q_ := rnd.uniform(*((.76, 1.06) if level == 'near' else (.74, .96)), n)), q_, np.ones(n)]; o = np.c_[np.cos(b), np.sin(b), np.zeros(n)]; d = unit(o*rnd.uniform(-.05, .38, (n, 1)) + Z + rnd.normal(0, .16, (n, 3))); s = big*rnd.uniform(.75, 1.25, n)*np.clip(1.15 - .45*z, .6, 1); L, W = .62*s, .34*s; side = unit(np.cross(d, o))*W[:, None]/2; t = rnd.uniform(.56, .74, n)*dim
+        m = max(6, n//22); b = np.arange(m)*2.39996; k = rnd.uniform(.62, 1., m); o_ = np.c_[np.cos(b), np.sin(b), np.zeros(m)]; e = o_*(wide(0, b)*k)[:, None] + Z*(low + rnd.uniform(.05, .35, m))[:, None]; d_ = unit(o_*rnd.uniform(.15, .7, (m, 1)) - Z); l = np.minimum(.62*big, (e[:, 2] - .06)/-d_[:, 2]); w_ = np.full(m, .40*big)      # the lowest hang and hide the edge of the body
+        p, d, o, L, t = (np.r_[x, y] for x, y in ((p, e), (d, d_), (o, o_), (L, l), (t, rnd.uniform(.50, .66, m)*dim))); side = np.r_[side, unit(np.cross(d_, o_))*w_[:, None]/2]; n += m
         top = p + d*L[:, None] + o*.03; uv = np.array([(.03, .502), (.47, .502), (.47, .998), (.03, .998)])[None].repeat(n, 0); flip = rnd.random(n) < .5; uv[flip] = uv[flip][:, [1, 0, 3, 2]]; N = unit(o + [0, 0, .30]); q.add(np.stack([p + side, p - side, top - side, top + side], 1), N[:, None].repeat(4, 1), uv, (t[:, None]*GREEN)[:, None].repeat(4, 1))
     return [q.mesh(f'cypress_{seed}_{level}', 'leaf_cypress')]
 
@@ -76,7 +80,7 @@ def save(name, sets):
             o = bpy.data.objects.new(f'castle_{title}_{what}', me); bpy.context.scene.collection.objects.link(o); o.select_set(True); total[f'{title} {what}'] = trees.tris(me)
     # other pages load these files all day: write beside, check the names, swap when complete
     want = sorted(o.name for o in bpy.context.selected_objects); assert not [q for q in want if not q.endswith(('_leaf', '_bark', '_lamps'))], want
-    new = HERE/name.replace('.glb', '.new.glb'); bpy.ops.export_scene.gltf(filepath=str(new), export_format='GLB', use_selection=True, export_image_format='WEBP', export_image_quality=82, export_yup=True, export_tangents=False, export_animations=False, export_skins=False, export_morph=False); new.replace(HERE/name); print(name, round((HERE/name).stat().st_size/1e6, 2), 'MB', total, flush=True)
+    new = OUT/name.replace('.glb', '.new.glb'); bpy.ops.export_scene.gltf(filepath=str(new), export_format='GLB', use_selection=True, export_image_format='WEBP', export_image_quality=82, export_yup=True, export_tangents=False, export_animations=False, export_skins=False, export_morph=False); new.replace(OUT/name); print(name, round((OUT/name).stat().st_size/1e6, 2), 'MB', total, flush=True)
     for o in bpy.context.selected_objects: bpy.data.objects.remove(o)                                # else the next file's names end in .001, and the pages find trees by name
 
 if __name__ == '__main__':

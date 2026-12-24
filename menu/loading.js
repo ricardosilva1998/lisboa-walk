@@ -7,10 +7,10 @@ const LISTS = { drawn: 'list.json', real: 'real.json' };
 const HERE = new URL('loading/', import.meta.url), url = f => new URL(f, HERE).href, still = matchMedia('(prefers-reduced-motion: reduce)'), EACH = 7000, EVERY = 5;
 export const SILENCE = 30000;      // ms in which nothing at all arrives, before the visitor is asked
 
-export const BOARD = how => `<div class="board" tabindex="-1" role="group" aria-label="Loading" hidden><div class="slides" aria-hidden="true"></div><img class="cover-title" alt=""><div class="foot"><div class="meter" role="progressbar" aria-label="Loading the street" aria-valuemin="0" aria-valuemax="100"><i></i></div><b class="pct">0%</b><span class="got"></span><p class="how">${how}<span><kbd>M</kbd> Map</span></p><button class="sound" data-sound aria-pressed="true"><kbd>N</kbd> <span>Music on</span></button><p class="stuck" hidden><span role="status"></span><button data-again>Try again</button><button data-back>Back</button></p></div></div>`;
+export const BOARD = keys => `<div class="board" tabindex="-1" role="group" aria-label="Loading" hidden><div class="slides" aria-hidden="true"></div><img class="cover-title" alt="">${keys}<div class="foot"><div class="meter" role="progressbar" aria-label="Loading the street" aria-valuemin="0" aria-valuemax="100"><i></i></div><b class="pct">0%</b><span class="got"></span><button class="sound" data-sound aria-pressed="true"><kbd>N</kbd> <span>Music on</span></button><p class="stuck" hidden><span role="status"></span><button data-again>Try again</button><button data-back>Back</button></p></div></div>`;
 export function makeBoard(el, { back, again, look = LOOK }) {      // el: the .board of the menu's dialog
   const $ = s => el.querySelector(s), slides = $('.slides'), meter = $('.meter'), pct = $('.pct'), stuck = $('.stuck');
-  let pictures = [], lines = [], line = 0, shown = 0, had = null, quiet = 0, retry = 0, trying = false, sign = '', before = 0, turn = 0, moving = [], built = null, under = [];
+  let pictures = [], lines = [], line = 0, shown = 0, had = null, quiet = 0, retry = 0, trying = false, sign = '', before = 0, turn = 0, moving = [], built = null, under = [], leaving = 0;
   const caption = s => { s.lastElementChild.textContent = lines.length ? lines[line++ % lines.length] : ''; };
   const build = () => built ??= get(url(LISTS[look] ?? `${look}.json`), 'json').then(list => {      // a page holds five panels
     lines = list.lines; line = Math.random() * lines.length | 0; const all = list.pictures, n = Math.ceil(all.length / EVERY);
@@ -28,7 +28,8 @@ export function makeBoard(el, { back, again, look = LOOK }) {      // el: the .b
     const all = n * EACH, one = 1 / n, jump = 1e-4, move = (e, frames, t) => moving.push(e.animate(frames, t));
     pictures.forEach((s, i) => {
       const t = { duration: all, delay: i * EACH, iterations: n > 1 ? Infinity : 1, fill: n > 1 ? 'none' : 'both' };      // one page after the other, round and round; a single page slides in once and stays
-      move(s, n > 1 ? [{ opacity: 1, offset: 0 }, { opacity: 1, offset: one }, { opacity: 0, offset: one + jump }, { opacity: 0, offset: 1 }] : [{ opacity: 1 }, { opacity: 1 }], t);
+      move(s, n > 1 ? [{ opacity: 1, zIndex: 1, offset: 0 }, { opacity: 1, zIndex: 1, offset: one }, { opacity: 1, zIndex: 0, offset: one + jump }, { opacity: 1, zIndex: 0, offset: one + 900 / all }, { opacity: 0, zIndex: 0, offset: one + 1200 / all }, { opacity: 0, zIndex: 0, offset: 1 }] : [{ opacity: 1 }, { opacity: 1 }], t);      // the old page stays below until the new one has slid over it: never a black screen
+      if (n > 1) move(s.lastElementChild, [{ opacity: 1, offset: 0 }, { opacity: 1, offset: one }, { opacity: 0, offset: one + jump }, { opacity: 0, offset: 1 }], t);
       s.querySelectorAll('.panel').forEach((p, k) => {      // the panels slide in one after the other, then the two layers move slowly against each other
         const go = k * 160 / all, there = go + 450 / all;
         move(p, [{ transform: `translate(${FROM[k]})`, offset: 0 }, { transform: `translate(${FROM[k]})`, offset: go, easing: 'cubic-bezier(.2,.8,.2,1)' }, { transform: 'none', offset: there }, { transform: 'none', offset: 1 }], t);
@@ -42,7 +43,7 @@ export function makeBoard(el, { back, again, look = LOOK }) {      // el: the .b
   $('[data-again]').onclick = () => { quiet = retry = 0; trying = true; tell('Trying again…'); el.focus({ focusVisible: false }); again(); }; $('[data-back]').onclick = () => back();
   return {
     load: build,      // fetch the pictures ahead of the first click
-    open() { shown = 0; had = null; $('.got').textContent = ''; this.set(0); stuck.hidden = true; el.hidden = false; under = [...el.parentElement.children].filter(c => c !== el && !c.inert && !c.matches('.say, .credit, .wait')); for (const c of under) c.inert = true; quiet = retry = before = 0; trying = false; el.focus({ focusVisible: false }); build().then(() => { if (!el.hidden) run(); }); },
+    open() { clearTimeout(leaving); el.classList.remove('leaving'); shown = 0; had = null; $('.got').textContent = ''; this.set(0); stuck.hidden = true; el.hidden = false; under = [...el.parentElement.children].filter(c => c !== el && !c.inert && !c.matches('.say, .credit, .wait')); for (const c of under) c.inert = true; quiet = retry = before = 0; trying = false; el.focus({ focusVisible: false }); build().then(() => { if (!el.hidden) run(); }); },
     // every frame. news: any text that changes when something has arrived; files: some are still outstanding; lost: some failed for good; absent: the server does not have them.
     // The screen stays as long as it takes. Only silence brings the message, never slow work on files that are already here; it goes when something arrives. Lost files are asked for again every 10 s without a click
     hear(news, { files, lost, absent, got }, now) {
@@ -52,6 +53,6 @@ export function makeBoard(el, { back, again, look = LOOK }) {      // el: the .b
       if (quiet > (lost ? 3000 : SILENCE) && (stuck.hidden || trying)) { trying = false; tell(absent ? 'Part of the city could not be loaded.' : 'Nothing is arriving. Check your connection.'); $('[data-again]').focus(); }
     },
     set(p) { shown = Math.max(shown, Math.floor(Math.max(0, Math.min(1, p || 0)) * 100)); if (pct.textContent !== `${shown}%`) { pct.textContent = `${shown}%`; meter.setAttribute('aria-valuenow', shown); meter.firstElementChild.style.transform = `scaleX(${shown / 100})`; } },
-    close() { el.hidden = true; for (const c of under) c.inert = false; under = []; halt(); }
+    close(slow) { for (const c of under) c.inert = false; under = []; const off = () => { el.hidden = true; el.classList.remove('leaving'); halt(); }; clearTimeout(leaving); if (!slow) return off(); el.classList.add('leaving'); leaving = setTimeout(off, 450); }      // slow: melts into the city behind it
   };
 }

@@ -1,5 +1,5 @@
 # Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
-"""Downloads the raw map data into far/cache/ (not in git), piece by piece; pieces already there are kept.   python3 far/fetch.py [own]     osm-*: the first area, west-*: Belém, north-*: Marquês
+"""Downloads the raw map data into far/cache/ (not in git), piece by piece; pieces already there are kept.   python3 far/fetch.py [own | coast]     osm-*: the first area, west-*: Belém, north-*: Marquês, coast-*: Algés to Guia
 OpenStreetMap through the public Overpass service (ODbL) and the city of Lisbon's open layers (CC0)."""
 
 import json, pathlib, sys, time, urllib.error, urllib.parse, urllib.request
@@ -7,6 +7,21 @@ import json, pathlib, sys, time, urllib.error, urllib.parse, urllib.request
 OUT = pathlib.Path(__file__).parent / "cache"
 S, N, W, E = 38.695, 38.7245, -9.185, -9.125  # the area of far/
 MORE = {"west": (38.683, 38.712, -9.232, -9.185, 3, 2), "north": (38.7245, 38.731, -9.160, -9.140, 1, 1), "east": (38.708, 38.720, -9.125, -9.112, 1, 1)}  # Belém; Marquês and the park above it; Santa Apolónia
+COAST = [  # Algés to Guia, west of "west": strips from east to west, about 1 km to each side of the shore (docs/briefs/coast.md)
+    (38.690, 38.711, -9.252, -9.232),
+    (38.690, 38.710, -9.272, -9.252),
+    (38.685, 38.708, -9.292, -9.272),
+    (38.680, 38.703, -9.312, -9.292),
+    (38.668, 38.697, -9.332, -9.312),
+    (38.671, 38.696, -9.352, -9.332),
+    (38.678, 38.702, -9.372, -9.352),
+    (38.684, 38.707, -9.392, -9.372),
+    (38.690, 38.713, -9.412, -9.392),
+    (38.684, 38.711, -9.432, -9.412),
+    (38.684, 38.705, -9.458, -9.432),
+    (38.703, 38.711, -9.312, -9.292),  # the rest of Parque dos Poetas, further inland
+    (38.658, 38.663, -9.303, -9.295),  # Bugio lighthouse, on its sandbank
+]
 CITY = "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/"
 LAYERS = {
     "levels": "Mob_declives/FeatureServer/0",
@@ -20,8 +35,8 @@ KEYS = (
 )
 
 
-def get(url, data=None):
-    for wait in (15, 45, 90, 180, 300, 300, 600, 600, 0):
+def get(url, data=None, waits=(15, 45, 90, 180, 300, 300, 600, 600, 0)):
+    for wait in waits:
         try:
             return urllib.request.urlopen(urllib.request.Request(url, data, {"User-Agent": "street-study/1.0"}), timeout=180).read()
         except (urllib.error.URLError, TimeoutError) as e:
@@ -31,7 +46,7 @@ def get(url, data=None):
             time.sleep(wait)
 
 
-def osm(name="osm", S=S, N=N, W=W, E=E, n=4, m=2):
+def osm(name="osm", S=S, N=N, W=W, E=E, n=4, m=2, **how):
     for i in range(n):
         for j in range(m):
             f = OUT / f"{name}-{i}{j}.json"
@@ -39,7 +54,7 @@ def osm(name="osm", S=S, N=N, W=W, E=E, n=4, m=2):
                 continue
             box = f"{S + (N - S) * j / m:.5f},{W + (E - W) * i / n:.5f},{S + (N - S) * (j + 1) / m:.5f},{W + (E - W) * (i + 1) / n:.5f}"
             q = f'[out:json][timeout:170][bbox:{box}];(way[~"^({KEYS})$"~"."];rel[type=multipolygon][~"^({KEYS})$"~"."];node[natural=tree];);out body;>;out skel qt;'
-            raw = get("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": q}).encode())
+            raw = get("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": q}).encode(), **how)
             d = json.loads(raw)
             assert d["elements"] and "remark" not in d, d.get("remark")  # a remark means the answer was cut short
             f.write_bytes(raw)
@@ -140,6 +155,10 @@ def city(more="", S=S, N=N, W=W, E=E, *_):
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
+    if "coast" in sys.argv:  # only the coast to Cascais, only OpenStreetMap; stops at once if the server says no
+        for k, box in enumerate(COAST):
+            osm(f"coast-{k:02}", *box, 1, 1, waits=(0,))
+        sys.exit()
     city()
     own() if "own" in sys.argv else osm()
     for name, box in MORE.items():

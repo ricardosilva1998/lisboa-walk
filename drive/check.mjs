@@ -372,6 +372,37 @@ const tests = {
       mend(root);
       say('  mended', Number(skin.geometry === old[0] && plates.geometry === both), 1, 1);
     }
+    {
+      // the side against a house at 65 km/h, five times: the wheels stand 1 cm inside the skin and hold it up. A post between them goes in deep
+      const make = () => {
+          const root = new THREE.Group(),
+            skin = new THREE.Mesh(new THREE.BoxGeometry(4.36, 1.2, 1.8, 60, 16, 24));
+          skin.position.y = 0.8;
+          root.add(skin);
+          for (const [n, x, z] of [['fl', 1.33, -0.78], ['fr', 1.33, 0.78], ['rl', -1.34, -0.78], ['rr', -1.34, 0.78]]) {
+            const w = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.22));
+            (w.name = 'wheel_' + n), w.position.set(x, 0.31, z), root.add(w);
+          }
+          // the real file's nose does not lie along its own x: what counts is the heading
+          const turned = new THREE.Group();
+          turned.add(...root.children);
+          turned.rotation.y = -1.2;
+          root.rotation.y = 1.2;
+          root.add(turned);
+          root.updateMatrixWorld(true);
+          return [root, skin, skin.geometry];
+        },
+        // how far the right side (three.js +z) went in, over the stretch a to b
+        gone = ([, m, was], a, b) => Math.max(...Array.from({ length: was.attributes.position.count }, (_, i) => { const x = was.attributes.position.getX(i), z = was.attributes.position.getZ(i); return x >= a && x <= b && z > 0.89 ? z - m.geometry.attributes.position.getZ(i) : 0; })),
+        wall = make(), post = make(), corner = make();
+      for (let i = 0; i < 5; i++) dent(wall[0], { v: 12, x: 0, y: -0.9, nx: 0, ny: 1, wide: 2 }, 0);
+      say('side against a house, five times: skin behind the tyres', gone(wall, -2.2, 2.2), 0.01, 0.05, 'm');
+      dent(post[0], { v: 12, x: 0, y: -0.9, nx: 0, ny: 1, wide: 0.1 }, 0);
+      say('  a post between the wheels goes in', gone(post, -0.4, 0.4), 0.15, 0.35, 'm');
+      say('  but not at the wheels', Math.max(gone(post, -2.2, -1), gone(post, 1, 2.2)), 0, 0.05, 'm');
+      dent(corner[0], { v: 12, x: -2, y: -0.9, nx: 0, ny: 1, wide: 0.3 }, 0);
+      say('  nor the corner behind the rear wheel', gone(corner, -2.2, -1), 0.01, 0.05, 'm');
+    }
     const pole = [{ x: 30, y: 0.5, r: 0.1, z0: 0, z1: 5 }],
       c = start(flat(), () => pole);
     run(c, 8, { throttle: 0.6 });

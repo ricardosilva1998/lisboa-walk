@@ -1,8 +1,9 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Every new drawing setup (shader + picture format + vertex layout + blending) is one the graphics card has to build at that draw. Logged from the page's start; window.SETUPS
 { const G=WebGL2RenderingContext.prototype, S=new WeakMap(), names=new WeakMap(), fmt=new WeakMap(), att=new WeakMap(), lay=new WeakMap(), src=new WeakMap(), ids=new WeakMap(); let next=1;
   window.SETUPS=[]; const st=gl=>{ let s=S.get(gl); if(!s) S.set(gl,s={fb:null,rb:null,tex:{},unit:0,vao:{},blend:false,bf:'',be:'',mask:'1111',seen:new Set(),progs:new Set(),main:!0}); return s };
   const wrap=(k,f)=>{ const was=G[k]; G[k]=function(...a){ f(st(this),a,this); return was.apply(this,a) } };
-  wrap('shaderSource',(s,[h,t])=>src.set(h,(t.match(/#define SHADER_NAME (.*)/)??[])[1]??'?')); wrap('attachShader',(s,[p,h])=>names.set(p,src.get(h)));
+  wrap('shaderSource',(s,[h,t])=>src.set(h,(t.match(/#define SHADER_NAME (.+)/)??t.match(/#define SHADER_TYPE (.+)/)??[])[1]??'?')); wrap('attachShader',(s,[p,h])=>names.set(p,src.get(h)));
   wrap('useProgram',(s,[p])=>{ s.p=p }); wrap('activeTexture',(s,[u])=>{ s.unit=u }); wrap('bindTexture',(s,[t,x])=>{ s.tex[s.unit+'/'+t]=x });
   const home=t=>t>=34069&&t<=34074?34067:t; wrap('texStorage2D',(s,[t,l,f])=>{ const x=s.tex[s.unit+'/'+t]; x&&fmt.set(x,f) }); wrap('texImage2D',(s,a)=>{ const x=s.tex[s.unit+'/'+home(a[0])]; x&&fmt.set(x,a[2]) });
   wrap('bindRenderbuffer',(s,[,r])=>{ s.rb=r }); wrap('renderbufferStorage',(s,[,f])=>fmt.set(s.rb,f)); wrap('renderbufferStorageMultisample',(s,[,n,f])=>fmt.set(s.rb,f+'x'+n));
@@ -16,4 +17,4 @@
     const why=!s.progs.has(p)?'shader':!s.progs.has(p+f)?'format':!s.progs.has(p+f+l)?'layout':'blend'; s.progs.add(p).add(p+f).add(p+f+l); SETUPS.push([Math.round(performance.now()),names.get(s.p),p,why,f,l,b+' '+s.mask,window.walk?(walk.covered?'covered':'walking'):'start',window.NOW?NOW():'']) };
   for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced','drawRangeElements']) wrap(k,draw); 
   // window.WAITS: calls that hold the page until the card has finished a shader: when, how long, which, metre
-  window.WAITS=[]; for(const k of ['getProgramParameter','getProgramInfoLog','getShaderParameter','getShaderInfoLog','getActiveUniform','getActiveAttrib','getUniformLocation','useProgram']) { const was=G[k]; G[k]=function(...a){ const t=performance.now(), r=was.apply(this,a), d=performance.now()-t; if(d>4) { let w=null; try { w=walk.where() } catch {} WAITS.push([Math.round(t),Math.round(d),k,names.get(a[0])??src.get(a[0])??'?',ids.get(a[0])??0,w&&[Math.round(w.x),Math.round(w.y)]]) } return r } } }
+  window.WAITS=[]; for(const k of ['getProgramParameter','getProgramInfoLog','getShaderParameter','getShaderInfoLog','getActiveUniform','getActiveAttrib','getUniformLocation','useProgram']) { const was=G[k]; G[k]=function(...a){ const t=performance.now(), r=was.apply(this,a), d=performance.now()-t; if(d>4) { let w=null; try { w=walk.where() } catch {} WAITS.push([Math.round(t),Math.round(d),k,names.get(a[0])??src.get(a[0])??'?',a[0]?id(a[0]):0,w&&[Math.round(w.x),Math.round(w.y)]]) } return r } } }

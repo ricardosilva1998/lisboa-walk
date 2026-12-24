@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
+const pen = { measureText: (s) => ({ width: s.length * 7 }), getImageData: (x, y, w, h) => ({ data: new Uint8Array(w * h * 4) }), clearRect() {}, fillRect() {}, fillText() {}, beginPath() {}, arc() {}, fill() {} }, page = { addEventListener() {}, createElement: () => ({ getContext: () => pen }) }; // the display in the bus is drawn (sign.js)
 THREE.ShaderChunk.lights_fragment_begin += '\n// sunShadow( directionalShadowMap[ 0 ]'; // as the page's own shader has it
 const ROOT = new URL('../../../', import.meta.url), read = (p) => readFileSync(new URL(p.replace(/^\//, ''), ROOT));
 globalThis.fetch = async (p) => ({ ok: true, json: async () => JSON.parse(read(p)) });
@@ -96,7 +97,7 @@ if (up.others) { // the page's blend over time follows one vehicle: only that on
 }
 if (up.others) { // the good inside: loaded once, only by a vehicle standing near; only where one can get on (walk.enter), moves into the one somebody rides, door parts onto their leaves; the vehicle before gets its own inside back
   const { KINDS } = await import(new URL('parts/vehicles/near.js', ROOT));
-  globalThis.document ??= { addEventListener() {} }; globalThis.walk = { enter: { add() {} } };
+  globalThis.document ??= page; globalThis.walk = { enter: { add() {} } };
   const one = await open(new THREE.Scene()); // a page of its own: the inside is loaded only once
   for (const [line, s] of [['28_east', 900], ['736', 5385]]) { // the real files: who rides sees all of the new inside and nothing of the old one
     const o = one.trams.find((q) => q.t.line === line), k = KINDS[o.n], [x, y] = o.T().at(s), e = new THREE.Vector3(x + 3, slope(x, y).z + 1.6, -y), go = () => { for (const q of one.trams) if (q !== o) q.t.s = 15; Object.assign(o.t, { s, v: 0, stands: 5, hold: 0, stop: -1 }); one.update(e); };
@@ -107,7 +108,7 @@ if (up.others) { // the good inside: loaded once, only by a vehicle standing nea
   one.dispose(); delete globalThis.walk;
   const kind = KINDS[28], leaf = 'door_fr_wide_0', [a, b] = up.trams.filter((o) => o.n === '28'), at = 900, [x, y] = a.T().at(at), e = new THREE.Vector3(x + 3, slope(x, y).z + 1.6, -y); let asked = 0;
   Object.assign(kind, { hide: ['sign_front_0'], inside: async (_, how) => { asked++; const r = new THREE.Group(), door = new THREE.Group(); door.name = leaf; door.position.set(5, 5, 5); for (const [q, n] of [[r, 'in_room'], [door, 'in_leaf']]) { const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial()); m.name = n; q.add(m); } r.add(door); how.dress(r); return r; } });
-  globalThis.document ??= { addEventListener() {} }; globalThis.walk = { enter: { add() {} } };
+  globalThis.document ??= page; globalThis.walk = { enter: { add() {} } };
   const put = (o, s, stands) => { for (const q of up.trams) if (q !== o) q.t.s = 15; Object.assign(o.t, { s, v: 0, stands, hold: 0, stop: -1 }); const [i, j] = o.T().at(s); up.update(e.set(i + 3, slope(i, j).z + 1.6, -j)); };
   const inside = (o) => { let n = 0; o.car?.levels[0].traverse((q) => { if (/^in_(room|leaf)$/.test(q.name)) n++; }); return n; }, wait = () => new Promise((r) => setTimeout(r));
   put(a, at, 0); await wait(); assert.equal(asked, 0, 'loaded for one that only drives by'); put(a, at, 5); await wait(); put(a, at, 5); assert.equal(asked, 1); assert.equal(inside(a), 0, 'put in although nobody rides');

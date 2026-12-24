@@ -16,9 +16,11 @@ export class Arch {
     return this;
   }
   // The street's own arch is not drawn while ours stands (two in one place flicker), but still throws its shade there. Asked again in every picture: whoever takes ours out of the scene brings it back.
+  // Ours counts from the first picture that really shows it: a place that opens holds its things back unseen until their shaders are ready, and for 1.5 s no arch stood there (24 December)
   instead(street) {
-    const other = street.getObjectByName('arch far'), ours = this.light;
-    other?.traverse((o) => { if (o.isMesh) for (const k of ['colorWrite', 'depthWrite']) Object.defineProperty(o.material, k, { configurable: true, get: () => !ours.parent, set() {} }); });
+    const other = street.getObjectByName('arch far'), ours = this.light; let drawn = false;
+    ours.traverse((o) => { if (o.isMesh) o.onBeforeRender = (r, s, camera) => { if (camera.layers.mask & 1) drawn = true; }; });      // the loader's test drawings look at another layer
+    other?.traverse((o) => { if (o.isMesh) for (const k of ['colorWrite', 'depthWrite']) Object.defineProperty(o.material, k, { configurable: true, get: () => !(drawn &&= !!ours.parent), set() {} }); });
   }
   fetch() {
     return (this.loading ??= (async () => {

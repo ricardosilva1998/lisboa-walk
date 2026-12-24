@@ -1,5 +1,6 @@
 // Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Pictures of the riverside in the real walk (CHROME: tools/walkpage.mjs).   SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/alcantara/look.mjs [name,name or part of a name] [--places a,b] [--out folder] [--walk] [--root folder]
+// As online today: --places vehicles --root parts/alcantara/cache/pkg/without (compare its far/ with the online package first; the public address opens the menu, not the street page)
 // Views: views.json, true heights. --walk [--back]: follows ways.json in the page's own steps (of long legs both ends); says where it stops and the longest pause while walking. For the pause without our places: --root parts/alcantara/cache/pkg/without
 // --root: a trial package instead of the working folder (it is served on its own; walkpage.mjs only knows the working folder)
 import { spawn } from 'node:child_process'; import { existsSync, mkdirSync, readFileSync } from 'node:fs'; import { resolve } from 'node:path'; import { parseArgs } from 'node:util'; import { walkPage } from '../../tools/walkpage.mjs';

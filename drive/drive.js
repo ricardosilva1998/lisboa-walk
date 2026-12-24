@@ -31,7 +31,7 @@ export async function addDrive(world) {
   const { scene, camera, renderer, toSun, ground, walker } = world,
     car = createCar({ ground, solid: world.solid, traffic: world.traffic }),
     sound = carSound(),
-    hud = instruments(),
+    hud = instruments(world.hinted),
     { wheelbase, front, cg } = car.data,
     ahead = front * wheelbase - wheelbase / 2;
 
@@ -215,6 +215,7 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
     }
     // seen from the eye itself the frame of the rear window hides the horizon and every car behind from its lights up: look from 10 cm lower, which nobody sees in the glass
     if (side === 'inside') place.premultiply(new THREE.Matrix4().makeTranslation(0, -0.1, 0));
+    o.material.color.setScalar(0.3); // from outside: as bright as in the file the sky in it makes a white disc
     glasses.push({ o, cam, place, target, middle, plain: o.material, live: new THREE.MeshBasicMaterial({ map: target.texture, color: new THREE.Color().setScalar(0.8), side: THREE.DoubleSide }) });
     glasses.at(-1).live.onBeforeCompile = changes;
   });
@@ -326,6 +327,8 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
     frames = 0,
     fresh = false, // just got in, or another view
     bad = 0,
+    aboard = 0, // seconds since E
+    rests = 0, // seconds it has stood without a pedal
     nameNow = '',
     fovBefore = camera.fov;
   const eye = { yaw: 0, pitch: 0, roll: 0, z: 0, slope: 0, far: 5.4, push: 0, fov: 55, turnX: 0, turnY: 0, glance: 0, idle: 9, lean: 0, park: 0, swing: 0, aim: 0 },
@@ -364,6 +367,7 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
   function enter() {
     if (inside || !ready) return false;
     inside = true;
+    aboard = rests = 0;
     input.active = true;
     fovBefore = camera.fov;
     asleep = 0;
@@ -409,7 +413,7 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
     if (inside || !ready || !beside(at)) return null;
     const far = ([x, y]) => hypot(x - at[0], y - at[1]),
       [door] = sides().sort((a, b) => far(a) - far(b));
-    return door ? { door, far: away(at), line: [{ key: 'E', text: 'Drive' }], go: enter } : null;
+    return door ? { door, at: edge(at), far: away(at), line: [{ key: 'E', text: 'Drive' }], go: enter } : null;
   }
   // no pole and no other car in that place. Walls: sight
   const open = (x, y) =>
@@ -430,15 +434,21 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
     },
     true,
   );
-  // metres from its outline, also in front and behind
+  // the point of its outline nearest to somebody, and how many metres that is, also in front and behind
+  const edge = (at) => {
+    const h = car.heading(),
+      [x, y] = [car.p[0] - ahead * cos(h), car.p[1] - ahead * sin(h)],
+      [dx, dy] = [at[0] - x, at[1] - y],
+      a = clamp(dx * cos(h) + dy * sin(h), -2.2, 2.2),
+      b = clamp(dy * cos(h) - dx * sin(h), -0.9, 0.9);
+    return [x + a * cos(h) - b * sin(h), y + a * sin(h) + b * cos(h)];
+  };
   const away = (at) => {
     if (!at || abs((at[2] ?? car.p[2]) - car.p[2]) > 2.5) return Infinity; // not from under a bridge
-    const h = car.heading(),
-      dx = at[0] - car.p[0] + ahead * cos(h),
-      dy = at[1] - car.p[1] + ahead * sin(h);
-    return hypot(max(0, abs(dx * cos(h) + dy * sin(h)) - 2.2), max(0, abs(dy * cos(h) - dx * sin(h)) - 0.9));
+    const [x, y] = edge(at);
+    return hypot(at[0] - x, at[1] - y);
   };
-  const beside = (at = walker.at?.()) => away(at) < 2.3;
+  const beside = (at = walker.at?.()) => away(at) < 3;
   function aside() {
     // nobody walks through the car: out to the nearest side
     const at = walker.at?.();
@@ -667,6 +677,10 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
       if (leaving) Object.assign(say, { throttle: 0, brake: 0.45, gear: car.select }); // as one stops to let somebody out
       car.update(dt, say);
       if (leaving && abs(car.speed) < 0.3) leave();
+      // the list of keys has gone and the car stands: how to leave it
+      aboard += dt;
+      if (abs(car.speed) > 0.3 || say.pressed.up || say.pressed.down) rests = 0;
+      else if ((rests += dt) > 1.5 && aboard > 10 && !leaving && (!hud.said || hud.said.key === 'E')) hud.say('Get out', 'E');
       if (inside && car.stuck > 2.5) hud.say('Back on the road', 'R');
       if (inside && car.waits && abs(car.speed) < 0.3 && say.pressed.up) hud.say('Waiting for the traffic');
       // the lever springs back after the bend
@@ -676,13 +690,18 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
       car.update(dt, { handbrake: true });
       asleep = hypot(...car.v) < 0.02 ? asleep + dt : 0;
     }
+    if (frames % 4 === 0) {
+      // a place opened here and its floor lies higher than the simple one before it: up with the car, its wheels would find nothing under them and fall through
+      const up = ground(car.p[0], car.p[1], car.p[2] + 1)?.z - (car.p[2] - cg);
+      if (up > 0.35 && !car.upside()) ((car.p[2] += up), (car.v[2] = 0), (asleep = 0));
+    }
     if (dt && inside) {
       // over the quay, off the map or on the roof: back to where it last stood well
       const lost = !ground(car.p[0], car.p[1], car.p[2] + 1),
         wet = car.p[2] < (world.river ?? -1e9) + 0.3;
       bad = lost || car.upside() || !car.p.every(Number.isFinite) ? bad + dt : 0;
       if (wet || bad > 2.5) {
-        rescue(wet ? 'Out of the river' : 'Back on the road');
+        rescue(wet && !world.shut?.(car.p[0], car.p[1]) ? 'Out of the river' : 'Back on the road');
         bad = 0;
       }
       if (frames % 10 === 0 && !bad) way.mark(car);
@@ -718,8 +737,8 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
       root.updateMatrixWorld(true);
       const { knock } = car,
         base = pose.o[2];
-      dent(root, knock, base);
-      if (knock.other?.mesh) (knock.other.mesh.updateMatrixWorld(true), dent(knock.other.mesh, { ...knock, nx: -knock.nx, ny: -knock.ny }, base));
+      dent(root, { ...knock, h: car.heading() }, base);
+      if (knock.other?.mesh) (knock.other.mesh.updateMatrixWorld(true), dent(knock.other.mesh, { ...knock, nx: -knock.nx, ny: -knock.ny, h: knock.other.h }, base));
       car.knock = null;
     }
     car.hit = car.thump = 0;
@@ -743,6 +762,11 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
     root,
     sound,
     shadow, // stands in `scene`; a page that paints more scenes on top moves it to the last one
+    // for a page that draws all hints itself: what the driver should read now
+    get line() {
+      const out = { key: 'E', text: 'Get out' };
+      return !hud.said || hud.said.key === 'E' ? [out] : hud.said.key ? [hud.said, out] : [hud.said];
+    },
     veil: hud.veil, // true: the menu is open, nothing of the car's shows through it
     matrix: root.matrix, // where the car is in the picture, for smear.js
     get inside() {

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // First visit and walk from Rossio to the river, measured in a real window. Only what Node has built in; Windows or Mac:  node walk.mjs [name] [address]
 // Opens a Chrome of its own (CHROME=path) with an empty profile in this folder, closes only that one, writes <name>.json and pictures into results/
 // SETUPS=1: also logs every drawing setup the card meets for the first time (setups.js beside this file), and in <name>-waits.json every shader the page had to wait for; slower, so its times do not count

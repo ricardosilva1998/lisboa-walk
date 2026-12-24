@@ -30,6 +30,7 @@ export async function addDriving(walk, { at, cars = [], also, onEnter, onLeave, 
     traffic: own.traffic,
     sight: city.sight,
     inSun: city.inSun,
+    shut: city.shut,
     river: far.index.river,
     cull: far.cull,
     draw: own.draw,
@@ -48,6 +49,7 @@ export async function addDriving(walk, { at, cars = [], also, onEnter, onLeave, 
     },
     onLeave,
     press: walk.enter?.press,
+    hinted: () => !!walk.hint, // menu/controls.js draws every hint of the walk
   });
   let placed = false,
     frames = 0;
@@ -63,7 +65,7 @@ export async function addDriving(walk, { at, cars = [], also, onEnter, onLeave, 
     return drive.inside; // then walking and the page's own lens rest
   };
   // the shared walk has one key E for car, trams and boats (app/enter.js). out() comes from app/car.js once the car is on the graphics card: before that nobody gets in
-  if (walk.enter) walk.enter.add({ offer: (...at) => (drive.out ? drive.offer(...at) : null), step, line: () => null, leave: drive.ask, out: () => drive.out(), get inside() { return drive.inside; } });
+  if (walk.enter) walk.enter.add({ offer: (...at) => (drive.out ? drive.offer(...at) : null), step, mode: 'car', line: () => (walk.hint ? drive.line : null), leave: drive.ask, out: () => drive.out(), get inside() { return drive.inside; } });
   else if (walk.beforeDraw) walk.beforeDraw(step);
   else {
     // far/main.js has no such call, but it does this at the start of every picture

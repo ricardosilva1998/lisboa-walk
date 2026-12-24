@@ -11,7 +11,7 @@ const { values: o } = parseArgs({ options: { views: { type: 'string', default: '
   port = 41000 + process.pid % 8000,
   dir = mkdtempSync(join(tmpdir(), 'river-')),
   sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
-  server = spawn('python3', ['tools/serve.py', port], { cwd: new URL('../..', import.meta.url).pathname, stdio: 'ignore' }),
+  server = spawn('python3', ['tools/serve.py', port, process.env.SITE ?? '.'], { cwd: new URL('../..', import.meta.url).pathname, stdio: 'ignore' }),
   chrome = spawn(process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--use-angle=metal', '--enable-gpu', '--no-first-run', '--force-device-scale-factor=1', '--window-size=1920,1080', '--remote-debugging-port=0', `--user-data-dir=${dir}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 // what app/around.js needs for this water, see NOTES.md, "In the realistic walk"
 const IN_WALK = [
@@ -24,12 +24,13 @@ const IN_CITY = [ // city/main.js: with the river in view, go on drawing and do 
   ['!square?.moving) return;', '!square?.moving && !town?.river?.inView) return;'],
   ['const u = taaPass.uniforms;', 'const u = taaPass.uniforms; if (town?.river?.inView) u.moving.value = true;'],
 ];
+// SITE=folder: a package (.public/site) in place of the project; with --walk --plain. All its places open by themselves
 // NEXT=1: serve water-next.js in place of water.js, which is frozen for a release. NEXT=path: that file, to compare with an older one
 // RED=1: paint the mark mesh red, to see where it draws
 const RED = [['vec4(0., 0., 0., 4.)', 'vec4(1., 0., 0., 4.)'], ['blendSrc: THREE.ZeroFactor, blendDst: THREE.OneFactor', 'blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor']];
 if (o.shot) mkdirSync(o.shot, { recursive: true });
 let ok = false;
-const late = setTimeout(() => (console.error('longer than four minutes, stopped'), chrome.kill(), server.kill(), process.exit(1)), o.move || (o.walk && /rossio|metro/.test(o.views)) ? 560000 : 240000); // never hold the queue; all of Rossio is slow to load
+const late = setTimeout(() => (console.error('longer than four minutes, stopped'), chrome.kill(), server.kill(), process.exit(1)), process.env.SITE ? 1100000 : o.move || (o.walk && /rossio|metro/.test(o.views)) ? 560000 : 240000); // never hold the queue; all of Rossio is slow to load
 try {
   const ws = await new Promise((res, rej) => {
       let s = '';
@@ -52,8 +53,9 @@ try {
     }
     if (m.method === 'Fetch.requestPaused') {
       const file = m.params.request.url.match(/(app|far|city|parts\/river)\/\w+\.js/)[0]; // town.js: do not wait for all of Rossio before the places come
-      let code = readFileSync(new URL(`../../${process.env.NEXT && file === 'parts/river/water.js' ? (process.env.NEXT === '1' ? 'parts/river/water-next.js' : process.env.NEXT) : file}`, import.meta.url), 'utf8');
+      let code = readFileSync(new URL(`../../${process.env.NEXT && file === 'parts/river/water.js' ? (process.env.NEXT === '1' ? 'parts/river/water-next.js' : process.env.NEXT) : `${process.env.SITE ? process.env.SITE + '/' : ''}${file}`}`, import.meta.url), 'utf8');
       for (const [a, b] of file === 'parts/river/water.js' ? (process.env.RED ? RED : []) : file === 'app/town.js' ? [['await filled;', '']] : file === 'city/main.js' ? (code.includes('river?.inView') ? [] : IN_CITY) : code.includes('addRiver') ? [] : file === 'far/main.js' ? [["import * as THREE", "import '/parts/river/water.js';\nimport * as THREE"]] : IN_WALK) (assert(typeof a === 'string' ? code.includes(a) : a.test(code), `${file} changed: ${a}`), (code = code.replace(a, b)));
+      if (file === 'parts/river/water.js') console.log('water served:', process.env.NEXT ?? 'its own', code.length, 'characters');
       cmd('Fetch.fulfillRequest', { requestId: m.params.requestId, responseCode: 200, responseHeaders: [{ name: 'content-type', value: 'text/javascript' }], body: Buffer.from(code).toString('base64') });
     }
     if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text);
@@ -66,13 +68,15 @@ try {
     },
     until = async (e) => {
       for (let i = 0; !(await run(e)); i++) {
-        if (errors.length || i > 250) throw new Error(`waited in vain for ${e}: ${errors.join('\n')}`);
+        if (errors.length || i > (process.env.SITE ? 750 : 250)) throw new Error(`waited in vain for ${e}: ${errors.join('\n')}`);
         await sleep(200);
       }
     },
     picture = async (name) => o.shot && writeFileSync(join(o.shot, `${name}.jpg`), Buffer.from((await cmd('Page.captureScreenshot', { format: 'jpeg', quality: 90 })).result.data, 'base64'));
   for (const d of ['Runtime', 'Page']) await cmd(d + '.enable');
   await cmd('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
+  // counts the mirror pictures: under the loading screen, seen, and unseen (drawn while mirrorOn is 0)
+  if (process.env.SITE) await cmd('Page.addScriptToEvaluateOnNewDocument', { source: `window.MIR = { covered: 0, seen: 0, unseen: 0, pictures: 0 }; { const wait = setInterval(() => { const r = window.city?.renderer; if (!r) return; clearInterval(wait); const was = r.render; r.render = function (s, c) { const u = window.city.town?.river?.material.uniforms, t = r.getRenderTarget(); if (u && t && t.texture === u.mirror.value) MIR[window.walk?.covered ? 'covered' : u.mirrorOn.value > 0 ? 'seen' : 'unseen']++; return was.apply(this, arguments); }; }, 5); }` });
   const swap = [...(o.walk && !o.plain ? ['app/around', 'city/main'] : []), ...(o.car && !o.plain ? ['far/main'] : []), ...(o.places ? ['app/town'] : []), ...(process.env.RED || process.env.NEXT ? ['parts/river/water'] : [])];
   if (swap.length) await cmd('Fetch.enable', { patterns: swap.map((f) => ({ urlPattern: `*/${f}.js` })) });
   if (o.car) {
@@ -86,22 +90,67 @@ try {
     throw 'done';
   }
   const views = o.views.split(o.views.includes(';') ? ';' : ',');
-  await cmd('Page.navigate', { url: o.walk ? `http://127.0.0.1:${port}/city/${o.places ? '?places=' + o.places : ''}` : o.real ? `http://127.0.0.1:${port}/parts/comercio/?near&river` : `http://127.0.0.1:${port}/parts/river/?view=${views[0].split(':')[0]}${o.old ? '&old' : ''}` });
+  await cmd('Page.navigate', { url: process.env.SITE ? `http://127.0.0.1:${port}/menu/` : o.walk ? `http://127.0.0.1:${port}/city/${o.places ? '?places=' + o.places : ''}` : o.real ? `http://127.0.0.1:${port}/parts/comercio/?near&river` : `http://127.0.0.1:${port}/parts/river/?view=${views[0].split(':')[0]}${o.old ? '&old' : ''}` });
   if (o.real) (await until('!!window.test && far.ready'), await run(`import('/parts/river/test.js').then(() => window.river.view('${views[0].split(':')[0]}'))`));
   if (o.walk) {
+    if (process.env.SITE) { // a package opens with its menu: press PLAY and wait until you stand on the street
+      await until("window.menu?.open && menu.screen === 'start' && !!window.walk && !document.querySelector('.loading')");
+      await run("document.querySelector('#lisboa-menu').shadowRoot.querySelector('[data-do=play]').click()");
+      await until('!menu.open');
+      console.log('landed, mirror pictures', JSON.stringify(await run('MIR')));
+      await run(`(() => { const c = city.renderer.domElement, hide = () => { for (const e of document.body.querySelectorAll('*')) if (e !== c && !e.contains(c)) e.style.setProperty('visibility', 'hidden', 'important'); }; hide(); setInterval(hide, 500); })()`); // the walk's own boards lie on the water
+    }
     await until(o.plain ? '!!window.city?.town' : '!!window.city?.town?.river');
     if (views.some((v) => /rossio|metro/.test(v))) await until('!!window.city.square'), await run('city.square.filled.then(() => 1)');
-    const { VIEWS } = JSON.parse(await run(`fetch('/parts/river/test.js').then((r) => r.text()).then((t) => JSON.stringify({ VIEWS: Function('return ' + t.match(/const VIEWS = (\\{[\\s\\S]*?\\n\\});/)[1])() }))`));
+    const { VIEWS } = JSON.parse(await run(`Promise.resolve(${JSON.stringify(readFileSync(new URL('test.js', import.meta.url), 'utf8'))}).then((t) => JSON.stringify({ VIEWS: Function('return ' + t.match(/const VIEWS = (\\{[\\s\\S]*?\\n\\});/)[1])() }))`));
     if (o.pre) await run(o.pre);
     // --move: eight pictures in a row, standing (s) and walking (w); every frame is asked whether the mirror is on and how far the water's clock went. view:key says which way to walk (f, b, l, r)
     if (o.move) {
       const go = async (pos, look, fov, wait = 3000) => {
-          await run(`(() => { const d = (p) => [p[0], p[1], p[2] - city.town.drop(p[1])]; city.lens(${fov}); city.jump({ pos: d(${JSON.stringify(pos)}), look: d(${JSON.stringify(look)}) }); })()`);
+          await run(`(() => { const d = (p) => [p[0], p[1], (p[2] ?? (city.town.spots?.ground(p[0], p[1], 200)?.z ?? 0) + 1.62) - city.town.drop(p[1])]; city.lens(${fov}); city.jump({ pos: d(${JSON.stringify(pos)}), look: d(${JSON.stringify(look)}) }); })()`);
           await sleep(wait);
         },
         ready = async () => (await until('city.town.ready && !city.town.missing'), await until('!!city.town.spots'), await sleep(1500), await until('!city.town.busy'));
       await run(`(() => { window.log = []; const u = city.town.river.material.uniforms, f = (t) => (log.push([+t.toFixed(1), +u.mirrorOn.value.toFixed(2), +u.time.value.toFixed(3)]), requestAnimationFrame(f)); requestAnimationFrame(f); })()`);
       const sum = `(() => { const l = log; log = []; let on = 0, most = 0, frame = 0; for (let i = 1; i < l.length; i++) { on += (l[i][1] > 0) !== (l[i - 1][1] > 0); most = Math.max(most, Math.abs(l[i][2] - l[i - 1][2] - (l[i][0] - l[i - 1][0]) / 1000)); frame = Math.max(frame, l[i][0] - l[i - 1][0]); } return { frames: l.length, mirror: [...new Set(l.map((a) => a[1]))], switched: on, clockOff: +most.toFixed(3), longest: +frame.toFixed(0) }; })()`;
+      if (process.env.START) {
+        // down Rua Augusta over the stretch where the mirror starts, 600 to 500 m from the shore: a picture every 10 m
+        const at = async (y, wait) => { const x = 36 + (y + 111) * 9 / 487; await go([x, y, null], [x - 7, y - 380, null], 50, wait); };
+        await at(-190, 3000), await ready(), await at(-190, 1500);
+        for (let y = -190; y >= -320; y -= 10) (await at(y, 700), await run('city.bench(3)'), await picture(`start${y}`), console.log('y', y, 'mirror', await run('+city.town.river.material.uniforms.mirrorOn.value.toFixed(2)'), JSON.stringify(await run('window.MIR ?? null'))));
+        assert.deepEqual(errors, []);
+        ok = true;
+        throw 'done';
+      }
+      if (process.env.LIMITS) {
+        // over each limit of the mirror in small steps: 150 m from the shore, 600 to 500 m, and 60 to 40 m above the river
+        const lines = { near: [...Array(8).keys()].map((i) => [[62, -648 - 2 * i, -4.7], [30, -900, -9]]), far: [...Array(8).keys()].map((i) => [[21, -190 - 15 * i, 28], [21, -900, -10]]), down: [...Array(8).keys()].map((i) => [[21, -170, 56 - 4 * i], [21, -900, -10]]) };
+        for (const [name, list] of Object.entries(lines)) {
+          await go(...list[0], 50), await ready();
+          const seen = [];
+          for (const [i, [pos, look]] of list.entries()) (await go(pos, look, 50, 1200), await run('city.bench(2)'), await picture(`limit-${name}${i}`), seen.push(await run('+city.town.river.material.uniforms.mirrorOn.value.toFixed(2)')));
+          console.log('limit', name, 'mirror', seen.join(' '));
+        }
+        assert.deepEqual(errors, []);
+        ok = true;
+        throw 'done';
+      }
+      if (process.env.TURNS) {
+        for (const v of process.env.TURNS.split(',')) {
+          const [pos, look, fov] = VIEWS[v], far_ = Math.hypot(look[0] - pos[0], look[1] - pos[1]), way = Math.atan2(look[1] - pos[1], look[0] - pos[0]);
+          await go(pos, look, fov), await ready(), await go(pos, look, fov, 1500);
+          for (const [how, step] of [['slow', 1], ['fast', 6]]) for (let i = 0; i < 9; i++) {
+            const a = way + (4 - i) * step * Math.PI / 180, to = [pos[0] + Math.cos(a) * far_, pos[1] + Math.sin(a) * far_, look[2]];
+            await go(pos, to, fov, 0), await run('city.bench(1)'), await picture(`turn-${v}-${how}${i}`);
+          }
+          // walking forward in steps of 5 cm, every picture
+          for (let i = 0; i < 9; i++) { const d = i * .05 / far_, at = [pos[0] + (look[0] - pos[0]) * d, pos[1] + (look[1] - pos[1]) * d, pos[2]]; await go(at, look, fov, 0), await run('city.bench(1)'), await picture(`turn-${v}-step${i}`); }
+          console.log(v, 'turned', JSON.stringify(await run('window.MIR ?? null')));
+        }
+        assert.deepEqual(errors, []);
+        ok = true;
+        throw 'done';
+      }
       for (const v of views) {
         const [name, key = 'f'] = v.split(':'), [pos, look, fov] = VIEWS[name];
         await go(pos, look, fov), await ready(), await sleep(1500);
@@ -127,27 +176,37 @@ try {
         console.log('mirror in the 8 pictures', seen.join(' '), JSON.stringify(await run(sum)));
       }
       // a quick turn: from the houses to the water
-      const [pos, look, fov] = VIEWS.cais;
+      for (const from of ['cais', 's_arch', 's_square']) {
+      const [pos, look, fov] = VIEWS[from];
       await go(pos, [pos[0], pos[1] + 60, pos[2]], fov), await ready(), await run(sum);
-      await run(`(() => { const d = (p) => [p[0], p[1], p[2] - city.town.drop(p[1])]; city.jump({ pos: d(${JSON.stringify(pos)}), look: d(${JSON.stringify(look)}) }); window.turned = log.length; })()`);
-      for (let i = 0; i < 4; i++) await picture(`move-turn-${i}`);
-      console.log('quick turn: mirror per frame after it', JSON.stringify(await run('log.slice(turned, turned + 12).map((l) => l[1])')));
+      await run(`(() => { const d = (p) => [p[0], p[1], (p[2] ?? (city.town.spots?.ground(p[0], p[1], 200)?.z ?? 0) + 1.62) - city.town.drop(p[1])]; city.jump({ pos: d(${JSON.stringify(pos)}), look: d(${JSON.stringify(look)}) }); window.turned = log.length; })()`);
+      for (let i = 0; i < 4; i++) await picture(`move-turn-${from}-${i}`);
+      console.log(from, 'quick turn: mirror per frame after it', JSON.stringify(await run('log.slice(turned, turned + 12).map((l) => l[1])')));
       await go(pos, [pos[0], pos[1] + 60, pos[2]], fov, 2500);
       console.log('back to the houses, 2.5 s later: mirror', await run('city.town.river.material.uniforms.mirrorOn.value'), JSON.stringify(await run('city.bench(2).then(() => city.stats().calls)')), 'draws');
+      }
       assert.deepEqual(errors, []);
       ok = true;
       throw 'done';
     }
     for (const v of views) {
       const [pos, look, fov] = VIEWS[v];
-      await run(`(() => { const d = (p) => [p[0], p[1], p[2] - city.town.drop(p[1])]; city.lens(${fov}); city.jump({ pos: d(${JSON.stringify(pos)}), look: d(${JSON.stringify(look)}) }); })()`);
+      const jump = () => run(`(() => { const d = (p) => [p[0], p[1], (p[2] ?? (city.town.spots?.ground(p[0], p[1], 200)?.z ?? 0) + 1.62) - city.town.drop(p[1])]; city.lens(${fov}); city.jump({ pos: d(${JSON.stringify(pos)}), look: d(${JSON.stringify(look)}) }); return city.town.spots?.ground(${pos[0]}, ${pos[1]}, 200)?.z ?? null; })()`);
+      await jump();
       await sleep(3000);
       await until('city.town.ready && !city.town.missing');
-      if (o.places) await until('!!city.town.spots'), await sleep(1500), await until('!city.town.busy');
+      if (o.places || process.env.SITE) await until('!!city.town.spots'), await sleep(1500), await until('!city.town.busy');
+      if (pos[2] === null) { // the ground there is known only now
+        let z = await jump();
+        for (let i = 0; z === null && i < 40; i++) (await sleep(500), (z = await jump()));
+        console.log(v, 'ground', z);
+        if (z === null) throw new Error(`no ground under ${v}`);
+      }
       for (let i = 0; i < 8; i++) (await run('city.bench(6)'), await sleep(300)); // it stops drawing when nothing moves
       await picture(`walk-${v}`);
+      if (process.env.SITE) console.log(' '.repeat(8), 'mirror pictures so far', JSON.stringify(await run('MIR')));
       if (o.still) (await sleep(5000), await picture(`walk-${v}-still1`), await sleep(700), await picture(`walk-${v}-still2`)); // nobody asks for a picture: the water must move by itself
-      console.log(v.padEnd(8), JSON.stringify(await run(`(async () => (city.bench(2), await new Promise(r => setTimeout(r, 1500)), await city.bench(1), await new Promise(r => setTimeout(r, 1500)), { river: city.town.river?.inView ?? null, mirror: city.town.river?.material.uniforms.mirrorOn.value, millions: +(city.stats().triangles / 1e6).toFixed(2), calls: city.stats().calls, ms: await (async () => { const t = []; for (let i = 0; i < 5; i++) t.push((await city.bench(20)).msPerFrame); return +t.sort((a, b) => a - b)[2].toFixed(2); })() }))()`)));
+      console.log(v.padEnd(8), JSON.stringify(await run(`(async () => (city.bench(2), await new Promise(r => setTimeout(r, 1500)), await city.bench(1), await new Promise(r => setTimeout(r, 1500)), { river: city.town.river?.inView ?? null, mirror: city.town.river?.material.uniforms.mirrorOn.value, millions: +(city.stats().triangles / 1e6).toFixed(2), calls: city.stats().calls, six: await (async () => { const c = []; for (let i = 0; i < 6; i++) (await city.bench(1), c.push(city.stats().calls)); return c; })(), ms: await (async () => { const t = []; for (let i = 0; i < 5; i++) t.push((await city.bench(20)).msPerFrame); return +t.sort((a, b) => a - b)[2].toFixed(2); })() }))()`)));
       if (o.bench) {
         const t = await run(`(async () => { const t = { on: [], off: [] }, r = city.town.river, w = r.update; for (let i = 0; i < 7; i++) for (const k of ['on', 'off']) { r.visible = k === 'on'; r.update = k === 'on' ? w : () => {}; await city.bench(6); t[k].push((await city.bench(14)).msPerFrame); } r.visible = true; r.update = w; return [t.on, t.off].map((v) => v.sort((a, b) => a - b)[2]); })()`);
         console.log(v.padEnd(8), `in the realistic walk: ${t[1].toFixed(2)} ms without water, ${t[0].toFixed(2)} with it`);

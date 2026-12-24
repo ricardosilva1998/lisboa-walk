@@ -98,6 +98,18 @@ const VIEWS = {
   bel_pier: [[-5515, -419, -5.2], [-5550, -442, -8], 53],
   bel_dock: [[-5912, -290, -4.9], [-5970, -300, -8], 53],
   bel_mole: [[-5985, -376, -4.9], [-5850, -390, -7], 53],
+  // far from the water: no mirror from 600 m on, every third picture from 150 m on
+  s_rossio: [[36, -111, 1.7], [24, -560, 3], 50],
+  s_augusta: [[32, -330, null], [24, -800, -3], 50],
+  s_arch: [[27, -598, null], [21, -860, -6], 50],
+  s_square: [[62, -648, null], [30, -880, -9], 50],
+  v_castle: [[433, -150, 83.44], [250, -1000, -10], 50], // null: eye height above the ground there
+  v_castle2: [[424, -346, 78.65], [180, -900, -10], 50], // the viewpoint over the city, Praça de Armas
+  v_tower: [[477, -112.56, 96.07], [300, -900, -10], 50], // on top of the castle
+  s_middle: [[62, -725, null], [30, -900, -9], 50], // the middle of Terreiro do Paço
+  v_catarina: [[-839, -233, 36.3], [-760, -900, -10], 50],
+  v_flight: [[330, -1250, 210], [60, -500, 0], 55], // on the way down from the menu
+  v_ferry: [[150, -1250, -6], [40, -780, 0], 45],
   mm1: [[330, 150, 7], [322, 235, 20], 46],
   mm2: [[363, 203, 8.6], [440, 212, 11], 50],
   mm3: [[327, 108, 5.8], [369, 70, 14], 44],

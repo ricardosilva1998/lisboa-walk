@@ -38,7 +38,11 @@ export function streets(far, extra = [], also = {}) {
   }
   function ground(x, y, top = Infinity) {
     const g = open(x, y, top);
-    if (g || !also.shut?.(x, y)) return g;
+    if (g || !also.shut) return g;
+    if (!also.shut(x, y)) {
+      const p = pit(x, y);
+      return p && p.z <= top ? p : null;
+    }
     // under some houses there is no ground: a tyre that comes a little way into the wall stands on the street beside it
     for (const d of [0.3, 0.6]) for (const [a, b] of SIDES) { const e = open(x + a * d, y + b * d, top); if (e) return e; }
     return null;
@@ -48,6 +52,7 @@ export function streets(far, extra = [], also = {}) {
     let best = also.ground?.(x, y, top) ?? null;
     if (best) return best;
     for (const t of tilesAt(x, y)) {
+      if (!t.data) continue; // just being unloaded
       if (!t.cells) far.under(x, y); // sorts the tile the first time
       if (!t.cells) continue;
       const { p, idx, kind } = t.data,
@@ -170,6 +175,10 @@ export function streets(far, extra = [], also = {}) {
         if (others.some((e) => e.w.nx * w.nx + e.w.ny * w.ny > 0.93)) continue;
         const o = others.find((e) => (e.fx - x) * w.nx + (e.fy - y) * w.ny < -0.02);
         if (o) w[end] = [o.w.nx, o.w.ny];
+        else if (!others.length) {
+          const s = (end === 'ca' ? -1 : 1) / (hypot(w.bx - w.ax, w.by - w.ay) || 1); // nothing joins it: a free end
+          w[end] = [(w.bx - w.ax) * s, (w.by - w.ay) * s];
+        }
       }
     for (const w of all) put(w, min(w.ax, w.bx), min(w.ay, w.by), max(w.ax, w.bx), max(w.ay, w.by));
     if (h?.trunks) {
@@ -182,10 +191,47 @@ export function streets(far, extra = [], also = {}) {
     }
     return cells;
   }
+  let turned = new WeakMap();
+  function cornered(o) {
+    // the parts' walls do not tell where their outer corners are; without that a bench or the corner of a house slips into the side of the car
+    if (o.nx === undefined || o.vx !== undefined || o.ca || o.cb) return o;
+    const met = (x, y, fx, fy) => {
+      const others = also.solid(x, y, 0.5).filter((e) => e !== o && e.nx !== undefined).map(turn).flatMap((e) => [[e, e.ax, e.ay, e.bx, e.by], [e, e.bx, e.by, e.ax, e.ay]]).filter((e) => hypot(e[1] - x, e[2] - y) < 0.07);
+      if (others.some(([e]) => e.nx * o.nx + e.ny * o.ny > 0.93)) return;
+      const e = others.find(([, , , ex, ey]) => (ex - x) * o.nx + (ey - y) * o.ny < -0.02);
+      if (e) return [e[0].nx, e[0].ny];
+      if (others.length && !others.some(([e]) => e.nx * o.nx + e.ny * o.ny < -0.93)) return;
+      const l = hypot(x - fx, y - fy) || 1; // the free end of a thin wall, or of one whose side wall is not listed: out past its end
+      return [(x - fx) / l, (y - fy) / l];
+    };
+    const ca = met(o.ax, o.ay, o.bx, o.by), cb = met(o.bx, o.by, o.ax, o.ay);
+    return ca || cb ? { ...o, ca, cb } : o;
+  }
+  let ready = new WeakMap();
+  function facing(o) {
+    let w = ready.get(o);
+    if (!w) ready.set(o, (w = cornered(turn(o))));
+    return w;
+  }
+  function turn(o) {
+    // some houses list a front the wrong way round. Walkers do not notice, a car would drive in and its back would hold it. Something closed or no floor within 1.6 m of the free side, and open street behind: turn it
+    if (o.nx === undefined || o.vx !== undefined || !also.shut) return o;
+    let w = turned.get(o);
+    if (w) return w;
+    const wrong = [0.25, 0.5, 0.75].every((t) => {
+      const at = (d) => [o.ax + (o.bx - o.ax) * t + d * o.nx, o.ay + (o.by - o.ay) * t + d * o.ny];
+      return [0.45, 1, 1.6].some((d) => also.shut(...at(d)) || !open(...at(d), Infinity)) && [-0.45, -1.5].every((d) => also.shut(...at(d)) === false && open(...at(d), Infinity));
+    });
+    w = wrong ? { ...o, ax: o.bx, ay: o.by, bx: o.ax, by: o.ay, nx: -o.nx, ny: -o.ny, ca: o.cb, cb: o.ca } : o;
+    turned.set(o, w);
+    return w;
+  }
+  const own = (x, y, r) => (also.solid?.(x, y, r) ?? []).map(facing);
   const known = new WeakMap(); // by the triangles that are shown: hiding a street makes new ones
   function listed(x, y, r) {
     const out = new Set();
     for (const t of tilesAt(x, y)) {
+      if (!t.data) continue;
       const key = t.mesh.geometry.index;
       if (!known.has(key)) known.set(key, wallsOf(t));
       const cells = known.get(key);
@@ -193,7 +239,7 @@ export function streets(far, extra = [], also = {}) {
         for (let j = floor((y - r) / EDGE); j <= floor((y + r) / EDGE); j++) for (const o of cells.get(i * 100003 + j) ?? []) out.add(o);
     }
     for (const o of extra) if (o.nx !== undefined || hypot(o.x - x, o.y - y) < r + 4) out.add(o);
-    return [...out, ...(also.solid?.(x, y, r) ?? [])];
+    return [...out, ...own(x, y, r)];
   }
   // ---------- the net: hidden houses, basins and entrances to the metro have no walls of their own, only the walk knows that nobody gets in there. Squares of half a metre
   const SQ = 0.5,
@@ -209,6 +255,52 @@ export function streets(far, extra = [], also = {}) {
       d = (x - ax) * nx + (y - ay) * ny;
     return d < 0.5 && d > -1.2 && t > -0.3 && t < l + 0.3;
   }
+  const holding = new WeakMap();
+  function holds(o) {
+    // does it stand in the way of a car on its free side? A wall that ends at the height of the street, or begins above the roof, does not, and then the net has to
+    let v = holding.get(o);
+    if (v === undefined) {
+      const g = open((o.ax + o.bx) / 2 + 0.6 * o.nx, (o.ay + o.by) / 2 + 0.6 * o.ny, Infinity);
+      holding.set(o, (v = !g || (o.z1 > g.z + 0.3 && o.z0 < g.z + 1.2)));
+    }
+    return v;
+  }
+  function gap(x, y) {
+    // no floor, and a closed place within 3 m: a hole between hidden houses. The river has no floor either, but nothing closed so near
+    if (open(x, y, Infinity)) return false;
+    const p = pit(x, y);
+    return p === null || (!p && SIDES.some(([a, b]) => [1, 2, 3].some((d) => also.shut(x + a * d, y + b * d))));
+  }
+  let pits = new Map();
+  function pit(x, y) {
+    // no floor, with street all round: people on foot are held at its edge, so the car gets walls there too (null). A crack of a metre or so is no hole: the floor goes on. undefined: no hole but the river, or not known yet
+    const k = floor(x * 2) * 100003 + floor(y * 2);
+    if (pits.has(k)) return pits.get(k);
+    const X = (floor(x * 2) + 0.5) / 2,
+      Y = (floor(y * 2) + 0.5) / 2;
+    let v;
+    const to = [];
+    for (const [a, b] of SIDES) {
+      let end;
+      for (let d = 0.5; d <= 30 && end === undefined; d += d < 4 ? 0.5 : 1) {
+        const g = open(X + a * d, Y + b * d, Infinity);
+        if (g) end = { d, ...g };
+        else if (also.shut(X + a * d, Y + b * d)) end = null;
+      }
+      if (end === undefined) break;
+      to.push(end);
+    }
+    if (to.length === 4) {
+      v = null;
+      const lines = [[to[0], to[2]], [to[1], to[3]]].map(([p, q]) => p && q && { z: (p.z * q.d + q.z * p.d) / (p.d + q.d), s: (p.z - q.z) / (p.d + q.d), long: p.d + q.d, w: 1 / min(p.d, q.d) }),
+        [E, N] = lines,
+        any = E || N;
+      if (any && min(E?.long ?? 9, N?.long ?? 9) < 2 && lines.every((l) => !l || abs(l.s) < max(0.2, 0.3 / l.long)))
+        v = { z: E && N ? (E.z * E.w + N.z * N.w) / (E.w + N.w) : any.z, sx: E?.s ?? 0, sy: N?.s ?? 0, kind: to.filter(Boolean).sort((p, q) => p.d - q.d)[0].kind, rail: 0 };
+    }
+    pits.set(k, v);
+    return v;
+  }
   function bare(i, j) {
     const k = i * 100003 + j;
     let v = squares.get(k);
@@ -217,7 +309,7 @@ export function streets(far, extra = [], also = {}) {
       y = (j + 0.5) * SQ,
       shut = also.shut(x, y);
     if (shut === undefined) return false;
-    v = shut && !listed(x, y, 1.2).some((o) => (o.nx === undefined ? hypot(o.x - x, o.y - y) < 0.6 + (o.r ?? 0) : behind(o, x, y)));
+    v = (shut || gap(x, y)) && !listed(x, y, 1.2).some((o) => (o.nx === undefined ? hypot(o.x - x, o.y - y) < 0.6 + (o.r ?? 0) : behind(o, x, y) && holds(o)));
     squares.set(k, v);
     return v;
   }
@@ -232,8 +324,9 @@ export function streets(far, extra = [], also = {}) {
       const x = (i + 0.5 + a / 2) * SQ,
         y = (j + 0.5 + b / 2) * SQ,
         h = SQ / 2,
-        z = (ground(x + (a * SQ) / 2, y + (b * SQ) / 2) ?? ground((i + 0.5) * SQ, (j + 0.5) * SQ))?.z ?? 0; // the street in front: under a house there may be no ground
-      const o = { ax: x + b * h, ay: y - a * h, bx: x - b * h, by: y + a * h, nx: a, ny: b, z0: z - 1, z1: z + 3 };
+        street = [0.25, 0.75, 1.25, 2, -0.25].map((d) => ground(x + a * d, y + b * d)).find(Boolean), // the floor of a street may end a metre before a hidden house
+        z = street?.z;
+      const o = { ax: x + b * h, ay: y - a * h, bx: x - b * h, by: y + a * h, nx: a, ny: b, z0: street ? z - 1 : -Infinity, z1: street ? z + (also.shut((i + 0.5) * SQ, (j + 0.5) * SQ) ? 3 : 1) : Infinity }; // over a mere hole the camera still sees
       if (free[(n + 3) % 4]) o.ca = SIDES[(n + 3) % 4];
       if (free[(n + 1) % 4]) o.cb = SIDES[(n + 1) % 4];
       w.push(o);
@@ -248,7 +341,7 @@ export function streets(far, extra = [], also = {}) {
     if (now - asked > 300) {
       asked = now;
       const s = `${also.state?.()} ${far.loaded.size}`;
-      if (s !== state || squares.size > 2e5) ((state = s), (squares = new Map()), (walled = new Map()));
+      if (s !== state || squares.size > 2e5) ((state = s), (squares = new Map()), (walled = new Map()), (turned = new WeakMap()), (ready = new WeakMap()), (pits = new Map()));
     }
     for (let i = floor((x - r) / SQ); i <= floor((x + r) / SQ); i++) for (let j = floor((y - r) / SQ); j <= floor((y + r) / SQ); j++) if (bare(i, j)) out.push(...wallsRound(i, j));
     return out;
@@ -263,6 +356,15 @@ export function streets(far, extra = [], also = {}) {
     const t = ((o.ax - ax) * ey - (o.ay - ay) * ex) / d,
       s = ((o.ax - ax) * dy - (o.ay - ay) * dx) / d;
     if (t > 0 && t < 1 && s > -0.02 && s < 1.02) return t;
+  }
+  function round(o, ax, ay, dx, dy) {
+    // the same for a thick post: monuments are made of them
+    const l = dx * dx + dy * dy,
+      t = ((o.x - ax) * dx + (o.y - ay) * dy) / l,
+      off = (o.r + 0.2) ** 2 - (ax + dx * t - o.x) ** 2 - (ay + dy * t - o.y) ** 2;
+    if (off <= 0) return;
+    const from = t - Math.sqrt(off / l);
+    if (from > 0 && from < 1) return from;
   }
   function boxed(o, ax, ay, dx, dy) {
     // the same for another car, with a hand's breadth round it
@@ -291,9 +393,13 @@ export function streets(far, extra = [], also = {}) {
       dy = by - ay;
     let best = 1;
     // the parts' own walls from a as well: a bus shows none to whoever asks from its inside, and the middle may lie there
-    for (const o of [...solid((ax + bx) / 2, (ay + by) / 2, hypot(dx, dy) / 2 + 1), ...(also.solid?.(ax, ay, hypot(dx, dy) + 1) ?? [])]) {
+    for (const o of [...solid((ax + bx) / 2, (ay + by) / 2, hypot(dx, dy) / 2 + 1), ...own(ax, ay, hypot(dx, dy) + 1)]) {
       if (o.l) {
         if (o.z1 > z - 0.6 && o.z0 < z) best = min(best, boxed(o, ax, ay, dx, dy) ?? 1);
+        continue;
+      }
+      if (o.r !== undefined) {
+        if (o.r > 0.4 && o.z1 > z - 0.6 && o.z0 < z) best = min(best, round(o, ax, ay, dx, dy) ?? 1);
         continue;
       }
       if (o.z1 < z || o.z0 > z || dx * o.nx + dy * o.ny > 0) continue;
@@ -308,12 +414,12 @@ export function streets(far, extra = [], also = {}) {
     const up = min(30, (70 * sz) / hypot(sx, sy)),
       dx = (sx / sz) * up,
       dy = (sy / sz) * up;
-    return !also.solid?.(x + dx / 2, y + dy / 2, hypot(dx, dy) / 2 + 1).some((o) => {
+    return !own(x + dx / 2, y + dy / 2, hypot(dx, dy) / 2 + 1).some((o) => {
       const h = z + meets(o, x, y, dx, dy) * up;
       return h > o.z0 && h < o.z1;
     });
   };
-  return { ground, solid, sight, inSun };
+  return { ground, solid, sight, inSun, shut: also.shut };
 }
 
 // The R key: back onto a road for cars. Keeps the way that was driven, and from there looks for the nearest piece of road with room for the car.

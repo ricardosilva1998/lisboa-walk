@@ -12,7 +12,7 @@ const CSS = `:host { all: initial; --night: #101315; --panel: #101315d9; --white
 .lamps { display: flex; gap: 6px; margin-top: 9px; font-size: 15px; line-height: 1 } .lamps span { padding: 4px 7px 2px; background: #f5f4ef1c; color: #f5f4ef66 } .lamps .on { background: var(--tram); color: var(--night) } .lamps .hot { background: var(--red); color: var(--night) }
 .street { position: fixed; left: 28px; bottom: 44px; z-index: 9; font-size: clamp(30px, 3.2vw, 52px); font-weight: 700; font-style: italic; line-height: 1; text-transform: uppercase; text-shadow: 0 2px 0 var(--night), 0 0 12px #000a; pointer-events: none; opacity: 0 }
 .street.on { animation: here 4.5s both } @keyframes here { 0% { opacity: 0 } 10%, 75% { opacity: 1 } 100% { opacity: 0 } }
-.say { position: fixed; left: 50%; bottom: 12%; translate: -50%; z-index: 9; background: var(--panel); padding: 10px 18px; font-size: 22px; pointer-events: none; transition: opacity .2s; opacity: 0 } .say.on { opacity: 1 }
+.say { position: fixed; left: 50%; bottom: 12%; translate: -50%; z-index: 9; background: var(--panel); padding: 10px 18px; font-size: 22px; pointer-events: none; transition: opacity .2s; opacity: 0 } .say.on { opacity: 1 } .say.high { bottom: auto; top: 120px }
 kbd { font: inherit; font-weight: 700; display: inline-block; padding: 0 .5em; background: var(--white); color: var(--night); border-radius: 2px; margin-right: 6px }
 .keys { position: fixed; left: 50%; top: 24px; translate: -50%; z-index: 9; background: var(--panel); padding: 7px 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; pointer-events: none; font-weight: 500; max-width: 92vw; transition: opacity .6s } .keys.off { opacity: 0 }
 .cover { position: fixed; inset: 0; z-index: 8; background: #000; opacity: 0; pointer-events: none } .cover.on { animation: cover .7s ease-out } @keyframes cover { 0% { opacity: 1 } 40% { opacity: 1 } 100% { opacity: 0 } }
@@ -22,7 +22,8 @@ kbd { font: inherit; font-weight: 700; display: inline-block; padding: 0 .5em; b
 const FIRST = /^(W S|A D|C|R|E)$/; // all there is room for on a narrow screen
 const KEYS = [['W S', 'drive, brake, reverse'], ['A D', 'steer'], ['Space', 'handbrake'], ['C', 'camera'], ['H', 'horn'], ['L', 'lights'], ['Z X', 'gears'], ['Q F B', 'look left, right, back'], [', .', 'indicators'], ['T', 'stability'], ['R', 'back on the road'], ['E', 'get out']];
 
-export function instruments() {
+export function instruments(shared = () => false) {
+  // shared(): the page draws all hints itself (walk.hint of the menu), then line and row of keys stay hidden here and `said` is asked for instead
   const host = document.createElement('div'),
     r = host.attachShadow({ mode: 'open' });
   r.innerHTML = `<style>${CSS}</style><div class="cover"></div>
@@ -42,16 +43,18 @@ export function instruments() {
     street = $('.street');
   let shown = '',
     timer,
+    said = null,
     hint = false;
   const set = (el, k, v) => el[k] !== v && (el[k] = v);
   return {
     show(on) {
       dash.hidden = !on;
       street.hidden = !on || !!document.querySelector('#lisboa-menu'); // in the walk the menu tells the street
-      say.classList.remove('on');
+      say.classList.remove('on', 'high');
       hint = false;
+      said = null;
       shown = '';
-      keys.classList.toggle('off', !on);
+      keys.classList.toggle('off', !on || shared());
       clearTimeout(keys.t);
       if (on) keys.t = setTimeout(() => keys.classList.add('off'), 9000);
     },
@@ -60,6 +63,7 @@ export function instruments() {
     },
     inCar(on) {
       dash.style.visibility = on ? 'hidden' : ''; // the car's own dials show it
+      say.classList.toggle('high', on); // not over the steering wheel
     },
     near(on) {
       if (on === hint) return;
@@ -67,11 +71,15 @@ export function instruments() {
       if (on) say.innerHTML = '<kbd>E</kbd>Drive';
       say.classList.toggle('on', on);
     },
+    get said() {
+      return said;
+    },
     say(text, key) {
+      said = { key, text };
       say.innerHTML = key ? `<kbd>${key}</kbd>${text}` : text;
-      say.classList.add('on');
+      say.classList.toggle('on', !shared());
       clearTimeout(timer);
-      timer = setTimeout(() => hint || say.classList.remove('on'), key ? 400 : 1800); // a key's line is said anew in every picture, as long as it holds
+      timer = setTimeout(() => ((said = null), hint || say.classList.remove('on')), key ? 400 : 1800); // a key's line is said anew in every picture, as long as it holds
     },
     fade() {
       $('.cover').classList.remove('on');

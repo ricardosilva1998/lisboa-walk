@@ -49,7 +49,8 @@ export function carSound() {
         list.forEach((v, i) => ((re[i + 1] = v * Math.cos(i * i * 1.7)), (im[i + 1] = v * Math.sin(i * i * 1.7))));
         return A.createPeriodicWave(re, im);
       },
-      soft = wave([0.1, 0.3, 0.06, 1, 0.05, 0.22, 0.04, 0.42, 0.03, 0.08, 0.02, 0.16]),
+      // idling, the twelfth is only 80 Hz: the higher ones are what small speakers play
+      soft = wave([0.1, 0.3, 0.06, 1, 0.05, 0.22, 0.04, 0.42, 0.03, 0.08, 0.02, 0.16, ...Array.from({ length: 60 }, (_, i) => (i % 4 === 3 ? 0.34 : i % 2 ? 0.12 : 0.05) * (13 / (13 + i)) ** 0.7)]),
       hard = wave([0.16, 0.42, 0.16, 1, 0.2, 0.42, 0.17, 0.78, 0.14, 0.28, 0.12, 0.5, 0.1, 0.2, 0.09, 0.34, 0.07, 0.14, 0.06, 0.22, 0.05, 0.1, 0.05, 0.14]),
       tone = filter('lowpass', 600, 0.8, body),
       osc = (w, to) => {

@@ -38,7 +38,7 @@ const json = async (f) => (await fetch(new URL(f, import.meta.url))).json(),
   PANE = /^(rest_(foz_|condes_)?pane|glass)$/, // house windows; shops, the hotel's green glass and the lamps keep their own
   EDGE = [48, 49, 50, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66], // trees of data/floor.json beside the theatre and along the east side: one walks past them while the place is in its light version, so there too they have leaves
   TREE_NEAR = 38, // metres: full trees up to here, simpler ones beyond
-  FLOOR = /^(asphalt|sett|field|maze|dark|kerb|wide|pit|ring|paint|grass|ribbon|ship|basalt|soil)$/,
+  FLOOR = /^(asphalt|slab|sett|field|maze|dark|kerb|wide|pit|ring|paint|grass|ribbon|ship|basalt|soil)$/,
   KIND = { asphalt: 'asphalt', paint: 'asphalt', sett: 'sett', grass: 'grass', soil: 'loose', pit: 'loose' };
 
 // leaves have no shine (a white veil over the crown otherwise) and one normal for both sides of a card, as in parts/ccb/near.js
@@ -304,7 +304,8 @@ export async function addRestauradores(scene, kit) {
   return {
     ground(x, y, top = Infinity) { return walk(x, y, top) ?? flat(x, y, top); }, // stairs lie in the holes of the floor
     walls: [...things.walls.map(wall), ...SIDE.map(({ a, b, z, top }) => wall([...a, ...b, z, top])), ...rows.walls],
-    posts: things.posts.map(([x, y, r]) => ({ x, y, r, z0: -2, z1: 20 })),
+    posts: [...things.posts, ...things.spots.block.flatMap(([x, y, , a]) => [-.8, .8].map((d) => [x - d * Math.sin(a * Math.PI / 180), y + d * Math.cos(a * Math.PI / 180), .4]))] // both ends of the stone benches, 2.4 m long
+      .map(([x, y, r]) => ({ x, y, r, z0: -2, z1: 20 })),
     async full() { real ??= build(); await real; await rows.full(); if (real) show(true); },
     light() { show(false); rows.light(); aside.length = papers.length = 0; from = null; drop(); },
     update(eye, dt) { const a = rows.update(eye, dt), e = hide(eye), f = give(), b = trees ? plant(eye) : false, c = homes && near.visible ? choose(eye) : false, d = near.visible ? sort(eye) : false; return !!(a || b || c || d || e || f); },

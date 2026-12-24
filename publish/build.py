@@ -80,7 +80,7 @@ for name in PLACES:
 put('layout.json')
 for f in ['clear.exr', 'clouds.webp', 'agx.bin']: put('parts/sky/' + f)
 put('parts/river/water.js')      # the Tagus, for far/main.js and the walk
-for f in [*(['app/later.json'] if (ROOT / 'app/later.json').exists() else []), 'app/walk.js', 'app/walk.json', 'app/rossio.js', 'app/shrink.js', 'app/files.js', 'app/behind.js', 'app/solid.bin', 'app/walls.json', 'app/shaders.js', 'app/town.js', 'app/around.js', 'app/places.js', 'app/places.json', 'app/game.js', 'app/car.js', *(f'drive/{f}.js' for f in DRIVE), 'city/main.js', 'city/look.js', 'city/build.js', 'city/road.js', 'city/data/rua-da-prata.json', 'city/data/rua-augusta.json']: put(f)
+for f in [*(['app/later.json'] if (ROOT / 'app/later.json').exists() else []), 'app/walk.js', 'app/walk.json', 'app/rossio.js', 'app/shrink.js', 'app/files.js', 'app/behind.js', 'app/solid.bin', 'app/walls.json', 'app/shaders.js', 'app/town.js', 'app/around.js', 'app/places.js', 'app/places.json', 'app/game.js', 'app/car.js', 'app/enter.js', 'app/keys.js', 'app/casters.js', 'app/pace.js', 'app/speed.js', *(f'drive/{f}.js' for f in DRIVE), 'city/main.js', 'city/look.js', 'city/build.js', 'city/road.js', 'city/data/rua-da-prata.json', 'city/data/rua-augusta.json']: put(f)
 for name in sorted({'bridge'} | {m for f in CODE for m in re.findall(r'/parts/(\w+)/far\.js', f.read_text())}): 
     put(f'parts/{name}/far.js'); f = SITE / f'parts/{name}/far.js'; t = f.read_text(); data = set(re.findall(r'/parts/\w+/[\w-]+\.(?:bin|glb|webp|jpg|png)', t));
     if not data: names = set(re.findall(r"'([\w-]+\.glb)'", t)); data = {f'/parts/{name}/{x}' for x in names}; t = re.sub(r"'([\w-]+\.glb)'", rf"'\1?v={STAMP}'", t)      # names only, after a common folder (comercio)
@@ -94,7 +94,7 @@ for d in ['city/shared', 'menu/pictures']:
         if f.is_file() and not f.name.startswith('.'): put(f'{d}/{f.name}')
 for f in (ROOT / 'menu/loading').iterdir():      # the loading screen's pictures and lines, not the scripts that draw them
     if f.suffix in ('.webp', '.svg', '.json', '.woff2'): put(f'menu/loading/{f.name}')
-for f in ['index.html', 'menu.js', 'loading.js', 'map.js', 'flight.js', 'music.js', 'menu.css', 'map.json', 'relief.webp', 'places.json']: put('menu/' + f)
+for f in ['index.html', 'menu.js', 'loading.js', 'controls.js', 'map.js', 'flight.js', 'music.js', 'menu.css', 'map.json', 'relief.webp', 'places.json']: put('menu/' + f)
 SONGS = sorted(f.name for f in (ROOT / 'menu/music').glob('*.mp3'))      # the owner's; menu/music.js picks one from the list
 for f in SONGS: put('menu/music/' + f)
 (SITE / 'menu/music').mkdir(exist_ok=True); (SITE / 'menu/music/list.json').write_text(json.dumps(SONGS))

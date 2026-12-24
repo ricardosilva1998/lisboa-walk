@@ -3,6 +3,7 @@
 // near.next.js = near.js with the Cascais train, the ferries and the buses. It takes near.js's place once the trams are online and this has passed the same browser test.
 // The outline in place.json follows the lines and has no area on purpose: this place owns no ground and hides nothing. No full(), so it takes none of the page's two real places.
 import * as THREE from 'three';
+import { display } from './sign.js';
 import { SIZES, traffic } from './run.js';
 import { addTrain } from './train.js';
 import { addFerry } from './ferry.js';
@@ -108,11 +109,11 @@ export const cure = (m) => { if (/lens/.test(m.name) && m.transparent) Object.as
 // the shade on the street: a sheet that lies on the ground round the tram and only darkens. It is drawn after everything else (town.over), or Rossio and the streets would paint over it
 function sheet(light, toSun, kind) {
   const CELLS = kind.cells;
-  const g = new THREE.PlaneGeometry(CELLS * CELL, CELLS * CELL, CELLS, CELLS).rotateX(-Math.PI / 2), frame = { value: null }, map = light?.shadow.map;
+  const g = new THREE.PlaneGeometry(CELLS * CELL, CELLS * CELL, CELLS, CELLS).rotateX(-Math.PI / 2), frame = { value: kind.bodies.map(() => new THREE.Matrix4()) }, map = () => light?.shadow.map?.depthTexture ?? light?.shadow.map?.texture ?? null;
   const mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4,
     blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, // the walk keeps its light share in alpha
-    uniforms: { tramFrame: frame, toSun: { value: toSun }, sunMap: { value: map?.depthTexture ?? map?.texture ?? null }, toMap: { value: light?.shadow.matrix ?? new THREE.Matrix4() } },
+    uniforms: { tramFrame: frame, toSun: { value: toSun }, sunMap: { value: map() }, toMap: { value: light?.shadow.matrix ?? new THREE.Matrix4() } },
     vertexShader: 'varying vec3 w; void main() { vec4 p = modelMatrix * vec4(position, 1.); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
     fragmentShader: `uniform mat4 toMap; uniform vec3 toSun; uniform sampler2D sunMap; varying vec3 w;
 ${sunFor(kind, !!kind.bits)}
@@ -139,7 +140,7 @@ void main() {
   }));
   mesh.frustumCulled = false;
   mesh.name = 'tram shade';
-  return { mesh, frame, at: null, CELLS };
+  return { mesh, frame, at: null, CELLS, sun: () => { mesh.material.uniforms.sunMap.value ??= map(); } }; // sun: made early, before the page has drawn its sun map
 }
 
 export async function addTrams(scene, kit) {
@@ -181,7 +182,8 @@ export async function addTrams(scene, kit) {
   function room(o) {
     const { car, kind, n } = o; if (!kind.inside) return;
     const r = (rooms[n] ??= { file: null, parts: null, car: null, frame: { value: kind.bodies.map(() => new THREE.Matrix4()), marks: { get value() { return rooms[n].car?.frame.marks.value ?? 0; } } } }); // marks: moves with the vehicle it is in, or signs and cloth smear while it drives
-    r.file ??= kind.inside(kit, { dress: (root) => root.traverse((q) => { if (q.isMesh) { q.castShadow = false; q.receiveShadow = true; q.userData.where = pool[n].where; cure(q.material); if (kind.soft && q.material.aoMap) q.material.aoMapIntensity = kind.soft; if (q.material.name === 'lamp_inside') { q.material.emissive.setRGB(1, .95, .86); q.material.emissiveIntensity = 1; } /* seen from the seat they are white, from the street warm */ dress(q.material, r.frame, toSun, { ...kind, plain: true }); } }) }).then((root) => { root.traverse((q) => { if (q.material?.transparent) Object.assign(q.material, { ...(q.material.blending === THREE.NormalBlending && { blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor }), blendSrcAlpha: q.material.name === 'note' ? THREE.OneFactor : THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }); }); /* the page's blend reads the alpha: panes keep the mark of what is behind them, a paper on a pane adds its own 1 and so moves with the vehicle (1.05 to 3.5) */ r.parts = [...(root.children.length === 1 && !root.children[0].isMesh && /^Scene$|^$/.test(root.children[0].name) ? root.children[0] : root).children]; }, (e) => { console.error('the inside did not load, next try in 15 s', e); setTimeout(() => (r.file = null), 15000); });
+    r.file ??= kind.inside(kit, { dress: (root) => root.traverse((q) => { if (q.isMesh) { q.castShadow = false; q.receiveShadow = true; q.userData.where = pool[n].where; cure(q.material); if (q.material.name === 'sign_next') r.say = display(q.material); if (kind.soft && q.material.aoMap) q.material.aoMapIntensity = kind.soft; if (q.material.name === 'lamp_inside') { q.material.emissive.setRGB(1, .95, .86); q.material.emissiveIntensity = 1; } /* seen from the seat they are white, from the street warm */ dress(q.material, r.frame, toSun, { ...kind, plain: true }); } }) }).then((root) => { root.traverse((q) => { if (q.material?.transparent) Object.assign(q.material, { ...(q.material.blending === THREE.NormalBlending && { blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor }), blendSrcAlpha: q.material.name === 'note' ? THREE.OneFactor : THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }); }); /* the page's blend reads the alpha: panes keep the mark of what is behind them, a paper on a pane adds its own 1 and so moves with the vehicle (1.05 to 3.5) */ r.parts = [...(root.children.length === 1 && !root.children[0].isMesh && /^Scene$|^$/.test(root.children[0].name) ? root.children[0] : root).children]; }, (e) => { console.error('the inside did not load, next try in 15 s', e); setTimeout(() => (r.file = null), 15000); });
+    if (r.parts && ride.on === o) r.say?.(ride.next());
     if (!r.parts || ride.on !== o || r.car === car) return;
     const show = (c, on) => { for (const name of kind.hide) { const q = c.levels[0].getObjectByName(name); if (q) q.visible = on; } };
     if (r.car) show(r.car, true); show(car, false); r.car = car; r.frame.value = car.frame.value;
@@ -269,7 +271,7 @@ export async function addTrams(scene, kit) {
   }
   function lay(o, q) { const { CELLS } = q; // the sheet lies on fixed places of the ground, half a metre apart, so that few heights are asked while the tram moves
     const lean = toSun.y > .05 ? 1.7 / toSun.y : 0, X = Math.round((o.p[0] - toSun.x * lean) / CELL), Y = Math.round((o.p[1] + toSun.z * lean) / CELL), key = `${X},${Y}`;
-    q.frame.value = o.car.frame.value;
+    q.frame.value = o.car.frame.value; q.sun();
     if (q.at === key && time - q.seen < 3) return;
     q.at = key; q.seen = time; let left = 160; // so many heights in one picture, the rest in the next ones: 4000 at once stop the picture
     if (floor.size > 20000) floor.clear();
@@ -297,6 +299,12 @@ export async function addTrams(scene, kit) {
   const view = new THREE.Frustum(), lens = new THREE.Matrix4(), ball = new THREE.Sphere(new THREE.Vector3(), 13);
   const seen = (x, y, z) => { const cam = globalThis.city?.town?.camera; if (!cam) return true; view.setFromProjectionMatrix(lens.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); ball.center.set(x, z + 1.5, -y); return view.intersectsSphere(ball); };
   const over = (o) => { const T = globalThis.city?.town, home = T ? (T.over ??= new THREE.Scene()) : scene; if (o.parent !== home) home.add(o); };
+  // the shade's shader, one per kind, is made before a vehicle is near: made in view it stopped the picture for up to 317 ms. In the scene and the sort of picture it is drawn in, or it counts as another shader. Until it is ready there is no shade (dark)
+  const { renderer } = kit, like = renderer && new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
+  Promise.all(Object.entries(pool).map(async ([n, p]) => {
+    const { mesh } = p.shades[0] = sheet(light, toSun, KINDS[n]); mesh.visible = false; over(mesh);
+    if (renderer) { const was = renderer.getRenderTarget(); let made; try { renderer.setRenderTarget(like); made = renderer.compileAsync(mesh, new THREE.PerspectiveCamera(), mesh.parent); } finally { renderer.setRenderTarget(was); } await made; }
+  }).map((made, i) => made.catch((e) => console.error('the shade was not prepared', e)).then(() => { Object.values(pool)[i].dark = true; }))).then(() => like?.dispose());
   const within = (o, x, y, m) => o.parts.some(([p, u, [back, front, side]]) => { const f = (x - p[0]) * u[0] + (y - p[1]) * u[1], l = (y - p[1]) * u[0] - (x - p[0]) * u[1]; return f > back - m && f < front + m && Math.abs(l) < side + m; });
   const shown = () => all.filter((o) => o.car && o.car.group.visible);
   const ride = riding({ all, run, tick: () => tick(true), pose: (o) => pose(o, o.car.level), ready: (o) => { const ok = height(o, o.t.s + SIZES[o.n].front + 4) !== null; if (!ok) clock = performance.now(); return ok; } });
@@ -327,7 +335,7 @@ export async function addTrams(scene, kit) {
         car.group.visible = pose(o, level); follow(car);
         o.out = o.p && !globalThis.walk?.car?.inside && Math.abs(eye.y - o.z) < 4 && within(o, eye.x, -eye.z, o.out ? .4 : -.02); // somebody inside it: it lets them through until they are clear of it, or they are held until it drives off. Not who drives: their camera may be inside while the car is not
         if (!(p.near < d)) { p.near = d; if (o.p) p.where.setFromCenterAndSize(v3.set(o.p[0], o.z + 1.5, -o.p[1]), ball.center.set(3, 3, 3)); }
-        if (d < SHADE && car.group.visible) { const q = (p.shades[p.used] ??= sheet(light, toSun, kind)); p.used++; over(q.mesh); q.mesh.visible = true; lay(o, q); }
+        if (d < SHADE && car.group.visible && p.dark) { const q = (p.shades[p.used] ??= sheet(light, toSun, kind)); p.used++; over(q.mesh); q.mesh.visible = true; lay(o, q); }
       }
       for (const n in pool) pool[n].shades.forEach((q, i) => { if (i >= pool[n].used) q.mesh.visible = false; });
       for (const o of others) o.update(eye, over);

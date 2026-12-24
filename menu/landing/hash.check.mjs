@@ -7,10 +7,10 @@ let v; for (let i = 0; i < 60 && !v; i++) { await new Promise(r => setTimeout(r,
 const ws = new WebSocket(v.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r); let n = 0; const w = {}; ws.onmessage = m => { m = JSON.parse(m.data); w[m.id]?.(m.result ?? m.error); };
 const cmd = (method, params = {}, sessionId) => new Promise(r => { w[++n] = r; ws.send(JSON.stringify({ id: n, method, params, sessionId })); }), wait = ms => new Promise(r => setTimeout(r, ms));
 const url = process.argv[2] ?? 'http://127.0.0.1:5180/menu/landing/a.html'; let bad = 0;
-for (const [wd, h] of [[1024, 768], [1900, 900], [390, 844]]) for (const id of ['maps', 'teams', 'versions', 'paper', 'roadmap', 'follow']) {
+for (const [wd, h] of [[1024, 768], [1900, 900], [390, 844]]) for (const id of ['maps', 'teams', 'versions', 'v8', 'releases', 'paper', 'roadmap', 'follow']) {
   const { targetId } = await cmd('Target.createTarget', { url: 'about:blank' }), { sessionId } = await cmd('Target.attachToTarget', { targetId, flatten: true });
   await cmd('Emulation.setDeviceMetricsOverride', { width: wd, height: h, deviceScaleFactor: 1, mobile: wd < 760 }, sessionId); await cmd('Page.navigate', { url: `${url}?h${id}${wd}#${id}` }, sessionId); await wait(2600);
   const r = await cmd('Runtime.evaluate', { returnByValue: true, expression: `(() => { const e = document.getElementById('${id}'), pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0; return [Math.round(e.getBoundingClientRect().top - pad), Math.round(scrollY), document.documentElement.scrollHeight - innerHeight - Math.round(scrollY)]; })()` }, sessionId);
-  const [off, y, left] = r.result.value, ok = Math.abs(off) < 60 || ['roadmap', 'follow'].includes(id) && y === 0 || left < 3 && off > 0; bad += !ok; console.log(ok ? 'ok ' : 'BAD', wd, id, 'off by', off, 'scrolled', y, 'left', left); await cmd('Target.closeTarget', { targetId });
+  const [off, y, left] = r.result.value, ok = Math.abs(off) < 60 || ['releases', 'roadmap', 'follow'].includes(id) && y === 0 || left < 3 && off > 0; bad += !ok; console.log(ok ? 'ok ' : 'BAD', wd, id, 'off by', off, 'scrolled', y, 'left', left); await cmd('Target.closeTarget', { targetId });
 }
 console.log(bad ? bad + ' wrong' : 'all right'); await cmd('Browser.close'); process.exit();

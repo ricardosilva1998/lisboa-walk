@@ -309,7 +309,7 @@ void main() {
   float steep = sqrt(lost), flat_ = length(v.xz) / max(v.y, 1e-3), all = ${(2 * 0.74 ** 2 * TILES[0].steep).toFixed(5)} * low * low + ${TILES[1].steep} * mid * mid + ${(TILES[2].steep + MICRO).toFixed(4)} * force * force; vec2 to = v.xz / max(length(v.xz), 1e-4);
   float lean = min(all * flat_, 1.15 * sqrt(all)) - dot(s, to), hide = 1. / flat_; { float x = clamp((lean + hide) / .1, -20., 20.); lean = .1 * log(1. + exp(x)) - hide; if (x >= 20.) lean = -dot(s, to) + min(all * flat_, 1.15 * sqrt(all)); } // the back of a wave is hidden by its front
   vec3 n = normalize(vec3(to * (lean + dot(s, to)) - s, 1.).xzy);
-  float cosine = max(dot(n, v), .0), F = .02 + .98 * pow(1. - cosine, 5. * exp(-1.2 * steep)); F *= 1. - .5 * F * fall(600., 100., dist); // softly: a hard limit makes flat patches with straight edges
+  float cosine = clamp(dot(n, v), 0., 1.), F = .02 + .98 * pow(1. - cosine, 5. * exp(-1.2 * steep)); F *= 1. - .5 * F * fall(600., 100., dist); // softly: a hard limit makes flat patches with straight edges
   // blue: under a very deep blue sky the river stays greener than the sky, as in the photos
   vec3 r = reflect(-v, n); /* seen from above, a ray that dips below the horizon meets the next wave: folding it there drew the pale horizon as a thin line */ r.y = length(vec2(r.y, .25 * smoothstep(.05, .45, v.y))); float lod = clamp(1.5 + 14. * steep, 0., 6.); vec3 blue = sky(r, lod); { float l = dot(blue, vec3(.3, .6, .1)); blue = mix(vec3(l), blue, min(1., 1.4 * l / max(blue.b - blue.r, 1e-4))); } vec3 above = blue * mix(vec3(.53, .54, .54), vec3(.88, .84, .79), fall(.12, .0, v.y)); // part of what a wave reflects is the next wave, not the sky
   float dark = shaded(at + s * 1.5), sunny = 1. - dark;
@@ -327,7 +327,7 @@ void main() {
   float silt = exp(-shore / (12. + 75. * wide.b * lane.r)) * (.35 + .8 * gust.r) + .13 * smoothstep(.52, .57, texture2D(grain, vec2(dot(at, stream) / 6100., dot(at, vec2(-stream.y, stream.x)) / 830.) + .15 * (wide.gb - .5)).g) + .38 * exp(-shore / (90. + 480. * lane.r)) + .34 * boil; vec3 body = mix(vec3(.011, .046, .049), vec3(.052, .088, .053), clamp(silt, 0., 1.)); body = mix(body, vec3(.150, .125, .062), .85 * mud);
   vec3 inWater = body * (sunLight * toSun.y * mix(.10, 1., sunny) + skyLight) * .3183 * mix(1., .6, in0 * exp(-shore / .5)) * (1. - .45 * block) * (1. + .3 * (a.z + a2.z) + .6 * dot(s, -toSun.xz));
   // ---------- sun path
-  vec3 h = normalize(v + toSun); vec2 off = h.xz / h.y + s; float V = lost * mix(1., .42, smoothstep(150., 900., dist)), D = exp(-dot(off, off) / V) / (3.1416 * V), Fh = .02 + .98 * pow(1. - max(dot(h, v), 0.), 5.), glint = 1.; // from afar the calmer water between the gusts makes the core
+  vec3 h = normalize(v + toSun); vec2 off = h.xz / h.y + s; float V = lost * mix(1., .42, smoothstep(150., 900., dist)), D = exp(-dot(off, off) / V) / (3.1416 * V), Fh = .02 + .98 * pow(1. - clamp(dot(h, v), 0., 1.), 5.), glint = 1.; // from afar the calmer water between the gusts makes the core
   if (dist > 40.) { float cell = exp2(floor(log2(max(sqrt(length(dFdx(at)) * length(dFdy(at))), .02) * 1.5))); vec2 g = at / cell, i = floor(g); uvec2 k = uvec2(ivec2(i)) * uvec2(1597334677u, 3812015801u); uint m = (k.x ^ k.y) * 1597334677u; m ^= m >> 15; m *= 2246822519u; m ^= m >> 13; vec3 q = vec3(m & 1023u, (m >> 10) & 1023u, (m >> 20) & 1023u) / 1023.; // single waves that catch the sun, each for a moment
     float on = pow(.5 + .5 * sin(6.2832 * (q.x + time * (.25 + .5 * q.y))), 12.) * q.z * q.z * (.25 + 1.5 * smoothstep(.35, .7, texture2D(grain, g / 37.).b)) * fall(.75, .1, length(g - i - .5 + .3 * (q.yx - .5))); float steep_ = smoothstep(.25, .6, v.y), W = V + .5 * all; // seen from high above: few bright sparks on blue; the even glow showed the weave of the waves
     vec2 o = h.xz / h.y + .5 * s; glint = mix(1., mix(.3, .1, steep_) + 24. * on * mix(1., min(exp(-dot(o, o) / W) / (3.1416 * W * max(D, 1e-9)), 1e3), steep_), max(smoothstep(40., 250., dist), steep_ * smoothstep(40., 70., dist)) * (1. - .85 * smoothstep(1500., 4500., dist))); }
@@ -485,6 +485,32 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
       [a, b] = [SHORE[i - 1], SHORE[i]];
     return a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, (x - a[0]) / (b[0] - a[0])));
   };
+  // metres to the river on the map, in any direction; 0 beyond the shore's line
+  function offShore(x, y) {
+    if (y < shoreAt(x)) return 0;
+    let best = Infinity;
+    for (let i = 1; i < SHORE.length; i++) {
+      const [a, b] = SHORE[i - 1],
+        u = SHORE[i][0] - a,
+        v = SHORE[i][1] - b,
+        t = Math.min(1, Math.max(0, ((x - a) * u + (y - b) * v) / (u * u + v * v)));
+      best = Math.min(best, Math.hypot(x - a - t * u, y - b - t * v));
+    }
+    return best;
+  }
+  const shot = new THREE.Matrix4(); // where the camera stood for the last mirror picture
+  let age = Infinity, // pictures since then
+    lens = 0;
+  function stale(camera, every) {
+    const e = camera.matrixWorld.elements,
+      s = shot.elements;
+    // seen, but more than 150 m from the water, every third picture will do: the water looks it up with the matrices of that time. Not after a turn of 4 degrees, a jump or another lens: the old picture does not reach that far
+    if (!fresh && ++age < every && (every > 3 || (lens === camera.projectionMatrix.elements[0] && e[8] * s[8] + e[9] * s[9] + e[10] * s[10] > 0.9976 && Math.hypot(e[12] - s[12], e[13] - s[13], e[14] - s[14]) < 3))) return false;
+    shot.copy(camera.matrixWorld);
+    lens = camera.projectionMatrix.elements[0];
+    age = 0;
+    return true;
+  }
   function newly(camera, paused) {
     const e = camera.matrixWorld.elements,
       way = Math.atan2(-e[8], -e[10]);
@@ -687,7 +713,9 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
     answer(renderer.getContext());
     if (newly(camera, paused) || close) until = now + 1000;
     if (now < until) seen = true;
-    if (!seen && !fresh) return;
+    const covered = !!globalThis.walk?.covered, // the walk's loading screen hides the picture
+      off = offShore(x, -z);
+    if (!seen && !fresh && !(covered && off < 1000)) return;
     u.time.value += dt;
 
     const state = {
@@ -746,8 +774,15 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
         moved = true;
         break;
       }
-      u.mirrorOn.value = now >= until ? 0 : 1 - THREE.MathUtils.smoothstep(high, 230, 330); // from the deck of Cristo Rei (190 m) the towers still show in the water, photo 407
-      if (u.mirrorOn.value > 0) {
+      const { smoothstep } = THREE.MathUtils,
+        low = 1 - smoothstep(high, 230, 330), // from the deck of Cristo Rei (190 m) the towers still show in the water, photo 407
+        // `close` also counts water between 600 and 700 m, where the walk's near picture ends: from a street too far to make out a reflection, from high places not
+        far = covered ? 1 : Math.max(1 - smoothstep(off, 500, 600), smoothstep(high, 40, 60));
+      u.mirrorOn.value = now >= until ? 0 : low * far;
+      // unseen mirror pictures: what the card draws in it for the first time stops the walk, so it must not all come at once where the mirror starts. Under the loading screen also before the card has answered whether there is water
+      const every = u.mirrorOn.value > 0 ? (off > 150 && !covered ? 3 : 1) : !low ? 0 : now < until ? 60 : covered && off < 1000 ? 10 : 0;
+      if (!every) age = Infinity;
+      else if (stale(camera, every)) {
         reflect(renderer, camera);
         moved = true;
       }

@@ -1,6 +1,6 @@
 # Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
-"""Builds floor.glb (light version: ground, quay, rock bank, railway, fences, plain houses), data/walk.json and place.json of one piece.      ./run.sh build.py alcantara|rocha|junqueira"""
-import json, pathlib, sys
+"""Builds floor.glb (light version: ground, quay, rock bank, railway, fences, plain houses), data/walk.json and place.json of one piece.      [OUT=folder instead of parts/] ./run.sh build.py alcantara|rocha|junqueira"""
+import json, os, pathlib, sys
 import numpy as np, shapely
 from shapely.geometry import LineString, Polygon, Point, box
 from shapely.ops import unary_union, substring
@@ -8,7 +8,7 @@ import decks, kit, land, port
 from kit import Soup, lin
 from land import COAST, LAND, NORTH, BANK, H, W
 from glb import Glb, noise
-HERE = pathlib.Path(__file__).resolve().parent; name = sys.argv[1]; OUT = HERE.parent/name; d = land.place(name); O, L = d['outline'], d['land']; (OUT/'data').mkdir(exist_ok=True)
+HERE = pathlib.Path(__file__).resolve().parent; name = sys.argv[1]; OUT = pathlib.Path(os.environ.get('OUT') or HERE.parent)/name; d = land.place(name); O, L = d['outline'], d['land']; (OUT/'data').mkdir(parents=True, exist_ok=True)
 RAISED = {'paving': .09, 'grass': .09, 'cycle': .09}; CROSS = [(-1727, -385), (-2274, -447)]          # level crossings
 DRY = [Polygon(W[i]['pts']).buffer(0) for i in (155614417, 155614418, 155614419, 155614421)] if name == 'rocha' else []
 SHED = {155614364, 98709816, 155614384, 98960372, 1299150370, 155614393, 155614400, 131745554, 386884184, 155614366, 155614387, 155614395, 98709804, 1299150371, 98960359}; WALL = ['#d9d2c0', '#cfc9bb', '#d6c39a', '#c9ccc9', '#e0dccf', '#c8b79c']
@@ -32,6 +32,10 @@ LOOK = dict(coping=('concrete', 4, '#aaa598'), ballast=('gravel', 2.4, '#8d857a'
 def shade(T, c, seed, k=.10): p = T.reshape(-1, 3)[:, :2]; return (np.array(lin(c))*(1 + k*noise(p, 38., seed) + k*.7*noise(p, 9., seed + 1))[:, None]).reshape(T.shape)
 for i, (k, T) in enumerate(tri.items()): f, tile, c = LOOK[k]; S('floor_' + f).add(T, shade(T, c, i), T[..., :2]/tile)
 if len(kerb): N('kerb').add(kerb, lin('#b9b5aa'), (kerb[..., :2].sum(-1, keepdims=True)*[1, 0] + kerb[..., 2:]*[0, 1])/4)
+west = HERE/'data/rocha_edge.json'          # upright faces under Rocha's edges where the neighbour lies lower: else one looks under the ground. shortcut: measured beside the simple city and Santos of r34; run skirt.py again when Alcantara goes online or a neighbour changes
+if name == 'rocha' and west.exists():
+    for ax, ay, bx, by, a0, a1, b0, b1 in json.loads(west.read_text()):
+        A, B, C_, D = [ax, ay, a0], [bx, by, b0], [bx, by, b1], [ax, ay, a1]; l = float(np.hypot(bx - ax, by - ay))/4; uv = [(0, 0), (l, 0), (l, .15), (0, .15)]; S('wall').quad(A, B, C_, D, lin('#a8a398'), uv); S('wall').quad(D, C_, B, A, lin('#a8a398'), uv[::-1])          # seen from both sides
 # quay walls down into the water, and the dry docks
 walls = []
 HIDE = json.loads((HERE/'data/hide.json').read_text())[name]          # single triangles of the simple city, see hide.py
