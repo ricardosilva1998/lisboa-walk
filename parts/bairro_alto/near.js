@@ -25,10 +25,12 @@ export async function addBairroAlto(scene, kit) {
   const post = new THREE.InstancedMesh(new THREE.LatheGeometry([[.001, .92], [.036, .905], [.045, .87], [.045, .80], [.052, .79], [.052, .76], [.045, .75], [.045, 0]].map(p => new THREE.Vector2(...p)), 8), iron, 400), m = new THREE.Matrix4(); post.name = 'posts'; post.count = 0; post.frustumCulled = false; post.castShadow = post.receiveShadow = true; scene.add(post);      // plain iron posts (1097, 1103)
   const worn = g => { g.traverse(o => { if (o.isMesh && o.material.name === 'bairro_core') { Object.assign(o.material, { colorWrite: false, depthWrite: false, side: THREE.DoubleSide }); o.receiveShadow = false; } }); lay(g, { outline, walls: [...rows.walls, ...solid.map(([ax, ay, bx, by]) => ({ ax, ay, bx, by }))], posts: posts.map(([x, y]) => ({ x, y, r: .06 })), use: 1.2, only: /^alfama_(asphalt|cubes|kerb|sett)$/ }); age(g, { only: /^alfama_sett$/, relaid: .7, sunk: .7, oil: .4, moss: .4 }); };      // dirt at walls and kerbs, relaid pieces, hollows, moss (parts/ground)
   let real = null, job = 0, gone = false, last = null;
+  let built = -1e4;
   return {
     ground: kit.floor(far, FLOOR, kinds), posts: [...posts.map(([x, y, z]) => ({ x, y, r: .06, z0: z - .2, z1: z + .92 })), ...poles.map(([x, y, z, r]) => ({ x, y, r, z0: z - .2, z1: z + 6 }))],      // poles: what the tram wires hang from
     walls: [...rows.walls.filter((w, i) => !houses[i].open), ...solid.map(([ax, ay, bx, by, z0, z1]) => ({ ax, ay, bx, by, z0, z1 }))],
     busy: rows.busy,
+    get moving() { if (rows.busy()) built = performance.now(); return performance.now() - built < 900; },      // the page averages the picture while you stand still, and starts anew only when a place is `moving`: houses finished meanwhile stayed half transparent (24 December)
     async full(eye) {
       const my = ++job, [part, ...things] = await Promise.all(['bairro_alto/near.glb', 'trees_lamps/lanterns_bairro.glb', 'props/tram_bairro_alto.glb'].map((p, i) => kit.load(p, i ? {} : { dress: worn }))); await rows.full(eye);      // lanterns stand where data/spots.json says (things.py): tell small-objects when it changes
       if (gone || my !== job) { for (const g of [part, ...things]) kit.drop(g); return; }

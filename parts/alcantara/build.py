@@ -33,7 +33,7 @@ for i, (k, T) in enumerate(tri.items()): f, tile, c = LOOK[k]; S('floor_' + f).a
 if len(kerb): N('kerb').add(kerb, lin('#b9b5aa'), (kerb[..., :2].sum(-1, keepdims=True)*[1, 0] + kerb[..., 2:]*[0, 1])/4)
 # quay walls down into the water, and the dry docks
 walls = []
-HIDE = [[[-2250.7, -600.2], [-2253.3, -599.4], [-2253.75, -609.]]] if name == 'rocha' else []          # one triangle of the simple city, a slope down into the water beside our quay
+HIDE = [[[-2250.7, -600.2], [-2253.3, -599.4], [-2253.75, -609.]]] if name == 'rocha' else json.loads((HERE/'data/hide.json').read_text()) if name == 'alcantara' else []          # rocha: one triangle of the simple city, a slope down into the water beside our quay; alcantara: hide.py
 SWING = np.array([(-2241.2, -566.8), (-2262.2, -631.)]); swing = LineString(SWING).buffer(2.3, cap_style='flat') if name == 'rocha' else Polygon()          # swing bridge over the mouth of the dock: OpenStreetMap 46473013
 def both(P, z0=-1., z1=2.2):
     P = np.asarray(P, float)[:, :2]; h = H(*P.T)
@@ -63,7 +63,7 @@ def south():          # fence between railway and walk; wider round the platform
 gaps = unary_union([Point(p).buffer(5.5) for p in CROSS])
 FENCES = [south(), LineString(land.BARRIER).parallel_offset(.25, 'right')]
 SLIT = [[-3386.5, -291.8], [-3380.7, -285.8], [-3382.5, -284.], [-3388.3, -290.]] if name == 'alcantara' else []
-if SLIT: S('floor_asphalt').quad(*[[*q, -6.38] for q in SLIT], lin(LOOK['road'][2]))          # under the viaduct the simple city's street has a slit along our outline; a little lower than both sides
+if SLIT: S('floor_asphalt').quad(*[[*q, -6.38] for q in SLIT], lin(LOOK['road'][2])); STRIP = [[-3394.0, -293.2], [-3391.5, -291.9], [-3387.8, -291.6], [-3387.8, -291.4], [-3392.6, -291.75]]; [S('floor_asphalt').add([[[*STRIP[k], -6.385] for k in f]], lin(LOOK['road'][2])) for f in ((0, 1, 4), (1, 2, 4), (2, 3, 4))]          # under the viaduct the simple city's street has a slit along our outline; a little lower than both sides
 for f in FENCES:
     for q in kit.lines(f.intersection(inner).difference(gaps)): P = kit.cut(q.simplify(.05), 20); kit.fence(S('fence'), P, H, 1.45 if name == 'junqueira' else 1.9); both(kit.cut(q.simplify(.15), 60))
 for c in CROSS:          # plates between the rails of a level crossing
@@ -161,5 +161,5 @@ for q in p:
     if z: edge.append([round(float(q[0]), 2), round(float(q[1]), 2), round(max(z), 3)])
 (OUT/'data/edge_north.json').write_text(json.dumps(edge)); print(len(edge), 'of', len(p), 'metres of the north line with a height')
 MORE = dict(junqueira=['trees_lamps/trees_junqueira', 'ground/pale', 'ground/kerb', 'ground/asphalt', 'ground/paint'], alcantara=['ground/worn', 'ground/paint', 'ground/pale', 'ground/kerb', 'props/quay_alcantara'], rocha=['ground/paint', 'ground/rail', 'props/quay_rocha'])          # files: every model near.js loads, for the public version (publish/)
-(OUT/'place.json').write_text(json.dumps({'name': land.NAMES[name], 'add': 'add' + name.title(), 'outline': ring, 'hide': HIDE, 'files': [f'{name}/floor', 'cais_do_sodre/trees_far', *MORE[name], f'{name}/part', 'cais_do_sodre/trees_near'], 'noCars': [[[round(x, 2), round(y, 2)] for x, y in land.plan(name).exterior.coords[:-1]]], **({'floors': floors + [SLIT]*bool(SLIT)} if floors else {})}, ensure_ascii=False))
+(OUT/'place.json').write_text(json.dumps({'name': land.NAMES[name], 'add': 'add' + name.title(), 'outline': ring, 'hide': HIDE, 'files': [f'{name}/floor', 'cais_do_sodre/trees_far', *MORE[name], f'{name}/part', 'cais_do_sodre/trees_near'], 'noCars': [[[round(x, 2), round(y, 2)] for x, y in land.plan(name).exterior.coords[:-1]]], **({'floors': floors + [SLIT, STRIP]*bool(SLIT)} if floors else {})}, ensure_ascii=False))
 print({k: len(v) for k, v in trees.items()}, 'trees over 7 m:', sum(t[5] >= 7 for v in trees.values() for t in v), len(walls), 'walls;', {k: v.n for k, v in soup.items()}, {k: v.n*len(a) for k, v, a in copies})

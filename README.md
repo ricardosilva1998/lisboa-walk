@@ -54,4 +54,4 @@ The scripts don't run from this repository alone either. Most of them read map d
 
 ## Licence
 
-There is no open licence yet. You are welcome to read the code and learn from it, but please ask before you use it in your own project. Map data and free materials keep the licences of their makers, listed in the [credits](CREDITS.md).
+Open source under the [MIT licence](LICENSE): use it, change it and build your own city with it. Map data, free materials and the logos of other projects keep the licences of their makers, listed in the [credits](CREDITS.md).

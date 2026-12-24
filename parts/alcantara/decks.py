@@ -9,8 +9,8 @@ ALC = [(-3346, -234, -5.45), (-3358, -244, -4.0), (-3370, -255, -2.5), (-3377, -
 EAST = [(-3409.5, -347, -.35), (-3404, -332, .5), (-3400, -317, 1.), (-3393, -303, 1.05), (-3382, -291, .5), (-3370, -280, -.3), (-3357, -272, -1.5), (-3342, -264, -2.9), (-3336, -261, -3.5), (-3322, -253, -4.9), (-3314, -249, -5.55)]
 INF = [(-2840, -300, -5.88), (-2825, -305, -4.95), (-2810, -310, -4.1), (-2795, -316, -3.2), (-2781, -324, -2.2), (-2768, -332, -1.2), (-2752, -337, -.2), (-2738, -332, .6), (-2728, -319, .9), (-2723, -304, .5), (-2718, -288, -.3), (-2713, -273, -1.2), (-2708, -258, -2.1), (-2704, -243, -3.1), (-2699, -227, -3.78)]
 FOOT = [(-4161, -419, -.2), (-4160.2, -485, -.2)]
-DEEP = {9.4: 1.65, 9.2: 1.45}          # width: depth. Alcantara's two decks are as wide and deep as the simple city's own viaduct (far-2200), which stays inside them: it cannot be hidden without the avenue below
-ROADS = dict(alcantara=[(ALC, 9.4), (EAST, 9.2), (INF, 8.4)], rocha=[], junqueira=[])
+DEEP = {9.4: 1.65, 9.2: 1.45, 9.3: 1.35}          # width: depth. The three decks are as wide and deep as the simple city's own viaduct (far-2200), which stays inside them: it cannot be hidden without the avenue below
+ROADS = dict(alcantara=[(ALC, 9.4), (EAST, 9.2), (INF, 9.3)], rocha=[], junqueira=[])
 def smooth(c, step=6.5):
     from scipy.interpolate import PchipInterpolator, make_interp_spline
     c = np.array(c, float); s = np.r_[0, np.cumsum(np.hypot(*np.diff(c[:, :2], axis=0).T))]; t = np.linspace(0, s[-1], int(s[-1]/step) + 1); k = min(3, len(c) - 1); return np.c_[make_interp_spline(s, c[:, :2], k=k)(t), PchipInterpolator(s, c[:, 2])(t)]

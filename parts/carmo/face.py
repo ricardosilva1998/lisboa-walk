@@ -69,7 +69,7 @@ over = []
 for i in range(len(gu) - 1):
     for j in range(len(gv) - 1):
         z = H[i:i + 2, j:j + 2]
-        if np.isnan(z).any() or z.min() < 26 or np.ptp(z) > 1.2: continue          # a cliff: the platform ends there
+        if np.isnan(z).any() or z.min() < 26 or z.max() > 29.7 or np.ptp(z) > .5: continue          # the level platform only: neither the cliff at its end nor the mound beside the tall wall (paved it looked like spikes)
         a, b, c, d = (P(gu[i], gv[j], H[i, j]), P(gu[i], gv[j + 1], H[i, j + 1]), P(gu[i + 1], gv[j + 1], H[i + 1, j + 1]), P(gu[i + 1], gv[j], H[i + 1, j]))
         over += [[[round(float(k), 2) for k in p] for p in t] for t in ((a, b, c), (a, c, d))]
 print('behind', len(over), 'triangles'); w['behind'] = over

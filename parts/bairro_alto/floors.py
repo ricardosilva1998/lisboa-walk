@@ -47,8 +47,14 @@ def stairs():
         if a: area = max(a, key=lambda g: g.intersection(l).length); k = l.intersection(area.buffer(.5)); yield i, k if k.geom_type == 'LineString' else l, area
 STAIRS = union([a for _, _, a in stairs()])
 tar = wide.difference(union([LineString(w['p']).buffer(9, cap_style='flat') for w in road_ if w['tags']['highway'] in ('tertiary', 'secondary') and w['tags'].get('surface') == 'sett']))      # asphalt from kerb to kerb, right up to the rails (map: surface; photo 160)
+def bend(l):      # the map draws a curve as a few straight lines: a kink in the rail on Rua do Loreto. Rounded over 7 m either way; not at our border, where the neighbour's rails go on
+    p = np.array(l.coords)[:, :2]; out = [p[0]]
+    for a, b, c in zip(p, p[1:], p[2:]):
+        r = min(7, np.linalg.norm(a - b) / 2, np.linalg.norm(c - b) / 2, max(0, EDGE.distance(Point(b)) - .5)); u, v = b + (a - b) / np.linalg.norm(a - b) * r, b + (c - b) / np.linalg.norm(c - b) * r
+        out += [(1 - t)**2 * u + 2 * t * (1 - t) * b + t * t * v for t in np.linspace(0, 1, 9)] if r > .3 else [b]
+    return LineString(out)
 def rails():      # tram 28 and 24: two grooved rails, 90 cm apart
-    l = union([LineString(w['p']) for w in OSM['ways'] if w['tags'].get('railway') == 'tram' and len(w['p']) > 1]).intersection(OUT); r = union([g.offset_curve(o).buffer(.055, cap_style='flat') for g in getattr(l, 'geoms', [l]) if g.length > 1 for o in (-.45, .45)]).intersection(hard)
+    l = shapely.line_merge(shapely.MultiLineString([w['p'] for w in OSM['ways'] if w['tags'].get('railway') == 'tram' and len(w['p']) > 1])); l = union([bend(g) for g in getattr(l, 'geoms', [l])]).intersection(OUT); r = union([g.offset_curve(o).buffer(.055, cap_style='flat') for g in getattr(l, 'geoms', [l]) if g.length > 1 for o in (-.45, .45)]).intersection(hard)
     lay('rail', r, S, 'rail'); lay('groove', r.buffer(-.034), S, 'groove')
 def layers():      # `under`: the pavement goes on 60 cm under the fronts; the yard there, on its own level, stood as a wall in every door
     under = only(houses_.intersection(street.buffer(.6)).buffer(.15).intersection(OUT)); lay('yard', OUT.difference(houses_.buffer(-.4)).difference(under) if not VIEW else OUT.difference(under), YARD, 'yard')      # nothing under the houses: nobody sees it
@@ -57,6 +63,8 @@ def layers():      # `under`: the pavement goes on 60 cm under the fronts; the y
         if not len(x): continue
         high = study.at(study.scan('top') - study.scan('ground'), x, y) > 1.5; slope = np.hypot(f(x + .5, y) - f(x - .5, y), f(x, y + .5) - f(x, y - .5)); green = high.mean() > .3 or np.median(slope) > .17
         lay('hill' if green else 'lane', g, f if green else level(f), 'bank' if green else 'court')
+        for q in [] if LIGHT else polys(only(g.difference(g.buffer(-.32)).intersection(RAISED).intersection(street.buffer(.4)))):      # a coping on the wall towards the street, 14 cm over the ground behind it
+            c = np.array(q.exterior.coords)[:, :2]; np.median(f(*c.T) - S(*c.T)) > .6 and lay('concrete', q, lambda x, y, f=f: f(x, y) + .14, 'coping')
     lay('calcada', union([walk, under]), pave, 'pavement'); lay('sett', hard.difference(tar), S, 'sett road'); lay('asphalt', hard.intersection(tar), S, 'asphalt road'); LIGHT or rails()
     LIGHT or lay('kerb', only(hard.buffer(.16, join_style='mitre').difference(hard).intersection(walk)), pave, 'kerb')      # 16 cm of pale stone (1097)
     if VIEW:      # from afar: corners less than 60 cm deep go, together for all kinds so that no gap opens between them; our border stays
