@@ -61,7 +61,7 @@ def cut(t):          # the long pieces end where the paving goes down
 n = len(w['kerb']), len(w['paved']); w['kerb'] = [q for t in w['kerb'] for q in cut(t)]
 w['paved'] = [t for t in w['paved'] if not (.25 < L(*np.mean(t, 0)[:2])[0] < 58 and -33.55 < L(*np.mean(t, 0)[:2])[1] < -26)]; print('kerb, paved', n, len(w['kerb']), len(w['paved']))
 # behind the low half of the wall one looks over it at the city's ground: bare earth, a square of other paving, a ragged rim with holes. One whole paving lies 4 cm over it, up to where the slope falls away
-C = .5; gu, gv = np.arange(38, 63.1, C), np.r_[V - THICK + .02, np.arange(-34, -48.1, -C)]
+C = .5; gu, gv = np.arange(41.5, 63.1, C), np.r_[V - THICK + .02, np.arange(-34, -48.1, -C)]
 def highest(u, v): z = [q for a, b in ((0, 0), (.3, 0), (-.3, 0), (0, .3), (0, -.3)) for q in heights(high, *W(u + a, v + b))]; return max(z) + .04 if z else np.nan
 H = np.array([[highest(u, v) for v in gv] for u in gu])
 for _ in range(4):          # holes in the city's ground: from their neighbours
@@ -70,7 +70,7 @@ over = []
 for i in range(len(gu) - 1):
     for j in range(len(gv) - 1):
         z = H[i:i + 2, j:j + 2]
-        if np.isnan(z).any() or z.min() < 26 or z.max() > 29.7 or np.ptp(z) > .5: continue          # the level platform only: neither the cliff at its end nor the mound beside the tall wall (paved it looked like spikes)
+        if np.isnan(z).any() or z.min() < 26 or z.max() > 29.6 or np.ptp(z) > .5: continue          # the level platform only: not the cliff at its end; it begins at u 41.5, east of the mound beside the tall wall (paved it looked like spikes)
         a, b, c, d = (P(gu[i], gv[j], H[i, j]), P(gu[i], gv[j + 1], H[i, j + 1]), P(gu[i + 1], gv[j + 1], H[i + 1, j + 1]), P(gu[i + 1], gv[j], H[i + 1, j]))
         over += [[[round(float(k), 2) for k in p] for p in t] for t in ((a, b, c), (a, c, d))]
 print('behind', len(over), 'triangles'); w['behind'] = over

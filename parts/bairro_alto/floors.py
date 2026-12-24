@@ -37,14 +37,17 @@ road_l = union([LineString(w['p']) for w in road_]); near = union([LineString(w[
 wide = union([LineString(w['p']).buffer(9) for w in road_ if w['tags']['highway'] in ('tertiary', 'secondary')])      # Loreto, Calhariz, Combro, Misericórdia: the map's own kerbs
 lane = union([LineString(w['p']).buffer(5) for w in road_]).difference(houses_.difference(arch).buffer(SIDE)).buffer(-.55).buffer(.55)
 hard = only(union([busy.intersection(wide), lane.difference(wide)]).intersection(free).buffer(-.2, quad_segs=3).buffer(.2, quad_segs=3).simplify(.03)); walk = only(free.difference(hard))
-street = only(union([free, steps])); S = Field(street, .9); YARD = Field(OUT.difference(street.buffer(.6)).difference(houses_), 1.2); COURT = [(g, Field(g, 1.2)) for g in polys(court) if g.area > 6]
 FLIGHTS = [(40504183, 4, None), (242714120, 3, None), (242714121, 3, None)]      # the short steps down to Bica belong to parts/bica
-def W(x, y): return S(x, y)
+street = only(union([free, steps])); TALL = Field(street, .9); LINES = LineString(WAY[242714121]['p']).buffer(5); up = shapely.contains_xy(LINES, gx, gy) & (OVER > 1)
+S = Field(street.difference(union(shapely.box(gx[up] - .3, gy[up] - .3, gx[up] + .3, gy[up] + .3))), .9)      # without the upper part of the flight to the church: its landing, 3 m up, pulled the lane below it into a hump
+YARD = Field(OUT.difference(street.buffer(.6)).difference(houses_), 1.2); COURT = [(g, Field(g, 1.2)) for g in polys(court) if g.area > 6]
+def W(x, y): return TALL(x, y)
 def pave(x, y):      # the kerb runs out at our border and at the stairs
     p = shapely.points(x, y); return S(x, y) + KERB*np.clip(np.minimum(shapely.distance(EDGE, p)/4, shapely.distance(STAIRS, p)/2), 0, 1)
 def stairs():
     for i, w, part in FLIGHTS:
-        l = LineString(WAY[i]['p']); a = polys(only(street.intersection(l.buffer(w, cap_style='flat'))))
+        l = LineString(WAY[i]['p']); a = polys(only(street.intersection(l.buffer(w, cap_style='flat')).difference(road_l.buffer(2.8) if i == 242714121 else Polygon())))      # the map lets the flight to the church begin in the middle of the road
+       
         if a: area = max(a, key=lambda g: g.intersection(l).length); k = l.intersection(area.buffer(.5)); yield i, k if k.geom_type == 'LineString' else l, area
 STAIRS = union([a for _, _, a in stairs()])
 tar = wide.difference(union([LineString(w['p']).buffer(9, cap_style='flat') for w in road_ if w['tags']['highway'] in ('tertiary', 'secondary') and w['tags'].get('surface') == 'sett']))      # asphalt from kerb to kerb, right up to the rails (map: surface; photo 160)
@@ -57,6 +60,14 @@ def bend(l):      # the map draws a curve as a few straight lines: a kink in the
 def rails():      # tram 28 and 24: two grooved rails, 90 cm apart
     l = shapely.line_merge(shapely.MultiLineString([w['p'] for w in OSM['ways'] if w['tags'].get('railway') == 'tram' and len(w['p']) > 1])); l = union([bend(g) for g in getattr(l, 'geoms', [l])]).intersection(OUT); r = union([g.offset_curve(o).buffer(.055, cap_style='flat') for g in getattr(l, 'geoms', [l]) if g.length > 1 for o in (-.45, .45)]).intersection(hard)
     lay('rail', r, S, 'rail'); lay('groove', r.buffer(-.034), S, 'groove')
+def straight(area, a, u, l, f, more, name):
+    t = np.linspace(0, l, max(3, int(l / .4))); z = f(*(a + u * t[:, None]).T); k = np.polyfit(t, z, 1); k[1] += np.percentile(z - np.polyval(k, t), 90) + more
+    for q in polys(area): lay('kerb', q, lambda x, y: np.polyval(k, (x - a[0]) * u[0] + (y - a[1]) * u[1]), name)
+def band():      # 16 cm of stone along the top of those walls: the builder gives a wall one material only
+    p = HERE / 'cache/ground.npz'; d = dict(np.load(p)); V, F, M, N, mats, names = [d[k] for k in ('V', 'F', 'M', 'N', 'mats', 'names')]; hit = np.isin(names[N], ['coping side', 'parapet side']) & (mats[M] == 'rubble'); q = np.flatnonzero(hit)[::2]; assert (F[q, 1] == F[q, 0] + 1).all() and (F[q + 1, 2] == F[q, 0] + 3).all()
+    i = F[q, 0]; T = np.stack([V[i + k] for k in range(4)], 1); low = np.minimum(.16, (T[:, [3, 2], 2] - T[:, [0, 1], 2]) / 2); V[i + 3, 2] -= low[:, 0]; V[i + 2, 2] -= low[:, 1]; T[:, 0, 2] = V[i + 3, 2]; T[:, 1, 2] = V[i + 2, 2]; n = len(V) + 4 * np.arange(len(q))
+    d.update(V=np.concatenate([V, T.reshape(-1, 3)]), F=np.concatenate([F, np.stack([n, n + 1, n + 2, n, n + 2, n + 3], 1).reshape(-1, 3).astype(F.dtype)]), M=np.concatenate([M, np.full(2 * len(q), list(mats).index('kerb'), M.dtype)]), N=np.concatenate([N, np.repeat(N[q], 2)])); np.savez_compressed(p, **d); print('band on', len(q), 'pieces of wall')
+def foot_of(q): c = shapely.get_coordinates(q); return len(c) and q.distance(road_l) < 3 and np.median(W(*c.T)) < 61.6
 def layers():      # `under`: the pavement goes on 60 cm under the fronts; the yard there, on its own level, stood as a wall in every door
     under = only(houses_.intersection(street.buffer(.6)).buffer(.15).intersection(OUT)); lay('yard', OUT.difference(houses_.buffer(-.4)).difference(under) if not VIEW else OUT.difference(under), YARD, 'yard')      # nothing under the houses: nobody sees it
     for g, f in COURT:      # its wall is built by main(), as for every two floors of different height
@@ -65,14 +76,23 @@ def layers():      # `under`: the pavement goes on 60 cm under the fronts; the y
         high = study.at(study.scan('top') - study.scan('ground'), x, y) > 1.5; slope = np.hypot(f(x + .5, y) - f(x - .5, y), f(x, y + .5) - f(x, y - .5)); green = high.mean() > .3 or np.median(slope) > .17
         lay('hill' if green else 'lane', g, f if green else level(f), 'bank' if green else 'court')
         for q in [] if LIGHT else polys(only(g.difference(g.buffer(-.32)).intersection(RAISED).intersection(street.buffer(.4)))):      # a coping on the wall towards the street, 14 cm over the ground behind it
-            c = np.array(q.exterior.coords)[:, :2]; np.median(f(*c.T) - S(*c.T)) > .6 and lay('concrete', q, lambda x, y, f=f: f(x, y) + .14, 'coping')
+            c = np.array(q.exterior.coords)[:, :2]
+            if np.median(f(*c.T) - S(*c.T)) < .6: continue
+            lay('kerb', q, lambda x, y, f=f: f(x, y) + .14, 'coping'); c = np.array(g.exterior.simplify(.3).coords)[:, :2]
+            for a, b in zip(c, c[1:]):      # every straight piece of wall ends in a straight line, just above the ground behind it
+                if (l := np.linalg.norm(b - a)) > .8: straight(q.intersection(LineString([a, b]).buffer(.34, cap_style='flat')), a, (b - a) / l, l, f, .14, 'coping')
     lay('calcada', union([walk, under]), pave, 'pavement'); lay('sett', hard.difference(tar), S, 'sett road'); lay('asphalt', hard.intersection(tar), S, 'asphalt road'); LIGHT or rails()
     LIGHT or lay('kerb', only(hard.buffer(.16, join_style='mitre').difference(hard).intersection(walk)), pave, 'kerb')      # 16 cm of pale stone (1097)
     if VIEW:      # from afar: corners less than 60 cm deep go, together for all kinds so that no gap opens between them; our border stays
         done = Polygon(); parts = []
         for q in LAYER[::-1]: parts.append(only(shapely.set_precision(only(shapely.set_precision(q[1], .01)).difference(done), .01))); done = shapely.set_precision(done.union(parts[-1]), .01)
         for q, g in zip(range(len(LAYER)), shapely.coverage_simplify(parts[::-1], .6, simplify_boundary=False)): LAYER[q] = (LAYER[q][0], only(g), *LAYER[q][2:])
-    for i, l, area in stairs(): flight(l, area, f'stair {i}')
+    for i, l, area in stairs():
+        k = len(LAYER); flight(l, area, f'stair {i}'); top = W(*np.array(l.coords)[:, :2].T).max() - .1 if i == 242714121 else -99; LAYER[k:] = [(m, a, (lambda x, y, top=top, up=np.median(W(*(c := np.array(a.exterior.coords if a.geom_type == 'Polygon' else a.convex_hull.exterior.coords)[:, :2]).T) - S(*c.T)) > 1: np.maximum(W(x, y), top if up else -99)) if f is pave else f, *r) for m, a, f, *r in LAYER[k:] if not a.is_empty]
+        if i == 242714121: LAYER[k:] = [('sett' if m == 'calcada' and foot_of(q) else m, q, *r) for m, q, *r in LAYER[k:]]      # at its foot the lane's cobbles go on
+        if LIGHT: continue
+        t = np.linspace(0, l.length, 60); c = np.array([l.interpolate(q).coords[0] for q in t]); z = nd.gaussian_filter1d(W(*c.T), 4, mode='nearest'); high = z - S(*c.T) > .5; edge = area.difference(area.buffer(-.28)).intersection(union([walk, hard]).buffer(.35))
+        if high.any(): lay('kerb', edge.intersection(LineString(c[high]).buffer(6, cap_style='flat')) if high.sum() > 1 else Polygon(), lambda x, y, l=l, t=t, z=z: np.interp(shapely.line_locate_point(l, shapely.points(x, y)), t, z) + .95, 'parapet')      # the bare side of the steps was a saw against the sky
 def picture():
     from PIL import Image, ImageDraw
     Q = 4; im = Image.new('RGB', (450*Q, 480*Q), '#ffffff'); d = ImageDraw.Draw(im); P = lambda c: [((x + 760)*Q, (220 - y)*Q) for x, y in c]; col = dict(yard='#b9ad9a', hill='#9db585', lane='#8d8778', calcada='#e9dfc8', sett='#4a4c52', asphalt='#6d6f78', kerb='#ffffff')
@@ -81,5 +101,5 @@ def picture():
     for p in polys(only(houses_.intersection(OUT))): d.polygon(P(p.exterior.coords), fill='#d9b0a0', outline='#8a5a4a')
     im.save(HERE / 'shots/02-floor.png')
 if __name__ == '__main__':
-    layers(); LIGHT or picture(); main()
+    layers(); LIGHT or picture(); main(); LIGHT or band()
     g = np.hypot(*np.gradient(S.z, study.STEP)); q = shapely.contains_xy(street, gx, gy); print('slope of the streets, %:', np.percentile(g[q]*100, [50, 90, 99, 100]).round(1).tolist()); LIGHT or (HERE / 'cache/plan.json').write_text(json.dumps(dict(rails=RAILS, steps=STEPS)))

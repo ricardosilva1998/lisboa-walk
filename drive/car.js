@@ -179,6 +179,8 @@ export function createCar({ ground, solid = () => [], traffic, data: D = MEGANE 
     sinceShift = 9,
     cut = 0,
     pinned = 0, // seconds of throttle without getting anywhere
+    came = 0, // metres it last went, forwards > 0, 3 at most
+    aground = 0, // seconds the way back is asked for in vain
     left = 0,
     before = null,
     near = [],
@@ -260,7 +262,7 @@ export function createCar({ ground, solid = () => [], traffic, data: D = MEGANE 
     for (const w of wheels) Object.assign(w, { s: 0, ds: 0, spin: 0, u: 0, v: 0, hold: 1, extra: 0, level: null, load: w.load0, usual: w.load0, on: false });
     Object.assign(car, { gear: 1, select: 'D', steer: 0, throttle: 0, brake: 0, holding: true, manual: 0, speed: 0, hit: 0, knock: null, thump: 0, scrape: 0 });
     engine = D.idle / RPM;
-    boost = cut = pinned = shifting = left = goal = foot = held = 0;
+    boost = cut = pinned = came = aground = shifting = left = goal = foot = held = 0;
     nearAt = null;
     before = keep();
     car.view = before;
@@ -514,6 +516,11 @@ export function createCar({ ground, solid = () => [], traffic, data: D = MEGANE 
       for (const i of [0, 1]) if (going < 22) wheels[i].extra += clamp((slip[i] - slip[1 - i] - 0.5) * 900, 0, 1400) * (car.throttle > 0.05 ? 1 : 0);
     }
     pinned = going < 0.5 && car.throttle > 0.3 ? pinned + H : 0;
+    car.stuck = pinned;
+    // Aground, with a drive wheel in the air or the belly on a kerb: hands push it back the way it came. Only that way, so nothing new can be reached
+    came = clamp(came + vx * H, -3, 3);
+    aground = pinned && car.gear * came < 0 ? min(1.6, aground + H) : max(0, aground - 2 * H);
+    const shove = clamp(aground - 0.6, 0, 1);
     if (car.stability && pinned > 1) less = max(less, 0.6); // against a wall: steady revs, or the wheels break loose and are caught again without end
     cut = toward(cut, less, H * (less > cut ? 8 : 2.5));
     choose(vx, car.throttle, input, -f[2] * sign(vx));
@@ -672,7 +679,7 @@ export function createCar({ ground, solid = () => [], traffic, data: D = MEGANE 
       const vel = add(V, cross(W, r)),
         N = clamp(70000 * min(deep, 0.2) - 5000 * vel[2], 0, 20000),
         flat = hypot(vel[0], vel[1]) || 1,
-        rub = (0.4 * N * min(1, flat * 4)) / flat,
+        rub = (0.4 * (1 - shove) * N * min(1, flat * 4)) / flat,
         P = [-vel[0] * rub, -vel[1] * rub, N];
       put(F, P);
       put(M, cross(r, P));
@@ -682,6 +689,7 @@ export function createCar({ ground, solid = () => [], traffic, data: D = MEGANE 
     // ----- move
     const A = [F[0] / D.mass, F[1] / D.mass, F[2] / D.mass];
     put(A, u, up / sprung);
+    put(A, [f[0], f[1], 0], 6 * shove * sign(car.gear));
     const T = [dot(M, f), dot(M, l), dot(M, u)],
       [I, J, K] = D.inertia,
       [a, b, c] = car.w,

@@ -362,6 +362,9 @@ const tests = {
       dent(root, { v: 10.5, x: 2.18, y: 0, nx: -1, ny: 0, wide: 0.91 }, 0);
       const back = (m, was) => Array.from({ length: was.attributes.position.count }, (_, i) => was.attributes.position.getX(i) - m.geometry.attributes.position.getX(i)),
         p = back(plates, both);
+      const rubbed = (far) => Math.max(...Array.from({ length: old[0].attributes.position.count }, (_, i) => (2.18 - old[0].attributes.position.getX(i) > far ? skin.geometry.attributes.scuff.getX(i) : 0)));
+      say('paint scraped at the nose', rubbed(-1), 0.5, 1, '');
+      say('  and 25 cm behind it, on the folded bonnet', rubbed(0.25), 0, 0.001, '');
       say('dents at 37 km/h: nose pushed in', Math.max(...back(skin, old[0])), 0.15, 0.35, 'm');
       say('  front plate goes along', Math.min(...p.slice(0, 4)), 0.1, 0.35, 'm');
       say('  and stays flat', Math.max(...p.slice(0, 4)) - Math.min(...p.slice(0, 4)), 0, 0.001, 'm');

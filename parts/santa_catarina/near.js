@@ -40,8 +40,7 @@ export async function addSantaCatarina(scene, kit) {
     const shape = new Map(); for (const [k, w] of woods.entries()) { w.updateMatrixWorld(true); w.traverse((o) => o.isMesh && shape.set((['near ', 'mid '][k] ?? '') + o.name, o)); } const sets = [], step = plan.trees.map(() => 1), group = Object.assign(new THREE.Group(), { name: 'sc trees' });
     for (const [kind, [fine, mid, tall]] of Object.entries(TREES)) { const mine = plan.trees.map((t, i) => [t, i]).filter(([, i]) => WOOD[i] === kind); if (mine.length) [fine, mid].forEach((names, l) => names.split(' ').forEach((n) => { const o = shape.get((n.startsWith('castle') ? ['near ', 'mid '][l] : '') + n); if (!o) throw new Error(`tree ${n} is gone`); const m = Object.assign(new THREE.InstancedMesh(o.geometry, o.material, mine.length), { name: 'sc ' + n, castShadow: true, receiveShadow: true, frustumCulled: false }); group.add(m); sets.push({ m, l, mine, own: o.matrixWorld.clone(), tall, kind }); })); }
     const deal = () => { for (const { m, l, mine, own: at, tall, kind } of sets) { let n = 0; for (const [[x, y, z, h], i] of mine) if (step[i] === l) m.setMatrixAt(n++, M(x, y, z - .05, i * 2.4, Math.min(kind === 'ferny' ? 2.05 : 1.7, Math.max(.6, h / tall))).multiply(at)); m.count = n; m.visible = n > 0; m.instanceMatrix.needsUpdate = true; } }; deal();
-    let built = -1e4;
-  return { group, update(eye) { let change = false; plan.trees.forEach(([x, y], i) => { const s = Math.hypot(x - eye.x, y + eye.z) < 34 + (step[i] ? 0 : 3) ? 0 : 1; if (s !== step[i]) { step[i] = s; change = true; } }); if (change) deal(); return change; }, dispose() { group.removeFromParent(); for (const { m } of sets) m.dispose(); } };
+    return { group, update(eye) { let change = false; plan.trees.forEach(([x, y], i) => { const s = Math.hypot(x - eye.x, y + eye.z) < 34 + (step[i] ? 0 : 3) ? 0 : 1; if (s !== step[i]) { step[i] = s; change = true; } }); if (change) deal(); return change; }, dispose() { group.removeFromParent(); for (const { m } of sets) m.dispose(); } };
   }
   // the planted bank (photos 03, 07, 08, 37): low, dull brown-pink cover and grey tufts below, green higher up, in small mixed patches, clear of the rope and of the rock. Four little plants a spot, each with half of a shrub's leaves, one draw a kind.
   async function bank(g) {
@@ -54,6 +53,7 @@ export async function addSantaCatarina(scene, kit) {
     spots.forEach((list, k) => { const o = g.getObjectByName('bank_' + k), half = o.geometry.clone(); half.setIndex(half.index.clone()); half.setDrawRange(0, half.index.count >> 1); const m = Object.assign(new THREE.InstancedMesh(half, o.material, list.length), { name: 'sc bank ' + k, receiveShadow: true, frustumCulled: false }); list.forEach(([at, l], i) => { m.setMatrixAt(i, at.multiply(o.matrixWorld)); m.setColorAt(i, new THREE.Color(...TINT[k].map((v) => v * l))); }); group.add(m); }); return group;
   }
   const clear = (b) => { b.removeFromParent(); b.children.forEach((m) => { m.geometry.dispose(); m.dispose(); }); };
+  let built = -1e4;
   const [ax, ay, az] = ADAMASTOR, place = {
     ground, things, busy: rows.busy,
     get moving() { if (rows.busy()) built = performance.now(); return performance.now() - built < 900; },      // the page averages the picture while you stand still, and starts anew only when a place is `moving`: houses finished meanwhile stayed half transparent (24 December)

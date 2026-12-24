@@ -1,5 +1,22 @@
 [
  {
+  "version": 10,
+  "date": "2026-12-24",
+  "when": "24 December, midday",
+  "title": "Get on the 28",
+  "picture": "news-10.webp",
+  "lines": [
+   "Ride tram 28: press E at a stop to get on, and E again to get off.",
+   "The city buses take you along too.",
+   "Inside you can sit, stand up and walk about while the street goes by.",
+   "All stops are on the map, with the number of the line.",
+   "Fewer short stops while you walk.",
+   "Full screen with Alt+Enter, and Space to jump.",
+   "A new loading screen from the first second.",
+   "A roadmap on this website, and the code is open source."
+  ]
+ },
+ {
   "version": 9,
   "date": "2026-12-24",
   "when": "24 December, morning",

@@ -11,4 +11,4 @@ const kit = { load: async () => glb(), drop: g => { scene.remove(g); dropped.pus
 const before = scene.children.length, p = await addBairroAlto(scene, kit); assert.equal(floors, 2); assert(p.walls.length > 500 && p.walls.every(w => ['ax', 'ay', 'bx', 'by', 'z0', 'z1'].every(k => Number.isFinite(w[k])) && w.z1 > w.z0), 'walls');
 for (const k of ['ground', 'full', 'light', 'update', 'dispose']) assert.equal(typeof p[k], 'function', k);
 let full = 'full() not run: it needs the browser'; try { await p.full(new THREE.Vector3(-560, 46, 100)); p.update(new THREE.Vector3(-550, 46, 90)); p.light(); full = 'full(), update(), light() ran'; } catch (e) { full += ` (${e.message.slice(0, 90)})`; }
-p.dispose(); assert.equal(scene.children.length, before, 'something stays in the scene'); console.log(p.walls.length, 'walls,', floors, 'floors,', full + ', nothing left after dispose()');
+assert.equal(typeof p.moving, 'boolean', 'moving'); p.dispose(); assert.equal(scene.children.length, before, 'something stays in the scene'); console.log(p.walls.length, 'walls,', floors, 'floors,', full + ', nothing left after dispose()');

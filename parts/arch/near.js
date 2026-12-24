@@ -41,13 +41,15 @@ export class Arch {
     });
     await Promise.all(['/parts/arch_men/men.glb', '/parts/arch/figs.glb'].map((f) => addFigures(part, f, this.volume, this.ground, defines)));
     part.visible = false;
+    THREE.Object3D.prototype.add.call(this.scene, part);      // in the picture, but not yet noted by the place: the walk's loader switches the pieces off for seconds, and a place that goes to rest just then would keep them off for good (rest() in app/places.js)
+    try { if (this.renderer) await this.warm(part); } catch (e) { this.free(part); throw e; }
     this.scene.add(part);
-    if (this.renderer) await this.warm(part);
     return part;
   }
   // pictures and shaders go to the graphics card before the first look: without it the first frame stood for 1.3 s
   async warm(part) {
     const r = this.renderer, seen = new Set(), meshes = [];
+    if (r.warm) { part.visible = true; try { await r.warm(part); } finally { part.visible = false; } return; }      // the walk has a loader for this: big pictures in strips, shaders waited for
     part.traverse((o) => { if (o.isMesh) meshes.push(o); });
     for (const o of meshes) for (const k of ['map', 'normalMap', 'roughnessMap']) { const t = o.material[k]; if (t && !seen.has(t)) { seen.add(t); r.initTexture(t); await new Promise(requestAnimationFrame); } }
     const as = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }), was = r.getRenderTarget();      // the page draws into such a picture, and the shaders differ by it

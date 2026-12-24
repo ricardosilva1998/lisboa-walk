@@ -101,8 +101,8 @@ export function riding({ all, run, tick, pose, ready }) {
     walk: (f, r, fast, dt) => me.walk(f, r, fast, dt),
     get at() { return me.at; }, get facing() { return me.facing; }, // for tests
     ask() { want = !want; },
-    // the stop where it opens next; what the map can draw; the place `metres` ahead on the line, for loading
-    next: () => { const T = on && tracks[on.t.line]; return T ? (on.t.stop < 0 ? T.last : T.names[on.t.stop]) : ''; },
+    // the stop where E lets out: the one where it stands until its doors shut (not where one has just got on), else the next one; what the map can draw; the place `metres` ahead on the line, for loading
+    next: () => { const T = on && tracks[on.t.line]; if (!T) return ''; const { t } = on, i = t.stands > 0 && t.went > from + 1 && (t.stands < 10 || t.doors > .9) ? T.stops.findIndex((s) => Math.abs(s - t.s) < .1) : -1; return i >= 0 ? T.names[i] || 'this stop' : t.stop < 0 ? T.last : T.names[t.stop]; },
     get line() { const T = on && tracks[on.t.line]; return T ? { name: title(on.t.line, on.t.s), points: T.points, stops: T.stops.map((s, i) => ({ at: T.at(s), name: T.names[i] })) } : null; },
     ahead: (metres) => on && tracks[on.t.line].at(on.t.s + metres),
     // before every picture: time goes on, the eye follows. Without ground in front the city waits

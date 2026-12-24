@@ -67,11 +67,11 @@ export function instruments() {
       if (on) say.innerHTML = '<kbd>E</kbd>Drive';
       say.classList.toggle('on', on);
     },
-    say(text) {
-      say.textContent = text;
+    say(text, key) {
+      say.innerHTML = key ? `<kbd>${key}</kbd>${text}` : text;
       say.classList.add('on');
       clearTimeout(timer);
-      timer = setTimeout(() => hint || say.classList.remove('on'), 1800);
+      timer = setTimeout(() => hint || say.classList.remove('on'), key ? 400 : 1800); // a key's line is said anew in every picture, as long as it holds
     },
     fade() {
       $('.cover').classList.remove('on');

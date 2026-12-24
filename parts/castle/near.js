@@ -296,11 +296,29 @@ export function addNearCastle(scene, far, { base = '/parts/castle/', held = fals
   return near;
 }
 
+// the earth in the gaps looks like the gravel beside it: its picture lies flat on the ground, on upright sides it stands. Worked out here, packing drops what the model's own plain material does not use
+function gravelled(earth, walls) {
+  let gravel = null;
+  walls.traverse((o) => o.isMesh && o.material.name === 'castle_gravel' && (gravel ??= o.material));
+  if (!gravel) return;
+  earth.traverse((o) => {
+    if (!o.isMesh || o.material === gravel) return;
+    const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry;
+    g.computeVertexNormals();
+    const p = g.attributes.position, n = g.attributes.normal, uv = new Float32Array(2 * p.count);
+    for (let i = 0; i < p.count; i++) uv.set(Math.abs(n.getY(i)) > 0.5 ? [p.getX(i) / 4, -p.getZ(i) / 4] : [(Math.abs(n.getX(i)) > Math.abs(n.getZ(i)) ? p.getZ(i) : p.getX(i)) / 4, p.getY(i) / 4], 2 * i);
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    o.geometry = g;
+    o.material = gravel;
+    o.receiveShadow = true;
+  });
+}
 // ---------- as a place of the shared walk: /city/?places=castle. The far castle stands there already (app/around.js);
 // this gives its floors and walls, and puts the near castle in its place when the visitor comes close.
 export async function addCastle(scene, kit) {
   const [floor, hill, earth, { walls, posts }] = await Promise.all([kit.load('castle/floor.glb'), kit.load('castle/light.glb'), kit.load('castle/patch.glb'), fetch('/parts/castle/walls.json').then((r) => r.json())]);
   scene.add(hill); // the simple city's ground is gone inside our outline
+  plain(earth); // before it hangs in the page: plain() sets everything above it to zero
   earth.visible = false;
   scene.add(earth); // strips the near castle leaves bare
   const ground = kit.floor(floor, /castle_floor/); // never put into the scene
@@ -317,6 +335,7 @@ export async function addCastle(scene, kit) {
       near.ready ??= near.load();
       await near.ready;
       if (!near.walls) throw Error('no near castle');
+      if (!up) gravelled(earth, near.walls);
       up = true;
       hill.visible = false;
       earth.visible = true;

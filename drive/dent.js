@@ -16,19 +16,19 @@ export function dent(root, { v, x, y, nx, ny, wide, other }, base) {
   const zone = max(0.45, 3.2 * deep), // so much of the car folds up; more than three times the depth, or it would fold over itself
     ahead = new THREE.Vector3(1, 0, 0).transformDirection(root.matrixWorld),
     frontal = ahead.x * nx - ahead.z * ny < -0.8,
-    // how far a point (three.js axes) moves along the push, most at the skin, less further in, to the sides, and above a bumper; and how far up
+    // how far a point (three.js axes) moves along the push, most at the skin, less further in, to the sides, and above a bumper; how far up; and how much paint goes, only where it was touched
     give = (X, Y, Z) => {
       const dx = X - x,
         dy = -Z - y,
         s = dx * nx + dy * ny,
         l = abs(dy * nx - dx * ny),
         h = Y - base;
-      if (s > max(zone, HOOD) || s < -0.5 || h > 1.25 || l > wide + 0.45) return [0, 0];
+      if (s > max(zone, HOOD) || s < -0.5 || h > 1.25 || l > wide + 0.45) return [0, 0, 0];
       const folds = 1 + 0.22 * sin(10 * X + 6 * Y) * sin(9 * Z - 8 * Y) + 0.07 * sin(24 * Y + 11 * X - 10 * Z), // sheet metal bends in long folds; short ones look like foil
         here = deep * folds * (1 - smooth(wide, wide + 0.45, l)),
         push = s < zone ? here * (1 - max(0, s) / zone) * (1 - smooth(other ? 0.75 : 0.95, other ? 1.05 : 1.25, h)) : 0,
         lift = frontal && s > 0 && s < HOOD ? here * 0.5 * sin((PI * s) / HOOD) ** 2 * smooth(0.55, 0.85, h) : 0;
-      return [push, lift];
+      return [push, lift, push * (1 - smooth(0.06, 0.22, s))];
     },
     P = new THREE.Vector3(),
     N = new THREE.Vector3(),
@@ -66,7 +66,7 @@ export function dent(root, { v, x, y, nx, ny, wide, other }, base) {
         U.fromBufferAttribute(at, first).applyMatrix4(o.matrixWorld);
         const piece = [...left].filter((i) => P.fromBufferAttribute(at, i).applyMatrix4(o.matrixWorld).distanceTo(U) < 0.6),
           least = min(...piece.map((i) => (P.fromBufferAttribute(at, i).applyMatrix4(o.matrixWorld), give(P.x, P.y, P.z)[0])));
-        for (const i of piece) (left.delete(i), least > 5e-4 && moved.push([i, [least, 0]]));
+        for (const i of piece) (left.delete(i), least > 5e-4 && moved.push([i, [least, 0, 0]]));
       }
       if (!moved.length) return;
     }
@@ -98,7 +98,7 @@ export function dent(root, { v, x, y, nx, ny, wide, other }, base) {
       }
       put(P, P.x, P.y, P.z, g).applyMatrix4(back);
       position.setXYZ(i, P.x, P.y, P.z);
-      scuff.setX(i, min(1, scuff.getX(i) + g[0] / 0.2));
+      scuff.setX(i, min(1, scuff.getX(i) + g[2] / 0.2));
     }
     for (const a of [position, normal, scuff]) if (a) a.needsUpdate = true;
   });

@@ -36,6 +36,8 @@ def things(key, z, fr):      # lanterns 5.6 m up, over a balcony along the whole
     return [[k, *(round(float(a), 3) for a in v)] for k, *v in out]
 MIDDLE = json.loads((st.CITY / 'far/data/houses.json').read_text())['houses']
 def largest(g): return max(getattr(g, 'geoms', [g]), key=lambda q: q.area)
+SEATLESS = {'cross_assuncao_east': 'Rua dos Douradores'}      # crossings whose full() would add nothing: no houses and nothing in LISTS of parts/ground/baixa.js (cross_assuncao has loose stones there)
+def seatless(text, key, add): return text.replace(f"export const {add} = cross('{key}');\n", f"const make = cross('{key}');\nexport const {add} = async (scene, kit) => {{ const up = await make(scene, kit); return {{ ground: up.ground, walls: up.walls, posts: up.posts, update: eye => up.update(eye), dispose: () => up.dispose() }}; }};      // no full(): the finished ground stands from the start and there are no houses, so this crossing leaves its seat among the two places in full to a street ({SEATLESS[key]}, 24 December)\n")
 def names(key):      # publish/build.py finds a place's files only by names in its own near.js; ours are read by the shared cross.js (24 December: it stopped at all four). Check: pack.check.py
     return "// for the packer: load('" + key + "/floor.glb') load('" + key + "/part.glb') " + ' '.join(f"'./data/{f}.json'" for f in ('houses', 'walls', 'roofs', 'things') if (R / f'parts/{key}/data/{f}.json').exists())
 
@@ -86,6 +88,7 @@ def make(key, P, F, G, rows):
     np.savez_compressed(H / 'cache/shell.npz', T=np.concatenate(ST or [np.zeros((0, 3, 3))]).astype('f4'), C=np.concatenate(SC or [np.zeros((0, 3))]).astype('f4')); (H / 'data/walls.json').write_text(json.dumps(walls, separators=(',', ':'))); (H / 'data/houses.json').write_text(json.dumps(fr, ensure_ascii=False, separators=(',', ':')))
     C.H = H; C.SIZE['slab'] = 4.8; src = (R / 'parts/baixa_cross/glb.py').read_text().replace('crucifixo_', key + '_'); src = src if ST else src.replace('for g in (near, far): tri', 'for g in (): tri'); g = dict(__name__='glb', __file__=str(R / 'parts/crucifixo/glb.py')); src = src.replace("'face', 'step')", "'face', 'step', 'slab')"); exec(compile(src, 'glb.py', 'exec'), g); g['M']['slab'] = ('calcada_slab', str(W / 'tex/slab'), .62, (4.8, 4.8)); g['FLAT']['slab'] = (.56, .48, .38); g['main']()
     (H / 'near.js').write_text(f"// made by parts/baixa_cross/build.py\n{names(key)}\nimport {{ cross }} from '../baixa_cross/cross.js';\nexport const {P['add']} = cross('{key}'{", true" if key in CAFE else ''}{ALSO.get(key, '')});\n")
+    if key in SEATLESS: (H / 'near.js').write_text(seatless((H / 'near.js').read_text(), key, P['add']))
     print(key, 'outline', round(o.area), 'm2', len(o.exterior.coords), 'corners; middle outside:', away); return o, foot, S, g_
 if __name__ == '__main__':
     F, G, rows = C.feet(), simple.ground(), json.loads((W / 'data/houses.json').read_text()); from PIL import Image, ImageDraw

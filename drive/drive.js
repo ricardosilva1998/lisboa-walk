@@ -19,7 +19,7 @@ const { abs, min, max, exp, hypot, sin, cos, atan2, asin, PI } = Math,
   ease = (rate, dt) => 1 - exp(-rate * dt), // the same movement at 60 and 144 pictures a second
   wrap = (a) => a - 2 * PI * Math.round(a / (2 * PI)),
   VIEWS = ['chase', 'seat', 'bonnet'],
-  PARK = { up: 2.5, ahead: -1.5 }, // the camera while backing up to a wall: metres higher, and where it looks. Worked out so that tail, foot of the wall and roof are in the picture up to 1.2 m from the wall
+  PARK = { up: 4, ahead: 0.3, near: 0.45 }, // the camera while backing up to a wall: metres higher, where it looks, and how much closer to the car's middle. Worked out so that the whole car, the foot of the wall and 2 m of road before the nose are in the picture
   // the two kinds of car file, both by parts/vehicles: names, axes and directions of turning. Everything that depends on the file is here
   FILES = {
     parked: { url: '/parts/vehicles/out/megane.glb', name: (n, l) => `megane_${n}_${l}`, levels: 3, yaw: 0, behind: 0, roll: 1, rim: -1 }, // nose +Z, left +X, origin in the middle between the axles
@@ -134,8 +134,8 @@ varying float vScuff; varying vec3 vSkin;
 float dot2(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float grain(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(dot2(i), dot2(i + vec2(1., 0.)), f.x), mix(dot2(i + vec2(0., 1.)), dot2(i + 1.), f.x), f.y); }`)
           .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
-float scraped = vScuff > 0. ? smoothstep(.7, .78, grain(vec2(vSkin.x + vSkin.z, vSkin.y * 9.) * 14.) * .55 + grain((vSkin.xy + vSkin.zz) * 60.) * .15 + .35 * min(1., vScuff)) : 0.;
-diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.075, .075, .08), scraped); roughnessFactor = mix(roughnessFactor, .62, scraped); metalnessFactor *= 1. - scraped;`);
+float scraped = vScuff > 0. ? smoothstep(.7, .78, grain(vec2(vSkin.x + vSkin.z, vSkin.y * 9.) * 14.) * .55 + grain((vSkin.xy + vSkin.zz) * 60.) * .15 + .25 * min(1., vScuff)) : 0.;
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); roughnessFactor = mix(roughnessFactor, .62, scraped); metalnessFactor *= 1. - scraped;`);
         // three.js lets the lacquer mirror the sky lamp as well, on top of the real sky
         s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_maps>', 'radiance = clearcoatRadiance = vec3(0.);\n#include <lights_fragment_maps>');
         s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= 1. - scraped;\nmaterial.specularF90 *= min(1., 4. * max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)));');
@@ -450,9 +450,16 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.075, .075, .08), scraped); roughn
       long = 2.45 - abs(a),
       wide = 1.2 - abs(b);
     if (long <= 0 || wide <= 0) return;
-    const [A, B] = wide < long ? [a, b < 0 ? -1.2 : 1.2] : [a < 0 ? -2.45 : 2.45, b];
-    camera.position.x += (A - a) * cos(h) - (B - b) * sin(h);
-    camera.position.z -= (A - a) * sin(h) + (B - b) * cos(h);
+    // not into a wall that stands close to that side, nor to where one cannot get away from: the next nearest side then
+    const ways = [[a, 1.2], [a, -1.2], [2.45, b], [-2.45, b]]
+        .sort((p, q) => hypot(p[0] - a, p[1] - b) - hypot(q[0] - a, q[1] - b))
+        .map(([A, B]) => [(A - a) * cos(h) - (B - b) * sin(h), (A - a) * sin(h) + (B - b) * cos(h)]),
+      [x, y] = ways.find(([x, y]) => {
+        const s = 1 + 0.3 / hypot(x, y); // room for the shoulders
+        return world.sight(at[0], at[1], at[0] + x * s, at[1] + y * s, at[2] + 0.4) === 1;
+      }) ?? ways[0];
+    camera.position.x += x;
+    camera.position.z -= y;
   }
   document.addEventListener('mousemove', (e) => {
     if (!inside || (document.pointerLockElement !== renderer.domElement && !(e.buttons & 1 && e.target === renderer.domElement))) return;
@@ -598,13 +605,14 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.075, .075, .08), scraped); roughn
         room = space(yaw);
       eye.far = eye.far === null ? room : min(room + 0.2, eye.far + (room - eye.far) * ease(room < eye.far ? 16 : 1.8, dt)); // smoothly, but never into the wall
       const over = clamp((4 - eye.far) / 1.8, 0, 1); // a wall close behind: look over the roof instead of into the tail
-      x = o[0] + dx * eye.far;
-      y = o[1] + dy * eye.far;
       eye.park += ((car.select === 'R' && look2 === 'ahead' ? min(1, 2 * over) : 0) - eye.park) * ease(4, dt); // backing up to a wall: down on the car like a parking camera, so that its tail and the wall are in the picture and left stays left
-      z = eye.z + max(0.5 + 1.8 * over, up * (0.55 + (0.45 * eye.far) / 5.9) + 1.15 * over) + PARK.up * eye.park - eye.slope * eye.far * cos(turn);
+      const off = eye.far * (1 - PARK.near * eye.park);
+      x = o[0] + dx * off;
+      y = o[1] + dy * off;
+      z = eye.z + max(0.5 + 1.8 * over, up * (0.55 + (0.45 * eye.far) / 5.9) + 1.15 * over) + PARK.up * eye.park - eye.slope * off * cos(turn);
       const g = ground(x, y, z + 1.5);
       if (g) z = max(z, g.z + 0.45);
-      pitch = -atan2(z - (eye.z + 0.98 * (1 - eye.park)), eye.far + (0.4 + 5 * over) * (1 - eye.park) + PARK.ahead * eye.park);
+      pitch = -atan2(z - (eye.z + 0.98 * (1 - eye.park)), off + (0.4 + 5 * over) * (1 - eye.park) + PARK.ahead * eye.park);
       roll = 0;
     } else {
       const aside = mode === 'seat' && look2 === 'back', // over the right shoulder, the head between the seats
@@ -659,6 +667,7 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.075, .075, .08), scraped); roughn
       if (leaving) Object.assign(say, { throttle: 0, brake: 0.45, gear: car.select }); // as one stops to let somebody out
       car.update(dt, say);
       if (leaving && abs(car.speed) < 0.3) leave();
+      if (inside && car.stuck > 2.5) hud.say('Back on the road', 'R');
       if (inside && car.waits && abs(car.speed) < 0.3 && say.pressed.up) hud.say('Waiting for the traffic');
       // the lever springs back after the bend
       if (blink && car.steer * blink > 0.12) turned = true;

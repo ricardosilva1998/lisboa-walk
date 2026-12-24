@@ -84,7 +84,14 @@ def museum_near(soup, bars):          # riverside-714, 802: ground floor of ston
     for r, z in ((front, 4.5), (body, 4.6)): courses(soup, f, r, -.8, z, ST)
     f.prism(Polygon(front).buffer(.12, join_style='mitre').exterior.coords[:-1], 4.5, 4.72, ST, under=True)
     for y in (-3.35, 3.35): soup.box([*f.w([(64.35, y)])[0], f.g + 5.5], [np.cos(f.a), np.sin(f.a)], (.4, .5, 8.3), ST)
-    f.prism(box_(64.2, 64.75, -3.6, 3.6), 13.8, 14.25, ST, under=True)
+    f.prism(box_(64.2, 64.75, -3.6, 3.6), 13.8, 14.25, ST, under=True); u = [np.cos(f.a), np.sin(f.a)]
+    for y in (-2.318, -.773, .773, 2.318): soup.box([*f.w([(64.62, y)])[0], f.g], u, (.62, .5, 4.75), ST)          # door: square pillars in front of the glass
+    for y in (-2.4, 0, 2.4): pole(f, 60.5, y, 15.9, 8.)
+    for z in (6.4, 11.):          # stone frame with a sill round every group of windows
+        for (ax, ay), (bx, by), n, w, sp in (((63, -13.5), (63, -4.8), 3, 1.75, (.18, .82)), ((63, 4.8), (63, 13.5), 3, 1.75, (.18, .82)), ((50, -13.5), (63, -13.5), 4, 1.7, (.15, .85)), ((63, 13.5), (50, 13.5), 4, 1.7, (.15, .85))):
+            a, b = np.array((ax, ay)), np.array((bx, by)); L = np.hypot(*(b - a)); d = (b - a)/L; o = np.array([d[1], -d[0]])*.1; m = (a + b)/2 + o; step = L*(sp[1] - sp[0])/n; v = f.w([a, b]); v = (v[1] - v[0])/L; wide = step*(n - 1) + w + .3
+            for zz, t, deep in ((z - .2, .2, .42), (z + 2.6, .16, .26)): soup.box([*f.w([m])[0], f.g + zz], v, (wide, deep, t), ST)
+            for i in range(n + 1): k = np.clip((i - n/2)*step, -wide/2 + .1, wide/2 - .1); soup.box([*f.w([m + d*k])[0], f.g + z], v, (.2 if i in (0, n) else max(.2, step - w), .26, 2.6), ST)
 class Frame:
     """A building in its own frame: x along the front, y out of it, z over the ground. part(name) gives the soup of a material; frames of windows go to the near file (bars)."""
     def __init__(s, part, bars, at, turn, g): s.p, s.bars, s.at, s.a, s.g, s.rings = part, bars, np.asarray(at, float), np.radians(turn), g, []
@@ -102,22 +109,22 @@ class Frame:
         if rim: s.prism(out(rim), h - .35, h + .02, col, under=True)
         if stone: s.prism(out(.06), -.8, stone, lin('#8f8a80'), 'stone')
         return r
-    def panes(s, a, b, z0, z1, n, wide, out=.05, frame=True, span=(0, 1), pic='tall_glass', col=lin('#252d33')):          # n windows on the wall from a to b, outside on the right hand
+    def panes(s, a, b, z0, z1, n, wide, out=.05, frame=True, span=(0, 1), pic='tall_glass', col=lin('#252d33'), bar='#c9c4b4', cell=(1.1, 1.3), thick=1.):          # n windows on the wall from a to b, outside on the right hand
         a, b = np.asarray(a, float), np.asarray(b, float); a, b = a + (b - a)*span[0], a + (b - a)*span[1]; L = np.hypot(*(b - a)); u = (b - a)/L; o = np.array([u[1], -u[0]]); g = s.g
         for i in range(n):
             m = a + u*L*(i + .5)/n + o*out; p, q = s.w([m - u*wide/2, m + u*wide/2]); s.p(pic).quad([*p, g + z0], [*q, g + z0], [*q, g + z1], [*p, g + z1], col)
             if frame:
-                e = s.w([m + o*.05])[0]; d = (q - p)/np.hypot(*(q - p)); c = lin('#c9c4b4')
-                for f in np.linspace(-.5, .5, max(2, int(wide/1.1) + 1)): s.bars.box([*(e + d*f*wide), g + z0], d, (.09, .08, z1 - z0), c)
-                for z in np.linspace(z0, z1, max(2, round((z1 - z0)/1.3) + 1)): s.bars.box([*e, g + z - .04], d, (wide, .08, .09), c)
+                e = s.w([m + o*.05])[0]; d = (q - p)/np.hypot(*(q - p)); c = lin(bar)
+                for f in np.linspace(-.5, .5, max(2, int(wide/cell[0]) + 1)): s.bars.box([*(e + d*f*wide), g + z0], d, (.09*thick, .08, z1 - z0), c)
+                for z in np.linspace(z0, z1, max(2, round((z1 - z0)/cell[1]) + 1)): s.bars.box([*e, g + z - .04], d, (wide, .08, .09*thick), c)
     def rows(s, ring, h, floors, every=7., wide=2.8, low=1.4, sides=None):
         r = np.array(shapely.geometry.polygon.orient(Polygon(ring)).exterior.coords)[:, :2]; f = (h - .8)/floors
         for k, (a, b) in enumerate(zip(r, r[1:])):
             L = np.hypot(*(b - a))
             if L > 6 and (sides is None or k in sides): [s.panes(a, b, low + i*f, min(low + 2. + i*f, h - .9), max(1, int(L//every)), wide) for i in range(floors)]
-    def bow(s, hw, front, top, eaves, col, reach=3.2, fins='#8f8a80'):          # curved front with four stone fins, three tall windows, three doors, a canopy
+    def bow(s, hw, front, top, eaves, col, reach=3.2, fins='#8f8a80', out=None, **look):          # curved front with four stone fins, three tall windows, three doors, a canopy
         ring = np.r_[arc((0, 0), (hw, front), 0, 180, 13), [[-hw, -1], [hw, -1]]]; s.mass(ring, top, col, 1.1, .5); f = arc((0, 0), (hw, front), 128, 52, 4)
-        for a, b in zip(f, f[1:]): w = np.hypot(*(b - a)) - 1.3; s.panes(b, a, eaves + 1.2, top - 1.6, 1, w, .3 + front*.06); s.panes(b, a, .1, eaves - .5, 1, w, .3 + front*.06)
+        for a, b in zip(f, f[1:]): w = np.hypot(*(b - a)) - 1.3; s.panes(b, a, eaves + 1.2, top - 1.6, 1, w, out or .3 + front*.06, **look); s.panes(b, a, .1, eaves - .5, 1, w, out or .3 + front*.06, **look)
         for p in f: s.p('stone').box([*s.w([p])[0], s.g], [np.cos(s.a), np.sin(s.a)], (.95, 1.5, top - .5), lin(fins))
         s.prism(arc((0, 0), (hw*1.05 + 1, front + reach), 172, 8, 15), eaves, eaves + .5, col, under=True)
     def gallery(s, x0, x1, y0, y1, z, col, feet=9.):          # long covered gallery on pillars between station and quay
@@ -126,11 +133,19 @@ class Frame:
             for y in (y0 + .6, y1 - .6): c = s.w([(x, y)])[0]; s.p('stone').box([*c, s.g - .2], [np.cos(s.a), np.sin(s.a)], (.6, .6, z - .6), lin('#cfc8b0')); s.rings.append(s.w([(x - .4, y - .4), (x + .4, y - .4), (x + .4, y + .4), (x - .4, y + .4), (x - .4, y - .4)]))
 box_ = lambda x0, x1, y0, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 TURN = -5.05; at = lambda c, x, y: np.array(c) + x*U + y*V; ground = lambda c: float(H(*c)[0])
-def gare_alcantara(part, bars):          # heights and lengths: laser, looks: riverside-806
+def disc(f, x, y, z, r): t = np.radians(np.arange(0, 360, 45)); p = [[*f.w([(x - r*np.cos(a), y)])[0], f.g + z + r*np.sin(a)] for a in t]; f.p('tall_glass').add([[p[0], p[i], p[i + 1]] for i in range(1, 7)], lin('#252d33'))          # round window in a wall that looks to +y
+def pole(f, x, y, z, h): a = f.w([(x, y)])[0]; f.bars.rod([*a, f.g + z], [*a, f.g + z + h], .05, lin('#8d9090'), 5, .03)
+def gare_alcantara(part, bars):          # heights and lengths: laser, looks: riverside-806: strips of six narrow windows, tall glass set back between dark stone pillars, stair window, round windows; behind and further along free
     c = at((-3397, -590), 0, 6); f = Frame(part, bars, c, TURN, ground(at(c, 0, 12))); C = lin('#e6dfc2')
-    for r, h, n in ((box_(-33.5, -9.5, -17, 0), 13, 3), (box_(9.5, 65.5, -17, -2.5), 15, 3), (box_(12, 65.5, -2.5, 2.5), 11.8, 2)): f.mass(r, h, C); f.rows(r, h, n)
-    f.mass(box_(-9.5, 9.5, -17, -.5), 20.3, C, 0); f.bow(9.6, 8, 15.6, 5., C); f.prism(box_(14, 60, 2.6, 5.4), 4.1, 4.5, C, under=True)
-    for x in (-6, 0, 6): f.panes((x + .6, -.5), (x - .6, -.5), 17.6, 18.8, 1, 1.2, .06, False)
+    look = dict(bar='#4c5a5c', cell=(.8, .95), thick=.6); six = lambda a, b, y: f.panes((b, y), (a, y), 7.2, 9.3, 6, .92, **look)          # a strip of six is 6.6 m long
+    west, east, front = box_(-33.5, -9.5, -17, 0), box_(9.5, 65.5, -17, -2.5), box_(12, 65.5, -2.5, 2.5)
+    for r, h in ((west, 13), (east, 15), (front, 11.8)): f.mass(r, h, C)
+    f.rows(west, 13, 3, sides=(0, 3)); f.rows(east, 15, 3, sides=(0, 1)); f.rows(front, 11.8, 2, sides=(1,))
+    six(-17.4, -10.8, 0); f.panes((-18.6, 0), (-20.4, 0), 1.4, 11.2, 1, 1.5, **look)
+    for x in (-23.2, -27.2, -31.2): f.panes((x + 1.2, 0), (x - 1.2, 0), 6.9, 8.8, 1, 2.2, **look); f.panes((x + 1.1, 0), (x - 1.1, 0), .1, 3.4, 1, 2., .1, **look); disc(f, x, .06, 11., .42)
+    for x in np.arange(13.5, 60, 9.6): six(x, x + 6.6, 2.5); f.panes((x + 5.4, 2.5), (x + 1.2, 2.5), .1, 3.3, 2, 1.9, .1, **look)
+    f.mass(box_(-9.5, 9.5, -17, -.5), 20.3, C, 0); f.bow(9.6, 8, 15.6, 5., C, fins='#776d68', out=.3, bar='#9a9c94', cell=(.58, .85), thick=.6); pole(f, 0, 2, 15.6, 9.); f.prism(box_(14, 60, 2.6, 5.4), 4.1, 4.5, C, under=True)
+    for x in (-6, 0, 6): disc(f, x, -.44, 18.2, .6)
     f.gallery(-83, 128, -23.5, -17.6, 6.1, C); return f.rings
 def gare_rocha(part, bars):          # riverside-564
     c = at((-2297, -685), 21, 23); f = Frame(part, bars, c, TURN, ground(at(c, 0, 12))); C = lin('#ece9df'); t = np.radians(np.linspace(0, 90, 5)); lobe = [(13, -14), *[(9 + 4*np.cos(a), -4 + 4*np.sin(a)) for a in t], *[(-9 - 4*np.sin(a), -4 + 4*np.cos(a)) for a in t], (-13, -14)]
@@ -142,7 +157,7 @@ def gare_rocha(part, bars):          # riverside-564
         k = 1 if y == -21 else -1; f.prism(box_(-68.4, -10.1, *sorted((y, y + k*.04))), .9, 3.3, lin('#45443f')); f.prism(box_(-69, -9.6, *sorted((y, y + k*2.6))), 3.45, 3.75, C, under=True)
         for x in np.linspace(-68.55, -9.95, n + 1): part('plaster').box([*f.w([(x, y + k*.12)])[0], f.g - .3], u, (.9, .5, 11.8), C)
     q = arc((-28, 11.4), (7.2, 2.6), 0, 180, 11); w = lambda x, i: [*f.w([(x, q[i][0])])[0], f.g + q[i][1]]
-    for i in range(10): part('roof').quad(w(-69.2, i), w(-9.5, i), w(-9.5, i + 1), w(-69.2, i + 1), lin('#77736a')); part('plaster').add([[w(-69.05, i), w(-69.05, i + 1), [*f.w([(-69.05, -28)])[0], f.g + 11.4]]], C)
+    for i in range(10): part('roof').quad(w(-9.5, i), w(-69.2, i), w(-69.2, i + 1), w(-9.5, i + 1), lin('#4a4742')); part('plaster').add([[w(-69.05, i + 1), w(-69.05, i), [*f.w([(-69.05, -28)])[0], f.g + 11.4]]], C)
     f.mass(box_(-9.5, 9.5, -35, -13.5), 19.6, C, 0); f.panes((8.6, -13.5), (-8.6, -13.5), 12.6, 18.2, 6, 1.7)          # the hall over the entrance: six tall windows between fins
     for x in np.linspace(-8.6, 8.6, 7): part('plaster').box([*f.w([(x, -13.3)])[0], f.g + 11.5], u, (.55, .8, 7.3), C)
     f.gallery(-75, 34, -41.5, -35.6, 6.1, C); return f.rings

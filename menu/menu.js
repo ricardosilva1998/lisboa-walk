@@ -29,7 +29,7 @@ const HTML = /* html */`<link rel="stylesheet" href="${url('menu.css')}">
   ${BOARD(HOW)}
   <div class="cover"></div>
 </dialog>`;
-const CREDIT = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, Direção-Geral do Território (CC BY 4.0), CM Lisboa';
+const CREDIT = '<span class="by">Made by <a href="https://github.com/ricardosilva1998/lisboa-walk" target="_blank" rel="noopener">ricardosilva1998</a></span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, Direção-Geral do Território (CC BY 4.0), CM Lisboa';
 
 export function addMenu(walk, { above = true } = {}) {
   const host = document.body.appendChild(document.createElement('div')); host.id = 'lisboa-menu'; const root = host.attachShadow({ mode: 'open' }); host.style.display = 'none'; root.innerHTML = HTML; for (const p of root.querySelectorAll('.credit')) p.innerHTML = CREDIT;

@@ -145,6 +145,9 @@ def citrus(R):
 def duque():
     g = G.leafy(); at = np.array([(-235.96, 42.15, 35.6, .3), (-235.96, 35.12, 35.6, 2.2)])
     leaves, rest = citrus(np.random.default_rng(3)); G.add(g, 'citrus', [leaves], at=at)
+    base = g.J['materials'][0]      # its own leaf material with a little light of its own: in this court's shade the crowns read black (West, 24 December)
+    g.J['materials'].append(dict(base, name='kit_leaves_citrus', emissiveFactor=[.030, .055, .010], emissiveTexture=base['pbrMetallicRoughness']['baseColorTexture']))
+    g.J['meshes'][-1]['primitives'][0]['material'] = len(g.J['materials']) - 1
     g.mesh('citrus_wood', *S.join(rest), g.material('kit_0.8_0.0', .8, double=True), at=at, smooth=True)      # smooth: round trunk and fruit
     plain(g, 'stone_ring', stone_ring(), at, .85, 0.)
     R = np.random.default_rng(21); top = np.array(((-222., 41.2, 35.0), (-232.8, 46.2, 37.4), (-243.2, 43.9, 38.))); parts = []

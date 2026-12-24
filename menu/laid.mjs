@@ -14,7 +14,7 @@ export function laid() {
   const west = L.west_facade.x, north = L.north_facade.y, [N, S] = ['N', 'S'].map(id => L.east_facade.units.find(u => u.id === id).wall), south = L.south_facade.units.find(u => u.id === 'S1').wall_y; out.Rossio = round([[west, north], [N[0][0], north], N[0], S[1], [S[1][0], south], [west, south]]);
   for (const [, file] of read('publish/build.py').matchAll(/'(city\/data\/rua-[\w-]+\.json)'/g)) { const { name, axis: [[x0, y0], [x1, y1]], half, houses } = json(file), ys = houses.flatMap(h => h.y), x = y => x0 + (x1 - x0) * (y - y0) / (y1 - y0), a = Math.max(...ys), b = Math.min(...ys); out[name] = round([[x(a) - half, a], [x(a) + half, a], [x(b) + half, b], [x(b) - half, b]]); }
   const now = json('app/places.json').filter(p => p !== 'vehicles');      // the trams go through every place and are none
-  for (const part of now) { const { name, outline } = json(`parts/${part}/place.json`); out[name] = round(outline); }
+  for (const part of now) { const { name, outline } = json(`parts/${part}/place.json`); out[name in out ? `${name}: ${part}` : name] = round(outline); }      // two parts of one street (aurea, aurea_south) carry the same name
   return out;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

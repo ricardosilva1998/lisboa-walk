@@ -2,15 +2,18 @@
 // Rua Nova do Almada in the real walk: parts/maat/walkview.mjs (its usage) with our ways and neighbours. Cameras: cams_street.json, true heights.
 // (CHROME is read there, so tools/slot.py may send this to the MacBook.) Three jobs, in this order, <site> = the trial package's folder that has app/ and parts/:
 // for m in bare walk pics; do MODE=$m SLOT_LIMIT=360 python3 tools/slot.py --pics node parts/nova_do_almada/walkview.mjs --root <site>; done
+//   cold / coldbare: the one long walk that counts (turn6.sh), with and without the street
 //   bare: the ways without our place (only its longest pause counts), walk: with it, and the verdict, pics: six pictures -> shots/
 // DRY=1 node ... --root <site>: no browser, only says whether it still fits maat's script and the package
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const mode = process.env.MODE ?? 'walk', r = process.argv.indexOf('--root'), root = resolve(new URL('../..', import.meta.url).pathname, r < 0 ? '.' : process.argv[r + 1]);
+const mode = process.env.MODE ?? 'walk', r = process.argv.indexOf('--root'), root = resolve(new URL('../..', import.meta.url).pathname, r < 0 ? '.' : process.argv[r + 1]), bare = mode.endsWith('bare'), cold = mode.startsWith('cold');
+// cold walk, running: from Rua do Comércio (over 300 m off, so the street loads on the way) past the Praça do Município and up the whole street
+const APPROACH = [[215, -662], [195, -656], [175, -650], [150, -646], [100, -644], [99, -590], [90, -585], [26, -585], [-60, -585.5], [-112, -585.5], [-151, -582], [-150, -541], [-128, -539], [-119.5, -531], [-119, -506], [-119.2, -498], [-117.5, -462], [-117.4, -418], [-120.9, -367], [-121.6, -347], [-120.7, -322]];
 const listed = JSON.parse(readFileSync(`${root}/app/places.json`)), there = (n) => existsSync(`${root}/parts/${n}/place.json`);
-if (mode !== 'bare' && !there('nova_do_almada')) throw new Error('no parts/nova_do_almada in ' + root);
-const wanted = ['chiado', 'crucifixo', 'conceicao_west', 'municipio', 'sao_carlos', ...(mode === 'bare' ? [] : ['nova_do_almada'])];
+if (!bare && !there('nova_do_almada')) throw new Error('no parts/nova_do_almada in ' + root);
+const wanted = ['chiado', 'crucifixo', 'conceicao_west', 'municipio', 'sao_carlos', ...(bare ? [] : ['nova_do_almada'])];
 console.log('neighbours not in the package:', wanted.filter((n) => !there(n)).join() || 'none');
 const places = wanted.filter((n) => there(n) && !listed.includes(n)).join();      // ?places= only adds: a listed one would stand twice
 
@@ -31,10 +34,10 @@ const bareFile = new URL('cache/pause-bare.txt', import.meta.url), without = exi
 const end = mode === 'bare' ? `writeFileSync(new URL('cache/pause-bare.txt', import.meta.url), String(longest)); console.log('without the place: ways walked', good, 'of', good + bad, ', longest pause', longest, 'ms');`
   : `console.log('ways ok', good, 'of', good + bad, '| longest pause', longest, 'ms with the place, ${without} ms without | limit +250 ms:', longest <= ${without} + 250 ? 'ok' : 'NOT MET', '| page errors', errors.length); if (bad) errors.push(bad + ' routes blocked');`;
 const swaps = [
-  ['const PLACES = {', `const born = Date.now(); let good = 0, longest = 0;\nconst PLACES = {\n  nova_do_almada: ${JSON.stringify({ turn: 0, at: [0, 0], arrive: [[-117.4, -440, 1.6], [-119, -400, 5]], routes })},`],
-  ["default: 'maat'", "default: 'nova_do_almada'"], ["json('views.json')", "json('cams_street.json')"], ["?places=${o.bare ? '' : o.place}", `?places=${places}`], ["bare: { type: 'boolean' }", `bare: { type: 'boolean', default: ${mode === 'bare'} }`],      // --bare also takes us out of the package's list
-  ["p.folder === '${o.place}')?.full", `p.folder === '${mode === 'bare' ? 'chiado' : 'nova_do_almada'}')?.full`],
-  ["out: { type: 'string' }", "out: { type: 'string', default: 'parts/nova_do_almada/shots' }"], ["walk: { type: 'boolean' }", `walk: { type: 'boolean', default: ${mode !== 'pics'} }`],
+  ['const PLACES = {', `const born = Date.now(); let good = 0, longest = 0;\nconst PLACES = {\n  nova_do_almada: ${JSON.stringify({ turn: 0, at: [0, 0], approach: APPROACH, arrive: [[-117.4, -440, 1.6], [-119, -400, 5]], routes })},`],
+  ["default: 'maat'", "default: 'nova_do_almada'"], ["json('views.json')", "json('cams_street.json')"], ["?places=${o.bare ? '' : o.place}", `?places=${places}`], ["bare: { type: 'boolean' }", `bare: { type: 'boolean', default: ${bare} }`],      // --bare also takes us out of the package's list
+  ["p.folder === '${o.place}')?.full", `p.folder === '${bare ? 'crucifixo' : 'nova_do_almada'}')?.full`],
+  ["out: { type: 'string' }", `out: { type: 'string', default: '${cold ? '' : 'parts/nova_do_almada/shots'}' }`], ["walk: { type: 'boolean' }", `walk: { type: 'boolean', default: ${mode !== 'pics'} }`], ["pause: { type: 'boolean' }", `pause: { type: 'boolean', default: ${cold} }`],
   ['of list) {', "of list) {\n      if (Date.now() - born > 320000) { console.log('NOT WALKED', name); bad++; continue; }"],      // before slot.py's 360 s ends it without a word
   ['?.z ?? null`);', '?.z ?? city.square.town.under(${x}, ${y}, 90)?.z ?? null`);'],      // without the place: the simple city's ground
   ['b = await run(`(async () => { await city.walk', "b = await run(`(async () => { city.keys.add('run'); await city.walk"],

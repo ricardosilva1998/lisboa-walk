@@ -26,8 +26,8 @@ function vehicle(walk) {
     offer(x, y, z) {
       if (!here) return null; const { r } = here, now = performance.now(); if (Math.hypot(x - here.still[0], y - here.still[1]) > 1.5) here.still = [x, y, now];
       const { free } = feet(globalThis.city.town, globalThis.city), w = r.open(x, y, z, free), was = here.offered, go = (o) => () => { here.offered = null; r.get(o); };
-      if (w) { const { o, far } = w; here.offered = { o, at: [x, y], stop: o.t.s }; return { far, door: [x, y, z], line: [{ key: 'E', text: 'Get on', more: r.name(o) }], go: go(o) }; } // ride.js has looked at the way, also round the end of a tram: app/enter.js, which only knows straight ones, need not. far: for when it chooses between a car and a tram
-      if (was && was.o.t.s === was.stop && r.late(was.o) && Math.hypot(x - was.at[0], y - was.at[1]) < 1) return { door: [x, y, z], line: null, go: go(was.o) }; here.offered = null; // its doors are shutting: no text any more, but E still works
+      if (w) { const { o, far } = w; here.offered = { o, far, at: [x, y], stop: o.t.s }; return { far, door: [x, y, z], line: [{ key: 'E', text: 'Get on', more: r.name(o) }], go: go(o) }; } // ride.js has looked at the way, also round the end of a tram: app/enter.js, which only knows straight ones, need not. far: for when it chooses between a car and a tram
+      if (was && was.o.t.s === was.stop && r.late(was.o) && Math.hypot(x - was.at[0], y - was.at[1]) < 1) return { far: was.far, door: [x, y, z], line: null, go: go(was.o) }; here.offered = null; // its doors are shutting: no text any more, but E still works
       const list = r.waiting(x, y, now - here.still[2] > 6000); return list.length ? { line: [...list.slice(0, 3).map((q) => ({ text: q.name, more: q.open ? 'is here' : time(q.seconds) })), ...(list[0].open ? [] : [{ key: 'E', text: 'to get on when it stops' }])] } : null; // open: it stands here, but a wall or a railing is between
     },
     get inside() { return !!here?.r.on; },

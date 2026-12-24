@@ -1,7 +1,7 @@
 # Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The near version of the walls, without Blender: uv run -q --with numpy --with scipy --with shapely python parts/castle/near.py
 Reads plan.py (all measured numbers), the pictures of paint.py and the city's ground; writes part.glb (metres, y up as glTF wants) and cache/near.npz for build.py."""
-import json, math, struct, sys
+import json, math, re, struct, sys
 import numpy as np
 import shapely
 from shapely.geometry import Polygon, box
@@ -453,9 +453,23 @@ GARDEN = [(400.9, -307.0), (404.6, -307.4), (409.2, -307.2), (413.6, -304.6), (4
 def feet(s):
     """trees.json was measured over the city's old ground: every tree stands on our own floor, its measured top stays. far.py must run after this."""
     T = json.loads((HERE/'trees.json').read_text()); ours = Polygon(plan.OUTLINE).buffer(0); n = 0
-    for t in T:
-        z = round(s.top(t[0], t[1]), 2)
-        if ours.contains(shapely.Point(t[:2])) and abs(z - t[2]) > .02: n += 1; t[3] = round(max(t[2] + t[3] - z, .4*t[3], 1.5), 2); t[2] = z
+    ring = np.array([(0, 0)] + [(d*math.cos(a), d*math.sin(a)) for d in (.4, .8) for a in np.arange(8)*math.pi/4]); tries = [(d*math.cos(a), d*math.sin(a)) for d in (0, .5, 1, 1.5, 2, 2.5, 3) for a in np.arange(12 if d else 1)*math.pi/6]; gone = []
+    F = [P for (u, m), b in s.d.items() if u != 'ground' and not re.search('stain|leaf|soil|flag', m) for P in b[0]]; tall = np.array([P[:, 2].max() for P in F]); walls = shapely.STRtree([shapely.MultiPoint(P[:, :2]).convex_hull for P in F])
+    stone = lambda q, z, d: bool((tall[walls.query(shapely.Point(q), 'dwithin', d)] > z + .6).any())      # masonry standing over this spot: a moved tree ended inside a wall (review-4.md, second look)
+    for t in T:      # never over an edge: a trunk with one side in the air moves to the nearest level spot (review-4.md)
+        if not ours.contains(shapely.Point(t[:2])): continue
+        for dx, dy in tries:
+            q = np.array([t[0] + dx, t[1] + dy]); h = [s.top(*(q + o)) for o in ring]
+            if not (dx or dy): own = h[:9]
+            if max(own) - min(own) < .4 or max(h) - min(h) < .45 and ours.contains(shapely.Point(q)) and all(o is t or math.dist(o[:2], q) > 1.2 for o in T) and not stone(q, min(h), .7): break      # on a slope it stays and is set deeper
+        else:
+            if max(own) - min(own) > 1.2: gone.append(t); continue
+            dx = dy = 0; q, h = np.array(t[:2]), own
+        if dx or dy: print('tree moved', t[:2], '->', q.round(2).tolist()); t[0], t[1] = (round(float(v), 2) for v in q)
+        z = round(max(min(h), min(h[:9]) - .45), 2)      # wide roots reach .8 m out: up to 45 cm deeper where the ground falls there
+        if abs(z - t[2]) > .02: n += 1; t[3] = round(max(t[2] + t[3] - z, .4*t[3], 1.5), 2); t[2] = z
+    inside = [t for t in T if ours.contains(shapely.Point(t[:2])) and stone(t[:2], t[2] + .4, .01) or math.dist(t[:2], (530.9, -133.9)) < .1]; gone += inside; print('trees growing through stone, left out:', [t[:2] for t in inside])      # the last one finds only a spot so close to the wall that its crown stands in it
+    print('trees without a level spot, left out:', [t[:2] for t in gone]); T = [t for t in T if t not in gone]
     line = shapely.LineString([*TERRACES['west'][0], *TERRACES['park'][0][1:], *TERRACES['square'][0][1:]]); T = [t for t in T if line.distance(shapely.Point(t[:2])) > .65]      # none in the terrace wall
     steps = shapely.LineString([STAIR['a'], STAIR['b']])                                               # branches are cut back to the parapet of the long stairs; the pine arches high over them
     for t in T: t[4] = t[4] if t[5] == 'pine' else round(min(t[4], max(steps.distance(shapely.Point(t[:2])) - 1.1, .8)), 2)
@@ -550,4 +564,4 @@ def lightmap(faces):
     k = max(wide, y + high); return np.concatenate([(f + a + .03)/k for f, a in zip(F, at)])
 
 if __name__ == '__main__':
-    s = Near(); castle(s); grounds(s); terraces(s); s.floor = None; plants(s); feet(s); n = write(s, HERE/'part.glb'); assert n < 400000
+    s = Near(); castle(s); grounds(s); terraces(s); s.floor = None; feet(s); plants(s); n = write(s, HERE/'part.glb'); assert n < 400000

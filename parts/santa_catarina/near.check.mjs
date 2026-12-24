@@ -14,6 +14,7 @@ const root = new URL('../..', import.meta.url).pathname, { floorOf, obstacles } 
 const quiet = console.error; console.error = () => {}; // Node cannot open the pictures inside a GLB
 const loaded = new Set(), scene = new THREE.Scene(), kit = { defines: {}, ground: () => null, floor: floorOf, drop: (g) => { g.traverse((o) => loaded.delete(o)); g.removeFromParent(); }, load: async (f) => { if (bare && f.startsWith('principe_real') || !existsSync(root + 'parts/' + f)) { missing.add(f); throw new Error('not there: ' + f); } const b = readFileSync(root + 'parts/' + f), g = (await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset, b.byteOffset + b.length), '')).scene; g.name = f; loaded.add(g); return g; } };
 const place = await addSantaCatarina(scene, kit), solid = obstacles(place.walls, place.posts), read = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url)));
+if (typeof place.moving !== 'boolean') throw new Error('moving');
 for (const w of [...place.walls, ...place.posts]) assert(Object.values(w).every(Number.isFinite) && w.z1 > w.z0, JSON.stringify(w));
 const inside = (l, x, y) => { let on = false; for (let i = 0, j = l.length - 1; i < l.length; j = i++) if (l[i][1] > y !== l[j][1] > y && x < (l[j][0] - l[i][0]) * (y - l[i][1]) / (l[j][1] - l[i][1]) + l[i][0]) on = !on; return on; };
 const { outline } = read('place.json');

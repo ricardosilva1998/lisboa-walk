@@ -18,7 +18,7 @@ export const LISTS = {
   junqueira: {
     pale: [{ path: along(6.2), width: 3.2, step: 3 }],
     kerb: [{ path: along(3.75), width: .85, tone: [1.05, 1.02, .95], step: 3 }, { path: along(11.2), width: .3, step: 3 }],
-    asphalt: [{ path: along(9.52), width: 3.05, tone: [.42, .42, .44], step: 3 }],
+    asphalt: [{ path: along(9.52), width: 3.05, tone: [.15, .15, .16], step: 3 }],
     paint: [...studs(8.3), ...studs(10.75)],
   },
   congressos: { paint: [-362, -378, -394, -410].flatMap(y => bays(y, -4128, -4055.5)) },      // photo congressos-9: rows east to west, a line at both ends and in the middle

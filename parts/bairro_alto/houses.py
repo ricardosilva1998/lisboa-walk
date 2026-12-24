@@ -59,7 +59,7 @@ def main():
             if s[1] > 1.1: s[3] = r.choice(BARS)
         q = dict(id=f['id'], a=f['a'], b=f['b'], z=f['z'], top=round(top, 2), base=base, band=band, bays=[s[0] for s in shops], floors=floors, upper=upper, shops=shops, ground='plaster', head='straight', joinery=own.choice(['green', 'green', 'white', 'white', 'brown', 'wine']), rail=own.choice(['iron', 'iron', 'green']), wear=round(own.uniform(.25, .5), 2), age=own.choice(['streaks', 'patches', 'soot', 'streaks']))
         seen = {c for p, c in near.values() if math.dist(p, m) < 16}; q['plaster'] = near[k][1] if k in near else own.choice([c for c in PLASTER if c not in seen and not (c in PALE and seen & PALE)] or [c for c in PLASTER if c not in PALE]); near.setdefault(k, (m, q['plaster']));
-        if own.random() < .14: q.update(tiles=own.choice(TILES), plaster='eef1f4')
+        if own.random() < .34 and not seen & PALE: q.update(tiles=own.choice(TILES), plaster='eef1f4'); near[k, 'tiles'] = (m, 'eef1f4')
         if own.random() < .3 and any(v[2] for v in floors): q['flowers'] = [i for i, v in enumerate(floors) if v[2]][:2]
         q['doors'] = ['iron', 'green', 'iron', 'green', 'brown']      # nearly black, dark green, few brown (photos 162, 1097); works once parts/windows/doors.json is in city/build.js
         d = depth(f, RING[f['house']]); q.update(deep=round(max(2.5, d - .2), 2)) if d < 11.2 else None

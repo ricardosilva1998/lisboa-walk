@@ -115,30 +115,37 @@ def glb(file, name, P, I, colour=None):      # one mesh, one material
 side = T[(up > .02) & (up <= .555) & (np.ptp(T[:, :, 2], axis=1) < .35)].copy(); side[:, :, 2] = side[:, :, 2].mean(1)[:, None]      # the sides of the paving stones are too steep for the page: flat, or they are thin holes in the floor
 F = np.concatenate([T[up > .555], side])
 # strips inside the outline where nothing of ours lies (the simple city's ground is gone there): earth, seen and walked on
-hill = shapely.Polygon(plan.OUTLINE).buffer(0); S = .5; bx, by = X0 + S*np.arange(int((X1 - X0)/S) + 1), Y0 + S*np.arange(int((Y1 - Y0)/S) + 1); got = np.zeros((len(bx), len(by)), bool)
-for t in F:
+# gaps are looked for every .1 m (on a .5 m grid slots of up to 30 cm stayed open: review-4.md), the strips are laid in squares of .5 m
+hill = shapely.Polygon(plan.OUTLINE).buffer(0); S = .1; bx, by = X0 + S*(np.arange(int((X1 - X0)/S)) + .5), Y0 + S*(np.arange(int((Y1 - Y0)/S)) + .5); got = np.zeros((len(bx), len(by)), bool)
+for t in np.concatenate([F, T[(up > .05) & (up <= .555)]]):      # steep banks are ground too: earth laid under them came out through the stone
     a, b, c = t; d = (b[1] - c[1])*(a[0] - c[0]) + (c[0] - b[0])*(a[1] - c[1])
     i0, i1 = np.searchsorted(bx, t[:, 0].min()), np.searchsorted(bx, t[:, 0].max(), 'right'); j0, j1 = np.searchsorted(by, t[:, 1].min()), np.searchsorted(by, t[:, 1].max(), 'right')
     if abs(d) < 1e-7 or i1 <= i0 or j1 <= j0: continue
-    x, y = np.meshgrid(bx[i0:i1], by[j0:j1], indexing='ij'); u = ((b[1] - c[1])*(x - c[0]) + (c[0] - b[0])*(y - c[1]))/d; w = ((c[1] - a[1])*(x - c[0]) + (a[0] - c[0])*(y - c[1]))/d; got[i0:i1, j0:j1] |= (u >= -1e-4) & (w >= -1e-4) & (u + w <= 1.0001)
-px, py = np.meshgrid(bx, by, indexing='ij'); bare = shapely.contains_xy(hill, px, py) & ~got; quads = []
-for i in range(len(bx)):      # runs of bare samples along y, each one strip that overlaps its neighbours a little
-    edge = np.flatnonzero(np.diff(np.r_[False, bare[i], False].astype(int)))
+    x, y = bx[i0:i1, None], by[None, j0:j1]; u = ((b[1] - c[1])*(x - c[0]) + (c[0] - b[0])*(y - c[1]))/d; w = ((c[1] - a[1])*(x - c[0]) + (a[0] - c[0])*(y - c[1]))/d; got[i0:i1, j0:j1] |= (u >= -1e-4) & (w >= -1e-4) & (u + w <= 1.0001)
+px, py = np.meshgrid(bx, by, indexing='ij'); bare = shapely.contains_xy(hill, px, py) & ~got; K = 5; wide = ndimage.binary_dilation(bare, np.ones((3, 3))); lot = wide[:len(bx)//K*K, :len(by)//K*K].reshape(len(bx)//K, K, len(by)//K, K).any((1, 3)); quads = []
+for i in range(len(lot)):      # runs of squares along y, each one strip that overlaps its neighbours a little
+    edge = np.flatnonzero(np.diff(np.r_[False, lot[i], False].astype(int)))
     for a, b in edge.reshape(-1, 2):
         for k in range(a, b, 4):      # short pieces, to follow the slope
-            x0, x1, y0, y1 = bx[i] - .26, bx[i] + .26, by[k] - .26, by[min(k + 4, b) - 1] + .26
+            x0, x1, y0, y1 = X0 + i*.5 - .02, X0 + i*.5 + .52, Y0 + k*.5 - .02, Y0 + min(k + 4, b)*.5 + .02
             quads += [(x0, y0), (x1, y0), (x1, y1), (x0, y0), (x1, y1), (x0, y1)]
 # the city's ground is higher than ours in places, so the strips and the hill stay under the lowest surface of ours nearby (else they stick through parapets and walls)
 low = np.full(GR.shape, np.inf)
 for (i, j), q in over.items():
-    hs = [h for h, u in q if u > .555]
+    hs = [h for h, u in q if u > .1]
     if hs: low[i, j] = min(hs)
 def under(P, reach, drop):
     m = ndimage.minimum_filter(low, size=2*int(reach/C) + 1); i = np.clip(np.rint((P[:, 0] - X0)/C).astype(int), 0, NX - 1); j = np.clip(np.rint((P[:, 1] - Y0)/C).astype(int), 0, NY - 1)
     return np.minimum(plan.city_ground()(P[:, 0], P[:, 1]) - drop, m[i, j] - drop)
 quads = np.array(quads); patch = np.c_[quads, under(quads, .9, .04)].reshape(-1, 3, 3)
+# the strips lie as low as the lowest ground nearby: at a gap every loose edge of the paving gets a side of earth down to them, or one looks under the paving
+G3 = np.concatenate([D[k[:-1] + 'P'][D[k]] for k in D.files if k.endswith('/I') and k.startswith('ground_')])
+key = np.unique(G3.reshape(-1, 3).round(2), axis=0, return_inverse=True)[1].reshape(-1, 3); e = np.concatenate([key[:, [0, 1]], key[:, [1, 2]], key[:, [2, 0]]]); E = np.concatenate([G3[:, [0, 1]], G3[:, [1, 2]], G3[:, [2, 0]]]); _, first, count = np.unique(np.sort(e, 1), axis=0, return_index=True, return_counts=True); E = E[first[count == 1]]
+close = ndimage.binary_dilation(bare, np.ones((7, 7))); m = np.linspace(.05, .95, 9)[:, None, None]; along = E[None, :, 0]*(1 - m) + E[None, :, 1]*m; ij = np.clip(((along[..., :2] - (X0, Y0))/S).astype(int), 0, np.array(bare.shape) - 1); E = E[close[ij[..., 0], ij[..., 1]].any(0)]
+foot = np.c_[E[:, :, :2].reshape(-1, 2), np.minimum(under(E[:, :, :2].reshape(-1, 2), .9, .08), E[:, :, 2].reshape(-1) - .1)].reshape(-1, 2, 3); a, b, c, d = E[:, 0], E[:, 1], foot[:, 1], foot[:, 0]; side = np.stack([a, b, c, a, c, d, a, c, b, a, d, c], 1).reshape(-1, 3, 3); print(len(side), 'triangles of earth sides'); patch = np.concatenate([patch, side])
 glb_later = patch.reshape(-1, 3).round(3); P, I = np.unique(rects.round(3), axis=0, return_inverse=True); glb('floor.glb', 'castle_floor', P, I)
-P0, I0 = np.unique(glb_later, axis=0, return_inverse=True); glb('patch.glb', 'castle_earth', P0, I0, colour=(.16, .13, .08)); print(len(patch), 'earth triangles')
+P0, I0 = np.unique(glb_later, axis=0, return_inverse=True); glb('patch.glb', 'castle_earth', P0, I0, colour=(.66, .60, .50))      # near.js lays the gravel on it: this only darkens
+print(len(patch), 'earth triangles')
 # the hill itself for the far view: inside the outline the page takes the simple city's ground away
 flat = []
 for x in range(X0, X1, 4):

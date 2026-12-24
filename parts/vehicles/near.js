@@ -53,7 +53,7 @@ export function walls([x, y], [u, v], [back, front, half], z0 = -20, z1 = 20) {
 // Does the sun reach a point of the tram, or of the street beside it? The page's sun maps are drawn only now and then, so a tram that moves is left out of them and works out its own shade: boxes with a roof, and windows the light goes through.
 // w: the point, d: towards the sun, both in the scene; tramFrame: from the scene into each body's own metres
 const vec = (v) => `vec3(${v.map((x) => x.toFixed(3)).join()})`;
-const sunFor = ({ bodies, roof, pane }, street = false) => /* glsl */`
+const sunFor = ({ bodies, roof, pane, plain }, street = false) => /* glsl */`
 #define BODIES ${bodies.length}
 uniform mat4 tramFrame[BODIES];
 const vec3 LOW[BODIES] = vec3[BODIES](${bodies.map((b) => vec(b[0])).join()}), HIGH[BODIES] = vec3[BODIES](${bodies.map((b) => vec(b[1])).join()});
@@ -63,7 +63,7 @@ float tramPane(vec3 h) {      // is there glass where the ray goes through the w
 float tramSun(vec3 w, vec3 to) {
   float left = 1.;
   for (int i = 0; i < BODIES; i++) {
-    vec3 d = mat3(tramFrame[i]) * to, q = (tramFrame[i] * vec4(w, 1.)).xyz + d * .08; if (q.y > ${roof.toFixed(2)}) continue;
+    vec3 d = mat3(tramFrame[i]) * to, q = (tramFrame[i] * vec4(w, 1.)).xyz + d * .08; ${plain ? `q.y = min(q.y, ${(roof - .1).toFixed(2)});` : `if (q.y > ${roof.toFixed(2)}) continue;`}      // above it lies the roof itself, in the sun; seen from inside (plain) that is wood under the roof, or the street's sun and shade flicker over it
     vec3 e = sign(d) * max(abs(d), 1e-4), lo = (LOW[i] - q) / e, hi = (HIGH[i] - q) / e, a = min(lo, hi), b = max(lo, hi);
     float t0 = max(a.x, max(a.y, a.z)), t1 = min(b.x, min(b.y, b.z)); if (t1 < 0. || t0 > t1) continue;
     float glass = (t0 > 0. ? tramPane(q + e * t0) : 1.) * tramPane(q + e * t1);${street ? `

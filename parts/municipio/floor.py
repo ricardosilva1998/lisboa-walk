@@ -97,6 +97,7 @@ def main():
     for n, c in C.items(): [dr.polygon([((V[i][0] - x0) * k, (y1 - V[i][1]) * k) for i in t], fill=c) for t in F[n]]
     w = json.loads((HERE / 'data/walk.json').read_text()); [dr.line([(a - x0) * k, (y1 - b) * k, (c - x0) * k, (y1 - e) * k], fill=(255, 60, 40), width=2) for a, b, c, e, *_ in w['walls']]; [dr.ellipse([(a - r - x0) * k, (y1 - b - r) * k, (a + r - x0) * k, (y1 - b + r) * k], outline=(40, 90, 255), width=2) for a, b, r, *_ in w['posts']]; im.save(HERE / 'cache/floor.png')
 LAMPS = [(-151.1, -598.7), (-151.1, -629.5), (-164.5, -592.8), (-164.5, -634.8), (-186.4, -628.9), (-184.5, -593.6), (-200.6, -612.5), (-201.6, -632.0), (-151.1, -590.6), (-222 + .9, -590.5)]      # square_lamp: 856 (north and south of the pillory), 822, 790, 787
+FRONTS = [[(-145.88, -592.08), (-100.3, -592.78), (-101.0, -636.56), (-146.28, -635.86)], [(-145.08, -544.39), (-104.03, -544.39), (-104.03, -579.15), (-104.9, -579.2)]]      # hall and ministry: the drawn stones stand up to 39 and 48 cm (shutters in the east 70) before the walls below at eye height, and one saw into the house (Ground, 24 December); these lines keep the eye 12 cm off the furthest stone. Free side on the left
 def walk(A, free, at):
     """Walls: every edge of the free floor that is not the outline; the free side on the left from a to b."""
     W = []; o = A.boundary; g = unary_union([free, *[Polygon(q) for q in ()]])
@@ -106,7 +107,7 @@ def walk(A, free, at):
             for a, b in zip(c, c[1:]):
                 m = Point((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
                 if o.distance(m) > .02: h = at(*m.coords[0]); W.append([*(round(q, 3) for q in (*a, *b)), round(h - 1, 2), round(h + 4, 2)])
-    for line in PILLARS:
+    for line in PILLARS + FRONTS:
         for a, b in zip(line, line[1:]): h = at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); W.append([*a, *b, round(h - 1, 2), round(h + 4, 2)])
     from shapely.geometry.polygon import orient
     shut = orient(Polygon(NOTCHED), -1).exterior.difference(free.buffer(.4))      # the outer sides of the houses: who comes from the streets around must not walk into them (free side outside)
