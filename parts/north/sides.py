@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """West and east side, back, annexes, roof, and the cornices that run round them.
 Kit frame of the west side: o = distance out from the side wall, y = -world y. The east side is its mirror image without letters and coat of arms: no photo shows it."""
 from mesh import text, lathe

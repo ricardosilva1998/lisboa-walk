@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Rua Áurea south in the real walk: parts/maat/walkview.mjs (its usage) with our routes and neighbours. Cameras: views.json, true heights.
 // Reads CHROME through parts/maat/walkview.mjs; tools/slot.py looks for that word here before it gives the job a place on the MacBook.
 // SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/aurea_south/walkview.mjs --out parts/aurea_south/cache/walk [--only a,b]      the same with --walk; --web ... --speed --res 1920x1080

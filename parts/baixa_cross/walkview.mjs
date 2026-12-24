@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The four cross streets (SET=duque: Calçada do Duque) walked in the page: parts/maat/walkview.mjs (its usage) with our lines, as parts/aurea_south/walkview.mjs does. Reads CHROME through that file; slot.py looks for the word here.
 // SLOT_LIMIT=900 python3 tools/slot.py --pics node parts/baixa_cross/walkview.mjs --walk --root <package>      BARE=1: without our places, to compare the longest pause (limit: 250 ms more)      --out <folder>: pictures from the cameras of all four streets in one page load (about 5 minutes)      --list: only the routes      --try: puts the script together and checks it, no browser
 import { execFileSync } from 'node:child_process'; import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

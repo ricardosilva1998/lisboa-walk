@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The shared boats: seven kinds, three levels each, by plain code, no Blender.   uv run -q --with numpy --with shapely --with scipy --with pillow python parts/boats/build.py      -> boats.glb, data/kinds.json
 Bow to +y, middle at 0 0, water at z 0. Colours and gear change per boat in the shader (addBoats.js): every corner carries _LOOK = (paint, roughness, metal, gear).
 paint: which of the boat's colours tints the corner; gear: which loose thing it belongs to, a boat shows only some. Pieces of the Santo Amaro boats (parts/docas/near_harbour.py) are used, not copied."""

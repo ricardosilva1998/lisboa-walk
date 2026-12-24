@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test pictures of modules with the sun of layout.json, several in one run (after parts/comercio/preview.py).
 python3 tools/slot.py blender -b --factory-startup -P parts/sao_domingos/preview.py -- --parts church,floor --out parts/sao_domingos/cache/x.png --view="x,y,z:x,y,z:mm[:ev]" (with =, or a minus sign in front stops the job) [--view ...] [--res 960x640] [--samples 48] [--clay] [--noshade]     -> cache/x0.png, x1.png ...
 Shaded views need ev 1 to 2. Grey blocks stand for the houses round it that throw shade (theatre, block N)."""

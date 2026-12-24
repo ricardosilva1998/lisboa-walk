@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plan picture: laser surface as grey, map outlines with ids, metres grid. uv run -q --with numpy --with pillow --with matplotlib python parts/sao_domingos/plan.py x0,x1,y0,y1 out.png"""
 import json, pathlib, sys
 import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

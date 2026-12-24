@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures for the east row: worn plaster (5.2 m), cast lace railing (0.70 x 0.93 m, cut out), eight shop walls, shirts and small goods, awning cloths. Painted from nothing, never pixels of photos.
 uv run -q --with numpy --with pillow --with scipy python parts/aurea/paint_east.py [sheet.png: contact sheet for looking]"""
 import sys, pathlib, math, random; sys.path.insert(0, 'tools'); import guard

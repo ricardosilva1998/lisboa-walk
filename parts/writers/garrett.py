@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Almeida Garrett, marble, Avenida da Liberdade: garrett(h) -> Field, h = cell in metres. Frame and cameras: model.py; read by eye from photo 255 (front only: sides and back are invented). The face is invented: only age, hair and beard.
 The cloak is one height field round the figure's axis, R(angle, z), cut by outlines (x, z) seen from the front; angle 0 = front, +90 = his left (photo right).
 Small fields for looking: garrett_head(h), garrett_hands(h), garrett_shoes(h)."""

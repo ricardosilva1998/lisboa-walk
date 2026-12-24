@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/principe_real/near.check.mjs [without]      the place without a browser, after parts/sao_roque/near.check.mjs: every mapped way through the garden and out into each street, triangles and draws from ten places, nothing left at the end. without: as if no file of glb/ were there
 import { existsSync, readFileSync } from 'node:fs';
 import assert from 'node:assert';

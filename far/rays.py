@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plain pictures of the simple city's ground and walls without a browser: uv run -q --with numpy --with embreex --with pillow python far/rays.py <far folder> <cams.json> <out folder> [names]"""
 import sys,json,gzip,struct,pathlib; import numpy as np
 from embreex import rtcore_scene as rs; from embreex.mesh_construction import TriangleMesh; from PIL import Image

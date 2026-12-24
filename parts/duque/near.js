@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Calçada do Duque in the shared walk (parts/sky/NOTES.md, "How a new place plugs in"). At once: floor.glb (ground between the flights, walls, bodies), the steps in their light form, the house rows from far; full(): part.glb, steps with worn edges, the rows
 import * as THREE from 'three';
 import { addRows } from '../chiado/rows.js';

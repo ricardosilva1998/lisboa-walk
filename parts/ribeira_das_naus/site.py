@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A trial site for the page (SITE=... view.mjs) and for the offline gate (WALK=... tools/waysout.mjs): a real copy of a finished package (made by the disk without using room) with our two places in it. The package stays as it is.
 python3 parts/ribeira_das_naus/site.py <package>/.public/site      -> parts/ribeira_das_naus/cache/site; then, as for every package: parts/sky/walls.py and parts/sky/clamp.py on it
 A real copy and no links: those two scripts write into the site, through links they would change the frozen package."""

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/roofs/shapes.mjs <roofs.js> [name=folder,folder:list.json,list.json ... or name=-:list.json]      fronts and roofs of a place as bare shapes for Blender: cache/shapes/<name>.bin, then shapes.py draws them. No windows, no pictures, no walk: for "does a wall stand before a front, does it close"
 import * as THREE from 'three'; import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'; import { resolve } from 'node:path';
 const ctx = new Proxy({}, { get: (t, k) => k in t ? t[k] : k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(4 * w * h) }) : /Gradient/.test(k) ? () => ({ addColorStop() {} }) : () => {}, set: (t, k, v) => (t[k] = v, true) }); globalThis.OffscreenCanvas = class { constructor(w, h) { this.width = w; this.height = h; } getContext() { return ctx; } };

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stone saints for church niches, one pattern for São Vicente, the Panteão and later churches: long gown, knee-length pleated surplice, mantle behind; heads, arms and things differ. All clothed, faces of nobody.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY parts/statues/saints.py [names]     -> cache/saints_part/<name>.npz;  without names all, then cache/saints.npz + tex/saints{,_n,_orm}.webp (one sheet, one draw for a whole front)

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Study of the Bairro Alto grid: what the map and the laser know. Uses Chiado's plan.py (map) and fronts.py (house fronts on streets).
 uv run -q --with rasterio --with pyproj --with numpy --with scipy --with shapely python parts/bairro_alto/houses_study.py      -> data/map.json, data/field.json (street heights, 1 m grid), data/fronts.json"""
 import json, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Puts the place together and writes it, without Blender.   sh parts/ajuda/run.sh build.py [look]
 above.glb        far version and light palace: palace, tower, houses, coloured ground (near.js leaves that ground out)
 floor_light.glb  smooth ground with walls: carries the walking until the real one is there

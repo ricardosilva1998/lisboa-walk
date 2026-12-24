@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """python3 parts/figueira/seam-walk.py [Amparo|Betesga] [--no-walk] [--root another-copy-of-the-project] [--cams "{pos:..,look:..,mm:24};..."]      Rua da Betesga and Rua do Amparo from Rossio's floor to the square, in the shared page.
 seen: top of the floor meshes that are drawn (their triangles, no picture). walked: the height the page gives the walker. First a net of 25 cm over both streets, then the walker on foot with keys along both sides
 and the middle, both ways. One street by name: run both side by side, about 1.5 minutes. Fails over 5 cm apart (main session, 23 December; away from kerbs), on a gap in the floor, on a step over 20 cm, and when the walker does not get through. Pictures -> cache/seam-walk/"""

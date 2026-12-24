@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes without Blender in seconds, with the sun and its shadows: uv run -q --with numpy --with pillow --with mapbox-earcut python parts/municipio/quick.py out.jpg hall[,square] front[,corner_n] [--far] [--width 1200]
 Cameras from cams.json. Checks for holes in numbers and prints triangles."""
 import json, math, pathlib, sys, time, types

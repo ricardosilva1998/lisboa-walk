@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """King Sebastian in the niche between the station doors: young man in ruff, doublet and puffed breeches, right hand on the sword, left hand on his long shield (photo 459).
 A distance field on the CC0 body of ../king_jose, like obelisk_figures.py; life size here (looks to -y, x = viewer's right), statue() answers it at the size of the niche.
 The light mesh is kept in cache/station_king.npz and made again when this file is newer: inside Blender by itself, outside with Blender's python (openvdb): station_doors_king.py raw, then

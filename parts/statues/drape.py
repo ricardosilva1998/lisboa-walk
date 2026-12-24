@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Hanging cloth by simulation (Blender 5.3 cloth), for carved drapery that relief folds cannot make: a mantle over a lap, a skirt between two legs, a cloth over an arm.
 In: the mesh of the plain dressed form the cloth lies on (vertices, quads; metres at the figure's real size, z up) and guide points. Out: the settled cloth as a grid of points, and as a
 closed thick mesh ready for sdf.Field.solid.

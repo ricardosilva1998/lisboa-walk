@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our outline against the neighbours' real ones -> data/outline.json, cache/outline.png.     ./run.sh outline.py
 North edge: middle of the fronts of Avenida 24 de Julho (their houses are ours); east: cais_do_sodre, cais_platforms (tracks) and cais_ferry (terminal) keep theirs, we end exactly on their line; south: top of the quay wall."""
 import json, pathlib

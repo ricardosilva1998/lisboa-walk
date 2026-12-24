@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One job for everything: paint, build and take the review pictures, each step in its own Blender.
 python3 tools/slot.py blender -b --factory-startup -P parts/carmo/pictures.py -- [--paint rubble,worn] [--build near,far] [--views 357,front | all] [--tag t] [--width 900] [--samples 24]
 Pictures land in cache/pics/<tag>-<view>.png.  Then, outside Blender: uv run -q --with pillow python parts/carmo/pictures.py sheet <tag> <out.jpg> <view>...   (render beside photo)

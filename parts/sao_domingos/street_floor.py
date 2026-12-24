@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Only for the test pictures of street.py: ground from place.py and grey blocks for the opposite houses (shade). Not part of the walk."""
 import numpy as np, place as P, base as B
 from mesh import Mesh

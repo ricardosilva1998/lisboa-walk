@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The floor of the place: small white stones with black and red inlay in the street, polished pink slabs before the church, drains. Meets Rossio at z .12 (place.py).
 Pictures are Rossio's own (parts/calcada_square/tex). Sources: 42, 41, 56 slabs, slots, strips · 98, 69 strips in the small stones · 330, 349, 303 bands, triangles, drains · 333 motif before the Politeama.
 Estimated: exact rhythm of the bands (9 m from drain to drain), number of strips, the plain floor north of the Coliseu (326 shows it plain)."""

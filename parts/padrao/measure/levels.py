@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Smooth height of the paving from the laser's 2 m ground -> levels.json (4 m grid; monument, kiosks and water edges left out and filled from their neighbours).
 uv run -q --with rasterio --with pyproj --with scipy python parts/padrao/measure/levels.py"""
 import sys; sys.path.insert(0, 'tools'); import guard      # ends the run over 2 GB outside the queue

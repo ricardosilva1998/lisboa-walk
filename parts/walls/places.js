@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Data only. LOOKS: every wall surface with its numbers (formulas.js says what they mean). PLACES: which material of a place wears which look. How to use it: NOTES.md, "Walls by formula"
 // as: formula, or number of a tile pattern; colour: paint or stone (left out: the model keeps its own colour or picture, the formula works on top); ink, A, B: more colours; o: numbers of the formula; to: metres above the foot up to which it goes; runs: [black below ledges, runs from the top edge, dark foot, green foot]; rough; times: the model's own colour is baked light and stays on top (paint it white). m: only for next/draw.py
 export const LOOKS = {

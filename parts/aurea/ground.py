@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Road, kerbs, key-pattern pavement, zebra of Santa Justa. World axes: frame G is x, y, z itself. Starts where Rossio's road (y -101.8) and paving (-103.9 west, -102.9 east) end: road 0, pavement .12."""
 from base import *
 NORTH, STOP, SOUTH, STEP = -101.75, -172.6, -179.4, .12          # STEP: height of the kerb; from STOP on the kerbs are lowered for the crossing

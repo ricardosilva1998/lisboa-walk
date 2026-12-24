@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The three cars of inside.glb put behind each other as on a straight track -> cache/inside/cascais/placed.glb (check.mjs and look.py use it), then quick pictures with the ferry's look.py; faces from behind are magenta.
     uv run -q --with numpy --with pillow --with trimesh --with embreex python parts/vehicles/inside/cascais/quick.py <folder> [name,name|-] [fine] [split]      split: with the present train round it (cache/inside/cascais/split.glb), its rooms left out"""
 import json, pathlib, struct, sys

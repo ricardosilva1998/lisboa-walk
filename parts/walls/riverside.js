@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Belém river front (order parts/belem_river/ORDERS.md): naval halls as pale rough concrete with cast joints and rain runs, white paint of river station and tower slightly worn. For the `dress` of near.glb:
 //   kit.load('belem_river/near.glb', { join: false, dress: g => { belemWalls(g); return lay(g, …); } })
 import * as THREE from 'three';

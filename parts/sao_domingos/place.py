@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where things stand here, in metres of layout.json (x east, y to the theatre, z 0 = Rossio's road). Everything else in this folder reads from here.
 Outlines: OpenStreetMap (study.py); heights: DGT laser (cache/scan.npz -> data/floor.json, made by `uv run -q --with numpy --with scipy python parts/sao_domingos/place.py`, which also checks it and writes data/seams.json)."""
 import json, os, pathlib

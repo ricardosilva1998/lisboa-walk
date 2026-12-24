@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Old Lisbon quay for the whole riverside: worn coping stones, wall with tide stain, bollards, mooring rings, ladders, timber fenders, tyres, cobble strip; and our own promenade with the poem.
 Shared use (Alcântara, Belém):  m = quay(line)  with line = points (x, y, z of the top) from west to east, water on the right;  T, C, M = arrays(m)  gives triangles (n,3,3) project metres, linear colour (n,3), material name (n).
 Offsets o are metres from the edge towards the land.     ./run.sh quay.py  = self-check"""

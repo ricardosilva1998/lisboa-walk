@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The plan of the avenue in (s, u): one kind of surface for every spot, trees, beds, ponds, stairs. Kerbs and road edges are those of the simple city (far/cache/mesh.npz), so our edge meets it exactly.
 from plan import plan; p = plan()      or: uv run -q --with numpy --with shapely --with pillow python parts/avenida/plan.py     draws shots/01-plan.jpg"""
 import json, pathlib, sys

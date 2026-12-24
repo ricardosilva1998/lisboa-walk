@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/sao_vicente/near.check.mjs      the place without a browser: near and light, ways over the ground with the page's own floor and obstacle code, nothing left at the end
 import { readFileSync } from 'node:fs'; import assert from 'node:assert'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 globalThis.self ??= globalThis; globalThis.requestAnimationFrame = (f) => setTimeout(f, 0); globalThis.createImageBitmap = async () => ({ width: 4, height: 4, close() {} });

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk everywhere? Fills our floor from the west end like water: steps up to 0.32 m, 0.3 m away from walls and posts.   $U parts/alfama/walk_check.py   -> shots/03-reach.png"""
 import json, sys
 from collections import deque

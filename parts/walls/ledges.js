@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Finds by itself where rain runs down a model's walls: below every sill, hood, balcony and cornice. One small grey picture (mask) for the whole model, its walls packed side by side
 import * as THREE from 'three';
 

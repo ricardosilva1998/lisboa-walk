@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What the map knows round the palace: names, kinds, outlines with size and place.   ../belem_river/run.sh ../ajuda/marks.py [x0 x1 y0 y1]"""
 import sys; sys.path[:0] = ['tools', 'far']; import guard, osm
 nodes, P, ids, T, L, A = osm.load('west')

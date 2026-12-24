@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cordoaria Nacional. Building frame while building: u along the river front (east), v towards Rua da Junqueira (north), z project height; sizes from measure.py and the laser scan (NOTES.md).
 blender -b --factory-startup -P parts/cordoaria/build.py -- --far     far version: tex/far_c.webp, far.blend, far.glb (one material, one picture); without --far the near version: part.blend, part.glb (shapes near.py, pictures maps.py and dry.py --maps, both before this)."""
 import itertools, json, math, pathlib, sys, zlib

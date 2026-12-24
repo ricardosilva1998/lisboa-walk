@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // River terminal of Cais do Sodré: hall, turnstiles, waiting hall 3, gallery, gangway and pontoon of dock 3; the other piers as plain shapes. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: far.glb and shell.glb (light version: plain rest, and the station side with its concrete), floor.glb (exact ground for the feet, never drawn). full(): part.glb.
 const json = async p => { const r = await fetch(new URL(p, import.meta.url)); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); };

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Own pictures -> tex/.   ./run.sh paint.py     coping: pinkish white limestone, pitted, with long cracks and dirt (looks of photos 184, 196; painted by noise)"""
 import numpy as np
 from PIL import Image

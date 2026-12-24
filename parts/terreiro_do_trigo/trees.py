@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Young trees of the promenade and the old ones by the customs house, from the laser -> data/trees.json [x, y, foot, height, radius].   ./run.sh trees.py"""
 import json, math
 import numpy as np, shapely

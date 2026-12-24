@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground of the Bairro Alto -> near.glb, light.glb, by plain code, no Blender. First floors.py, floors.py light, floors.py view, backs.py, then
 uv run -q --with numpy --with scipy python parts/bairro_alto/build.py
 Writer: glb.py (Bica's). Tints and mottling as parts/alfama/build.py floor(). The houses are not in here: near.js lets parts/chiado/rows.js build them."""

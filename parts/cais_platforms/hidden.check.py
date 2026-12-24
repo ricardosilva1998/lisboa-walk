@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground of the simple city that disappears round the station (whole triangles, by their middles) and that no place draws again: there one sees the river through the ground. After a new city build or a new outline.
 uv run -q --with "numpy<2.3" --with shapely --with scipy --with pyproj --with rasterio python -W ignore parts/cais_platforms/hidden.check.py [more places that are loaded]"""
 import json, pathlib, sys, numpy as np, shapely

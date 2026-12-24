@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The near version of the arch. blender -b --factory-startup -P parts/arch/build.py   (paint.py first: it makes tex/; pack.py after it: 20 MB is the limit)
 -> part.blend and cache/part.glb, which pack.py makes smaller; copy it to part.glb when `BASE=/parts/arch/cache/ bash parts/arch/street.sh ... near` looks right (for everybody within 90 m; farther away far.glb is enough). Shapes: model.py, relief.py, figures.py."""
 import pathlib, sys

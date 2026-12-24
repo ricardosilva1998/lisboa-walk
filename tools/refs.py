@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Download the chosen reference photos at up to 1920 px (for looking only, never as textures)."""
 import concurrent.futures as cf, json, pathlib, re, sys, time, urllib.error, urllib.request
 idx = list(json.loads(pathlib.Path('reference/index.json').read_text()).items())

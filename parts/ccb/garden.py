@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The garden of the Praça do Império, the tunnel to the river side and the ground round the CCB, as data. Adds its blocks to plan.py's list; build.py makes both.
 Read from the city's survey plan (study/plan_fit.json: middle of the fountain, 0.113 m per picture point) and the laser. The survey is turned 0.26 degrees, at most 0.4 m over the whole garden: built square.
 python3 parts/ccb/garden.py checks the heights against the laser (needs numpy)."""

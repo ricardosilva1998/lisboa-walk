@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What a house of ours gets after city/build.js has built it and before its meshes are made (option `dress` of parts/chiado/rows.js). Shared pieces stay as they are: changed copies go under their own names.
 //   windows: bright white bars, also in the plain version from 22 m on (photos 37, 90, 93); 'sg' windows get their round arch in both versions (photo 61: 28 cm of rise)
 //   fields of houses.json: clean 0..1 = freshly painted, blush = [colour, how many] big soft patches in the plaster, line = thin dark line round the window frames (photo 90)

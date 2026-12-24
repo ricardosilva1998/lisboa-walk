@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rua Augusta and its side streets from OpenStreetMap, in layout.json metres. One request, kept in city/data/osm.json (ODbL).
 python3 city/map.py            fetches if missing, prints what lies along the street"""
 import json, math, pathlib, urllib.request

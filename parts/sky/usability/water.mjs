@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The river in the finished game: ROOT=site OUT=folder node water.mjs [turn] [dock] [far]      CHROME: draws on the MacBook
 // turn: at the Cais das Colunas, from the arch to the river within a tenth of a second; the mirror must be on in the first picture with water, and the sheet turn.jpg shows the twelve pictures after the turn. dock: calm water at the Doca da Marinha. far: Rua Augusta and Martim Moniz (the river's own two views), 10 s standing: does anything blink
 import {URL0,sleep,D,tell,until,places} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';

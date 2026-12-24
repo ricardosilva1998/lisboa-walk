@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Praça do Comércio with its arch for views from the sky, 400 m and more: 0.5 MB, true heights. Made by above.py and ../arch/above.py.
 //   import { addAboveComercio } from '/parts/comercio/above.js';  const square = await addAboveComercio(scene);      // take it out: square.removeFromParent()
 // It stands instead of the simple city inside `outline` of place.json, and instead of 'comercio far', 'arch far' and the detailed square.

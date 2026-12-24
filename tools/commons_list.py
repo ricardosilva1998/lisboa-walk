@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """List the newest Rossio photos on Wikimedia Commons into reference/index.json (credits included)."""
 import json, pathlib, re, time, urllib.error, urllib.parse, urllib.request
 UA = {'User-Agent': 'reference-photo-lister/1.0'}

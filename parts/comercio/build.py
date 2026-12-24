@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The near version. python3 tools/slot.py blender -b --factory-startup -P parts/comercio/build.py   (maps.py and floor.py first)
 -> part.glb: every shape once, `<shape>__near` and `<shape>__mid`, at the origin; places.json: where near.js puts them; ground.glb: the floor with all its pictures; part.blend: the whole square put together."""
 import importlib.util, json, math, pathlib, sys

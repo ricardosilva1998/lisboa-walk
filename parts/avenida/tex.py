@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Paving of the promenades: black stone ornaments in white calcada, every stone cut at the edge of the drawing. Drawn new after photo 260 (Adrian Radic, CC BY 2.0), looked at only.
 uv run -q --with numpy --with pillow --with scipy python parts/avenida/tex.py [rosette] [ribbon] [field] [asphalt]      --small: quick look"""
 import math, pathlib, sys

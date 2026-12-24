@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The Carmo in the real walk (/city/?places=carmo,lift,carmo_streets). Frame from parts/carmo_streets/walkview.mjs.
 // python3 tools/slot.py --pics node parts/carmo/walkview.mjs --out <folder> [--only a,b] [--light] [--places carmo]      pictures of data/views.json (true heights)
 // python3 tools/slot.py --web  node parts/carmo/walkview.mjs --walk                                                      walks ROUTES as a visitor, then measures the speed

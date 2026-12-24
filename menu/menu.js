@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The game's start, map, pause and what you see while walking. Behind it all is the live city: this file directs its camera and lays menus, names and crosshair over it, it draws nothing of the city itself.
 // The walking page calls addMenu(walk) once, as early as it can; NOTES.md describes `walk`. addMenu(walk, { above: false }) begins in the street.
 import { DOWN, LENS, across, down, play, up } from './flight.js';

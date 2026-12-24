@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plain pictures of our triangles without browser or Blender (numpy only, z-buffer).   sh parts/ajuda/run.sh look.py detail|plain|galo [view ...] -> cache/look_<what>_<view>.png"""
 import sys, math, pathlib, numpy as np
 from PIL import Image

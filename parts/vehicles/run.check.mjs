@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/vehicles/run.check.mjs [jam] [traffic.json: with the buses] : three hours of trams without a browser: none touches another, none stands for ever, none runs over somebody who stands on the rails. sooner: somebody waits at a stop every minute, and the next tram comes nearer (ride.js). jam: long blocks at many places (a minute more)
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

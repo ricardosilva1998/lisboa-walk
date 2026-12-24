@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Cais do Sodré in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: far.glb, floor.glb (exact ground for the feet, never drawn), light house rows, far trees. full(): part.glb, the real rows, near trees.
 import * as THREE from 'three';

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cais do Sodré railway station (Pardal Monteiro, 1928), OSM w285355889.
 Everything is drawn in the frame of the front: (o out of the block fronts, y along the front from south to north with 0 in the middle, z height of the project). place() turns it into project metres.
 Heights: laser 2024 and photo c15 (straight view, 38.5 px/m on the block fronts). Photos: c15 whole front, c16 north block, c17 south block and wing, c18 south relief, c19 big window, c20 hall."""

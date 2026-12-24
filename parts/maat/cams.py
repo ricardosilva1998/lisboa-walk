@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cameras of the photos, solved together with the points seen in them. Frame: scan.py (u along the river front, v towards the city, z as in the whole project).
 uv run -q --with numpy --with scipy python parts/maat/cams.py    prints errors and points, writes cams.json. Same method as parts/carmo/cams.py."""
 import json, math, pathlib, sys

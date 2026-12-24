@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can you walk everywhere? Flood fill over the floor with a body of .3 m radius between walls, houses and posts, kerbs up to .3 m; every way out must hang together. ~5 s.
 uv run -q --with numpy --with shapely --with scipy --with pillow python ways.py [--draw]"""
 import json, pathlib, sys

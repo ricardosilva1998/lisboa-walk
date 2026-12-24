@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One piece from its fine shape to a light mesh with a picture sheet, for eca and bandeira: python3 tools/slot.py blender -b --factory-startup -P parts/eca/tools/sculpt.py -- <part> <piece> -> parts/<part>/cache/<piece>.npz"""
 import importlib.util, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.dont_write_bytecode = True; part, piece = sys.argv[sys.argv.index('--') + 1:][:2]; HERE = ROOT / 'parts' / part

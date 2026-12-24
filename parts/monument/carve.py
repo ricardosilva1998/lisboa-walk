@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Carved ornament drawn as ONE continuous relief per piece (step C3): a canvas of heights in metres on which leaves, bands, ribbons and scrolls are laid over a rounded body,
 each with a soft edge into what lies below it, so nothing stands off as a loose chip and there are no see-through gaps. Row 0 is the bottom. numpy only.
 Sizes were read from photo 237 straightened onto the plane or drum of the piece (measure/rect.py), shapes from 246 and 204; NOTES.md, section C3, says how sure each one is."""

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/vehicles/rail.check.mjs : one whole round of every train, without a browser: no jump, no hard braking, no two trains on one place, right platforms
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

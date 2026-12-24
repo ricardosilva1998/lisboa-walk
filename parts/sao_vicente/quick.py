@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes without Blender in seconds (painter's order, sun by angle only, no shadows): uv run -q --with numpy --with pillow --with mapbox-earcut python parts/sao_vicente/quick.py out.png a,b [--far] [--floor] [--width 900]
 Cameras as in view.py. Prints triangles per piece."""
 import math, pathlib, sys, types

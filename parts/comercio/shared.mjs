@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The square in the shared walk (/city/?places=comercio), the page every colour and every step is judged in.
 //   python3 tools/slot.py --pics node parts/comercio/shared.mjs --views front,north --shot parts/comercio/cache/r8
 //   python3 tools/slot.py --web node parts/comercio/shared.mjs --walk        real keys through every way out; also frame times

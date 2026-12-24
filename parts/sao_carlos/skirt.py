@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Along our outline: where the simple city stands higher than our ground (or its house walls begin above it), or our ground higher than its, the upright face between the two -> data/skirt.json, face [ax, ay, bx, by, foot, top], a = left end seen from the lower side; parapet [ax, ay, bx, by, foot, top at a, top at b] along the outline, where the ground falls away behind it. big.py draws them.
 parts/sao_carlos/run.sh skirt.py [folder of the city build, default far]      after a new city build, then big.py"""
 import gzip, json, struct, sys

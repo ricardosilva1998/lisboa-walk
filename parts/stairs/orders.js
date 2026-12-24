@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What single places ordered, ready to hand to addStairs(). No three.js.
 import { join, lines, railing, pier, edge, flight, lane } from './shapes.js';
 

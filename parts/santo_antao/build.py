@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Everything of this place in plain code, about 20 s:   uv run -q --with numpy --with shapely --with matplotlib --with pillow python parts/santo_antao/build.py
 -> outside.glb (roofs, dome, church: near and far), inside.glb (hall, stair, courtyard, passage, yard, foyer), floor.glb (what one walks on), walk.json (walls, posts), views.json. Before: plan.py (place.json)."""
 import json, time

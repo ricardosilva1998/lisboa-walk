@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Puts the drivable Mégane into a walk through Lisbon. One call, nothing else to do each picture:
 //   const drive = await addDriving(window.far, { at: [x, y, heading] });
 // walk: { scene, camera, renderer, far, go(place), at() → [x, y], toggle(), keys, feet, wanted, flying }, as window.far of far/main.js offers it

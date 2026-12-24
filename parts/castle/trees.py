@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Every tree inside the castle's outline: place and species from the city's list (CC0), height and crown from the laser scan. Writes trees.json: x, y, ground, height, crown radius, kind.
 uv run -q --with numpy --with scipy --with rasterio --with pyproj --with matplotlib --with shapely python parts/castle/trees.py"""
 import json, sys

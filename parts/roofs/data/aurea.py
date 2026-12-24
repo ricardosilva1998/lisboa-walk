@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Roofs of Rua Áurea by hand: python3 parts/roofs/data/aurea.py -> aurea.json. Outlines: the map; heights: the laser; dormers: the photos from the lift (parts/aurea/cache/photos-e)."""
 import json, pathlib
 W = lambda y, o=0: -42.3 + .0187 * (y + 123.6) - o      # west wall, o metres behind it

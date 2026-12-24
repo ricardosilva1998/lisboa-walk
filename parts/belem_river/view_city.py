@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What stands there today: the simple city's ground by kind, neighbours' outlines, kerb heights.   ./run.sh view_city.py x0 y0 x1 y1 out.png"""
 import sys; sys.path[:0] = ['tools']; import guard
 import json, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

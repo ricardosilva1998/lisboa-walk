@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Map and laser round the Estadio do Restelo, cut once -> data/osm.json, data/laser.npz (2 m grid). No download.
 uv run -q --with numpy --with rasterio --with pyproj python parts/restelo/study.py"""
 import glob, json, pathlib, sys

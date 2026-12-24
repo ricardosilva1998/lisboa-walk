@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Bridge to the shared kit in ../buildings (import only) and the few shapes it lacks. Kit frame: o = out of the wall (+X), s = along it to the right (+Y), z up; for the fronts s = -x."""
 import math, pathlib, random, sys, types
 sys.dont_write_bytecode = True

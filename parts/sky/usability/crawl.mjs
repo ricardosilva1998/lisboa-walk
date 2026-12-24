@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Does something flicker or crawl while walking? The visitor walks straight on, every drawn frame is kept: ROOT=site OUT=folder node crawl.mjs name:x,y,lookx,looky ...   Then crawl.py <old folder> <new folder>
 import {URL0,sleep,D,tell,until,places} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';
 const out=D+'crawl/'; fs.rmSync(out,{recursive:true,force:true}); fs.mkdirSync(out,{recursive:true}); const b=await launch(), p=await (await b.newContext({viewport:{width:1280,height:720}})).newPage(), errs=[]; tell(p,errs); p.on('pageerror',e=>errs.push(e.message.slice(0,200)));

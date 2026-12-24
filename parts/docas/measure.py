@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Heights of the warehouse row and the cameras of six photos, solved together. Plan from the map and the 2 m laser grid (NOTES.md): row frame u = along the row to the east, v = across it, positive away from the water, z = project height.
 uv run -q --with numpy --with scipy python parts/docas/measure.py      prints the measures and the errors, writes cameras.json"""
 import json, math, pathlib

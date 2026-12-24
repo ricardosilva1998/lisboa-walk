@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures for the west row and the road paint. uv run -q --with numpy --with pillow --with scipy python parts/aurea/paint_west.py
 wstock: cut-out goods, wroom: dark shop walls; both cut from rendered pictures of parts/east and parts/carmo_streets (read only), places in data/stock.json. wdirt: edirt at a lighter dose. wline: worn road paint."""
 import sys, pathlib, json; sys.path.insert(0, 'tools'); import guard

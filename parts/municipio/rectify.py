@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Straight-down view of the square's paving out of one photo, to read the pattern. uv run -q --with numpy --with pillow python parts/municipio/rectify.py <name>. Looking only; nothing of a photo goes into the model.
 Upright photos: the camera is level, its picture shifted. Marks: picture column -> place on the map; rows: (column, row, place, height above the paving)."""
 import math, pathlib, sys

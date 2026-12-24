@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node patch.mjs <far folder>     prints { at, rings, tris, hide }: ground of ours at the open borders where the page hides the simple city's triangles by their middle although they reach past our line.
 //   Run it from the tree whose place.json and near.js count. at: a height of that city, near.js leaves the patch out on another one. Then: node parts/ground/borders.mjs --city --online --all --far <far folder> sao_domingos
 import { readFileSync } from 'node:fs';

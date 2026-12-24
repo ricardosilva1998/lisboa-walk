@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What is drawn at a pixel, and what our share of the triangles consists of.   SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/belem_river/pick.mjs <view> x,y [x,y ...]      (pixels of a 1280 x 853 picture; CHROME: tools/walkpage.mjs)
 import { readFileSync } from 'node:fs'; import { walkPage } from '../../tools/walkpage.mjs';
 const [name, ...px] = process.argv.slice(2), v = JSON.parse(readFileSync(new URL('views.json', import.meta.url), 'utf8'))[name], w = await walkPage('belem_river,maat', { width: 1280, height: 853 });

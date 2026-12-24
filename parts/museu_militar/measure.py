@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Bays, columns and heights of the museum's fronts, from the city's outline, the laser scan and four photos whose cameras are solved together -> data/measures.json
 uv run -q --with numpy --with scipy python parts/museu_militar/measure.py      (cache/scan.npz: surface on a .5 m grid)
 Fronts: south t from the west corner to the station corner, east t from the station corner northwards; o metres out; z true height. Pixels are read by eye in the 1280 px photos (+- 2 px)."""

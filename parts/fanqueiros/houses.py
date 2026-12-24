@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """House list of the street: the rule of city/baixa.py (docs/city/baixa-grid.md, 13), our own pavement heights, the church block and the south fronts the list lacks, and on top what photos show (LOOK) -> data/houses.json
 uv run -q --with numpy --with rasterio --with pyproj python parts/fanqueiros/houses.py      (12 s)   then: node parts/chiado/rows.check.mjs parts/fanqueiros/data/houses.json"""
 import json, math, pathlib, random, subprocess, sys, zlib

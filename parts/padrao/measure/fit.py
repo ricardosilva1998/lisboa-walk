@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Solves four photo cameras and the monument's main corners together.   uv run -q --with numpy --with scipy python parts/padrao/measure/fit.py
 Own frame: u to the right seen from the river towards the square (east), v north along the axis, z of the project. East and west halves are taken as mirror images.
 Scale: laser top 41.5 and pavement -6.4. Pixels are in the SIZE given here (photos scaled to that width). Writes cams.json, points.json."""

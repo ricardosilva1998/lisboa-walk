@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Rua Nova do Almada in the real walk: parts/maat/walkview.mjs (its usage) with our ways and neighbours. Cameras: cams_street.json, true heights.
 // (CHROME is read there, so tools/slot.py may send this to the MacBook.) Three jobs, in this order, <site> = the trial package's folder that has app/ and parts/:
 // for m in bare walk pics; do MODE=$m SLOT_LIMIT=360 python3 tools/slot.py --pics node parts/nova_do_almada/walkview.mjs --root <site>; done

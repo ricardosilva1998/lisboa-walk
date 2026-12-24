@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Model files without Blender (its queue was 40 jobs long). Glb = writer (after parts/madalena/glb.py), Shape = triangles with colour and uv per material, in project metres or in the frame of a front (along, out, up)."""
 import io, json, math, pathlib, struct
 import numpy as np, shapely

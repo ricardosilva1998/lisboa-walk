@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """East row: paints the two wall pictures (tex.facade of parts/buildings plus a soft shade rendered straight on), pictures of the shop rooms, materials -> east.blend, east.glb. Started by east.py; `-- quick` small pictures, `-- walls` keeps the shop rooms of the last run.
 A room is five plain faces that carry one picture taken from the pavement; the goods stand as a second, cut-out picture 30 cm behind the pane, taken from the same eye."""
 import math, random, sys

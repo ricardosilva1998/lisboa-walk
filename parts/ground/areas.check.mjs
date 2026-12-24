@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/ground/areas.check.mjs     lists that cut whole pieces out of a floor (cds.js, duque.js), laid on the real floor.glb without a browser: how much lies, triangles, and a plan in cache/areas-*.json
 import { readFileSync, writeFileSync } from 'node:fs'; import { floorOf } from '../../app/places.js'; import { load } from './borders.mjs'; import { strips } from './strew.js'; import { cds } from './cds.js'; import { duque } from './duque.js';
 const json = f => JSON.parse(readFileSync(new URL(f, import.meta.url))), shoe = p => Math.abs(p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2;

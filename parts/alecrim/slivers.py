@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground nobody draws: the simple city hides a whole triangle when its middle lies in a place's outline; what sticks out of all outlines is a hole one looks through. Every such piece along our border becomes ours, 6 mm under its old level. After place.py; again when a neighbour's outline changes.
 uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio python parts/alecrim/slivers.py  -> cache/slivers.npz"""
 import json, os, pathlib, sys

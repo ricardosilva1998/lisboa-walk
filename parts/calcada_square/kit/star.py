@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The avenue's second ornament: the star with swirls (Wikimedia photos av1, av4, av5; place by av3: at the stairs of the metro station Avenida). Points were read off photo av1 by eye, on a sheet of 1920 x 1404, and squared: the star is as long as it is wide, 3.9 m (photo av3).
 Same tile as avenida's `rosette` (10 x 7 m, 2048 x 2048, same band and bars), so `star_c/_n/_r` go wherever `rosette_c/_n/_r` lie, with the same uv.   uv run -q --with numpy --with pillow --with scipy python parts/calcada_square/kit/star.py [--small]"""
 import pathlib, sys

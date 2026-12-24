@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where can the dome be seen from? One laser line from each lookout (eye 1.7 m over the ground there; the first 120 m are skipped: trees and houses beside the lookout, one steps past them) to the dome.
 Prints distance, how many metres of the church below the lantern's top are free, and how high it looks on a 1080-line screen (45 degrees)."""
 import json, math, sys

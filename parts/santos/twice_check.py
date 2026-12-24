@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Simple houses the page keeps (their middle is in no place) though one of our buildings stands in them: they stick through its walls.     ./run.sh twice_check.py"""
 import sys, json
 import shapely, floors, outline, numpy as np

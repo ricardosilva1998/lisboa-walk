@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """East front row, traced on photo 1 (see relief.py). x to the right, y down, pixels of the 1801 wide photo; depths in metres from each figure's own depth, plus = towards the viewer.
 The ramp narrows towards the prow (left in the photo): its edge lies .0083 m nearer the axis per pixel to the left, so what steps to the left must lie deeper. The chests are turned to the prow: a man's own left shoulder (right in the photo) is the near one."""
 import math

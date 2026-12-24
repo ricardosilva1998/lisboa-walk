@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Swaps the river of the simple city for water.js and adds the four test views. Only for looking; no page needs this file.
 import * as THREE from 'three';
 const query = new URLSearchParams(location.search),

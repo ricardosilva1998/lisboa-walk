@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trees and rose beds of the garden: a few shapes made of twigs and small leaf cards, set many times. Positions: study/trees.json (survey) and rows on the sunken floor."""
 import json, math, pathlib
 import bpy, numpy as np

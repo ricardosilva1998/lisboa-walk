@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cameras of the photos of the Sé, solved together with the points seen in them. Church frame of place.py (u east, v north), z as everywhere.
 uv run -q --with numpy --with scipy python parts/alfama/se_cams.py            solves, prints the errors, writes se_cams.json
 Straightened photos (974, 1010) have a free picture centre (lesson: never trust the middle of a straightened photo)."""

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Palácio de Belém, Praça Afonso de Albuquerque, riding school and coach museum in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: floor.glb (carries the walking), marks_far.glb and the painted far version of the house rows.  full(): PARTS and the real rows
 import { addRows } from '../chiado/rows.js';

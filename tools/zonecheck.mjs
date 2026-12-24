@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The one browser run of tools/zonecheck.py: borders (tools/seams.js), ways and reach (tools/zonecheck.js), views with what the place adds, page errors. (CHROME: see walkpage.mjs, so slot.py sends it to the MacBook.)
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

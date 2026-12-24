@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Largo de São Domingos and Rua das Portas de Santo Antão in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: the floor with small pictures (carries the walking), plain bodies of all houses, the row houses' light version. full(): PARTS and the real row houses
 import * as THREE from 'three';

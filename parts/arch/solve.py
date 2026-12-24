@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cameras of the photos and the heights of the arch, solved together from hand-picked points.
 uv run -q --with numpy --with scipy python parts/arch/solve.py      prints heights, errors and writes cams.json
 Local frame: u east, v north, z up from the pavement; origin in the middle of the passage. +-u mirrored, so every point counts on both sides."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Royal coats of arms in stone relief, one kit for every zone: shield with seven castles and five small shields, crown, scrolls, laurel, palms, lion mask.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY parts/statues/crest.py museum granary well     -> cache/crest_<name>.npz (v, f, uv), tex/crest_<name>{,_n,_orm}.webp, cache/crest_look/<name>_*.png (grey)

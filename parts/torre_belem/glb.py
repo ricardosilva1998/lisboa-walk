@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """uv run -q --with numpy --with scipy --with pillow python parts/torre_belem/glb.py <far|part> <view> ... : the finished glb through a solved photo camera (number, photo beside it) or u,v,z,u,v,z,f(px at 1200). Colours, pictures, sun with simple shade, sky, water. Saves cache/glb-<n>.png in about 3 s each, no Blender, no browser, no queue. Faces that pass behind the camera are left out, so ground close by can be missing."""
 import sys, json, struct, io, time
 from unittest.mock import MagicMock

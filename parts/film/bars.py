@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Follows the beats of "Sotaque de Mar" back from its last chord, prints every beat with its bass and loudness: uv run --with numpy python3 parts/film/bars.py"""
 import subprocess, numpy as np
 R, H = 22050, 128

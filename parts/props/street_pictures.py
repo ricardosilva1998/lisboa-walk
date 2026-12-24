@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures and counts of street_props. python3 tools/slot.py blender -b --factory-startup -P parts/props/street_pictures.py -- tall,low,under [samples] [percent]
 Writes shots/street-<mode>.jpg: tall = lamps, lantern, parasol (far versions behind); low = the small pieces from eye height, 3 m (far behind); under = the lantern from below. Asserts sizes and triangle limits."""
 import sys, math, pathlib; D = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(D)); sys.dont_write_bytecode = True

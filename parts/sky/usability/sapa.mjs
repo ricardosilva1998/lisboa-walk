@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Does a place stand in full when one gets there? Rua dos Sapateiros from the crossing with Rua de Santa Justa: ROOT=site OUT=folder node sapa.mjs [foot] [map]      CHROME: draws on the MacBook
 // foot: down Rua Augusta and west along Santa Justa at 4 m/s, as after PLAY, no jump past the start; map: MAP, a click at the spot, landing. Both: which places are full, how long Sapateiros is not, pictures 0, 2, 5, 10 and 20 s after arriving
 import {URL0,sleep,D,tell,until,places} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';

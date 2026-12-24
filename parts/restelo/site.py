@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trees (kind, height) and houses (foot, roof) inside our outline, from the city's lists in far/cache and the laser -> data/site.json.
 uv run -q --with numpy --with shapely python parts/restelo/site.py"""
 import collections, json, math, pathlib

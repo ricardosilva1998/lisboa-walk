@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node far/check.mjs [--shot folder] [--cams rossio,castle] [--res 1920x1080] [--bench] [--walk] [--js code]     opens /far/ in its own Chrome on its own port; fails on any page error.
 // A camera is a name from PLACES in main.js or { pos: [x, y, z above the sea of Rossio], look: [x, y, z] }; several of those are divided by ;
 import { spawn } from 'node:child_process';

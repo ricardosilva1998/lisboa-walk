@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stone lion lying before the Parliament (São Bento), head high, mouth open, paws over the edge of its block. One shape; the other is its mirror image.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY parts/statues/lion.py [quick]   -> cache/lion_bento{,_far}.npz (v, f, n, col linear): metres, origin = middle of the block's front edge, block top z 0, front towards +x, +y to the viewer's right, body towards -x. No sheet, one draw. Pictures cache/lion_look/

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The navy's blocks round the two docks (photos p701, p731): the simple city's house stays; its walls get a skin 6 cm in front with plaster, stone bands, corner pilasters, framed windows and green arched doors."""
 import json
 from base import *

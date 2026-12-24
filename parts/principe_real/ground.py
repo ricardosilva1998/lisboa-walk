@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground of Praça do Príncipe Real: kerbs, paths and beds from the map, heights from the laser, as triangles -> data/floor.json, place.json, cache/base.wkt, cache/ground.png
 uv run -q --with numpy --with scipy --with "shapely>=2.1" --with triangle --with pillow python parts/principe_real/ground.py [--pictures]
 --pictures draws data/slabs, sand and cover (.webp) anew; asphalt is Avenida's, stones, sett, lawn and plaster are São Roque's (all drawn by code)

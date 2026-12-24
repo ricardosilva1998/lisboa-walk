@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Road, pavements and car park south and west of the museum, as before the tunnel works of 2024 (photos 230, 63, 234, 167): the laser and today's map show the building site. One calm surface through the heights at its edges; used by floors.py (ground) and things.py (white lines).
 Where the kerbs run is read from the photos by eye: +- 2 m."""
 import numpy as np, shapely

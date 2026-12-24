@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Near version, steps 2, 4, 7: the warehouse row. Fronts to the water (photos 5, 11, 17, 28, 37), glass gables and stair tower (11, 18, 21, 34), back side (30).
 Steel frame with brick between, as built: posts every 2.1 m, rails, bricks behind them. Every bay has its own windows, doors and wear (table S)."""
 import math, random

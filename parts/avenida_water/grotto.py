@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The two rocky seats at the north ends of the ponds of Avenida da Liberdade, one stone river god on each (photos avenida-405 west pond, avenida-257 east pond).
 Own space in metres: 0 = middle of the rock at ground height, water side towards -Y, +X the god's left (picture right in 405). Sizes from 405, scaled by the 0.78 m fence.
 Without Blender, with its python (numpy, openvdb):  PY parts/avenida_water/grotto.py west|east <out.png> az,el ..."""

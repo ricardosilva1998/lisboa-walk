@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What a visitor sees from inside tram 28, in a plain street: blender -b --factory-startup -P parts/vehicles/check/seats.py -- <out dir> [name,name]. Eyes in the frame of tram_run.py: x right, y towards the nose, z over the rail"""
 import json, math, sys, pathlib
 import bpy

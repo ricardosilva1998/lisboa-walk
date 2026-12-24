@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Clay previews of a pool figure in seconds, without Blender and without the queue (plain numpy, well under 1 GB):
 /Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13 parts/statues/quick.py <figure> <out prefix> [voxel mm[/head mm]] [views] [photo folder]
 (Blender's own python: it has numpy, openvdb and OpenImageIO.) The body is the skin the last Blender run of that figure froze in cache/skin<sex>.npz (body.Frozen):

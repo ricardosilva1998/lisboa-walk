@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/duque/near.check.mjs [--dump]      the place without a browser: opens, walks both lanes up and down and into every side street with the game's own rule, pushes against the walls, counts what the views cost.
 // Not checked here: looks, speed, the way on into neighbours that are not built. --dump: cache/scene.bin for cache/draw3d.py
 import { readFileSync, writeFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import assert from 'node:assert'; import * as THREE from 'three'; import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';

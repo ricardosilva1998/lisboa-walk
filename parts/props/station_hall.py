@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Furniture for the Santa Apolónia train hall -> parts/props/station_hall.glb, one node a piece. Plain Python, no Blender:
   uv run -q --with numpy --with pillow python parts/props/station_hall.py [--draw out.png]
 Every piece: origin on the floor in the middle of its foot, front to -Y (x east, y north, z up). The clock's origin is on the floor at the wall.

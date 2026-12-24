@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Roofs in the real page, before and after: python3 tools/slot.py --pics node parts/roofs/page.mjs <place> [material=hex | list.json[:material of the old roofs, hidden]] <view or camera ...>      (needs CHROME)
 // material=hex: retile() on the place's own roof shapes (exact name); list.json: addRoofs(). Views from <place>/data/views.json, cameras from cams.json. Pictures: cache/page/<place>_<view>_<0|1>.jpg
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'; import { walkPage } from '../../tools/walkpage.mjs';

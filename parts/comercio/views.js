@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The eyes of all test pictures, for test.js (own page) and shared.mjs (the shared walk). Heights are true.
 export const VIEWS = {
   // place, looking at, degrees from bottom to top, the photo it stands beside

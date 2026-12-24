@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """All images of the part, made with numpy inside Blender. Evergreen leaves, paint, glass and stone are generated; jacaranda fronds
 and bark start from the CC0 Poly Haven jacaranda in assets/ (see assets/README.md), regraded to the photos."""
 import pathlib

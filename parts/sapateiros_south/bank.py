@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The back of the lions' bank (map way 689733366), 34 m of our west side, y -449 to -483: its fronts only -> added to data/houses.json. Ground, body and roof are Rua Áurea south's (parts/aurea_south), so our street goes into a release together with that one.
 Last step of run.sh, after the roofs. Photo 450: a pale peach house with cafés, then a pale pink one with close-set windows, stone ground floor, no balconies; where one ends is a guess."""
 import json, math, pathlib

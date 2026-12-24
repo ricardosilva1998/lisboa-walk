@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures for the inside of the old tram, all drawn here, no photo pixels: uv run --with numpy --with pillow python parts/vehicles/inside/tram28/pictures.py [wood vinyl floor plain metal note lamp glass]
 Every surface repeats (metres per picture in SIZE), so it stays sharp from 40 cm; shade comes from the corner colours that build.py bakes. REG: places of the notices in note_c (left, top, width, height)"""
 import pathlib, sys

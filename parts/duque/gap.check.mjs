@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Is there floor all the way over our border in the side lanes, with the page's own floors? WALK=<site folder> node parts/duque/gap.check.mjs      (no browser)
 globalThis.walk = { covered: true }; globalThis.location = { search: '?places=duque,sao_roque,restauradores,carmo_streets' };
 const { T } = await import('../../drive/route.mjs'), { Vector3 } = await import('three'); let bad = 0;

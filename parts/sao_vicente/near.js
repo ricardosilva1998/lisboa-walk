@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // São Vicente de Fora as a place of the shared walk (parts/sky/NOTES.md, "How a new place plugs in").
 //   far.glb and floor.glb stand at once and carry the walking; full() brings part.glb. Walls and posts: data/walk.json, made by floor.py
 import { joined } from '../restauradores/near.js';

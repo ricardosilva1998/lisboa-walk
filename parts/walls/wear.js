@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Wear for house walls: clouds in the paint, rain runs, soot, pits, hair cracks, damp foot. One small picture for the whole city, computed here (nothing to download), no extra draw. How to use it: NOTES.md
 import * as THREE from 'three';
 import { plan } from './ledges.js';

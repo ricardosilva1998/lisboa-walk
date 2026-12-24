@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Walks from Largo do Carmo to the lift's walkway through part.glb: no step higher than 25 cm, nothing in the way up to 1.9 m.
 uv run -q --with numpy python parts/carmo/check_way.py"""
 import json, math, pathlib, struct, sys

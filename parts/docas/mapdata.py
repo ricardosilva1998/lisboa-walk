@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Outlines from the map (far/cache, OpenStreetMap, ODbL) and quay heights from the laser (tools/height.py) into map.json, in project metres, so that build.py needs neither.
 uv run -q --with numpy --with shapely --with rasterio --with pyproj python parts/docas/mapdata.py"""
 import json, pathlib, sys

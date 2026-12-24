@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What every finished house of the row shares: joinery with its states, tile roofs, wear, cables, stone ground floors. All of it is driven by the table in west_houses.py.
 A house counts as finished when its entry has 'paint'; the others keep plain walls."""
 import functools, math, random, types, numpy as np

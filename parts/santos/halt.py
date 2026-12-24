@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Santos halt: two platforms, the cream building, the two shelters, and the white footbridge that carries people across the railway (photos 188, 190).     ./run.sh halt.py checks itself."""
 import math
 import numpy as np, shapely

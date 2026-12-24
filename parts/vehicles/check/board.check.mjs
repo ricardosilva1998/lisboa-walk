@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // [ENTER=<file>] node parts/vehicles/check/board.check.mjs : board.js with the real app/enter.js and the real lines, without a page: notice at the stop, E gets on, E asks, off at that stop, on again at another place's opening, out when the map moves somebody
 import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { pathToFileURL } from 'node:url'; import * as THREE from 'three'; import { traffic } from '../run.js'; import { riding, RIDES } from '../ride.js'; import { addBoard } from '../board.js';
 const heard = {}, listen = (k, f) => (heard[k] ??= []).push(f); let shown = '', on = false, clock = 0; performance.now = () => clock;

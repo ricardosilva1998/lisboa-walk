@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The painted pieces beside the photos, as dots from the picture sheets (no Blender, no queue, no cast shadows; judge real light in the walk): zsh parts/arch_men/tools/py.sh parts/eca/tools/colour.py <part> "<camera> <camera>" <name>      cameras as in look.py -> parts/<part>/cache/look/<name>.jpg"""
 import pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[3]; part, cams, name = sys.argv[1:4]; HERE = ROOT / 'parts' / part; sys.path[:0] = [str(HERE), str(ROOT / 'tools')]

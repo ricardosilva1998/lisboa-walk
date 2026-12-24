@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where things stand at Largo da Anunciada and in the Lavra lane, metres of layout.json (x east, y to the theatre's side, z 0 = Rossio's road). Everything else in this folder reads from here.
 Outlines: OpenStreetMap (parts/sao_domingos/data/osm.json); heights: laser (parts/sao_domingos/cache/scan.npz -> data/floor.json, made by: uv run -q --with numpy --with scipy python parts/lavra/lav.py, which also checks it)."""
 import json, pathlib, sys

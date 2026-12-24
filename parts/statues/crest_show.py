@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of a finished coat of arms without Blender: light mesh with its sheets, lit as three.js does it. python3.13 parts/statues/crest_show.py museum -> cache/crest_look/s_museum.png"""
 import sys, pathlib; H=pathlib.Path(__file__).resolve().parent; sys.path.insert(0,str(H))
 import arch_out as O, numpy as np, OpenImageIO as oi

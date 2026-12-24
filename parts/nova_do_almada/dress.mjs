@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What the list of the kit cannot say about 96321663_w: arches over its narrow ground-floor openings, and wider green frames round the windows of its two upper rows (photos 1336, 1331).
 // Used by near.js.
 const HOUSE = '96321663_w', DEEP = -.07, FACE = .07;

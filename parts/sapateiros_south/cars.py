@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where cars are parked: along the west kerb, facing south, with gaps, heights and slope from the finished floor -> data/cars.json of this part and of parts/crucifixo.
 uv run -q --with numpy python parts/sapateiros_south/cars.py      after both builds. Photos baixa-grid 450, 463 (Sapateiros), 565 (Crucifixo)"""
 import json, pathlib, random

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Flat carved plaster as small repeating pictures, drawn from lines and leaves (heights first, then colour, hollows and light from above): Moorish courtyard of the Casa do Alentejo, looked at on photos 384 and 387, nothing copied from them. The letter-like band is ornament, no text.
     uv run -q --with numpy --with pillow python parts/carved/relief.py       -> data/relief/*.webp and shots/08-relief.jpg; relief.js lays them on"""
 import math, pathlib

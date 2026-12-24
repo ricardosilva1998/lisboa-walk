@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Clay preview of one figure: blender -b --factory-startup -P preview.py -- <figure> <out.png> [voxel mm] [az,az,...] [zoom x,y,z,size]"""
 import importlib, math, pathlib, sys, time
 import bpy, numpy as np

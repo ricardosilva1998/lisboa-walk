@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """w, inner left: Vasco da Gama. Frame and tools as men.py."""
 from men import *
 from men import A, unit

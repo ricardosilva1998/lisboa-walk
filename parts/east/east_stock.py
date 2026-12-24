@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Goods and rooms of the open shops N1 to N18 and the hat shop, as rendered pictures: tex/stock_c.webp (two see-through layers per opening) and tex/rooms_c.webp (the room behind).
 blender -b --factory-startup -P parts/east/east_stock.py [-- --only N100,N101] [--px 256] [--sheet] [--tees]      build.py calls ensure(), which renders only when this file has changed.
 Each opening is a real small scene: cloth with folds, shoes, jars, pastry, shelves, in the light of the walk (same sun and sky as tools/render.py) falling in through the opening, plus a few weak lamps.

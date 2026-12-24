@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our seven pieces in Blender: python3 tools/slot.py blender -b --factory-startup -P parts/conceicao/look.py -- parts/conceicao/cams.json parts/conceicao/cache/a
 First node parts/chiado/rows.mjs parts/<place>/data/houses.json parts/<place>/cache/rows.glb --near=x,y --r 90 for all seven (west also needs its rows, loaded by --rows)."""
 import pathlib

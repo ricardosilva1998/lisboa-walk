@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/ground/slits.mjs parts/<place>/floor.glb x0,x1,y0,y1 [cm] [rows]: narrow slits and small ledges between two floor pieces, finer than any walk net.
 // An open edge (used by one triangle only) whose neighbour floor lies within `cm` beside it at another height, or not at all within 2 cm but again further on.
 import { load } from './borders.mjs'; import * as THREE from 'three'; import { relative } from 'node:path'; import assert from 'node:assert';

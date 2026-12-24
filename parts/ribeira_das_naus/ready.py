@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """After the page walk: python3 parts/ribeira_das_naus/ready.py "<result in one line>"      checks every file of the draft against the side folder, then writes r33-files.txt into both places' folders. The name means "ready", so only when the walk is through."""
 import hashlib, pathlib, sys, time
 P = pathlib.Path(__file__).resolve().parents[1]; M = P / 'cais_do_sodre/cache/r33root'; t = (P / 'cais_do_sodre/cache/r33-files.draft.txt').read_text(); n = 0

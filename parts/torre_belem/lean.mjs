@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Takes out of part.glb what nobody can see (pack.py calls it): detail smaller than half a pixel or so from the nearest place a visitor can stand (eyes.json, from the walking test), and the lightmap places (near.js does not use them; part.blend keeps them for a later bake).
 // Also writes the floor people walk on: exact, the same for the light and the full version, never drawn.
 // node parts/torre_belem/lean.mjs <in.glb> <out.glb> <floor.glb>

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The quay edge of the river front as a place of the shared walk (form: parts/sky/NOTES.md, "How a new place plugs in"). Only a light version: no full(), so it never takes one of the two places for the real thing.
 // Same builder and same rules as parts/quay/, one stretch further east.
 import { lay } from '../ground/lay.js';

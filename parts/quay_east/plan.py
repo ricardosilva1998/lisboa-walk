@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Quay edge, piece 3: cruise quay and Santa Apolonia as far as saldanha's border -> data/dock.json for ../quay/build.py. Lines and heights from parts/river/quay/edge.json.
 uv run -q --with shapely --with numpy python parts/quay_east/plan.py"""
 import json, pathlib

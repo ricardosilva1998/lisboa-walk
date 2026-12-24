@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes of everything that is not a figure. Local metres: origin at the fountain centre on the paving, Z up (world z = these heights + 0.12).
 Heights and radii were measured on photos 230 and 231 with the cameras fitted in REVIEW-1.md; the numbers and how they were read are in NOTES.md."""
 import math

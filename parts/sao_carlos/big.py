@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The big buildings straight to GLB, no Blender: Teatro São Carlos by hand (photos 285, 299, 300, 65, 221), São Luiz, museum, art school and gallery house in their true size with plain window grids -> big.glb, walk-big.json (piers of the arcade).
 parts/sao_carlos/run.sh big.py      Colours: one value each in COLOUR."""
 import json, math

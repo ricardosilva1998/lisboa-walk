@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Plain stand-ins of the main structure, all from data/floor.json and plan positions: cheek walls of the big stair, lion blocks, copings along every drop, railing of Calçada da Estrela, rails and wire of tram 28, gates of the car park, fountain, José Estêvão.
 // The kits' finished pieces replace them later (ORDERS.md). Photos: 244, 251, 265 (stair, lamps), 238 (statue).
 import * as THREE from 'three';

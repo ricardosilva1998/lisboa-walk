@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Calçada do Duque: outline, ground between the flights, walls, house bodies, house fronts. The steps themselves come from the stairs kit in near.js. No Blender, half a minute:
 uv run -q --with numpy --with shapely --with scipy --with pillow python -W ignore parts/duque/build.py      (first study.py, once)
 -> place.json, floor.glb (light, carries the walking), part.glb, data/houses.json (rows.js), data/walls.json, data/stairs.json, data/things.json; check: node parts/duque/near.check.mjs"""

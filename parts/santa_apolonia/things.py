@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trees, street lamps, white road lines -> data/trees_placed.json (models: parts/cebolas/trees_*.glb, copied by near.js), things.glb, data/things.json (posts).
 Tree places from the city's list (data/city.json), heights and spread from the laser; lamps: grey masts with two arms along the avenue (photos 154, 162, 687), about every 34 m, places by eye.   Run like floors.py, after it and blocks.py."""
 import json, math

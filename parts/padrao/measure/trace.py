@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Outlines on the compass rose's middle disc (land of the world map, leaves and stars), read as polygons in metres from photos 131 and 145, straightened by the 8 arrow tips -> rose_lines.json. Outlines only: colours and stones are drawn by art.py.
 uv run -q --with numpy --with scipy --with pillow --with scikit-image python parts/padrao/measure/trace.py <folder with 131.jpg and 145.jpg, 1920 px wide> [<check.png>]
 Map frame: x east, y north on the map, middle of the disc (0, 0), metres."""

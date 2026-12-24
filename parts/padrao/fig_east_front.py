@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The front half of the east row, from the prow backwards: one function per figure, called by sculpt.py.
 MARKS = pixels on photo 1 (1801 wide, the solved camera) of head, hands, knees and things; the poses are read off them with G.see(pixel, metres from the axis).
 On this side the chests are turned to the east, so the leg that steps up the ramp is the RIGHT one and the arm on the prow side is the right one."""

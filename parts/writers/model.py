@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Four marble writers of the Avenida, each in a frame of its own: origin = middle of the pedestal on the ground, metres, z up, front to -y, x = right in the photo. Solved from one front photo each (cache/solve.py, 4 px); 3.2 m in all, as in the laser scan."""
 PLACE = dict(herculano=((-437.0, 1261.9, 36.27), (.274, -.962)), castilho=((-423.7, 1221.2, 34.82), (-.274, .962)), garrett=((-395.0, 1273.9, 36.31), (.274, -.962)), martins=((-384.0, 1232.6, 34.58), (-.274, .962)))      # x, y, z in the city; direction of the front
 ROUND = [(.79, .13), (.54, .21), (.49, .88), (.44, .98), (.40, 1.115)]      # shared pedestal: radius, upper edge of step, ring, drum, two upper steps

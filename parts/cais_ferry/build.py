@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """River terminal of Cais do Sodré. From the project folder:
 python3 tools/slot.py blender -b --factory-startup -P parts/cais_ferry/build.py             part.blend, part.glb, data/walk.json
 ... -- --both       near, then far in the same turn. ... -- --far        far.glb (light version) and floor.glb (exact ground for the feet, never drawn)

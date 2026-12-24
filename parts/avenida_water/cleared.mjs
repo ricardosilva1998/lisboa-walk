@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/avenida_water/cleared.mjs [folder of avenida's files]      how many triangles of avenida's floor go when the ponds come (their rim, water, weirs, inner walls), from the light floor and the near one; same rule as cleared() in trial.py
 import fs from 'node:fs';
 const dir = process.argv[2] ?? 'parts/avenida', plan = JSON.parse(fs.readFileSync('parts/avenida_water/data/ponds.json')), O = [-192, 480], A = [-.27395921869243206, .9617413095492114];

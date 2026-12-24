@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node app/places.test.mjs: places that fail, compete or stand in the way, with made-up places and no browser
 import assert from 'node:assert'; import { registerHooks } from 'node:module'; import * as THREE from 'three';
 const box = (x, y, s = 50) => [[x, y], [x + s, y], [x + s, y + s], [x, y + s]], log = [], fail = {}, gate = {};

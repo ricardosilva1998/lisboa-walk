@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 # Rua do Crucifixo's glb.py of 20:22, kept without its station arch line, which stops for other places
 """Ground, backs and roofs -> floor.glb (light, carries the walking) and part.glb (near), without Blender.   $U parts/crucifixo/glb.py      (place.py and houses.py first; $U: see place.py)
 Pictures: the pavings of parts/figueira/tex_ground, painted by code; wear lies on the vertices."""

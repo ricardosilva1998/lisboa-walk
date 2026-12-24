@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """place.json for the shared walk: outline of our floor, and the map's houses that ours replace (parts/sky/NOTES.md). After floor.py and houses.py.
 uv run -q --with numpy --with shapely --with pillow --with mapbox_earcut --with scipy python place_json.py"""
 import json, pathlib

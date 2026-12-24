@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Old entrance hall (vestibule, 1928) of Cais do Sodré station: porch behind the street doors, hall with balcony, two arched glass windows, coffered vault, three openings to the concourse. Photos (parts/cais_do_sodre/cache/platforms): 154, 155 hall, 466 clock and window. Pictures: paint_vest.py.
 Drawn in the frame of the station's front: o metres out of it (negative = inside), y along it from south to north, z height of the project. on('rear', fn): fn draws a wall as (a out of the wall, b to the right seen from the room, z)."""
 from frame import *

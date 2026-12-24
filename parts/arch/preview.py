@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test picture from the camera of a real photo (cams.json) or a free one, light as in tools/render.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/arch/preview.py -- --out x.png --cam 488 [--blend part.blend] [--pos u,v,z --look u,v,z --mm 28] [--wide 960] [--samples 48] [--ev 0] [--clay]"""
 import argparse, json, math, pathlib, sys, bpy

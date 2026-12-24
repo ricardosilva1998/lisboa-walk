@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Free Wikimedia photos of church fronts, for looking only; pictures go to cache/m/ (not in git).
 python3 parts/carved/find_photos.py cats | find <name>     -> data/photos-<name>.json and a numbered list
 python3 parts/carved/find_photos.py get <name> <n> [<n>..] -> cache/m/<name>-<n>.jpg, 1280 px wide"""

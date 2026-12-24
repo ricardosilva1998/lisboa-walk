@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rua da Prata, Praça da Figueira to beyond Rua da Conceição, with the side streets that lead to Rua Augusta: python3 city/prata.py  ->  city/data/rua-da-prata.json
 Houses, tracks and side streets from the map, looks from the photos named at each house. Same rules as street.py; what is measured and what is assumed stands in docs/city/rua-da-prata.md.
 Everything is flat like Rua Augusta: z 0 = pavement, the page tilts it. True height = z + slope * (y + 101.4)."""

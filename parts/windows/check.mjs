@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/windows/check.mjs      windows found in a mesh of panes; numbers of windows; the patch still fits the live files
 import assert from 'node:assert/strict'; import { execFileSync } from 'node:child_process'; import * as THREE from 'three'; import { panesOf, windowId } from './glass.js';
 const pos = [], quad = (x, y, w, h, z = 0) => pos.push(x, y, z, x + w, y, z, x + w, y + h, z, x, y, z, x + w, y + h, z, x, y + h, z);

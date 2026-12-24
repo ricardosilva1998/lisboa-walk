@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The walk behind the menu (menu/NOTES.md, "Putting it into the walk"): the page calls addMenu(walk), then game(walk). city/main.js draws, asks walk.begin at the start of every frame and leaves the camera alone while walk.paused.
 import * as THREE from 'three';
 import { files } from './files.js';

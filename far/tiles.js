@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The simple city: loads square tiles by distance, hides what a detailed part replaces, answers "how high is the ground here and which street is it".
 // Another page can use it too:  const far = await openFar(scene, { hide: true });  then far.follow(camera.position) once per frame.
 // Our metres are x east, y north (towards the theatre), z up; three.js has x, z up as y, and -y as z.

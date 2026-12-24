@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test pictures of the Cordoaria, from the solved cameras of real photos (cameras.json) or from any place. Light of tools/render.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/cordoaria/preview.py -- --out parts/cordoaria/shots/x.png (--photo 21,17 | --pos=x,y,z --look=x,y,z --mm 35) [--blend part.blend] [--w 960] [--h 0] [--samples 48] [--sun=x,y,z]
 --sun: other direction to the sun, only to compare with a photo taken at another hour. With more than one photo the number goes behind the name: x-21.png."""

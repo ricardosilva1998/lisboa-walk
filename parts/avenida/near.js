@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Avenida da Liberdade as a place of the shared walk (parts/sky/NOTES.md, "How a new place plugs in"). A kilometre long: floor and hand-made houses come and go by section while one walks, small things and trees stand as copies that are dealt out again every few metres.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';

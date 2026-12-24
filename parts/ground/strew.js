@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Strips of stone or paint laid over any floor that is already there, while the page loads: zebras, lane and edge lines, stone strips, black bands, crane rails. No zone has to build anything again. How: parts/ground/NOTES.md, "Strips on a finished floor"
 //   const bands = await kit.load('ground/basalt.glb', { dress: strew(ground, shapes) }); scene.add(bands);      later kit.drop(bands)
 //   or a whole piece of floor: { area: [[x, y], ...], of: root, only: /_asphalt$/, turn, tone }: a convex outline cut out of the floor's own triangles, follows every slope and kerb. root: the loaded floor.glb

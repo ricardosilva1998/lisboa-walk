@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trees for every street of the city: London plane, nettle tree, palms, olive, stone pine, coral tree, holm oak, and an olive in a pot.
 
     import sys; sys.path.insert(0, '<repo>/parts/props'); import trees

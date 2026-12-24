@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Loads a part's GLB in node without its pictures, as parts/alcantara/near.check.mjs does.
 import { readFileSync } from 'node:fs'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 export const PARTS = new URL('../', import.meta.url);

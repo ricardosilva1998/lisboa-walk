@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 # uv run -q --with numpy --with shapely python parts/conceicao/reach.py [folder of the simple city]
 # The simple city's ground triangles that reach into our outlines but are drawn, because their middle lies outside
 import gzip,json,struct,numpy as np,shapely

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Small shape kit and GLB writer. World metres: x east, y north, z up. No Blender: the models are arrays, written straight to GLB (Blender only makes the pictures, preview.py).
 A front runs from a to b with the street on its right: out = (dy, -dx)."""
 import functools, json, math, struct, sys

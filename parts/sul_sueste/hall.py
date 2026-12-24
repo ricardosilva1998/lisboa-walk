@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The hall inside (photos 30, 31): octagon floor, eight free piers of grey marble with lit brackets, white coffers with 15 skylights, side walls with ticket openings and tile pictures, benches, bins."""
 from base import *
 from station import DOORS, circle, ring, clock, R, ZC

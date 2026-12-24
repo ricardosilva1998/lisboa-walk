@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground round both buildings: quay down into the water, promenade, front steps, ramp, forecourt, boundary wall, footbridge."""
 from common import *
 import maat

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Stand-in for the walk: the simple city's own page (far/main.js) behind the interface that menu.js needs. Goes away when the shared walk is there.
 import * as THREE from 'three';
 export function stand(query, walk = {}) {

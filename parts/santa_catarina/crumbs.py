@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Crumbs of retaining wall: pieces less than 70 cm long but more than 1.5 m high stand on the pavement like boards (before number 63 of Calçada do Combro, 24 December). Takes them out of data/floor.json, picture and obstacle. After ground.py, before edge.py; a second run finds nothing.
 uv run -q --with numpy --with scipy python parts/santa_catarina/crumbs.py"""
 import json, pathlib, numpy as np

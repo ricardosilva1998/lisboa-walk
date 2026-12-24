@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the place under the project's sun and sky, trees and house rows included: from part.blend. (Not called look.py: cais_do_sodre has one, and its folder comes first.)
 node parts/chiado/rows.mjs parts/alecrim/data/houses.json parts/alecrim/tex/rows.glb --near=-640,-490 --r 95; the same with rows_up.glb --near=-510,-410 --r 100
 python3 tools/slot.py blender -b parts/alecrim/part.blend -P parts/alecrim/pictures.py -- square,church      -> shots/<name>.jpg"""

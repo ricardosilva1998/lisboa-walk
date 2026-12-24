@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Dom Pedro IV monument. blender -b --factory-startup -P parts/monument/build.py [-- step ...]
 Steps (each well under a minute, results cached in cache/):
   arch   architecture from the measured tables in model.py            -> cache/arch.npz

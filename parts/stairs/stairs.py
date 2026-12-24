@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The stairs kit for Blender builds and glb.py builds: the same shapes as in the browser, made by Node from shapes.js.
 
     import sys; sys.path.insert(0, '<repo>/parts/stairs'); import stairs

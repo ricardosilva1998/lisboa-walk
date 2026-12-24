@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Light version for everything beyond about 150 m. python3 tools/slot.py blender -b --factory-startup -P parts/aurea/far.py   (after build.py: reads part.blend, writes far.glb and tex/far_c.webp)
 Each front is photographed straight on in even light from the full model, without any name; plain walls, attics and roofs wear these pictures."""
 import json, re, sys, pathlib

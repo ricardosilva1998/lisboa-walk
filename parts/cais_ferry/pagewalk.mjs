@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Walks the way to the boat and back in the page, without jumping, then pushes against what must stop. SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/cais_ferry/pagewalk.mjs      (CHROME: slot.py looks for this word)
 import { walkPage } from '../../tools/walkpage.mjs';
 if (process.argv[2] !== 'only') await import('./pagelight.mjs').catch(e => console.log('light form:', e.message));      // its pictures first, in the same turn

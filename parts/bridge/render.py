@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test pictures of the bridge from the solved cameras of real photos, or from any place. Light of tools/render.py; own script because that one stands on Rossio and sees 1 km.
 python3 tools/slot.py blender -b --factory-startup -P parts/bridge/render.py -- --out /path/x.png (--photo 148 | --pos=x,y,z --look=x,y,z --mm 35) [--w 960] [--samples 48] [--blend part.blend]"""
 import argparse, fcntl, json, math, pathlib, sys

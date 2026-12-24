@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where everything stands before Café Nicola and the hotel next door (photos 290, 294, 295, 296). World metres.
 Tables, umbrellas and menu stands are set by hand; each chair tries places round its table until it touches nothing. plan() fails if anything still touches."""
 import json, math, pathlib

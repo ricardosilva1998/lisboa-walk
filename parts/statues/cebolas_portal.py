@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Figures for the portal of the church at Campo das Cebolas (photos ceb-c973, c974): `mantle`, the relief over the doors, a crowned woman whose cloak is held by angels over two rows of robed people; `saint1` to `saint3`, niche figures.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     $PY -W ignore parts/statues/cebolas_portal.py [look] [mantle|saints]    (0.8 GB, may run outside the queue; needs cache/standing_*.npz)    -> cache/cebolas_<name>{,_far}.npz (v, f, n, col linear); look: pictures only

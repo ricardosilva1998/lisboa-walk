@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The view from straight above: names, places and crosshair on one see-through canvas over the live city, a drawn dark map for the pause menu, and the minimap for the street.
 // All use the same place and scale sums; the camera follows `view`. Data: map.json (made by map.py) and places.json.
 const TURN = -18.1 * Math.PI / 180, COS = Math.cos(TURN), SIN = Math.sin(TURN);      // our y axis points to bearing 341.9; the sheet has north at the top

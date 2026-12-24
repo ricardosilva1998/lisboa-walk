@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Real ground and roof heights (DGT laser scan, 2024) at points in our own coordinates: 50 cm grid round Rossio, 2 m grid west to the bridge.
 uv run -q --with rasterio --with pyproj python tools/height.py x,y x,y ...     (no points: self-check)
 From Python: height([x...], [y...]) gives (ground, surface), both in our z = height above sea - 10.3."""

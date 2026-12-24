@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Oliveira Martins, marble: martins(h) -> Field, h = cell in metres; read by eye from photo 259. Frame of model.py: soles on z 1.115, he looks to -y, x = right in the photo = his left. The face is invented; back and sides too (no photo).
 For looking only: head_m(h), hand_mr(h), hand_ml(h). The clothes functions are copies of those in castilho.py, so that a change there cannot reach him."""
 import pathlib, sys

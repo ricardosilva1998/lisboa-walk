@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One Blender, one browser and one heavy Python job at a time for everybody working on the monument, then the project's queue: python3 parts/monument/one.py blender -b ... | --pics node ... | uv run ..."""
 import fcntl, pathlib, subprocess, sys, time
 ROOT = pathlib.Path(__file__).resolve().parents[2]; kind = sys.argv[1].strip('-')

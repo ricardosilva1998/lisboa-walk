@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Where a visitor can go and what stands in the way, without a browser (some seconds): node parts/torre_belem/floors.mjs
 // Runs near.js on the finished part.glb, far.glb and floor.glb. Writes floor.json (walls and boulders, for near.js) and eyes.json (for lean.mjs).
 // Fails when the floor people stand on is missing or lies elsewhere than what they see: then they would sink.

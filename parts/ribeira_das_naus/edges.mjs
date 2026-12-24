@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // WALK=<site> node parts/ribeira_das_naus/edges.mjs      Two spots only feet can judge (review of 24 December): does one stop at the small dock's open south edge and round the dry dock's ramp, or fall? The page's own step, no browser (setup as in tools/waysout.mjs)
 import { resolve } from 'node:path';
 process.env.WALK = resolve(process.env.WALK) + '/'; globalThis.walk = { covered: true }; globalThis.location = { search: '' };

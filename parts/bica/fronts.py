@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Fronts of the Bica street for parts/chiado/rows.js -> data/houses.json, data/walls.json, cache/shell.npz.   $U parts/bica/fronts.py [--list]   then: node parts/chiado/rows.check.mjs parts/bica/data/houses.json
 look() and main() are Rua da Madalena's (parts/madalena/houses.py of 23 Dec, 11:25), copied so that work there does not stop us; free space before a front 2.6 m instead of 4. FACTS: read off photos 399-402, 422, 423, 426, 461, 462, 467, 470; the rest is dealt out. The shared tool takes about a third of the light off: colours are lighter than the photos."""
 import math, sys, zlib

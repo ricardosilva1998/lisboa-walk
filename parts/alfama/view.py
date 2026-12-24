@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The two viewpoints over the floors of floors.py: garden of Santa Luzia with pergola, pool terrace, Portas do Sol with its edge, walls, benches, lamps, plants. Coordinates are the place's own (x, y, z).
 Lines run so that our side is on the left. make() returns {object name: Mesh}; WALLS and POSTS collect what people bump into."""
 import json, math, sys

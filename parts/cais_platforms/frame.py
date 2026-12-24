@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shared by all scripts of the platforms (Cascais line, Cais do Sodré). Study: parts/cais_do_sodre/PLATFORMS.md, map outlines: data/osm.json.
 Everything is drawn in the station frame: s metres west from the head of the tracks, t metres across (+ = north, the square's side), z = height of the project.
 lay(fn) turns a drawing in (s, t, z) into project metres; spot(s, t, z) + here(fn) do the same for things that stand in many places (b.copies)."""

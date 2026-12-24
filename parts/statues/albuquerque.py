@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Monument to Afonso de Albuquerque (Belém palace): the bronze man on the column and the seated winged stone figures round its foot. Invented faces.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY -W ignore parts/statues/albuquerque.py man | winged [look]    look: pictures only

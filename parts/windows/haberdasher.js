@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Old haberdasher's shop front: painted wood with curved bars, black glass with gold letters above, two show windows, a door between, dark marble foot (photos baixa-grid 599, 602).
 // One piece for the house rows of parts/chiado/rows.js, its colour is per copy. In houses.json the front keeps a plain opening at that place: [y, 3, 3.1, "display"]. Then
 //   addRows(scene, houses, { ..., dress: haberdasher({ '97035249_CS': [[10.43, 'green']], '97035303_CS': [[14.7, 'brown']] }) })

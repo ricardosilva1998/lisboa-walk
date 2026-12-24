@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // A bad line, from an empty cache to the landing: [ROOT=site folder] [OUT=folder] [CPU=1] node line.mjs <slow|cpu|stall|off|press|back|missing>
 // slow: 5 Mbit all the way. cpu: 30 Mbit, but the computer 4x slower: no message about the connection may come. The others: 30 Mbit until the bar shows 50 % ([CUT=20]: earlier, while Rossio itself is still missing), then for 60 s nothing comes (stall, as in a tunnel) or every request fails (off, Wi-Fi gone), then 30 Mbit again.
 // press: as stall, but the visitor presses "Try again" as soon as it is there, while the line is still dead. Otherwise it is pressed only if the bar has not moved for 60 s after the line came back.

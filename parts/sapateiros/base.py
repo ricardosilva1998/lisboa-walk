@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Bridge to the shared kits (parts/south/kit.py, which bridges to parts/buildings): import only, textures and caches go to our own folders. Frames of the two rows and of the arch, clay colours, openings."""
 import sys, pathlib, math, random
 sys.dont_write_bytecode = True; HERE = pathlib.Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE.parent / 'south')]

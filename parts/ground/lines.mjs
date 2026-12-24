@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // WALK=<site folder> node --max-old-space-size=5000 parts/ground/lines.mjs <place> [cm, default 15]: steps along a place's outline, measured on the page's own floors with every neighbour loaded.
 // RINGS=1: also along its inner floors and hide rings (yards). EDGES=1: where the floor ends without a wall. JSON_OUT=<file>: all steps found, for compare.py.
 // For places that lay their edge to the neighbour (meet() in Comercio's near.js) and for every kind of city ground: borders.mjs is wrong or blind there. Light forms only. No memory slot: run one place at a time.

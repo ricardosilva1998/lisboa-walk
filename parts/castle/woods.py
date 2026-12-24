@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The castle hill's trees from close by: python3 tools/slot.py blender -b --factory-startup -P parts/castle/woods.py   (pictures first: paint.py plants)
 trees_near.glb = grown trees, two of a kind; trees_mid.glb = the light and the far version of each kind; trees.glb = light ones for the streets of far/tiles.js, two of each of its five kinds, dark because that page tints leaves 2.3 times brighter. All stand at 0, 0, 0; near.js puts them where trees.json says and stretches each to its measured size.
 Olive and broad trees (oak) are the shared ones of parts/props/trees.py; the old stone pines and the cypress are made here, with its leaves, bark and branch tools. The lamps come from parts/props/street_props.py and stand in trees_near.glb at their places (lamps.json from near.py)."""

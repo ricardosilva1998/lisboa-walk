@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Every floor of the place -> cache/floors.npz (T triangles, M material, uv), read by build.py and rows.py.   $U parts/cebolas/floors.py
 Streets: the simple city's own triangles inside our outline (no gap at the border). The square of 2018 south of Rua da Alfandega (a tilted plane, a sunken yard, two stairs, car park stair and ramp): own surface from the laser, cut into them."""
 import json, math

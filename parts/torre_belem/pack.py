@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """After build.py: python3 parts/torre_belem/pack.py. lean.mjs takes out what nobody can see and writes floor.glb; then meshopt (near.js and the walk have the decoder). The raw file stays in cache/ for glb.py.
 Then: node parts/torre_belem/floors.mjs   (floor.json, eyes.json, checks the floor). Apart from build.py because the MacBook that builds has no gltf-transform."""
 import pathlib, shutil, subprocess

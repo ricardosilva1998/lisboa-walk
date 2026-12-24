@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Ground that looks used, for every place: import { lay } from '../ground/lay.js'; lay(floor, { outline, walls, posts });   How and why: parts/ground/NOTES.md
 //   Shade grey instead of slate blue, broad patches and stains that never repeat, dirt and a dark joint where walls and posts meet the floor, dirt in the gutter. No triangles, no files, no draw calls: one small picture of distances, made here from the place's own lists and kerbs, and one of asphalt for the whole city. Asphalt gets its own stones, repairs, cracks and oil; the place's picture only gives its mean colour.
 import * as THREE from 'three';

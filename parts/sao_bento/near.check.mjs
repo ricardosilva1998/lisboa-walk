@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/sao_bento/near.check.mjs [list]      the place without a browser: every way through it and out into each street, triangles and draws from fifteen places, nothing left at the end (after parts/santa_catarina/near.check.mjs)
 import { existsSync, readFileSync } from 'node:fs';
 import assert from 'node:assert';

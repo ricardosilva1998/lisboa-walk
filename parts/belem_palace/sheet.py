@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Contact sheet of downloaded photos.   uv run --with pillow python sheet.py <out.jpg> <columns> <n> [<n>...]"""
 import pathlib, sys
 from PIL import Image, ImageDraw

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The simple city's own houses and ground round here (far/tiles, far/cache/mesh.npz), read back into arrays: outlines, eaves, roof planes, streets.
 Our ground is cut out of the same surface, so it meets the city at the border without a step."""
 import gzip, json, struct

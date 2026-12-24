@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Centro de Congressos de Lisboa: vaulted hall, wavy canopy, glass entrance, car park. Built by parts/arte_antiga/stand.py + site.py.
 import { withThings } from '../arte_antiga/things.js';
 import { glaze } from '../windows/glass.js';

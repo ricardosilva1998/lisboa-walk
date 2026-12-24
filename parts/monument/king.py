@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """King Dom Pedro IV, the bronze on top of the column. Everything of the king from scratch:
   python3 tools/slot.py blender -b --factory-startup -P parts/monument/king.py            (all steps)
   ... -P parts/monument/king.py -- body        pose the CC0 male body, write its distance field: cache/king_body.npz

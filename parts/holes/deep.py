@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """House bodies of parts/chiado/rows.js that come out behind their own house: 11 m deep unless the front says "deep". Idea and first version: Martim Moniz, parts/martim_moniz/cache/poke.py (23 December 2026).
 uv run -q --with numpy --with "shapely>=2.1" python parts/holes/deep.py [place ...]      (without a place: every place with data/houses.json; --test)
 Tells bodies that stand on a mapped way (first, m of the way inside the body) or more than 8 m2 outside every house of the maps, and bodies that run through a lower house of the same list and stand out above its roof (found by Martim Moniz at w157075773). shortcut: reads data/houses.json only; what a near.js changes afterwards is not seen, run tools/holes.py for that."""

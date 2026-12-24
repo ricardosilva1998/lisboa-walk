@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Praça do Comércio as a place of the shared walk (parts/sky/NOTES.md, "How a new place plugs in"). The arch and the king come from their own folders.
 // cafe.json: copy of parts/props/cafe_comercio.json (the terrace's walls and posts); the package only takes data from our own folder.
 // Light version: far.js. The real thing: every shape once in part.glb (`bay_door__near`, `bay_door__mid`), put in its places by places.json; ground.glb is the floor with all its pictures.

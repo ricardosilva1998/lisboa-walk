@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What the ground team lays on the port's floors (rocha, alcantara, junqueira, congressos), for spread() in strew.js, and how old those floors are, for age(). Used by parts/alcantara/stretch.js. Photos: reference/refs/riverside 200, 564, 806, 1176, 1252
 import { dashes, parallel, zebra } from './strew.js';
 const A = -5.05 * Math.PI / 180, U = [Math.cos(A), Math.sin(A)], V = [-Math.sin(A), Math.cos(A)], from = ([x, y]) => (a, b) => [x + a * U[0] + b * V[0], y + a * U[1] + b * V[1]];      // the port's own directions: along the quay, away from the river

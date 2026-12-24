@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What one sees from the street, the hills and the lift: roofs of the Casa do Alentejo, dome and stage house of the Coliseu, church Sao Luis dos Franceses; and the passage to the Patio do Tronco with its yard, and the Coliseu's foyer behind its closed doors.
 Heights from the laser (measure.py, plan.py). Each building in its own frame."""
 import json, os, math

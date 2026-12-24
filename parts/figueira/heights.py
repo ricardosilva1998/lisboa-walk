@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Laser heights along the square's fronts and over its floor. uv run -q --with rasterio --with pyproj python parts/figueira/heights.py -> data/heights.json
 All points go through one call of tools/height.py: every call opens and reads all tiles again."""
 import json, pathlib, sys

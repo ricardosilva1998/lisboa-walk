@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes for the arch, plain numpy. Frame of the arch: u east, v north, z up. Frame of a front (as in ../buildings): o out of the wall, y to the right, z up; put() turns a front into its place."""
 import math, pathlib, random, sys, types
 import numpy as np

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Walks one way of data/cold.json with the page's own step, no browser: node --max-old-space-size=4000 parts/terreiro_do_trigo/coldway.mjs <site> <way>      one way per process, one after the other
 // A place that fails once is left alone: our clock runs ahead of the real one, so the page's pause of 15 s before the next try is over at once. On 24 December all ways in one process grew to 38 GB; probably from this: in the next such run Comercio (no compileAsync here) failed 539 times.
 import { readFileSync } from 'node:fs';

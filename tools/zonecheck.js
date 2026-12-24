@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Runs inside the walk page, loaded by tools/zonecheck.mjs: every street that crosses a zone's outline, walked both ways with the walk's own steps, what is reached on foot, and what the place adds to a view.
 // The walking is the one of parts/martim_moniz/walk.mjs, with the streets of the whole city (far/cache/ways.json) instead of that zone's own list.
 import * as THREE from 'three';

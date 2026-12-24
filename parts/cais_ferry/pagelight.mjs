@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The light form as one sees it from the station while two other places stand in full (places.js shows two). SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/cais_ferry/pagelight.mjs      -> shots/page/light-<view>.jpg      (CHROME: slot.py looks for this word)
 import { readFileSync } from 'node:fs';
 import { walkPage } from '../../tools/walkpage.mjs';

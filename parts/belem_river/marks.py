@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Everything that stands on our ground. Each maker(m, fine) fills a Model of parts/terreiro_do_trigo/kit.py; WALLS and POSTS are what one bumps into.
 River station with its tower, canopies, ferry pier, footbridge, railway station and line, tile walls, naval association, dock with jetties, filling station, promenade things, trees (as copies), boats (copies)."""
 import json, math

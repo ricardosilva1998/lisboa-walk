@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/ground/lay.test.mjs     distances to walls and posts, without a browser
 import assert from 'node:assert'; import { readFileSync } from 'node:fs';
 const code = readFileSync(new URL('lay-next.js', import.meta.url), 'utf8').replace(/^import .*$/m, ''), { distances, grainOf } = await import('data:text/javascript,' + encodeURIComponent(code));

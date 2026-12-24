@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The trams in the real walk (/city/?places=vehicles). Frame from parts/carmo_streets/walkview.mjs.
 // python3 tools/slot.py --pics timeout 200 node parts/vehicles/check/view.mjs --out <folder> [--only a,b] [--places vehicles,comercio]
 // views.json: name -> { pos, look, mm, do, wait }: true heights, left out: eye level there; do: runs in the page first, with `up` (what near.js returns), put(line, s, v) sets the nearest tram of that line down there, wind(0 train / 1 ferry, test) lets its clock run until test is true; wait: seconds after it

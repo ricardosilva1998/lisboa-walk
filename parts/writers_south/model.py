@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Southern statues of the Avenida: Pinheiro Chagas with the woman of his play, Bolívar, O'Higgins, Chopin. Each in a frame of its own: origin = middle of its lowest stone on the ground, metres, z up, front to -y, x = right in the photo. Cameras of the pieces: cache/cams_<name>.json, written by whoever shapes them."""
 import json, pathlib
 HERE = pathlib.Path(__file__).resolve().parent

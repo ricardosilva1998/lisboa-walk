@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """python3 parts/walls/final.py <rows.js or rows.next.js>      a copy of the walk (cache/final2/) with exactly what Rua dos Fanqueiros takes in: the three kits as options of the zone, and the asphalt, no test switches. Nothing live changes."""
 import json, subprocess, sys
 from trial import ROOT, HERE, changed, links

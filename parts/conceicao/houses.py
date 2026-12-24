@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our houses in Rua da Conceição, Rua de São Nicolau, Rua de São Julião and Rua do Comércio, both fronts of each, by the rules of city/baixa.py:
 uv run -q --with numpy --with rasterio --with pyproj python parts/conceicao/houses.py  ->  data/list.json   (facts from photos: data/hand.json)"""
 import json, math, pathlib, sys

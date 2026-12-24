@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Posable body for the king: own copy of parts/statues/body.py (2026-12-22), unchanged below this line. Original head:
 Posable people from the CC0 Human Base Meshes pack in assets/ (read there, never copied or changed). Runs inside Blender.
 A Body appends one realistic body, finds its joints from the pack's face sets, lets Blender weight the skin to a flat set of

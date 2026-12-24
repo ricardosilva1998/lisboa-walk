@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The floor of the Bica street -> cache/floors.npz, cache/ground.png.   $U parts/bica/paving.py   (after place.py)
 Side lanes and squares: the simple city's own surface, as in parts/madalena. The street itself is drawn anew along the two tracks: setts, rails, cable slots, sloping edge stones, and on both sides the broad steps of the photos (426, 442, 470: a sloping field of cubes about 1.3 m deep, a flat stone sill, then a step down).
 s = metres down the street from the mouth at Calhariz, u = metres to the left looking down (east)."""

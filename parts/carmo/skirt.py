@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A strip of ground (road beside roads, pavement stones beside paving) under the seam between the Largo and the city's ground: half a metre to both sides of our outline, 1.5 cm below the city's ground, which shifts by some centimetres with every far build.
 After place.py: uv run -q --with numpy --with shapely python parts/carmo/skirt.py [far folder]      writes `skirt` and `paved` into data/walk.json"""
 import gzip, json, math, pathlib, struct, sys

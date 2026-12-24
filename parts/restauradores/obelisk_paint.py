@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the obelisk, painted with numpy, nothing from photos: two stone tiles, the laurel panels of the base, and the sheets of the sculpted pieces from cache/obelisk_<name>.npz.
 Look at them without Blender: uv run -q --with numpy --with pillow python obelisk_paint.py <folder>   (writes PNG there); inside Blender obelisk.py calls paint_all()."""
 import importlib.util, math, pathlib, sys

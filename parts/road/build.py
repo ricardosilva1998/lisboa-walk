@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rossio test corner: sett road, inlaid limestone markings, gully grates, covers, gutter litter.
 blender -b --factory-startup -P parts/road/build.py [-- --textures]   (textures are remade when missing or asked for)
 Colour and wear at road scale live in the vertex colour `wear`: it multiplies the base colour. The attribute `_ROUGH` multiplies the roughness."""

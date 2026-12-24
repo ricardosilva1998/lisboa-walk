@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Low wings of the station, south canopy, courts with their iron fence, wall to the west (photos 25, 26, 28, 213)."""
 from base import *
 from station import leaf_, consoles, bands, PIERS

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Leaf cards without specular: seen at a slant against the sun they turned white (Sao Carlos, Restauradores, Ajuda, 23 December).
 Patches the material in every GLB here, geometry untouched; the builders call main() after writing.
   python3 parts/trees_lamps/noshine.py"""

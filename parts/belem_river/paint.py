@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Own pictures, drawn by rule, no photo in them: tex/bank (pitched slabs of the river bank), tex/panel (tile picture of our own invention for the half-round wall), tex/lawn (small copy of parts/ccb's lawn).   ./run.sh paint.py"""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Inside of the 12 m bus as inside.glb, plain numpy, no Blender. Frame of out/bus12.glb: x right, y over the road, z = s - 6.03 (s: metres back from the nose, used in here).
     python3 tools/slot.py uv run --with numpy --with shapely --with mapbox-earcut --with trimesh --with embreex python parts/vehicles/inside/bus12/build.py [--fast]
 Pictures: tex_in.py. Shapes come from bus.py's own tools (box, tube, sheet, leaf ...), which read this atlas through B.X. --fast: 48 rays instead of 384. bus18/build.py uses the pieces from here."""

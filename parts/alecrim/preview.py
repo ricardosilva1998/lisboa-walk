@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Look at a module's shapes without Blender, in seconds: plain Python, flat colours, faces seen from behind in magenta. For finding mistakes, not for judging looks.
 uv run -q --with numpy --with shapely --with pillow python parts/alecrim/preview.py church 'eye x,y,z' 'look x,y,z' lens [far]  -> cache/pv-<module>.jpg"""
 import math, pathlib, sys, types

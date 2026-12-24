@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/boats/check.mjs [berths.json] [x,y] [out.json] [boats.glb as published]     the call as a page would make it: draws, triangles, no twins side by side, ropes, rocking; writes what stands where for look.py
 import { readFileSync, writeFileSync } from 'node:fs'; import assert from 'node:assert'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'; import { addBoats, place } from './addBoats.js';
 const root = new URL('../../', import.meta.url).pathname, berths = JSON.parse(readFileSync(process.argv[2] ?? root + 'parts/belem_river/data/berths.json')), [x, y] = (process.argv[3] ?? '-5945,-262').split(',').map(Number), dropped = [];

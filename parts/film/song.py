@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Finds the 30 loudest, liveliest seconds and the beat of every song: uv run --with numpy python3 parts/film/song.py"""
 import glob, subprocess, numpy as np
 R = 22050; H = 512

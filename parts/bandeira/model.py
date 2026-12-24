@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Sá da Bandeira: metres; origin = middle of the lowest step on the ground, z up; the general looks to -y, x is to his left (right in the photos)."""
 AT, TURN, Z = (-839.2, -509.6), -18.8, -6.15      # place in the city: middle and direction of the fence round it (OSM way 996203678), ground from the laser scan; he looks 19 degrees west of south
 STEPS = ((3.0, .32), (2.65, .62), (2.28, .92))      # half width, top

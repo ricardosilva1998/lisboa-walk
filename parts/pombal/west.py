@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """West group of the Marquês de Pombal monument in pale limestone: quarrymen with a loaded cart, a heavy work horse, the men in front of it.
 cart(h), horse(h), front(h) -> Field, h = cell in metres. Frame: axis of the column 0, 0; x east, y north, z = 0 at the pedestal top (true 49.95). Joints read from photos 859, 856, 862 with measure/cams_west.json: the men are about 3.3 m tall, 1.95 times life.
 At h = .010 start python with MallocLargeCache=0 in its environment: macOS otherwise keeps freed arrays and counts them, and cart passes 2 GB."""

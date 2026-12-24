@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What no157.py, mayer.py and no141.py share on top of houses.py and houses2.py: houses whose front runs round a curved corner. Everything is drawn on a front laid flat (o out, t metres along the front from left to right, z up); round() then lays it along the plan line."""
 from houses2 import *
 import houses

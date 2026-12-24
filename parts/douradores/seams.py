@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Heights of our three floors against their neighbours' (ours minus theirs, metres): uv run -q --with numpy python parts/douradores/seams.py"""
 import pathlib, sys
 R = pathlib.Path(__file__).resolve().parents[2]; F = R / 'parts/fanqueiros/seams.py'; sys.path.insert(0, str(F.parent)); src = F.read_text(); src = src[:src.index("ours = tris(")] + src[src.index("def line("):src.index("line('Figueira'")]

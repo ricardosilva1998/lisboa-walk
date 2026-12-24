@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """uv run --with pillow --with numpy python parts/figueira/public.py      writes front_public.glb, ground_public.glb and things_public.glb: the same models without real names and logos. publish/build.py takes a _public file in place of the plain one.
 Objects brand_* go with their meshes and everything only they used, so nobody can fetch them from the file, and the names in the pictures others share: the shops' lettering, the metro's M, TRAMS.
 Run it after every build of front.py, ground.py or things.mjs; `check` only tells whether the files are newer than their models, free of brands and otherwise the same"""

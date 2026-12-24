@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/trees_lamps/fadeshot.mjs --shot DIR --cams 'name={pos:[..],look:[..],mm:24};...' : leaf fade off / now / strong, pictures and ms per frame (set-up as parts/sky/cache/w/cshot2.mjs)
 import { spawn } from 'node:child_process'; import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import assert from 'node:assert'; import { parseArgs } from 'node:util';
 const { values: o } = parseArgs({ options: { shot: { type: 'string' }, cams: { type: 'string', default: 'rossio,middle' }, res: { type: 'string', default: '1920x1080' }, walk: { type: 'boolean' }, bench: { type: 'boolean' }, ev: { type: 'string' }, js: { type: 'string' } } });

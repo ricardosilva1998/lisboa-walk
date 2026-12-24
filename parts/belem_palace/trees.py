@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our trees -> data/plants.json [x, y, foot, height, radius, kind]: the city's list and the big ones of the palace grounds, on our own ground.   ../belem_river/run.sh ../belem_palace/trees.py
 Kinds: plane (every leafy tree, the river team's plane model), palm, pine (umbrella) and tip (araucaria, cypress): both in plain code until the real ones come."""
 import json

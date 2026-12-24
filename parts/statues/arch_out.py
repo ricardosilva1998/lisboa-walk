@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shared by arch_glory.py, arch_pair.py, arch_river.py: from one fine closed mesh to the two files of a figure, and quick pictures of them.
     import arch_out;  arch_out.save('arch_valour', v, f, 7000, 2000)            # v metres (n x 3), f triangles or quads facing out -> cache/arch_valour.npz and cache/arch_valour_far.npz
     arch_out.picture('look.png', v, f, eye, at, metres=8, px=700, n=, col=)     # clay with sun and shadow; read(name) gives v, f, col, n of a saved file

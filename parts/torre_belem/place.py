@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where the tower stands. Own frame: u along the river front (east), v towards the land (north), z = project height (sea level above datum - 10.3).
 Origin: middle of the tower. world(u, v) -> project x, y; local(x, y) back."""
 import math

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Once: the two CC0 base bodies (assets/, through parts/statues/body.py) as plain arrays, so that figures can be posed without Blender.
 python3 tools/slot.py blender -b --factory-startup -P parts/king_jose/base.py -> cache/body_male.npz, cache/body_female.npz"""
 import pathlib, sys

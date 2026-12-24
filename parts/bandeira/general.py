@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Top of the Sá da Bandeira monument (photos 45, 48): the general with flag, cloak and sabre, and the child with the torch at his left side. Bronze, distance fields. Frame of model.py: metres, z up, he looks to -y, x = his left.
 general(h), genius(h) -> Field, h = cell in metres; general_head(h), genius_head(h) = head and shoulders only, to judge faces in cells of .010. Faces invented. Tools imported from the Pombal and arch figures, read only."""
 import pathlib, sys

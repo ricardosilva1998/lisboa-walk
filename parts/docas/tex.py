@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures for the near version, all computed with a fixed seed (no photo is used).
 uv run -q --with numpy --with scipy --with pillow python parts/docas/tex.py [name...]      writes tex/<name>_c.webp (colour), _n.webp (normal), _r.webp (roughness in green)
 SIZE: metres that one picture covers; near.py reads it."""

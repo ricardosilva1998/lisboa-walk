@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The river Tagus and all water by the shore, for every page. One line, before the first picture is drawn:
 //   import { addRiver } from '/parts/river/water.js';  const river = addRiver(scene, { level: -10, toSun, sky, cull: far.cull });
 // It works by itself from then on (scene.onBeforeRender). It reads the shore, the depth and the shadows from whatever stands in the scene, so a new quay, step, beach or pillar needs nothing here.

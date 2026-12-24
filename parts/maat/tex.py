@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures for the near version, all computed with a fixed seed (no photo is used). the tiled roof is taken from another part.
 uv run -q --with numpy --with pillow python parts/maat/tex.py [name...]      writes tex/<name>_c.webp (colour) and _n.webp (normal)"""
 import math, pathlib, shutil, sys

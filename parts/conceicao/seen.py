@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Which of our fronts stands flat before a walker? Same rule as app/places.js (show the MOST nearest places in full, a new one must be CLOSER metres nearer): python3 parts/conceicao/seen.py <package site>
 Walks our streets both ways and names fronts within 11 m, seen from the street side, whose place is not shown. No browser: loading time is not in it."""
 import json, math, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Solves the cameras of photos 692 (Leila Borges, CC BY 4.0) and 854 (Werner100359, CC BY-SA 4.0) from the measures of parts/avenida/marques.md (block, capital, top of the statue).
 uv run -q --with numpy --with scipy python parts/pombal/measure/fit.py  -> cams.json, prints the errors in pixels. Frame: axis of the column 0, 0; x east, y north; z true height in here, but cams.json counts z from the top of the block (true 73.34), where the statue's soles stand."""
 import json, pathlib, numpy as np

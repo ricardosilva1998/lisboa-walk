@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rua Aurea. python3 tools/slot.py blender -b --factory-startup -P parts/aurea/build.py -- [--clay] [--noexport] [--nopics]
 Writes part.blend (or cache/clay.blend, never exported), two pictures in cache/, then part.glb, part_public.glb, floor.glb and walk.json. The light version far.glb comes from far.py, which reads part.blend."""
 import json, sys, pathlib, subprocess, importlib.util

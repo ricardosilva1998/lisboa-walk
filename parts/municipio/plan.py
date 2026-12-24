@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Map lines and laser heights of the square into cache/ (plan.json, laser.npz), for look-ups while building. uv run -q --with rasterio --with pyproj --with numpy --with shapely python parts/municipio/plan.py"""
 import json, pathlib, sys, math, numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; sys.path[:0] = [str(HERE.parents[1] / 'tools'), str(HERE.parents[1] / 'far'), str(HERE.parents[1] / 'city')]

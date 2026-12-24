@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The statues session's pieces for this zone (parts/statues/cache, delivered 23 December) as one file -> statues.glb, each at zero with its front along +x; near.js puts them in place.
 uv run -q --with numpy --with pillow --with scipy python parts/sao_roque/statues.py"""
 import pathlib, shutil, sys

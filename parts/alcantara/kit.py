@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shared pieces of the riverside: ground, quay, rock bank, railway, fences, plain houses. Everything returns arrays: T (n, 3, 3) metres, C (n, 3) linear colour, UV (n, 3, 2).
 For other parts: from kit import sweep, box, quad, rails, fence, masts      (parts/alcantara on sys.path, run through parts/alcantara/run.sh)"""
 import numpy as np, shapely

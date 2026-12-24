@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Roofs of Rua dos Sapateiros: uv run -q --with numpy python parts/roofs/data/sapateiros.py -> sapateiros.json. Houses, wall lines and heights: parts/sapateiros/street.py. Slopes: its ridge heights (laser), not steeper than tiles hold."""
 import json, pathlib, sys
 here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here.parents[1] / "sapateiros"))

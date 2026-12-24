@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Estádio do Restelo in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: floor.glb (light version of everything, carries the walking) and the row houses from far.  full(): part.glb, about 20,000 seats, the real row houses
 import * as THREE from 'three';

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The kit's pieces in the real walk, before a place has them: python3 tools/slot.py --pics node parts/stairs/look.mjs <out folder> <set>[,<set>...]      sets below; no file of the place is changed. CHROME: slot.py sends it to the MacBook
 import { mkdirSync } from 'node:fs'; import { walkPage } from '../../tools/walkpage.mjs';
 const SETS = {      // make: code in the page, S = stairs.js, O = orders.js, get(path) = json; hide: the place's own stand-in; cams: true heights

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The limestone figures of the theatre Dom Maria II (BRIEF.md "Theatre figures", docs/square/north.md "Figures"): the gable relief north_tympanum
 (Apollo and the Muses) and the standing statues north_apex, north_left, north_right. Notes: NOTES-theatre.md.
 Everything is read off photo 314 (reference/refs/314_3840.jpg) in its own pixels and cast through that photo's fitted camera onto depth planes,

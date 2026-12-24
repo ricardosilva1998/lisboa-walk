@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The west row in numbers, south to north. The one table that build.py and overlay.py read. Plain Python, no Blender.
 Metres; y as in layout.json, o = out from the wall plane (x -46.7), z up. Sources: docs/square/west.md, corrected on the photos where NOTES.md says so; (e) = invented or estimated."""
 from west_signs import *

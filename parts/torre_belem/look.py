@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Quick grey or coloured shapes in a second (outline check).  blender -b --factory-startup -P parts/torre_belem/look.py -- --out <x.png> [--far] [--colour] <view> [<view>...]
 A view is a photo number of cams.json or u,v,z,u,v,z,mm (own frame: eye, target, lens). Several views become x-<n>.png."""
 import json, math, pathlib, sys

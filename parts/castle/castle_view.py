@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the built castle in tools/render.py's light, without a browser: python3 tools/slot.py blender -b --factory-startup -P parts/castle/castle_view.py -- --out parts/castle/cache/test/c1 --shots 0,3,8 [--samples 40 --seconds 20 --res 1280x720]
 Reads part.glb, patch.glb, trees_near.glb, trees_mid.glb and trees.json; --shots counts the lines of views.json. Not in the picture: the city round it and the weather that near.js paints over the stone."""
 import json, math, pathlib, sys

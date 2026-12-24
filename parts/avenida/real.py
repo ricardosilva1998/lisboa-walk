@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the avenue in the walk's own page, /city/?places=avenida: the only ones good for colour and for reviewers.
 python3 parts/avenida/real.py pond,lane,theatre      cameras of view.py (cams.json); PAGE=places=avenida,restauradores for the join (cameras join_*); writes cache/r/<camera>.jpg and prints how the place loaded, its size and steps at its edge
 Page driver and script are our own copies in page/ (made from the sky session's; its scratch files change under us, 23 December). APP: folder to serve, e.g. cache/pubroot for what visitors get. BENCH=1 measures the speed instead (alone on this Mac, --web): ms per frame of every camera."""

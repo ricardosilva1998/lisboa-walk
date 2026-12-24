@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 # The sheet of swap.mjs: old left, new right, with how much they differ. uv run --with pillow --with numpy python parts/windows/swap.py <folder>
 import json, pathlib, sys
 import numpy as np

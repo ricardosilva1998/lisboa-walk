@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pieces of the square of 2018 that are not floor: covered wall on the west side, parapet along the avenue, rails round the openings, low hall and patent office. Shapes in project metres; WALLS and POSTS stop the walker (free side on the left of a -> b)."""
 import math
 import numpy as np, shapely

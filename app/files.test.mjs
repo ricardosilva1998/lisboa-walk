@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node app/files.test.mjs      a file that breaks off, fails and comes at last; one the server does not have; one that is lost until again()
 import assert from 'node:assert';
 Object.assign(globalThis, { location: { href: 'http://x/', origin: 'http://x' }, addEventListener() {} }); const asked = {}; let up = false;

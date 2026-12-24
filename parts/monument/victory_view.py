@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Grey looks at the victories without Blender (seconds): the sculpting field wrapped round the drum, with ledge, fillet and plain bands for context.
   uv run --with numpy --with scipy --with pillow python parts/monument/victory_view.py out.jpg [view ...] [--c 2] [--k 1.] [--only wings,hair,...] [--fig 0]   (--fig: one figure's quarter shown all round, 0 south, 1 east, 2 north, 3 west: quicker, but the neighbours' wings are then wrong)
 Views: 237 (the south figure through that photo's camera), 246 (east), near (12 m off, eye height), face, hands, flat (the quarter unrolled, lit from the upper left).

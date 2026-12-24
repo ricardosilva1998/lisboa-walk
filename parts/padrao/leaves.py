@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ornament on the two dark fields above and below the world map, drawn after the straightened photo 131 (1 px = 1 cm, middle at 820, 820): oak fronds, laurel, half-shaded leaves, ribbons, stars. Left halves, mirrored.
 layers() -> [('leaf' | 'shade', [polygons in the frame of the map, metres])] from below. leaf = pale marble, shade = its grey half."""
 import sys; sys.path.insert(0, 'tools'); import guard      # ends the run over 2 GB outside the queue

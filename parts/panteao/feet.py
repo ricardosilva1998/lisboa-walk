@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can a visitor walk the light version as one sees it? Steps as in app/around.js, heights as in far/tiles.js with panteao-walk-on-what-you-see.patch (limit 6) and without (1.6): wall from both sides, stairs, ways round. After floor.py: uv run -q --with numpy --with shapely --with scipy --with pillow python parts/panteao/feet.py"""
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.argv=sys.argv[:1]
 import io, contextlib, numpy as np, shapely

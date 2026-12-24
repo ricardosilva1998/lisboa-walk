@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Materials shared by every side of the square. Importing this builds nothing.
     from mats import materials, autouv, THIN
     M = materials(TEX, {'facade_X': False})     # TEX: folder with the .webp maps; facades: painted sheet name -> True if vertex colours tint it

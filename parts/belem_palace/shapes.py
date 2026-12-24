@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Buildings, courts, walls and ponds of this place from the map, with laser heights -> data/shapes.json; prints a table.   ../belem_river/run.sh ../belem_palace/shapes.py"""
 import sys; sys.path.insert(0, 'parts/belem_river')
 import json, pathlib, numpy as np, shapely

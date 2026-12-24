@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Sizes and places of the four men (parts/arch/FIGURES.md): the men are worked about 8.2 units high, here they get their real metres. Frame of the arch: u east, v north, z from the passage floor."""
 import importlib, json, struct, types
 SIZE = dict(ww=.531, w=.586, e=.586, ee=.531); PLACE = dict(ww=(-10.08, -5.75, 20.6), w=(-6.92, -8.15, 20.45), e=(6.92, -8.15, 20.45), ee=(10.08, -5.75, 20.6))

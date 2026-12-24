@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Colours of the writers and Rosa Araújo: pale marble, more or less black with rain and lichen where the photos show it (255 and 259 dark above, 401 grey cape, 404 almost clean); bronze bust."""
 import numpy as np
 SOOT = dict(garrett=(1.15, 2.15), martins=(1.15, 2.05), herculano=(.75, 2.35), castilho=(.25, 2.6), rosa_woman=(1.05, 1.75), rosa_stone=(.75, 3.0))      # how dark, from which height on

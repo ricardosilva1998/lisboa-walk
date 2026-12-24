@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Street objects of the square, all from parts/props: the big lamps, the terrace of the kiosk (860), planters at the hall's corners (787). Far: only plain lamp posts."""
 import json, math, sys
 import bpy

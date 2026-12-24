@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stone, marble and bronze of the monument as Cycles shaders, baked by sheets.py (nothing of this reaches the browser). Everything hangs on the position in the square, never on a
 picture that repeats. Written with X: a node socket that takes + - * / and so on, so a formula here is a formula in the node tree. Heights in the shaders are model heights (z - FOOT)."""
 import bpy

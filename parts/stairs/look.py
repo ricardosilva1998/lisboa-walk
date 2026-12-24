@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Drawing of shapes without browser or Blender, to judge form only (flat tones, own small rasteriser): uv run -q --with numpy --with pillow python parts/stairs/look.py <shapes.json> <out.png> x,y,z x,y,z mm"""
 import json, sys
 import numpy as np

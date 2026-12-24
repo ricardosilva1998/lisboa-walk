@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The child of the south fountain: a chubby toddler in a loose tunic, four copies round the column under the small bowl (photos 111 centre, 105 centre).
 All of it is a signed-distance field (sdf.py); there is no base body. THE TUNIC IS THE BODY'S SURFACE from the neck and shoulders to below the knees: nothing is modelled
 under it, and only head, neck, forearms and hands, lower legs and feet exist besides. Never draw or save this figure without `cloth`.

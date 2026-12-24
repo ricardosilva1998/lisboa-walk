@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where trees, lamps, tram poles, bollards and seats stand -> data/places.json {thing: [[x, y, z, degrees, scale]...]}. After plan.py and houses.py.
 Trees: OpenStreetMap points, species from the city's tree list (cache/points.json). Lamps, poles and bollards: rules along the kerbs, since no map has them; kinds and spacing from photos c322, c224, c336, p732, p763.
 uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio python parts/cais_do_sodre/places.py"""

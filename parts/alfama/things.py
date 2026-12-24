@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trees, umbrellas, tables: every kind once in things.glb, the places in data/things.json.   python3 tools/slot.py blender -b --factory-startup -P parts/alfama/things.py
 Trees stand where the map has them (natural=tree); before the red palace 5 m from the wall (photo 111). Terraces: photos 31, 111, 1207."""
 import json, math, pathlib, sys

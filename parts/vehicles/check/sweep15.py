@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """uv run --offline --with trimesh --with shapely --with numpy python parts/vehicles/check/sweep15.py : the line 15 tram (three bodies on three bogies) along the line 15 tracks of the walk.
 Tracks: line 15 of lines.json. Flat, in plan only. Reads, writes nothing."""
 import sys, json, glob, numpy as np, shapely

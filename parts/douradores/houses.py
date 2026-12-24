@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Houses of Rua dos Douradores with both fronts of its corner houses, what is left of Prata's corner houses behind city/'s side fronts, and the church's back, by the rules of city/baixa.py:
 uv run -q --with numpy --with rasterio --with pyproj python parts/douradores/houses.py  ->  data/list.json   (facts from photos: data/hand.json, by house or by front)"""
 import json, pathlib, sys

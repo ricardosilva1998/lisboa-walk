@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """data/photos.md: every photo we have looked at, with author and licence, from docs/city/photos/alfama-castle.json."""
 import json, pathlib, re
 H = pathlib.Path(__file__).resolve().parent; R = H.parents[1]; L = json.loads((R / 'docs/city/photos/alfama-castle.json').read_text()); rows = []

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Photo pixel -> metres with the cameras of cams.json. on(19, (px, py), 'x', 1.65) = the point where that pixel's ray meets the plane x = 1.65."""
 import json, pathlib
 import numpy as np

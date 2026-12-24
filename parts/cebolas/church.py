@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Conceição Velha, by hand -> church.glb.   $U parts/cebolas/church.py
 Front read off ceb-c973 (straight on; numbers are its pixels, three times enlarged), width 21.5 m from the map, heights from the laser (apex 13.4). Frame as in bicos.py: u along, y into the wall, z up."""
 import math

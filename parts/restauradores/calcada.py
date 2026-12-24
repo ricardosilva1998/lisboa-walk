@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The square's ordinary pavement, whiter with grey joints: the Avenida's picture (sandy, joints almost black) drained of colour and lifted -> tex/field_c.webp. Relief and gloss stay the Avenida's.
 uv run -q --with numpy --with pillow python parts/restauradores/calcada.py"""
 import pathlib

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Turn 5 (main, 24 December): one cold walk through Rua Áurea south, Sapateiros south and Douradores (joint.json) on the public page, then the frame time in four views: ROOT=<site> node parts/aurea_south/joint.mjs <file for the record of the long frames>
 // parts/douradores/way.mjs (after sky's walk) with our path; its text is read, never changed. Reads CHROME, so --pics may run it on the MacBook
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // How the trams run, without any drawing: places on the line, speed, stops, giving way. near.js draws them; run.check.mjs drives them for hours without a browser.
 // lines.json: lines { points [x, y], stops [metres, name], kind, apart, next: the line it goes on with at its end (itself: a loop) }; follow: stretches of two lines on the same rails; shared: places where one tram at a time has room. All places are those of the middle of the tram.
 const PULL = .8, BRAKE = .8, HARD = 2.5, FAST = 5.6, SIDE = .55, SLOW = 2.2;      // m/s2, m/s2, in need, m/s (20 km/h), sideways push in curves (m/s2), slowest in a curve

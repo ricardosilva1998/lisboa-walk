@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The corner houses baixa handed over (docs/city/baixa-grid.md, 13), each with both fronts, by the rules of city/baixa.py:
 uv run -q --with numpy --with rasterio --with pyproj python parts/baixa_cross/houses.py  ->  data/houses.json   (facts from photos: data/hand.json)"""
 import json, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Seams: no hole inside our border, nothing of ours over the exact lines, heights against the neighbours.   $U parts/cebolas/seam_check.py   Exit code 1 on a fault."""
 import json, sys
 import numpy as np, shapely

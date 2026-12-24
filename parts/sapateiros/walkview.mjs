@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Our street in the real walk (/city/?places=sapateiros): the page to judge colours in, CONTRACT.md. From parts/maat/walkview.mjs.
 // python3 tools/slot.py --pics node parts/sapateiros/walkview.mjs --out <folder> [--only a,b]      pictures of views.json: name: [[eye], [look], mm of 36, "level"?], true heights
 // python3 tools/slot.py --web  node parts/sapateiros/walkview.mjs --walk                           walks the routes below, measures pauses

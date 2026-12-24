@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Colours of Eça de Queirós: the whole monument, rock too, wears one grey-green skin with pale streaks (photos 1438, 1474)."""
 import numpy as np
 HAND = [('Sobre a nudez forte da verdade', 1.50, -.02, .52, .125), ('o manto diaphano da phantasia', 1.42, -.05, .375, .125)]; PRINT = [('EÇA DE QUEIROZ', .60, .50, .235, .070), ('1845', .11, -.27, .90, .042), ('1900', .11, -.10, .90, .042)]

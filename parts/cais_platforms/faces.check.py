@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Faces turned the wrong way are holes in the page. Looks round from places where people stand and lists what is first seen from behind, and rays that end nowhere below the horizon. No Blender, about 20 s:
 uv run -q --with numpy python parts/cais_platforms/faces.check.py [modules] """
 import importlib, sys

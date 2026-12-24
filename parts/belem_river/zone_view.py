@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Close plan of the loaded ground by kind with map lines and laser contours.   ./run.sh zone_view.py x0 y0 x1 y1 out.png"""
 import sys, json
 import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

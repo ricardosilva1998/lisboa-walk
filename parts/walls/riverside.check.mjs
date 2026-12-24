@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/walls/riverside.check.mjs      no browser: the halls' concrete is separated without losing a triangle, nothing of the ground is in it, the shaders go together
 import assert from 'node:assert'; import * as THREE from 'three'; import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 globalThis.location ??= { search: '' }; const { belemWalls } = await import('./riverside.js'), root = new THREE.Group(), mats = new Map();

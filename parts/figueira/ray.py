@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Which surfaces lie behind a pixel of a picture, nearest first (object, material, metres, place): uv run -q --with numpy python parts/figueira/ray.py <x.glb> <eye x,y,z> <look x,y,z> <mm> <WxH> <px,py> ..."""
 import json,struct,numpy as np,sys
 b=open(sys.argv[1],'rb').read(); n=struct.unpack('<I',b[12:16])[0]; J=json.loads(b[20:20+n]); B=b[28+n:]

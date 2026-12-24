@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The THINNED meshes in plain grey stone, straight from cache/ (no uv, no bake), beside the same crop of a photo with a solved camera.
 python3 tools/slot.py blender -b --factory-startup -P parts/monument/grey.py -- --out x.jpg --photo 288 --box 540,2160,1920,2880 [--k .7]
                                                                                -- --out x.jpg --pos x,y,z --look x,y,z --mm 150 --res 960x1280   (as tools/render.py)

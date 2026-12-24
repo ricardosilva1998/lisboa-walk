@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground of the Panteão: platform, podium with its steps, west stairs, wall and grass strip. Heights from the laser scan (cache/scan.npz; made again with tools/height.py).
 uv run -q --with numpy --with shapely --with scipy --with pillow python parts/panteao/floor.py [--map x.png]     -> cache/floor.npz for ground.py, data/walk.json and place.json for near.js"""
 import json, math, os, pathlib, sys, types

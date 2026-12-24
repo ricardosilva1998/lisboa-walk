@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """After the builds: makes the hand-built houses' GLBs lighter and ready for the release, in place.   python3 slim.py [names]
 Drops the second UV (it is for baked light, a place in the shared walk has none), puts brand_ first in every logo's name (publish/build.py takes those out), and has pack.mjs write <name>_public.glb (publish/build.py takes that one). Running it twice changes nothing."""
 import json, pathlib, re, struct, subprocess, sys

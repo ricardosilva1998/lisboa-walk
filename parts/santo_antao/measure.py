@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Laser heights of the two plots, printed. Needs parts/sao_domingos/cache/scan.npz (made by its study.py), our z = height above sea - 10.3.
 uv run -q --with numpy --with shapely python parts/santo_antao/measure.py"""
 import json, pathlib, sys

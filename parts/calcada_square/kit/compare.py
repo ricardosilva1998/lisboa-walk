@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Photo from above beside the kit's ring -> shots/kit-marques.jpg (the photo is only looked at)."""
 import math, kit, look
 from PIL import Image

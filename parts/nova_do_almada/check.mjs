@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/nova_do_almada/check.mjs: near.js without a browser, the neighbours' floors and the simple city (cache/city.json, floor.py) round it. No hole, no step over 10 cm, borders included.
 // A kerb of the simple city that runs along our border (13.5 cm there today) is counted apart, not as a failure. Neighbours are taken as built: some bend their floor to ours when both stand.
 import assert from 'node:assert/strict'; import { readFileSync, existsSync } from 'node:fs'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Painted sheets and materials of the east row. The wall sheets hold plaster only, one for two units, with dirt where the table of east_houses.py puts sills, ledges, balconies and air conditioners;
 stone, render and tiles are repeating sheets that every stone reads from another place. Pictures go to tex/, made again only when this file or their arguments change (tex/keys.json)."""
 import hashlib, inspect, json, math, pathlib, time, numpy as np

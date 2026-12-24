@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Roofs of large buildings and of plain houses that no front of rows.js stands on: uv run -q --with numpy --with shapely --with rasterio --with pyproj python parts/roofs/data/bodies.py [place ...]      -> <place>_bodies.json, one list per place
 A body is one simple roof: its ring and one letter per side by hand (from cache/big/map.png), eave, slope and flat top from the laser. Wings overlap at their corners: the higher skin wins, so valleys come by themselves."""
 import importlib.util, json, pathlib, random, subprocess, sys

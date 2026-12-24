@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Inside of the Cascais line train for somebody who rides: inside.glb, inside.json. Car 3 (the trailer) in full after the photos 11, 12, 13 of cache/train, cars 2 and 4 simple, as seen through the end doors. What is guessed stands in NOTES.md.
     python3 tools/slot.py uv run --with numpy --with pillow --with scipy --with shapely --with trimesh --with embreex python parts/vehicles/inside/cascais/build.py [quick]
 Frame of a car, as in train.py: x right, y forward, z up from the rail, origin in the middle of the car. One side is built for x > 0 and turned round for the other, so no lettering is mirrored."""

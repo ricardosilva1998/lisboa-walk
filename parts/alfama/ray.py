@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What does a pixel show?   $U parts/alfama/ray.py street_cams|cams <camera> x y [x y ...]     (pictures 1280x854): the three nearest surfaces of our ground and shells, near.glb/floor.glb of the place and the castle's part.glb/floor.glb."""
 import json, pathlib, struct, sys
 import numpy as np

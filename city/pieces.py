@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shared street pieces, drawn once with the kit in parts/buildings (imported read-only) and written to city/shared/pieces.bin.gz + pieces.json.
 python3 tools/slot.py blender -b --python-exit-code 1 --python city/pieces.py [-- piece,piece]      only the named pieces are drawn again, the rest comes from city/cache
 Local frame as in the kit: o out of the wall, y right, z up, z = 0 at the sill, balcony floor or pavement. A piece has parts:

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The figures: a posed and reshaped base body (body.py) fused in a signed-distance field with sculpted tails, hair, leaves and
 attributes (sdf.py). Each function takes the voxel size in metres (and a crop box for close-ups) and returns a Sculpt.
 Everything is modelled life size in the figure's own space - facing -Y, +X its left, Z up, origin on the middle of its base - and scaled when meshed."""

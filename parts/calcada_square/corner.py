@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The accepted corner without its coarse far stretch, which parts/calcada_square replaces: whole stones are dropped, nothing kept is changed.
 blender -b --factory-startup -P parts/calcada_square/corner.py     writes corner.glb (the walk loads it instead of parts/calcada/part.glb), the same as cache/calcada/part.blend for tools/render.py (--parts calcada_square/cache/calcada) and seam.json (where the new paving takes over)
 With -- --out new: the worn copy (wear.py) as cache/new/corner.glb and cache/new/calcada/part.blend; the live files and seam.json stay."""

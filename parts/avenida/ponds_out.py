@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Takes this part's own rim, water and weirs out of light.glb and ground_0.glb, for the ponds of parts/avenida_water (ponds.glb): bed, fence and bridges stay. Same rule as cleared() in parts/avenida_water/trial.py.
 Last step after build.py: python ponds_out.py <folder to write to> [folder to read from]. Only the lists of triangles get shorter, light map and corners stay."""
 import json, pathlib, struct, sys

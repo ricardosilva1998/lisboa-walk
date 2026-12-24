@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Check: no jump over 10 cm down the middle of the street and into the side lanes, none over 20 cm in the flight beside the ramp.   $U parts/bica/seams.py   (after paving.py)"""
 import numpy as np
 import paving as G, place, lines

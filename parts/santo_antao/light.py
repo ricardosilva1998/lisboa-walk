@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Daylight inside the Casa do Alentejo as a multiple of the outdoor sky light, painted into the corners: the walk knows no shade and no lamps under a roof (parts/cais_ferry/fframe.py does the same for its hall).
 Light comes from the glass roof (seen through the arches in the walk behind them), from the bright courtyard itself, the coloured window over the street door and the lamps. An eye indoors opens: GAIN."""
 import math

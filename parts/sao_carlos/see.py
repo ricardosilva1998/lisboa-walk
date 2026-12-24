@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Looking without browser or Blender: a small z-buffer picture of the GLBs with the project's sun (from the west, 40 degrees). Flat colours, shadows only by facing: for shape, gaps and size, not for looks. Pink = seen from behind; two-sided materials (the opera's carvings) turn pink too, though they are fine.
 parts/sao_carlos/run.sh see.py <out.png> x y z  tx ty tz [field of view 60]      (map metres; z above plan zero)"""
 import json, struct, sys

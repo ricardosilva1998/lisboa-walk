@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Bairro Alto: the lanes, with Rua do Loreto, Calhariz and Combro, in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   addBairroAlto(scene, kit)   at once: light.glb (floor that carries the walking, never drawn; the ground in plain colours), house rows from afar.  full(): near.glb and the houses of parts/chiado/rows.js
 import * as THREE from 'three';

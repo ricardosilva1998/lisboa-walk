@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Balcony railings of the shared house pieces (city/shared/pieces.bin.gz) that keep their bars from every side. Pure, no three.js.
 // Before: from the second level on every bar was a flat strip parallel to the wall, so along the street one saw it edge-on: nothing; and the two ends of a balcony had no bars.
 //   bars(P)          once after loadPieces(): bars of the second level as wedges (4 triangles each, as before), bars at the ends, matte iron

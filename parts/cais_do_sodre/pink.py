@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pink Street and Rua do Alecrim: two arches, ramp walls with iron railings, umbrellas, bar tables; the Duke's pedestal on the square.
 Photos: c580, c565, c576 arch; c575, c543 umbrellas; c563, c538 street; c244, c478 pedestal."""
 import json

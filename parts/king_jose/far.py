@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Light version of the King José monument for views from away: writes far.bin (read by far.js).
 uv run -q --python 3.13 --with fast-simplification python parts/king_jose/far.py      (numpy and openvdb come from Blender 5.3; about 10 s, no Blender run)"""
 import pathlib, struct, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Titles as clear pictures over the film: uv run --with pillow python3 parts/film/titles.py <width> <height> <folder>"""
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Covers real company names that are painted into pictures, in a finished package only: names.py <site folder>
 The brand_ filter in build.py takes objects out; it cannot see letters inside a picture ("yellow bus" was online at the lift until 23 December 2026).
 Look for new ones with tools/main/lettering.py. Safe to run twice. Needs pillow: uv run --with pillow python -I publish/names.py ..."""

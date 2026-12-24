@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Light version of all four for views from afar, colour in the corner points, one mesh: python3 tools/slot.py uv run -q --offline --python 3.13 --with fast-simplification --with pillow python parts/writers_south/far.py -> statues_south_far.glb"""
 import importlib.util, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.dont_write_bytecode = True

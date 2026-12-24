@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk everywhere? Our floor filled like water from Rua da Alfandega: steps up to 0.32 m, 0.28 m away from walls and posts, 25 cm grid.   $U parts/cebolas/walk_check.py   -> cache/reach.png. Exit code 1 if an aim is not reached or a way of the map is closed at our border."""
 import json, sys
 from collections import deque

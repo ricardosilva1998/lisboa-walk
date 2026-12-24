@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test bake of the coats of arms in a small sheet of their own, as a glb for the browser (mip levels blur what Blender shows crisp): python3 tools/slot.py blender -b --factory-startup -P parts/monument/trial_arms.py
 -> cache/trial_arms/arms.glb: plain pedestal and the sixteen arms, colour and normal as WebP in the quality of the real sheet. Look: GLB=parts/monument/cache/trial_arms/arms.glb node glbtest.mjs ... 2 arguments: kinds, e.g. `-- arms,gable`"""
 import pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Take one corner of a new floor into the reviewed one: outside BOX the old floor stays to the last centimetre.   $U parts/alfama/splice.py <old floors.npz>   (new = cache/floors.npz, result goes there)"""
 import sys
 import numpy as np, shapely

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Light version of the monument and its square for views from away: writes far.bin (read by far.js).
 uv run -q --python 3.13 --with fast-simplification --with scipy python parts/padrao/far.py      (numpy and openvdb come from Blender 5.3; no Blender run)"""
 import sys; sys.path.insert(0, 'tools'); import guard      # ends the run over 2 GB outside the queue

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Near version, step 1: promenade, terrace deck with its rail, sloping quay walls with coping, stairs, drains and bollards, globe lamps (photos 5, 18, 21, 28, 42)."""
 import math, random
 import numpy as np

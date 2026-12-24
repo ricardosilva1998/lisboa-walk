@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Centro de Congressos de Lisboa: vaulted hall of 1957, wavy canopy, glass entrance, newer halls, office house, car park. Built by parts/arte_antiga/stand.py. Numbers: laser (cache/roofmap, groundmap), map lines (ids in the code), photos in STUDY.md."""
 import json
 import numpy as np, shapely

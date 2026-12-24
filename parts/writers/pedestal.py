@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The round pedestal the four writers share, exact rings instead of a sculpted shape, and a curved plate with each name; painted with the lioz of the King José.
 zsh parts/arch_men/tools/py.sh parts/writers/pedestal.py -> tex/pedestal_{c,n,r}.webp (1024 x 512) and tex/names_{c,n,r}.webp (512 x 512, four strips). solid() and plate(name) -> vertices, triangles, uv per corner."""
 import importlib.util, pathlib, sys

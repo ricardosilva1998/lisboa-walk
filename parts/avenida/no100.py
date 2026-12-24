@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Avenida da Liberdade 100, the tiled house with Tony Miranda and Miu Miu, right of the red jeweller's house, as in 2022. Measures, sources, guesses: no100.md. Shared tools and options: houses.py, houses2.py, houses3.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/no100.py -- --shot photo,front,close        no100.blend, .glb, _far.glb and pictures
 Frame: o metres out from the house line (u = 49.17 - o), y = 126.99 - s (southwards, to the right seen from the avenue; y = 0 is the wall shared with no. 102), z up."""

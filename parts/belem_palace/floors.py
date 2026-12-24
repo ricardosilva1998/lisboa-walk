@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground -> cache/floors.npz (T triangles, M material).   ../belem_river/run.sh ../belem_palace/floors.py
 The simple city's own triangles, cut at our outline, so the border fits. Beside retaining walls its heights are smeared over 5 to 8 m: there the street side takes the height further out, and the sunken museum square a smooth surface through the laser points.
 On top: the garden and its terrace, stairs and ramp of the museum square, the folded ramp to the footbridge of belem-river."""

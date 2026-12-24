@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the finished files with sun: python3 tools/slot.py blender -b --factory-startup -P parts/panteao/view.py -- [--far] --shots a,b --out parts/panteao/cache/x.png [--width 1200] [--samples 40]
 Cameras in the building's frame: (angle seen from the middle, distance, height), look height, lens. a and b stand like photos 153 and 304."""
 import math, pathlib, sys

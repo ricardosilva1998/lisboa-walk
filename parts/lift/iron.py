@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The castings of the lift as pen strokes in centimetres, read off photos 112 and 322 laid flat on a centimetre grid (no photo pixels). One list for everything: build.py makes bars of it, draw.py the far pictures.
 CAST[name] = dict(p pitch, h height, s [(points, widths)], b [(x, z, radius)] buds, f [(x, z, radius, petals)] flowers)      python3 -c "import iron" checks itself"""
 import math

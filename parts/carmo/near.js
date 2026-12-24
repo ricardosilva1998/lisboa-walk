@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Convento do Carmo as a place of the shared walk (parts/sky/NOTES.md, "How a new place plugs in").
 //   far.glb stands at once and carries the walking; full() brings part.glb. Floor, walls and posts: data/walk.json, made by place.py from the finished part.glb
 import * as THREE from 'three';

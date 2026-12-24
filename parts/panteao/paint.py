@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stone pictures of the Panteão, painted by code: the walls (pale lioz in 50 cm courses, grey rain shadows) and the dome (warmer slabs, each its own tone).
 uv run -q --with numpy --with pillow python parts/panteao/paint.py        writes tex/stone_*.webp and tex/dome_*.webp"""
 import pathlib, sys

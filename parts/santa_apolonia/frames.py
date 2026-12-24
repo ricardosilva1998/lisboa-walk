@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What the long frames of `page.sh pause` are.   python3 parts/santa_apolonia/frames.py [folder with frames-*.json]"""
 import json, pathlib, statistics as st, sys
 D = pathlib.Path(sys.argv[1] if sys.argv[1:] else pathlib.Path(__file__).parent / 'cache/walk')

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Runs in the page of the shared walk (street.sh, PLACES=arch or comercio): waits until the place stands in full, then goes through every way out and looks for holes and steps in the drawn floor.
 (async (name) => {
   const nap = (ms) => new Promise((r) => setTimeout(r, ms)), say = [], t0 = performance.now();

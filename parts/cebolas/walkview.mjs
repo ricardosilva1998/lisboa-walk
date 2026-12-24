@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Campo das Cebolas in the real walk: parts/maat/walkview.mjs (its usage) with our views.json, and the neighbours loaded; more with WITH=a,b.
 // SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/cebolas/walkview.mjs --out parts/cebolas/cache/walk      (CHROME: may draw on the other Mac)
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Solves the cameras of six Commons photos (Kent Wang, 5 August 2026, CC BY 4.0) and the ring of 16 pillars together.
 uv run -q --with numpy --with scipy python parts/king_jose/measure/fit.py  -> cams.json, plan.json, prints the errors in pixels.
 Frame: monument centre 0, 0; x east, y north of the project; z as in the project (sea level + 10.3 m below)."""

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Before and after lay-next.js (the version to be proven; it replaces lay.js once its picture is good) in the real walk, without touching the place's files (CHROME: tools/walkpage.mjs).   python3 tools/slot.py --pics node parts/ground/try.mjs <place> [name,name] [--use 1] [--out folder]
 // Views: parts/ground/views.json, { "<place>": { "with": "neighbours", "views": { "name": { "pos", "look", "mm" } }, "bench": "name", "seams": { "place", "with", "near" }, "then": "next place" } }, true heights. bench: the view whose frame time is measured. seams: a stretch of border to check in the same job.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

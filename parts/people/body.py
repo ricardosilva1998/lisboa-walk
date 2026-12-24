@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Body from MPFB (MakeHuman, CC0 assets): shape from age/weight/face targets, its 53-bone game rig and weights,
 photo skin, eyes, brows, lashes (shoes are ours, shoes.py). Only make() needs the MPFB Blender profile; everything else runs anywhere.
 Axes: character faces -Y, its left side is +X, Z up, bare feet at z 0 in the rest pose (arms about 45 degrees down)."""

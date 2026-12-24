@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The sculpted figures of the Café Nicola front (photos 290, 291, 293, 295, 299): nicola_woman, nicola_man, dolphin, nicola_poet.
 Photo 299 shows two different bronzes: a woman in a ruffled dress right, a man in a knee-long cape left. Metres, base at z 0, facing -Y, +X on the right as seen from the square.
 B = /Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13, from the project root:

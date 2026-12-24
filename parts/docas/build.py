@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Doca de Santo Amaro: warehouse row, terraces, quay walls, pontoons, boats, canopy. Measures: measure.py, mapdata.py (map.json), NOTES.md.
 blender -b --factory-startup -P parts/docas/build.py -- --far      far version: far.blend, far.glb (plain colours, at most 30,000 triangles with all boats)
 blender -b --factory-startup -P parts/docas/build.py               near version: part.blend, part.glb (near.py; then pack.py). It imports this file for all measures."""""

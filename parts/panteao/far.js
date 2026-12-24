@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Panteão Nacional for views from far away: the light church and its platform, one draw call per material. far.glb and floor.glb are made by make.sh.
 //   import { addFarPanteao } from '/parts/panteao/far.js';  const panteao = await addFarPanteao(scene);      // stands in its place; the detailed place hides it
 import * as THREE from 'three';

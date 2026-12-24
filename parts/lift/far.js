@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Elevador de Santa Justa for views from far away (from about 60 m): one draw call for the iron, one for the arcades, two for railings and wire net. far.glb is made by build.py -- --far.
 //   import { addFarLift } from '/parts/lift/far.js';  const lift = await addFarLift(scene);      // stands in its place; showFar(false) takes it away
 // Tower, terrace with its stairs, walkway and concrete pillar. Of the simple city it replaces the map ways 115238861 and 446066424 (houses) and 75860315, 75860317, 289859187, 289859188 (steps and terrace).

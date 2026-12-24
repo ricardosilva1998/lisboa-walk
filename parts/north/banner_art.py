@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures for the five banners: busts of our own statues in side light, no photo and no real person. Only needed again when they should change.
 python3 tools/slot.py blender -b --factory-startup -P parts/north/banner_art.py     writes art/bust_<n>.png, 384 x 512, grey; skin.banner prints them."""
 import math, pathlib

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The simple city drops every ground triangle whose centre lies in a hide outline of place.json, also where the triangle reaches out into a lane: a white hole there. This cuts a narrow notch into the outline up to the centre of each such triangle, so the ground stays; houses go by the middle of their footprint and stay hidden. After place.py: python notch.py <tiles> <index.json>"""
 import sys, json, pathlib
 HERE = pathlib.Path(__file__).parent; s = (HERE / 'cache/edgecity.py').read_text(); exec(s[:s.index('ring=reg.exterior')])

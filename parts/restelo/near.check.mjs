@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/restelo/near.check.mjs      the plug-in without a browser: from Rua dos Jerónimos on foot to every place named in GOALS and every street that leaves; triangles and draws per view. Before: build.py
 import { readFileSync } from 'node:fs'; import assert from 'node:assert'; import * as THREE from 'three'; import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 const ROOT = new URL('../../', import.meta.url).pathname, read = f => JSON.parse(readFileSync(new URL(f, import.meta.url)));

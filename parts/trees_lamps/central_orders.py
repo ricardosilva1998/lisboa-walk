@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Small objects ordered by Cais do Sodré, Duque and Baixa cross, in place (project coordinates, add as they are):
   cais_things.glb (post x19, light x2, crossing_sign x2, poster_stand, scooter x3, bike_hoop x4), cais_bikes.glb (the city bike without names x6), duque_things.glb (citrus, stone_ring, stone_post, bougain), cross_mouth.glb (walk_light x4, iron_post x5).
   uv run -q --with numpy --with scipy --with shapely --with pillow --with rasterio --with pyproj --with mapbox_earcut --with triangle python parts/trees_lamps/central_orders.py [--draw out.png]"""
@@ -129,16 +130,16 @@ def orb(c, r, col):
 def citrus(R):
     """Small street orange tree, about 4.5 m: a lumpy open crown of light and dark sprigs, a few oranges among them: -> (leaf parts, trunk and fruit shapes)."""
     mid = np.array((0, 0, 3.15)); size = np.array((1.15, 1.15, 1.08))
-    heads = R.normal(size=(12, 3)); heads /= np.linalg.norm(heads, axis=1)[:, None]; heads = mid + heads * size * .62      # clumps of leaves, sky between them
-    n = 312; v = R.normal(size=(n, 3)); v /= np.linalg.norm(v, axis=1)[:, None]; pts = heads[np.arange(n) % 12] + v * .48 * R.uniform(.55, 1., n)[:, None]
+    heads = R.normal(size=(12, 3)); heads /= np.linalg.norm(heads, axis=1)[:, None]; heads = mid + heads * size * .70      # clumps of leaves, sky between them
+    n = 288; v = R.normal(size=(n, 3)); v /= np.linalg.norm(v, axis=1)[:, None]; pts = heads[np.arange(n) % 12] + v * .43 * R.uniform(.55, 1., n)[:, None]
     out = (pts - mid) / np.linalg.norm(pts - mid, axis=1)[:, None]
-    tone = np.array(((.16, .30, .065), (.30, .46, .10), (.085, .17, .045)))[R.choice(3, n, p=(.55, .25, .20))]      # linear, over a grey leaf picture
+    tone = np.array(((.22, .41, .085), (.40, .60, .13), (.12, .23, .06)))[R.choice(3, n, p=(.55, .25, .20))]      # linear, over a grey leaf picture
     leaves = G.cards(pts, list(out), R.uniform(.24, .42, n), [c * R.uniform(.85, 1.15) for c in tone], R)
     bark = lambda path, r: [(T, C * R.uniform(.7, 1.25, (len(T), 1)), *q) for T, C, *q in [tube(path, r, (.105, .09, .072), 8)]]
-    wood = bark([(0, 0, -.3), (.01, 0, .4), (.03, .01, 1.0), (.015, .0, 1.45)], .065) + bark([(.015, 0, 1.4), (0, 0, 1.95)], .055)
+    wood = bark([(0, 0, -.3), (.01, 0, .4), (.03, .01, 1.0), (.015, 0, 1.45), (0, 0, 1.95)], .06)
     wood += [b for a in (0, 2.1, 4.2) for b in bark([(0, 0, 1.75), (.3 * math.cos(a), .3 * math.sin(a), 2.35), (.65 * math.cos(a), .65 * math.sin(a), 2.95)], .026)]
-    f = R.normal(size=(15, 3)); f /= np.linalg.norm(f, axis=1)[:, None]; f[:, 2] = np.minimum(f[:, 2], .5)
-    fruit = [orb(q, .036, (.42, .13, .006)) for q in mid + f * size * R.uniform(.82, .95, 15)[:, None]]      # inside the leaves, near their surface
+    deep = np.linalg.norm((pts - mid) / size, axis=1); among = np.flatnonzero((deep > .65) & (deep < .95) & (pts[:, 2] < mid[2] + .6))
+    fruit = [orb(q, .036, (.42, .13, .006)) for q in pts[R.choice(among, 15, replace=False)] - (0, 0, .07)]      # each hangs under a leaf sprig, so none floats
     return leaves, wood + fruit
 
 def duque():

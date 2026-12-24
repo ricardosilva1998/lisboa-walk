@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The one check for borders: does a place's ground meet its neighbours?     python3 tools/seams.py <place> [--with a,b | --alone] [--near x,y,metres] [--lower .12] [--shots 6]     (python3 tools/seams.py --test: the rules, no browser)
 Opens the walk with the place and every neighbour that is built, looks straight down along the whole border (1 cm a point, as drawn) and compares it with the floor one walks on. Lists with position and camera:
   BAD   nofloor  nothing to walk on beyond the border      gap  hole of 3 cm or more      step  10 cm or more that is no kerb

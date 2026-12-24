@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Parked white panel van, 4.90 x 1.92 x 1.95 m, wheelbase 3.06. Own design, no maker. Origin under the middle of the wheelbase, front to -Y.
 Stands still: the wheels belong to the body. Sliding door and rail on the right (x < 0), filler flap on the left. Textures: tex_van.py"""
 import numpy as np

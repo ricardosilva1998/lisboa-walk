@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The near version of the walls, without Blender: uv run -q --with numpy --with scipy --with shapely python parts/castle/near.py
 Reads plan.py (all measured numbers), the pictures of paint.py and the city's ground; writes part.glb (metres, y up as glTF wants) and cache/near.npz for build.py."""
 import json, math, struct, sys

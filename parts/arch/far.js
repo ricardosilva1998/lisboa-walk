@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The Arco da Rua Augusta for views from away (from about 80 m): one mesh, 1 draw call, made by far.py.
 //   import { addFarArch } from '/parts/arch/far.js';  const arch = await addFarArch(scene);      // in its place in the city; arch.visible = false hides it
 // Works with any light, fog and shadow map of three.js. Our metres: x east, y north, z up are x, -z, y here. Level 0 is the pavement in the passage, 6.35 m under Rossio.

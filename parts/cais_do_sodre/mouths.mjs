@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The places where a street leaves our zone, in the real walk, one after the other in one page (tools/seams.py takes one spot a run, and our whole border of 3.9 km does not fit in 10 minutes). Each result is printed at once.
 // SLOT_LIMIT=600 python3 tools/slot.py --pics node parts/cais_do_sodre/mouths.mjs [first,last]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

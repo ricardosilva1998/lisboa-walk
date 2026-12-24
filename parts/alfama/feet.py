@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Feet for the back and side walls of the house tool -> cache/feet.npz, which build.py joins to the shell.   $U parts/alfama/feet.py   (after rows.py, before build.py)
 The tool gives only the street front a foot in the ground; back and sides end at the height of the street and hang in the air where the ground behind the house is lower."""
 import json, subprocess, sys

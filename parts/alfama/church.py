@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes of Santo António (frame A) and Santa Luzia (frame B); frames, cameras and measured numbers: church_cams.py, NOTES-churches.md.
 A wall is drawn as (o out, y to the right seen from outside, z) and stood on its plan line with kit.stand; plan lines have the building on their left.
 Kits: parts/carmo/kit.py (facades, mouldings), parts/buildings/mesh.py. --far gives the light version of everything."""

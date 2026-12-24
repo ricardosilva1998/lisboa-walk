@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Runs the modules without Blender, in seconds: finds mistakes, counts triangles and draw calls. uv run -q --with numpy python parts/cais_ferry/dry.py [--far] [module,module]"""
 import importlib, importlib.util, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent; sys.dont_write_bytecode = True

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Packs the place: floor.glb + marks_far.glb (light), near.glb (full), data/solid.json, place.json.   ./run.sh build.py [--light]      floors.py, trees.py, rows.py, paint.py first
 No Blender in it; preview.py makes the pictures."""
 import json, math, sys

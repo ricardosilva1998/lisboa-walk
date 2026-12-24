@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Tileable textures for the calcada, one stone at a time (numpy only, runs inside Blender).
 Wave template measured by rectifying photos 46, 230 and 231: edges are compass arcs, period P,
 band pitch P/2.05, scale taken from the 7.8 m fountain basin.

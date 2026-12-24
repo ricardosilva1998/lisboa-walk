@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Eye-height pictures of the ground (cams.json -> shots/): python3 tools/slot.py blender -b --factory-startup --python-exit-code 1 -P parts/nova_do_almada/look.py
 part.glb in a low sun, with plain blocks where the map has houses (not ours: only so that the street reads as a street)."""
 import bpy, json, math, pathlib

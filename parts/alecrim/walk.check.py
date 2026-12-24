@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk everywhere? The check of parts/cais_do_sodre (walk.check.py there explains it) on this part's ground, walls and posts. After build.py wrote data/walk.json.
 uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio --with pillow python parts/alecrim/walk.check.py [--map]"""
 import json, pathlib, sys, types

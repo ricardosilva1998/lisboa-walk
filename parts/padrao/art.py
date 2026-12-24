@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Drawing of the paving: compass rose with the world map, border, waves, slabs, lanes, as polygons in the monument's own frame (shape.py), and as a picture at any scale. No Blender.
 uv run -q --with numpy --with pillow --with scipy python parts/padrao/art.py      writes far.webp (what far.js lays on the ground)
 Measured in photos 47, 55, 131, 145 (NOTES.md): the points of the star look to true north, the map lies square to the monument."""

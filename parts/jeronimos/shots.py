@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures beside real photos, from the photo's own solved camera.
 uv run -q --with numpy --with scipy --with pillow python parts/jeronimos/shots.py cams          writes cache/photo-views.json for view.mjs (--res 1800x1500 --out parts/jeronimos/cache/like)
 uv run ... shots.py join            cuts them to the photo's frame: shots/<nn>-vs-photo<ref>.jpg (the render alone, CONTRACT.md); side by side with the photo only in cache/pairs/"""

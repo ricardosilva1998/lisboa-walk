@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // How far does one get straight on? ROOT=site OUT=folder node push.mjs [seconds=8] x,y>x,y ...      CHROME: draws on the MacBook. Walks from the first point towards the second and past it with W, 1.5 m/s, no turning; prints where it ends, how high, and the place it stopped at
 import {URL0,sleep,D,tell,until} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';
 let args=process.argv.slice(2), secs=8; if(!args[0].includes('>')) secs=+args.shift(); const out=D+'push/', errs=[]; fs.mkdirSync(out,{recursive:true});

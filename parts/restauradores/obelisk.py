@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Monumento aos Restauradores (António Tomás da Fonseca, 1886) with its eight lamps.
 Drawn round its own axis: o = across the avenue to the east, y = along the avenue to the north, z = city height; the front of the drawing is the east side. `side` draws one side as if it were a front and turns it.
 Sizes: photos 117, 49 and 190 solved together as cameras (lamps from the map, top 34.25 and centre from the laser): edges agree to about 3 px, 2 cm. Figures and carving: obelisk_figures.py, pictures: obelisk_paint.py.

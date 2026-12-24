@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One corner tower as plain meshes, no Blender; used twice. Frame: middle of the ground plan, x out of the front with the porch, y to the right of it seen from inside... as bay.py: o out of a wall, y along it, z up from the pavement.
 Sizes from photo 89 (Torreao Nascente, front flat to 1 %) with the laser scan for the height: parapet 26.7 m, wall planes 24.2 m apart."""
 from bay import *

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Steps between our edge and the simple city, every half metre, by calculation. Also writes data/border-heights.json: our height at each point, for the far session.
 uv run -q --with 'numpy<2.4' --with shapely --with scipy --with pyproj --with rasterio python parts/cais_do_sodre/border.city.check.py [mesh]      against far/tiles (what the walk loads); mesh: against far/cache/mesh.npz (the city session's work file)"""
 import json, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Robed stone figures for the portals, 1 unit tall, looking out of the wall (o out, y to the right, z up). Right in outline and folds first; the statues session can replace any of them later.
 saint(kind...) returns a Mesh; put(m, fig, o, y, z, h, turn, mirror) stands it somewhere."""
 import math, pathlib

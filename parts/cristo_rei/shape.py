@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Place and main sizes of Cristo Rei, shared by far.py and build.py. Own frame: x east, y true north (the front, towards Lisbon), z as in the project. Sources in NOTES.md."""
 import math
 CENTRE = (-3853.1, -2850.9)                       # the middle of the base in project metres

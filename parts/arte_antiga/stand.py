@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Main structure of arte_antiga, necessidades, congressos, in plain code: ground in levels with cliff walls and exact steps, plain houses, walk walls, trees. The place itself (levels, streets, landmarks) is <place>/site.py.
 run.sh ../arte_antiga/stand.py <place>   -> <place>/floor.glb (always there), part.glb (near only), data/walk.json, trees.json, railing.json; prints triangles, draws, drops
 Ground: site.levels = [(name, polygon, height, surface or None)], first one wins; height = 'laser', 'edge' (what lies beside our outline), a number, or f(x, y). Where two levels meet the wall between them comes by itself, and so does the walk wall when the drop is over 0.32 m."""

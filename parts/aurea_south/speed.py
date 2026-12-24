@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reads speed.sh's numbers: python3 parts/aurea_south/speed.py cache/speed.txt; ends with 1 if a view is over 1 ms slower with us."""
 import json, sys
 runs = {'with': [], '--bare': []}; k = None; bad = 0

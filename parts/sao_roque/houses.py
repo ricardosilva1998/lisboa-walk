@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """House fronts of the place for parts/chiado/rows.js and plain bodies behind them: data/houses.json, data/bodies.json. After ground.py.
 uv run -q --with numpy --with scipy --with "shapely>=2.1" python parts/sao_roque/houses.py; node parts/chiado/rows.check.mjs parts/sao_roque/data/houses.json
 Lines from the map, eaves from the laser; colours and floors by house in LOOK (photos: STUDY.md)."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Palácio Quintela, w96322622: what the house tool cannot do, set on its plain front (o out of the wall, y from the left end, z true height). Photo 1402: middle part of three windows between pilasters
 under a pediment with a round window, straight hoods, a curved gable over the middle window, small windows under the eaves, barred windows and a portal below. Widths are divided evenly (11 windows); not measured."""
 import json

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Iron of no157.py and no141.py, drawn with pillow after the photos (nothing copied from them): tex/no157_rail_c (grey-painted cast iron: bowls between lyres), tex/no141_rail_c (dark cast balusters). Each picture is 1.2 m wide, .85 m high and repeats sideways; alpha = iron.
 uv run -q --with numpy --with pillow python parts/avenida/houses3_tex.py"""
 import math

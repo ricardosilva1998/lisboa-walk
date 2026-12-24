@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The simple city has its own parapet (1.2 m, bare) half a metre outside our railings: it stood as a brown wall before the view to the bridge (review, 24 December). A ring of 6 cm round the middle of each of its triangles, sides and top, in place.json's `hide` takes away these and nothing else. After ground.py, and again with a new simple city:
 uv run -q --with numpy --with "shapely>=2.1" python parts/santa_catarina/edge.py"""
 import json, pathlib, subprocess

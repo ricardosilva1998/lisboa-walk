@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Kit for the 33 stone figures: a posed body, carved clothes on it, then a light mesh with normals and shade.
 uv run -q --python 3.13 --with fast-simplification --with scipy --with pillow python parts/padrao/sculpt.py <name> [<name> ...] [--h .05] [--tris 14000]
 Each figure is a function of its own name in fig_west_front.py, fig_west_back.py, fig_east_front.py or fig_east_back.py: def zarco(G), G = Fig.

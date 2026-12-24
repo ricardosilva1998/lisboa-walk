@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Portico: back wall with its five doors, columns, entablature, coffered ceiling, pediment, steps, ramps, pedestals. Same frame as front.py."""
 from mesh import lathe
 from front import *

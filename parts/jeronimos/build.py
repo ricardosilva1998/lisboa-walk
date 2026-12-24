@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Mosteiro dos Jerónimos, the whole outside.
 python3 tools/slot.py blender -b --factory-startup -P parts/jeronimos/build.py                       near version: part.blend, church.glb, wing.glb
 python3 tools/slot.py blender -b --factory-startup -P parts/jeronimos/build.py -- --far              far version: far.blend, far.glb (same shapes, coarser, one small picture)

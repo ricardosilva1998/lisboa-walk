@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reads the downloaded map pieces (far/cache/osm-*.json) into our metres: ways as lines, areas as polygons, streets with their widths."""
 
 import json, math, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rossio station: the clock turret (photo 412 for the places, 531 for the carving). Tools: station_top_cut.py."""
 from station_top import disc_collar, hanging
 from station_top_cut import *          # noqa: F403

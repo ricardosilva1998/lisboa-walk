@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Praça dos Restauradores as a place of the shared walk (parts/sky/NOTES.md, "How a new place plugs in"). Floor, stairs and street things: square.py. Houses by hand: their own files. Plain rows: data/houses.json with parts/chiado/rows.js.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Everything the map and the laser scan know about Príncipe Real, in our metres: data/map.json (houses, ways, trees, points) and data/scan.npz (ground, surface, 1 m grid).
 uv run -q --with numpy --with shapely --with rasterio --with pyproj python parts/principe_real/study.py"""
 import sys; sys.path.insert(0, 'tools'); import guard

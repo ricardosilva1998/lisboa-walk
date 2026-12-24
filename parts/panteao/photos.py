@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Free photos round the Panteão from Wikimedia Commons, to look at and measure only. python3 parts/panteao/photos.py -> docs/city/photos/panteao.json (rows as in docs/city/photos.py; pictures: get below)."""
 import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'docs/city')); import photos

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Carved pieces for the ruin of the Carmo church (photos carmo-357, 269): `knight`, the lying figure of the wall tomb; `arms`, the crowned shield over the blind arch; ten old stones of the museum: `shield1` to `shield6`, `grave1`, `grave2`, `corbel`, `beast`. All signs are invented, no family's arms, no writing.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     $PY -W ignore parts/statues/carmo_stones.py [look] [names]    (0.6 GB, may run outside the queue)    -> cache/carmo_<name>{,_far}.npz (v, f, n, col linear); look: pictures only

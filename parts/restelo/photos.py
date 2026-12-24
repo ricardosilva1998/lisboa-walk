@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Free photos of the Estadio do Restelo from Wikimedia Commons, for looking only -> photos.json (rows as in docs/city/photos.py).
 /usr/bin/lockf -k .slotphotos.lock python3 parts/restelo/photos.py list | get <n> [<n>...] | both (list, then the first 40)      pictures go to cache/photos/ (not in git)"""
 import json, pathlib, re, sys

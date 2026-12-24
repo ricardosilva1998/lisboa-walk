@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Rua da Madalena in the real walk: parts/maat/walkview.mjs (its usage) with our routes. Cameras: views.json.
 // python3 tools/slot.py --web node parts/madalena/walkview.mjs --speed --res 1920x1080      --pics ... --walk (routes)     python3 tools/slot.py --pics node parts/madalena/walkview.mjs --out <folder>
 // CHROME (which browser draws) is read in maat/walkview.mjs; tools/slot.py looks for that word here before it gives us the MacBook

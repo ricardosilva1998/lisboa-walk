@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The seated bronze poet "Chiado" (António Ribeiro) of Largo do Chiado: a laughing man in a loose habit and a cap on a carved stool, right arm stretched out. Place: parts/chiado/NOTES-monuments.md. State: NOTES-poet.md.
 Made like the women of the Dom Pedro IV monument (women.py, prudence.py): a plain clothed mass cut to the outlines of two photos, long folds traced in photo pixels, then head, hands, shoes and stool as finer pieces.
 Every number below is in PHOTO METRES (the cameras were solved with the stone top 1.43 m wide); SIZE brings the finished clay to its real height. Final frame: origin = centre of the stone's top, z up, he faces -Y, +X is his left.

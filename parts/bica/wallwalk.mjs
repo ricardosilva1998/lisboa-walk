@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Walks against every wall of Bica from its free side with the page's own step and says where one comes through: WALK=<site> node parts/bica/wallwalk.mjs      (no browser, a quarter of an hour; NEAR=x,y: only the walls that begin there). Steps of 10 cm at most, as walk() in city/main.js cuts them: with 15 cm every thin wall leaks and the test says nothing
 globalThis.walk = { covered: true }; globalThis.location = { search: '?places=bica,alecrim' }; const { T } = await import('../../drive/route.mjs'), { Vector3 } = await import('three'), up = n => T.spots.all.find(p => p.folder === n)?.up;
 for (const c of [[-706, 291], [-800, 345]]) for (let i = 0; i < 200 && !(up('bica') && up('alecrim')); i++) { T.spots.follow(new Vector3(c[0], 5, c[1]), .1, performance.now() + i * 100, null); await new Promise(r => setTimeout(r, 20)); }

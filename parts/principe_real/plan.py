@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """docs/city/principe-real-plan.png: laser heights from above with outlines and trees.  uv run -q --with numpy --with matplotlib --with pillow python parts/principe_real/plan.py"""
 import json, pathlib, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, matplotlib.patheffects as pe
 HERE = pathlib.Path(__file__).resolve().parent; S = np.load(HERE / 'data/scan.npz'); G, T, B = S['ground'], S['surface'], S['box']; O = json.loads((HERE / 'data/map.json').read_text()); gy, gx = np.gradient(T); sh = np.clip(.75 + (gy - gx) / np.sqrt(1 + gx * gx + gy * gy) * .33, .3, 1.05)

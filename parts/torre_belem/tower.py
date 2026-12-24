@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The tower: lower body, balconies, gallery of shields, loggia on the river side, upper body with its turrets. Heights and places: NOTES.md."""
 from shapes import *
 H, G, U = 6.8, 7.5, 6.0                                                                  # half widths: lower body, gallery, upper body

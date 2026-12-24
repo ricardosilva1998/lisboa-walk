@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Parked cars for the Baixa's narrow streets: the finished hatchback of parts/vehicles, many copies, colours from a list, blank number plates. Places: data/cars.json, written by cars.py (also for parts/crucifixo).
 import * as THREE from 'three';
 

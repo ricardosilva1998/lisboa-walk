@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The light far version, without Blender: uv run -q --with numpy --with scipy python parts/castle/far.py
 Writes far.bin: 4 counts (corners, indices, trees, 0), corners xyz, colours, indices, trees (x y z height radius kind turn tone). Axes as in three.js. Reads plan.py, trees.json and the city's ground."""
 import json, math, struct, sys

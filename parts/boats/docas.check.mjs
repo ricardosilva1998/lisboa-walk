@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/boats/docas.check.mjs [boats scene for look.py]      Doca de Santo Amaro whole, near version and boats, counted as the page draws it (river mirror, far slice, near slice; app/around.js) in 16 directions from four places; no browser, no queue. Without the city, houses hidden by app/behind.js, or shadow maps
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const here = new URL('../docas/', import.meta.url), U = f => JSON.stringify(new URL(f, here).href); let s = readFileSync(new URL('../chiado/near.check.mjs', here), 'utf8'); s = s.slice(0, s.indexOf('for (const w of place.walls)'));

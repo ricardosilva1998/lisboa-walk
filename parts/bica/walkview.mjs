@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Our place in the real walk (/city/?places=carmo_streets): the page to judge colours in, CONTRACT.md. Frame taken from parts/ccb/walkview.mjs.
 // python3 tools/slot.py --pics node parts/bica/walkview.mjs --out <folder> [--only a,b] [--cams <file.json>] [--next] [--light]      pictures of cams.json
 // python3 tools/slot.py --pics node parts/bica/walkview.mjs --eval <file.js>          runs it in the page, prints the answer

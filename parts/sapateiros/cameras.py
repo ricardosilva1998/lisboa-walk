@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cameras of the photos down Rua dos Sapateiros and back to the arch, all solved together with the arch's unknown measures.
 uv run --with numpy --with scipy --with pillow python parts/sapateiros/cameras.py <out folder> [photo numbers to draw]
 Prints tools/render.py arguments (parts/south/preview.py has --roll) and writes solved.json; draws the measured outline over the photos.

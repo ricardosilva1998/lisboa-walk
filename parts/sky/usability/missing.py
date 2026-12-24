@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Which files the scripts of a packed site ask for by a fixed name and the package lacks: python3 parts/sky/usability/missing.py <site>"""
 import re, sys, pathlib
 S = pathlib.Path(sys.argv[1]).resolve(); bad = n = 0

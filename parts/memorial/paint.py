@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the memorial, painted with numpy by the tools of the King José and the Pombal figures; no photo and no scan in them: python3 parts/monument/one.py zsh parts/pombal/bp.sh ../memorial/paint.py [top giants body steps] -> tex/"""
 import importlib.util, pathlib, sys
 import numpy as np

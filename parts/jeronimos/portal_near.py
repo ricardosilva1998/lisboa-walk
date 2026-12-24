@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """South portal, near version. Every element stands where the straight-on photo 1542 shows it: P(x, y, o) turns its pixels into metres from the axis and height for something standing o in front of the wall (the photographer stood 32 m away)."""
 import math
 import numpy as np

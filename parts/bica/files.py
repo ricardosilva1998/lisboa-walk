@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Floor, backs, models -> floor.glb (light, carries the walking), part.glb (near), place.json, data/walls.json with ramp and station.   $U parts/bica/files.py   (last of: place.py, paving.py, fronts.py, models.py, files.py)
 Pavings: parts/figueira/tex_ground."""
 import json

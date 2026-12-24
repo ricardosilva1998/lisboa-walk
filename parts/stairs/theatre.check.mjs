@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/stairs/theatre.check.mjs [folder of app]      walks the theatre's steps in Node: the real model, and the lines of app/ that decide where one may stand (block, portico, clear, detailed, the clamp in walk.js), read out of the files. Default folder: a patched copy, cache/app
 import { readFileSync } from 'node:fs'; import assert from 'node:assert'; import * as THREE from 'three';
 const ROOT = new URL('../../', import.meta.url), APP = process.argv[2] ? new URL(process.argv[2].replace(/\/?$/, '/'), `file://${process.cwd()}/`) : new URL('cache/app/', import.meta.url), read = f => readFileSync(new URL(f, APP), 'utf8'), rossio = read('rossio.js'), walk = read('walk.js'), town = read('town.js'), old = !rossio.includes('const portico');

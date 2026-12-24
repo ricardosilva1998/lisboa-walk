@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The Marques de Pombal roundabout: the avenue's plan north of s 944. Kerbs, lawns and trees from the map (far/cache/plan-north.json) and the city's lists (city-*-north.json); where no kerb is mapped the roadway is its middle line times its lanes.
 uv run -q --with numpy --with shapely --with pillow python parts/avenida/north.py     draws shots/02-roundabout.jpg"""
 import json, math, pathlib, sys

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Rua Áurea from Santa Justa to the lions' bank in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: floor.glb (carries the walking, backs) and the painted rows; full(): part.glb and the houses of parts/chiado/rows.js, with the shared walls, windows and roofs
 import { addRows } from '../chiado/rows.js';

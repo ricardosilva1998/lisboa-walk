@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Rua Áurea south of Santa Justa: six worn zebra crossings at the ends of our stretches, each with its chequered row on the side away from the cross street, and the broken line in the middle (photos baixa-grid 248, 251)
 //   node parts/ground/strew.check.mjs parts/aurea_south/floor.glb '^aurea_south_floor_' parts/ground/aurea.js
 import { dashes, zebra } from './strew.js';

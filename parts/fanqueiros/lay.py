@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shape of the street: walls, kerbs, mouths of the side streets, heights. Houses (houses.py) and ground (ground.py) read the same numbers. World metres, x east, y north, true z.
 uv run -q --with numpy --with shapely python parts/fanqueiros/lay.py      self-check"""
 import json, pathlib

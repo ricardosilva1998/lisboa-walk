@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Put people from a step's cache file on the ground as a collection `people` in a small .blend for parts/people/render.py:
 blender -b --factory-startup -P parts/people/stage.py -- --out x.blend --who woman:sim:-12,-58:30 [man:sim:-11,-58.4:200] [--clay]
 who = person:step:x,y:turn (degrees, 0 = facing -Y). Hidden skin is deleted; nobody is ever shown undressed."""

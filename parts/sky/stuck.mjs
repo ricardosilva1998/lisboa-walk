@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/sky/stuck.mjs [--reach]   Walks the way between Largo do Carmo and the lift with the page's own step() and the real walls, in Node. Prints where a visitor stays stuck, and from how many spots along the way fewer than two of eight headings lead out.
 globalThis.location = { search: '?places=carmo,lift,carmo_streets' };
 const { T, absent } = await import('../../drive/route.mjs'); if (absent.length) console.log('not loaded:', absent.join());

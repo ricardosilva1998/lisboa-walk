@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Monumento ao Marquês de Pombal (Adães Bermudes, António do Couto, Francisco Santos; 1934), as in April 2022: pale lioz, bronze statue. Measures and sources: marques.md.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/marques.py                    marques.blend, marques.glb, marques_far.glb
 ... -- --sculpt rope,horse                                                                        only sculpts these figures anew and stores them in marques.blend (15 figures, 2 to 25 s each)

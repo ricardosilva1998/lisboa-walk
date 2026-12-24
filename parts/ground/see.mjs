@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // First look at strips and old age in the real walk: shader errors, pictures, cost of age() (CHROME: tools/walkpage.mjs).   python3 tools/slot.py --pics node parts/ground/see.mjs port santos mouraria
 import { mkdirSync } from 'node:fs'; import { walkPage } from '../../tools/walkpage.mjs';
 const V = {

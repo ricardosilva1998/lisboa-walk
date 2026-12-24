@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """After build.py: python3 parts/king_jose/pack.py. Meshopt for the two GLB files; near.js has the decoder. Apart from build.py because the MacBook that builds has no gltf-transform."""
 import pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent; TOOL = str(HERE.parent.parent / 'node_modules/.bin/gltf-transform'); total = 0

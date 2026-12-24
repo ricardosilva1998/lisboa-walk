@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Contact sheet of reference photos: python parts/alfama/sheet.py out.jpg n n n ... (looking only)"""
 import sys, pathlib
 from PIL import Image, ImageDraw

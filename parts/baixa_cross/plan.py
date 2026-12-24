@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plan picture of the four places: ours, neighbours, fronts, heights, orders -> shots/00-plan.jpg. After build.py:
 uv run -q --with numpy --with pillow python parts/baixa_cross/plan.py"""
 import json, pathlib; import numpy as np; from PIL import Image, ImageDraw, ImageFont

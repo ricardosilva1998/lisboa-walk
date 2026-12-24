@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground triangles the page really loads (far/tiles), with their kind of surface. Not far/cache/mesh.npz: that belongs to whatever build of the simple city ran last, up to 2 m off and cut into other triangles."""
 import functools, gzip, json, os, struct
 import numpy as np

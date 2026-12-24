@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The stone of Sá da Bandeira: chamfered blocks from outlines and profiles. bodies() -> loose bodies [(verts, faces)] for the build, look(h) -> the same as a field for the viewer.
 A block: (middle x, y, half x, half y, chamfer, [(outward, z), ...] from bottom to top)."""
 import numpy as np

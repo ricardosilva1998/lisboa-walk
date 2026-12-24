@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Which houses get another depth from a new parts/chiado/rows.js than from the one in a packed site: node parts/sky/usability/backs.mjs (no browser). Then look at them: VIEWS=... compare.mjs
 import fs from 'fs';
 const L='', O=L+'parts/sky/cache/usability/try/r31-rest/';

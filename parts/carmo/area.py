@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Outline of the ground this part brings itself (church, churchyard, terraces, house with the roof terrace), for the simple city to cut out. Writes area.json, our metres.
 uv run -q --with numpy --with shapely python parts/carmo/area.py"""
 import json, pathlib, sys

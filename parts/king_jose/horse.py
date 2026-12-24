@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Horses as distance fields: head, legs, hoofs, hair and straps, with the anatomy a sculptor shows. Used for the king's bronze horse and the marble horse of the west group.
 Every shape takes explicit axes, so one head and one leg serve both horses."""
 import numpy as np

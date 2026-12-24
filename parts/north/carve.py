@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """All shallow carving of the theatre, shaped by hand in clay.py: outlines read from photos 303, 306, 310 to 314, 318 and 339, straightened to the plane of the wall.
 relief() gives a coarse mesh whose fine form is in the normal map tex/relief_n.webp; relief_c.webp darkens the hollows."""
 import hashlib, math, pathlib, numpy as np

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Land of the riverside from Santos to MAAT: outlines and surfaces of rocha, alcantara, junqueira, and one height field for all.
 From Python: place(name) -> dict(outline, land, zones {kind: polygon}, coast, bank, blocks {way: polygon}); H(x, y) -> ground height.      ./run.sh land.py <out.png>   draws the plan of the whole length
 Heights: laser ground, 2 m cells; water filled from the nearest land, smoothed over about 5 m."""

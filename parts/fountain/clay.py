@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Clay pictures of the carved pieces and one close view of a build, for judging shapes: blender -b --factory-startup -P parts/fountain/clay.py -- <out.png>"""
 import math, pathlib, sys
 import bpy, numpy as np

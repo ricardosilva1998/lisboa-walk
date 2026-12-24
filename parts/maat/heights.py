@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Smooth roof heights and step lines from the laser, for build.py. Writes heights.json.
 uv run -q --with numpy --with scipy python parts/maat/heights.py"""
 import json, pathlib, sys

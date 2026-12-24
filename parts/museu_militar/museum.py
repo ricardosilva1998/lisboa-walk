@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Museu Militar at Santa Apolónia, state of 2022, whole building with both yards. Heights and bays: measure.py; pictures: pictures.py; outline: ../santa_apolonia/data/city.json, 3600903001001.
 python3 tools/slot.py blender -b --factory-startup -P parts/museu_militar/museum.py -- --shot front,south      -> museum.blend, museum.glb, museum_far.glb, shots/museum-*.jpg (pieces and export: parts/avenida/houses.py to houses3.py, not ours: do not change)
 Frame: project metres moved by ORG, z true height. Fronts are drawn flat (o out, t from left to right seen from outside, z up) and stood up by on().

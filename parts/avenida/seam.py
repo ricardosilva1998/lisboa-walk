@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """data/seam.json: the 3 cm between Restauradores' outline (y 404.97) and ours (405.00), where the simple city's ground stuck out as a yellow and green line. A narrow strip a few millimetres under both floors, [x, y, z] * 3 and 2 as in gaps.py, which adds it and hides the city there.
 python seam.py <dump-0> <dump-1> ...   (parts/holes/dump.mjs --places avenida,+restauradores, stations cache/tools/st8.json)"""
 import json, pathlib, sys

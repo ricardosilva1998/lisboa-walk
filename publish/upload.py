@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Upload only what is new. Railway refused a 223 MB upload with "413 Payload Too Large"; 203 MB went through (23 December 2026).
     python3 publish/upload.py <package .public> <.public of the version that is online>
 writes .public/cache/upload/: the new and changed files as site.tar.xz, and a Dockerfile that fetches the rest from the live

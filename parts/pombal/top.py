@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The Marquês de Pombal and his lion, bronze of 1934 on top of the column, as distance fields at real scale (NOTES.md "Place"): x east, y north, he looks south, z 0 = top of the block.
 marques(h) = the whole group, man(h) and lion(h) = its halves on the same grid. Points measured with measure/cam.py in photos 692 and 854; no shape is computed from a photo."""
 import pathlib, sys, types

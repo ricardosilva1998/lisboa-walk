@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Smooth body surfaces for vehicles, plain numpy (no Blender).
 A body is one function F(p) < 0 inside, built from smoothed 2D profiles and rounded unions / intersections, so its
 surface and normals are smooth everywhere. Panels are cut from it: a loop of points on the surface, seen along a view

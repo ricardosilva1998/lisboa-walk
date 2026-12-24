@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stone of Igreja de Sao Paulo from the kit: hoods, frames, portal, beams, gable, clock storey, belfry, lantern and dome (photos 626 near, 662 whole). Remarks R21, R22, P-f and Sa in docs/polish/alecrim.md.
 Same frame as parts/alecrim/church.py: o out of the side walls, y to the right from the left end of the front, z of the church; the middle part of the front stands OC further out.
     sys.path.insert(0, '<root>/parts/carved'); import sao_paulo as S

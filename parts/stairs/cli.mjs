@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // For stairs.py: reads [["flight", { ... }], ...] and writes the joined shapes. ground and foot may be a number or a grid { x0, y0, step, z: [[row at y0], ...] }
 import * as S from './shapes.js';
 let text = ''; for await (const c of process.stdin) text += c;

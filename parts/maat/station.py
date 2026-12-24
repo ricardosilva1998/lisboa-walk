@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The Tejo power station: brick halls with white bands. Every front is a list of windows and bands, drawn as (o out, y to the right, z up) and stood on its wall."""
 from common import *
 G = -6.4                                                                      # ground

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Fewer triangles without cracks: reads cache/lean_in.bin [n vertices, n triangles][xyz f32][rgb f32][index u32], writes cache/lean_out.bin (indices). Edges between two colours stay where they are.
 // node lean.mjs <share of triangles to keep> <largest error in metres> [prune]     called by build.py
 import { readFileSync, writeFileSync } from 'node:fs';

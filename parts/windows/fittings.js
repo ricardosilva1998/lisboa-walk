@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What hangs on a window outside: stone frame and hood, iron lattice, balcony, louvred shutters. For finished models with one bare pane per window: it finds the panes by itself, as glaze() does.
 //   model.add(fittings(model, { match: /^riv_glass$/, wear: w => w.z > 20 ? { frame: .22, hood: 'pointed', balcony: true, louvres: .5 } : { frame: .22, louvres: .8 } }))      before glaze(), on the same panes
 // wear gets { x, y, z, w, h, along, out } (city metres, z up, lower left corner) and returns null for a bare window, or: frame: width of the stone border, hood: 'straight' or 'pointed', lattice: true, balcony: true, louvres: share of leaves that are shut (0 to 1; the others stand open against the wall)

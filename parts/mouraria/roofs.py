@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One roof a house -> data/roofs.json (shared tool parts/roofs; rows.js alone lays an 11 m deep roof behind every front: on small houses they cross). After fronts.py, before build.py:
 uv run -q --with numpy --with shapely --with rasterio --with pyproj python parts/mouraria/roofs.py
 A house round an open yard keeps its plain body (the cloister of the Coleginho). Ends with a check: no roof wall before or up to 3.2 m behind a front of ours or of Martim Moniz."""

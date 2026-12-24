@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Building kit of the place on top of parts/buildings/mesh.py. A front is drawn flat (o = out of the wall, y = to the right seen from outside, z = up) and stood on its line a -> b.
 Outlines run against the clock, so the outside is on the right of a -> b."""
 import math, pathlib, random, sys

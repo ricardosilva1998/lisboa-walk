@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Turns the data of one street into houses: a wall mesh per house (full and light) with its own dirt picture, and a list of shared pieces to draw as copies.
 // Everything is in the kit's frame: o out of the wall, y right, z up; a front's matrix places it in the street.
 import * as THREE from 'three';

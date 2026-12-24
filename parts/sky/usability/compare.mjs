@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The same spots in two versions, as a visitor sees them: window glass and asphalt close by. ROOT=site OUT=folder node compare.mjs [names]: pictures (tools/slot.py --pics). MS=1: instead, milliseconds a frame at 1920x1080 (--web, both sites by turns: compare.sh)
 import {URL0,sleep,D,tell,until,places} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';
 // name: [x, y, look x, look y, look height above the eye]. The first six are the spots of parts/windows/swap.mjs, so the numbers can be compared

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Mesh helpers for the monument, numpy only (used by build.py inside Blender and by the photo fit outside it).
 A body is a plan swept up a profile. The plan is a convex polygon given by wall directions and distances from its centre
 (circle = many equal walls, square = 4, octagon = 8, corner pier = 4 in a turned frame). The profile is a list of

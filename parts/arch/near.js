@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The Arco da Rua Augusta for people who stand near it. Farther than `far` metres only far.glb is drawn, nearer part.glb, loaded a little before.
 //   import { Arch } from '/parts/arch/near.js';  const arch = await new Arch(scene, { renderer, camera }).start();  ... each frame: arch.update(camera.position)
 // In the street page also pass { ground: 0, volume: shared } with `shared` from /city/look.js. The yellow bays from 16.5 m on belong to parts/comercio.

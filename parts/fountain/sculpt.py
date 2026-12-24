@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One figure from signed distances to a game mesh: blender -b --factory-startup -P parts/fountain/sculpt.py -- <figure> [voxel mm] [triangles] [texture px]
 Meshes the sculpt finely, decimates a copy, unwraps it, bakes the fine shape into a normal map and paints the patina from baked occlusion, slope and 3D noise.
 Writes cache/<figure>.npz (mesh, uv, marks) and tex/<figure>{,_n,_orm}.webp. About a minute per figure on the CPU."""

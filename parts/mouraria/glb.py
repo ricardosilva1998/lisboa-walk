@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Small glTF writer, copied 23 Dec from parts/bica/glb.py, so that work there does not stop us. Pictures are given as paths inside parts/."""
 import json, pathlib, struct
 import numpy as np

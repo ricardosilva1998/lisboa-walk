@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes of the Panteão Nacional (Santa Engrácia). Frame: u along the church (west front at -u, east at +u), v to the north, z = project height; place and turn: PLACE.
 Measured: plan, roof 59.3, drum and dome curve from the laser scan (docs/city/panteao.md); everything on the walls read off photos 153 and 304.
 The wall is one plan line with its pilasters in it; mouldings run along it, so every cornice breaks round every pilaster. Kits: parts/carmo/kit.py, parts/alfama/church.py. --far gives the light version."""

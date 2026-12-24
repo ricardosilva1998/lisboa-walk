@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Map of the strip on the laser heights.   $U parts/alcantara/mapview.py x0 y0 x1 y1 out.png [ids]"""
 import sys; sys.path.insert(0, 'tools'); import guard
 import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

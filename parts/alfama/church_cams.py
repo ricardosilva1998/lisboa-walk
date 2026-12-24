@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cameras of the church photos, solved together with the points seen in them. Two frames (u along the church from the front inwards to the east, v to its north, z as everywhere):
 A = Santo António (photos 1757, 1534, 1744, 1758, 1723, 1764), B = Santa Luzia (9, 1081, 212, 257, 1132).
 uv run -q --with numpy --with scipy python parts/alfama/church_cams.py [A|B]     solves, prints the errors, writes church_cams.json

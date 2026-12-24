@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The house fronts of Calcada da Estrela as a list for parts/chiado/rows.js: data/houses.json, from the map, the laser and our own floor.
 sh: uv run -q --python 3.13 --with shapely --with numpy --with scipy --with rasterio --with pyproj python parts/estrela/houses.py      after ground.py. Check: node parts/chiado/rows.check.mjs parts/estrela/data/houses.json"""
 import json, math, random, sys, pathlib; HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); sys.dont_write_bytecode = True

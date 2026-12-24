@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The stones under the four southern statues: exact rings instead of sculpted shapes, one picture sheet for all, with the names cut or painted.
 zsh parts/arch_men/tools/py.sh parts/writers_south/footings.py -> tex/stone_{c,n,r}.webp (1024). solid(statue) -> vertices, triangles, uv per corner; far(statue) -> the same without mouldings."""
 import importlib.util, pathlib, sys

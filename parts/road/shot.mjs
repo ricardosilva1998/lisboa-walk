@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Eye-height pictures of the road in the walk (/city/).   python3 tools/slot.py --pics node parts/road/shot.mjs [name,name] [--try]
 // --try shows the test build parts/road/cache/part.glb in place of part.glb. Pictures go to parts/road/cache/walk/.
 import { spawn } from 'node:child_process'; import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';

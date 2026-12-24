@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Does our ground come up behind a house front, where a doorway shows it? Prints every triangle more than 35 cm above the doorstep.   uv run --with shapely --with numpy --with trimesh --with pillow python parts/bica/doors.py   (after files.py)"""
 import json,numpy as np,shapely
 from shapely.geometry import Polygon,LineString

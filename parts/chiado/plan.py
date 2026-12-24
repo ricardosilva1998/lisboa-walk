@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Study: everything the map, the laser and the simple city know about the place. python3 through uv:
 uv run -q --with numpy python parts/chiado/plan.py        prints houses, streets, points; writes data/map.json"""
 import json, glob, math, pathlib, sys

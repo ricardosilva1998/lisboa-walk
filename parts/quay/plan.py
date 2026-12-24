@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Quay edge, pieces 1 and 2: the Doca da Marinha with its two moles, the ferry station's edge with bank and six piers -> data/dock.json for build.py. Lines from parts/river/quay/edge.json, heights from the laser scan.
 uv run -q --with shapely --with rasterio --with pyproj --with numpy --with scipy python parts/quay/plan.py"""
 import glob, json, pathlib, sys

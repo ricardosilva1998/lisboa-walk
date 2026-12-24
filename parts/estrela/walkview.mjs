@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Estrela in the real walk: parts/maat/walkview.mjs (its usage) with our views.json and routes. It starts CHROME, so slot.py sends it to the MacBook.
 // python3 tools/slot.py --pics node parts/estrela/walkview.mjs --out parts/estrela/cache/page [--only front,band]      pictures        ... --walk      gates, steps, paths, street, ways out        ... --speed
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';

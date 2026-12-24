@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """python3 parts/figueira/place.py      place.json: the outline follows the streets and the houses this place replaces (corners from data/osm.json)."""
 import json, pathlib
 HERE = pathlib.Path(__file__).parent; W = {w['id']: w for w in json.loads((HERE / 'data/osm.json').read_text())['ways']}

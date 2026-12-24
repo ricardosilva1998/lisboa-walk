@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The carriageway and the kerb slabs of floor.glb (after FIXES.md point 3 and REVIEW1 7, 19): setts that differ in size and colour, wheel tracks, dirt and small stones along the kerb, repaired patches. After ground.py:
 uv run -q --with numpy --with shapely --with scipy --with pillow python parts/carmo_streets/setts.py      -> tex/sett2_*.webp, tex/kerbdirt.webp, cache/sett_next.npz (then build.py)
 Photos: 118, 119 and 149 for the dark blue-grey with paler worn heads, 44 for size and rows across the street. Tracks and patches are invented."""

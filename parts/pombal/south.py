@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """South side of the Marquês de Pombal monument in pale limestone: the woman "Lisbon" on her slab, the carved ship's bow, the sea god with his horses (west), the ruin of the earthquake (east).
 woman(h), hull(h), gods(h), ruin(h) -> Field, h = cell in metres. Frame: axis of the column 0, 0; x east, y north, z true height. Points read from photos 697, 866, 862 with measure/cams_south.json (the ship's front is about 60 pixels a metre in 697).
 Start python with MallocLargeCache=0, see py."""

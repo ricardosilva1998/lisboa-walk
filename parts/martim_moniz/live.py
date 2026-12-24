@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Outline against the ground the page really loads (far/tiles/*.tile) and against far/cache/mesh.npz: area of triangles hidden by their middle that reach out, and area left standing inside (both a few m2 at most).
 far/cache/mesh.npz can be newer than the tiles (23 December: tiles 09:27, mesh 11:24): an outline fitted to the mesh alone was up to 62 m2 off on the page.
 uv run -q --with numpy --with "shapely>=2.1" python parts/martim_moniz/live.py [place ...]"""

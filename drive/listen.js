@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The sound worked out without a loudspeaker and measured as a waveform. In a page: node drive/look.mjs --page=/layout.json --ready=true --do "return (await import('/drive/listen.js')).default()"
 // Every line that starts with "!!" is outside its limits; then it ends with an error.
 import { createCar } from './car.js';

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures from inside in Blender, true light (sun of layout.json, sky, the lamps), with the present train round it and a plain coast outside: river on the left, street on the right.
 python3 tools/slot.py blender -b --factory-startup -P parts/vehicles/inside/cascais/look.py -- <out dir> [view,view|-] [samples]      needs cache/inside/cascais/placed.glb and outer.glb (quick.py ... split); views: shots.json, three.js frame"""
 import json, math, pathlib, sys, bpy

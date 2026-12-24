@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // One roof tool for every house of the city: any outline from the map, tiles, eaves, party walls, dormers, chimneys. How to use it: NOTES.md.
 //   addRoofs(scene, list, { defines })   one mesh for near, one for far
 //   build(list, far)                     the geometry alone (runs in Node: roofs.check.mjs)

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shared tools for the four standing men on the south front of the Arco da Rua Augusta (parts/arch/FIGURES.md, orders arch_man_*), limestone, as distance fields; the men themselves: vasco.py, marques.py, outer.py. Frame: x his left (east), he looks to -y (south), z 0 = the block. Worked at eight heads high, model.SIZE makes them right.
 Poses and clothes seen in photos 407, 418, 488; faces invented; no shape is computed from a photo. ww(h) Viriato, w(h) Vasco da Gama, e(h) Marquês de Pombal, ee(h) Nuno Álvares Pereira."""
 import pathlib, sys

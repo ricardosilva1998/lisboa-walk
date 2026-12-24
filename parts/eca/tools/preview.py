@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Still pictures of part.blend in the project's light, by the tool of the King José: python3 tools/slot.py blender -b --factory-startup -P parts/eca/tools/preview.py -- <part> "x,y,z>x,y,z>mm;..." [ground]   (own frame, front to -y) -> parts/<part>/cache/look/pv*.png"""
 import json, math, os, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[3]; i = sys.argv.index('--'); part, views = sys.argv[i + 1:i + 3]; HERE = ROOT / 'parts' / part; os.environ['PART'] = str(HERE); sys.path.insert(0, str(HERE)); import model

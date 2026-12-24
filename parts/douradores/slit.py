@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Is the white paving level across our lane at both crossings? uv run -q --with numpy --with shapely python parts/douradores/slit.py      prints the largest steps in 2 cm and stops above 1 cm: a slit of 3 cm showed as a dark line"""
 import numpy as np, shapely
 from shapely.geometry import Point

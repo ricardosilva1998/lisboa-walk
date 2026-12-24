@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Lisbon tram of line 28E, "Remodelado" (series 541-585, rebuilt 1995-96), as in 2022: paint, inside, moving parts, three levels.
 Origin on top of the rail under the middle of the wheelbase, front to -Y, x > 0 is the tram's left; doors in use and steps are on the right (x < 0).
 The two ends have the same shape, so every end is built once and turned by 180 degrees. Sizes: section "Tram 28E" in NOTES.md, points in cache/tram/cams.json.

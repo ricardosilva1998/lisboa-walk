@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Study of the place: map (far/cache, no download) around the opera house -> cache/map.json, printed as a list.
 uv run -q --with numpy --with shapely python parts/sao_carlos/study.py"""
 import json, pathlib, sys

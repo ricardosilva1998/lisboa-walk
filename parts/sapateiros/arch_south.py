@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """South face of the Arco do Bandeira (1016, 1949, 1004) and the groined passage behind it (1018, 1025). Frame A: o = towards the south, s = x, z up; the passage lies at o -0.6 to -9.5."""
 from base import *
 import roofs

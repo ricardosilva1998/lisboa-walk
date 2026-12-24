@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Streets with traffic: cuts the paving where the carriageway lies, and builds kerb stones, grooved rails, overhead wire and posts from the street's data (prata.py).
 // Everything is flat like the houses: pavement 0, carriageway and top of the rails -road.drop.
 import * as THREE from 'three';

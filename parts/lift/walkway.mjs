@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The way onto the Santa Justa lift's walkway from the Carmo side, walked with the W key and the mouse as a visitor does: no jumps, set down once per route.
 //   python3 tools/slot.py --pics node parts/lift/walkway.mjs [--only pattern of route names] [--places carmo,lift: as the release has it] [--root far/cache/next: the simple city to come]
 //   another place: --routes file.json = { place, start: setCamera's argument, routes: { name: [[x, y], ...] } } with --places (parts/bica/routes.py)

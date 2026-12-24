@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The way out of the station Baixa-Chiado: one round stone arch with an orange tiled vault behind (photo baixa-grid 560) -> cache/metro.npz, tex/vault_b.webp.   $U parts/crucifixo/metro.py   (after houses.py; glb.py puts it into both files)
 The row leaves the opening free (FACTS in houses.py: open). Sizes by eye from the people in the photo. No logo."""
 import json, math

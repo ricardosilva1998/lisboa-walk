@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Time per picture with the terminal and without it, same views, 1920 x 1080. timeout 300 python3 tools/slot.py --web node parts/cais_ferry/pagespeed.mjs      (CHROME: slot.py looks for this word)
 import { readFileSync } from 'node:fs';
 import { walkPage } from '../../tools/walkpage.mjs';

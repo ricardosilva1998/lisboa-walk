@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Laser heights round the palace -> cache/scan.npz (ground, top; 1 m grid, our z) and a relief picture cache/relief.png.
 uv run -q --with rasterio --with pyproj --with matplotlib python parts/sao_bento/scan.py"""
 import pathlib, sys, numpy as np

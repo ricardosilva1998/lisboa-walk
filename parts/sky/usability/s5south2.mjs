@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // CHROME: south bank probe
 import {URL0,sleep,D,until} from './lib.mjs'; import {launch} from './s5lib.mjs';
 const b=await launch(), p=await (await b.newContext({viewport:{width:1920,height:1080}})).newPage(); await p.goto(URL0,{waitUntil:'commit'}); await until(p,()=>window.menu?.open&&menu.screen=='start'&&window.walk&&!document.querySelector('.loading'),180000); await sleep(3000); await p.screenshot({path:D+'s5/start.jpg',type:'jpeg'});

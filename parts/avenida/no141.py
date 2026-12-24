@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Avenida da Liberdade 141, the pink corner hotel house south of the war memorial, with its dark zinc roof, as in 2022. Measures, sources, guesses: no141.md. Shared tools and options: houses.py, houses2.py, houses3.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/no141.py -- --shot photo,front,close --ev .5        no141.blend, .glb, _far.glb and pictures
 Frame: o metres out from the line u = -40.70 + o, y = s - 232.15 (northwards), z up. The whole front is drawn flat: t = metres from the south end of the avenue front (t = y there), round the corner (from TA), along the side street (to TC), round the second corner and back along Travessa do Salitre (from TD)."""

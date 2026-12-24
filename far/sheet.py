@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground as one sees it from far away: data/sheet.webp, a map of the surfaces with 4 m a pixel (water left open), and data/sheet.bin, heights every 32 m. Run after build.py:
 uv run -q --with numpy --with scipy --with rasterio --with "shapely>=2.1" --with pyproj --with pillow python far/sheet.py
 tiles.js draws it wherever the real ground tile is more than about 2 km away; the colours are the ones of its own list."""

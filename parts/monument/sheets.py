@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """From the cached meshes to what the browser gets: the light meshes with their UVs (step uv), pictures baked from the fine meshes and the shaders in stone.py (steps bake_*), WebP files (tex).
 Marble of the base: two repeating tiles (marble.py) on uv 0, tone and dirt in vertex colours, occlusion (sheet `marble`) on uv 1. Sheets: apron (dark slabs), low (lower pedestal, piers, octagon and their carving), high (column, victories, capital, drum), dark (bronze, letters)."""
 import pathlib, sys, time, fcntl

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where a giant's joints fall in the photo against where the photo shows them (seconds, no shape is made): uv run -q --with numpy --with scipy --with pillow --with trimesh python parts/memorial/measure/joints.py south|north"""
 import pathlib, sys
 sys.dont_write_bytecode = True; P = pathlib.Path(__file__).resolve().parents[1]; sys.path[:0] = [str(P), str(P / 'measure'), str(P.parents[1] / 'tools')]

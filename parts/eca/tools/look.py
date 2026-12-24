@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A shape beside its photos, without Blender or queue: zsh parts/eca/tools/look.sh <part> <module:function[,module:function]> <cell> <camera,camera,...> [name]
 Cameras are CAMS in the part's model.py, or free: 'x,y,z>x,y,z>half height' (separate with a blank instead of a comma). -> parts/<part>/cache/look/<name>.jpg: photo, shape, photo, shape ... Photos to look at only."""
 import importlib, pathlib, sys, time

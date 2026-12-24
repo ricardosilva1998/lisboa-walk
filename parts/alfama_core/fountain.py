@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Chafariz de Dentro: terrace wall of old ashlar before the white house and its neighbour, railing, tablet, long basin, two bronze horse heads (photos trigo-152 to 166). Called by lanes.py: put(m) adds it to the mesh; WALLS: what a walker bumps into (fronts.py).
 Local frame: y along the wall from the white house's left corner, o out of the wall into the square, z above the square."""
 import math

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What the car stands on and runs into in the simple city: reads the loaded tiles of far/tiles.js.
 //   const { ground, solid, sight, inSun } = streets(far, extra, also)      far: what openFar() gives
 // also.shut(x, y): may nobody walk there? Where that is so and no wall is known, the car gets walls round it too (net). undefined: something moving, ask again. also.state(): changes when the answers may

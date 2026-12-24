@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the inside of the long tram: uv run --with numpy --with pillow python parts/vehicles/inside/tram15/pictures.py
 One sheet for everything solid: bands that repeat along u (cloth, floor, ceiling with holes, paint, ribs, metal) and one band with signs. All drawn here, nothing copied; stop names real, all else invented"""
 import pathlib, sys

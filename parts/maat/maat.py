@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The MAAT: tiled skin, lip, opening, roof. Measures from curves.json (photos) and heights.json (laser)."""
 from common import *
 from mathutils import Vector

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The church in the laser scan, in its own frame: y along the front from its left end, u into the building -> cache/church.jpg, rows of heights on the console.
 uv run -q --with numpy --with shapely --with rasterio --with pyproj --with matplotlib python parts/alecrim/church_laser.py"""
 import pathlib, sys

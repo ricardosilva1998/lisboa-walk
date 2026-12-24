@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stone pieces for the Palácio da Ajuda: trophies of the towers, pediment group, animals of the Fonte das Quarenta Bicas.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY -W ignore parts/statues/ajuda_stone.py [look] [names]    -> cache/ajuda_<name>{,_far}.npz (v, f, n, col linear); look: pictures only

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What a walker bumps into, and which places can be reached on foot, from the blocks alone. No Blender.
 uv run -q --with numpy python parts/ccb/walls.py -> floor.json {walls: [[ax, ay, bx, by, z0, z1]] free side on the left, posts: [[x, y, r, z0, z1]]}, seam.json (heights along the border every 10 m)"""
 import collections, json, math, pathlib, sys

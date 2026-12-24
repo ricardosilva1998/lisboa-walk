@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Camera of a close photo from hand-picked points of parts we trust. closefit.py 204 [--f px]  (points in PTS below; writes cams.json)
 P: x, y, z, u, v   V: vertical edge x, y seen at column u on row v."""
 import sys; sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'tools')); import guard      # ends the script over 2 GB outside the queue

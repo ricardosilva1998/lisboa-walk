@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The two orange ferries to Cacilhas in the shared walk: sail.js says where they are, this file shows them (FERRY.md). near.js calls it and passes its helpers, like train.js. Walking on board comes later: the whole boat is solid
 import * as THREE from 'three';
 import { sway, timetable } from './sail.js';

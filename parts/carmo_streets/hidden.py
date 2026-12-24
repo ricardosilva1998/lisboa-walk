@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Which walls of our plain bodies (data/bodies.json) hide a modelled wall behind them (REVIEW4, 1 and 2)? Every edge without `front`: share of its length and height at which a modelled wall lies from 25 cm before it (its recessed windows are covered then) to half a metre behind it. Bodies with `full` (houses.py): that outline.
 uv run -q --with numpy python parts/carmo_streets/hidden.py      after houses.py; prints all edges above 20 %, exits 1 if there is one"""
 import json, sys

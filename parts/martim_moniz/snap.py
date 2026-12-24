@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Moves the outline of place.json onto the edges of the simple city's ground triangles. The page hides a triangle as a whole when its middle is inside, so an outline cut through them leaves a strip outside without any ground (up to 2 m, found 23 December with ways.mjs).
 uv run -q --with numpy --with "shapely>=2.1" python parts/martim_moniz/snap.py [--write]      then slits.py, ground.py (full, light, view), houses.py, the builds and ways.mjs"""
 import json, pathlib, sys, numpy as np, shapely

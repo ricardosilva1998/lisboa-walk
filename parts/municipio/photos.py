@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reference photos of Praça do Município and Rua do Arsenal, for looking only. Numbers = position in docs/city/photos/praca-do-comercio.json (author and licence there).
 /usr/bin/lockf -k .slotphotos.lock python3 parts/municipio/photos.py [500|1280|1920] <n>...      pictures go to reference/refs/mun-<n>.jpg (-s = 500 px; not in git)"""
 import json, pathlib, sys, time, urllib.request, urllib.error

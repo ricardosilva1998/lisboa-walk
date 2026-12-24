@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where the memorial stands: its frame (BRIEF.md) to project metres."""
 import importlib.util, math, pathlib
 import numpy as np

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The houses of our ground that are neither row, station nor museum, and the backs of the row houses (rows.js leaves them blank): yellow blocks on the slope behind the row, river warehouses with saw-tooth roof, Edificio Norte -> blocks.glb, blocks_far.glb, data/blocks.json (walls to bump into), shots/07-blocks.jpg.
 Outline, ground, roof and top from the city (data/city.json); warehouses after photos 122, 177, 680 and the laser: gables 12.6 m, valley -1.2, ridge 1.6. Windows are by rule.   Run like floors.py, after it."""
 import json, math

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our three zones in a copy of a trial package, for the walk and for tools/waysout.mjs:   python3 parts/alcantara/pack.py <package>/.public/site     -> parts/alcantara/cache/pkg/site, and .../pkg/without
 --city far/cache/next/far-2350: that simple city instead of the package's, in both copies. --also santos,maat,belem_river: neighbours too, all their files outside cache/ (only for the walk over the border, no release does it like this).
 Copies by APFS clone (no bytes), never changes the package. Own files are overwritten; a shared file is only added when it is missing. One that differs is named: with --shared it is taken from the folder too.

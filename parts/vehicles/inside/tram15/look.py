@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures from the seats in Blender, with the old body round it and a plain street: python3 tools/slot.py blender -b --factory-startup -P parts/vehicles/inside/tram15/look.py -- <out dir> [view,view] [samples]
 The finished inside.glb as the walk's sky shows it (picture times baked light, no shine). It is tram 28's look.py with other files; needs cache/inside/tram15/split.glb (split.py)"""
 import json, math, pathlib, sys

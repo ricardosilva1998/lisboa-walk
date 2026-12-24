@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """East side of the square. blender -b --factory-startup -P parts/east/build.py [-- --only N22,N25] [--noglb]
 Writes part.blend and, for the whole row and without --noglb, part.glb and part_public.glb (the same without brands, for the online package). Distance version: far.py, run it afterwards.
 Table and sizes: east_houses.py; module: east_unit.py; repeated pieces and roof tiles: east_parts.py; shopfronts: east_shops.py; painted sheets and materials: east_paint.py; background: east_far.py.

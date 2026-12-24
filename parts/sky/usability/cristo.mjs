@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Cristo Rei in the finished game: ROOT=site OUT=folder node cristo.mjs <walk|speed>      walk: the six routes of parts/cristo_rei/walkview.mjs with the W key, then up and down by the lift with E, a picture each. speed: frames per second over 15 s on the platform and on the lawn, only with tools/slot.py --web (alone on this Mac); limit 55
 // CHROME: draws on the MacBook with --pics. The lift's own 23 checks: parts/cristo_rei/live.mjs --lift
 import {URL0,sleep,D,tell,until,places} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs'; import {loadavg} from 'os';

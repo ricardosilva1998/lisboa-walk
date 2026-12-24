@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The white limestone of the monument to Eduardo Coelho: base, foot, shaft, capital. Frame and heights: model.py; measured with the fitted cameras of photos 1225, 1224 and 1221 (2 px apart).
 Each face is the same: one quarter (the front, -y) is carved and turned three times on a grid that is symmetric about the axis."""
 import numpy as np

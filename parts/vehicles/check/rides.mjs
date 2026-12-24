@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Getting off at every stop, with the page's own ground, walls and steps, without a browser:   WALK=<site folder> python3 tools/slot.py /usr/bin/time -l node --expose-gc parts/vehicles/check/rides.mjs 28_west[:4739] [out.json]
 // One line in a run, never two runs at once: it took 13 GB with all of them (24 December). Now files come without their pictures, only places at a stop open, and it stops itself over 2 GB.
 // At each stop: a free spot beside the doors (ride.js)? Which ground, how far from the rails, and can somebody walk on from there: ways out of 16, 12 m far.

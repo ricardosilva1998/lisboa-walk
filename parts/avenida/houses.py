@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What the hand-built houses lambertini.py, no65.py and no102.py share: one frame per house, materials, windows, cast-iron railings, mouldings, export with checks, pictures.
 Frame of every house: o metres out from the house line, y to the right seen from the avenue, z up (true height). Colours are written as the share of light the finished surface gives back; the mean of each picture is taken out in tones().
 Options after --: --far (only the light version), --shot front,photo (pictures of the exported file, shots/<name>-<nn>-<view>.jpg), --glb (only pictures), --round 1, --res 1280, --seconds 14, --ev 0."""

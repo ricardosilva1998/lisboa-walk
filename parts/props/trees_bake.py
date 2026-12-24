@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Views of the near trees for the far sheet: python3 tools/slot.py blender -b --factory-startup -P parts/props/trees_bake.py -- [kinds], then trees_tex.py far
 Colour times how much sky each leaf sees (even white light from everywhere, no sun): the browser's own light comes on top. Writes cache/far/*.npy and tex/trees_far.json."""
 import json, pathlib, sys

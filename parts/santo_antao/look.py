@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures without Blender or browser, from quick.py of parts/terreiro_do_trigo: colours with the painted light, no sun shadows. For shapes and sizes, never for judging the look.
 uv run -q --with numpy --with shapely --with pillow python parts/santo_antao/look.py [camera ...] -> cache/q-<camera>.jpg. Cameras: views.json, name: [eye, look, mm], true heights"""
 import json, struct, sys, time

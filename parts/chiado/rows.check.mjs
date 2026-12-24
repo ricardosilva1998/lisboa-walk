@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/chiado/rows.check.mjs [fronts.json ...]      builds every front in Node and checks that it stands on its street. No picture, no browser; under 10 s
 import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import assert from 'node:assert';
 const ctx = new Proxy({}, { get: (t, k) => k in t ? t[k] : k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(4 * w * h) }) : /Gradient/.test(k) ? () => ({ addColorStop() {} }) : () => {}, set: (t, k, v) => (t[k] = v, true) });

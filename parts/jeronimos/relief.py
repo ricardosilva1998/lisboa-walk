@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One picture sheet of sculpted relief for the portals and window frames (photos 1419, 1424, 1503): drawn as heights with round strokes, nothing taken from photos.
 Rows of the sheet, bottom to top; every strip runs on endlessly from left to right. BOX gives the part of the sheet (u0, v0, u1, v1) for each motif.
 heights(): the sheet, 2048 square, 0 to 1. sample(name, s, t): height at places inside a motif, for the shapes that carry the picture.

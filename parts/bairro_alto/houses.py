@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The lane houses of the Bairro Alto: data/fronts.json + the rules below -> data/houses.json for parts/chiado/rows.js. python3 parts/bairro_alto/houses.py
 Type from photos 1097, 162, 48 (reference/refs/bairro): narrow old houses, plaster down to the street, stone round the openings, nearly only narrow dark green doors, a small iron balcony at most windows."""
 import json, math, pathlib, random, sys

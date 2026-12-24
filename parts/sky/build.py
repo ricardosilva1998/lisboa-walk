@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rossio sky. blender -b --factory-startup -P parts/sky/build.py   (about 20 s; downloads one 60 MB CC0 HDRI into cache/ the first time; -- --colour makes only agx.bin)
 Clear sky = the same Blender sky as tools/render.py, so the balance is identical. Clouds = lifted out of Poly Haven's CC0
 "autumn_field_puresky" as (photo / its own fitted clear sky), so they are real clouds without that photo's ground, sun or exposure.

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Clay previews of one figure: blender -b --factory-startup -P preview.py -- <figure[,figure]> <out prefix> [voxel mm] [views, e.g. face:3,hands:3,skirt:0,tail:0,photos:0] [photo folder]
 Writes <prefix><figure>.png (six sides) and <prefix><figure>_<view>.png for each view the figure names with Sculpt.view: rebuilt in a ball at its own voxel size
 (the face without the shell, so nothing covers it), or with 0 mm a view of the whole model as built (skirt, tail).

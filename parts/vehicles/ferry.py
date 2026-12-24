@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The orange cacilheiro (class Campolide, Dafundo, Madragoa, Seixalense, Sintrense, 1981), three levels, written straight to out/ferry.glb without Blender. Measures and running it: FERRY.md
     uv run --with numpy --with pillow python parts/vehicles/tex_ferry.py        first, once
     uv run --with numpy --with scipy --with shapely --with trimesh --with embreex python parts/vehicles/ferry.py        builds, checks, writes out/ferry.glb and cache/ferry/work/*.pkl for look.py

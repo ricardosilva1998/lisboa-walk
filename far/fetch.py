@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Downloads the raw map data into far/cache/ (not in git), piece by piece; pieces already there are kept.   python3 far/fetch.py [own]     osm-*: the first area, west-*: Belém, north-*: Marquês
 OpenStreetMap through the public Overpass service (ODbL) and the city of Lisbon's open layers (CC0)."""
 

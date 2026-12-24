@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """For the hills, building sites and markets: stone steps, handrails, washing across the lane, tiled street names, water tap; barriers, warning plates, signs, cones; market stand.
 
     import sys; sys.path.insert(0, '<repo>/parts/props'); import hills_works

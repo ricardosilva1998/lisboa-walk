@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The two marble tiles of the base, painted with numpy (no photo in them): uv run --with numpy --with scipy --with pillow python parts/monument/marble.py [size] -> cache/marble_<a|b>.npz, step `tex` writes the WebP.
 a: nearly parallel streaks along u, folded gently (plinths, S-courses, slabs: 259, 203). b: lower half calm and dark with torn white spots and pits (pier shafts), upper half broken, with white
 fragments and thin cracks (the big slabs behind: 204, 259). Both repeat in u and v; every block takes its own turn and place (sheets.marble_uv), dirt and tone sit in the vertex colours."""

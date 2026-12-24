@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """part_public.glb: part.glb without the brand_ objects, for the online version. Runs after every export; the work is done by east's script (imported, not changed)."""
 import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent / 'east')); sys.dont_write_bytecode = True

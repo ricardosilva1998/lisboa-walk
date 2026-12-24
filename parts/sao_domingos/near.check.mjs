@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/sao_domingos/near.check.mjs      the plug-in without a browser: adds the place to a scene with a stand-in kit, checks bodies, tables, near and light state
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert';

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plain colours of all vehicles. They share one material 'parts' and one 1024 x 1024 picture (tex.py parts), so a vehicle costs few draw calls.
 Lower half of the picture: tyre; above it both rims and a drawn wheel for far away; top strip: one column per colour, clean at its foot, dusty at its top."""
 PAL = dict(      # linear colour, roughness, metallic (1 on black: no reflection at all, as deep in a gap)

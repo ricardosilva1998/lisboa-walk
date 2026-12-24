@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The Castelo de São Jorge for views from away (from about 100 m): walls, towers, gate bridge, flags and the hill's own trees, made by far.py. About 29,000 triangles, 6 draw calls.
 //   import { addFarCastle } from '/parts/castle/far.js';  const castle = await addFarCastle(scene);      // in its place in the city; castle.visible = false hides it
 // It has no ground: the city's own ground lies under it. castle.getObjectByName('trees') can stay when the near version takes over the walls.

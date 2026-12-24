@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk from the canopy to the boat? Floors minus walls and posts, body .3 m, joined pieces, steps in height. No Blender:
 uv run -q --with numpy --with shapely [--with pillow] python parts/cais_ferry/walk.check.py [--map]"""
 import importlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of this part under the project's sun and sky, several views in one job, with the plain house rows.
 python3 tools/slot.py blender -b --factory-startup -P parts/cais_do_sodre/look.py -- <folder for pictures> <view,view|all> [modules, e.g. ground,pink] [--far]
 Views: cams.json {name: [eye, look, mm]}. Modules come from cache/<module>/part.blend; without a list part.blend; --far takes far.blend."""

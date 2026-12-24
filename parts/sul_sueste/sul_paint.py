@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Own pictures of this place, drawn by code: octagon floor, grey-blue marble, ten tile pictures with the arms of southern towns (photos 30, 31). tex/ is not in git."""
 import math, pathlib
 import numpy as np

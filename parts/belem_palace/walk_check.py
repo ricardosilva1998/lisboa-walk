@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk everywhere? Floods our floors in 1 m steps like the page does (highest floor not above knee height), blocked by data/solid.json, 55 cm free round the body; PLACES must be reached, CLOSED must not; lists steps over 22 cm; and no spot without ground or building.   ../belem_river/run.sh ../belem_palace/walk_check.py   -> cache/walk.png"""
 import sys; sys.path[:0] = ['tools']; import guard
 import collections, json

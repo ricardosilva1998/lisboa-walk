@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where every plant of the garden stands, without Blender: shared by trees.py (shapes) and walls.py (trunks to bump into)."""
 import json, math, pathlib
 import numpy as np

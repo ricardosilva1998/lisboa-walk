@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Focal lengths (35 mm equivalent) the cameras wrote into the photos, from the Wikimedia API, one request. python3 parts/maat/lens.py 084 092 ..."""
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'lift'))

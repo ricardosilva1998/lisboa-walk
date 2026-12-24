@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground of São Vicente: church terrace, its fanned stairs, square, street through the arch, strips round the monastery. Heights from the laser scan (cache/ground.npz, made by --scan with tools/height.py), lines from the open map.
 uv run -q --python 3.13 --with rasterio --with pyproj --with numpy python parts/sao_vicente/floor.py --scan      once
 uv run -q --with numpy --with shapely --with scipy --with pillow python parts/sao_vicente/floor.py [--map x.png]     -> cache/floor.npz for build.py, data/walk.json and place.json. Helpers after parts/panteao/floor.py."""

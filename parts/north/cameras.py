@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cameras of the photos, shared by overlay.py and preview.py. Position; heading from +Y towards +X, pitch up, roll (degrees); focal length and
 downward shift of the principal point in pixels of the photo's own size. Photos with upright walls get no pitch but a shift.
 306 is the solution of docs/square/surroundings.md, untouched. The others start from brief section 8 and were refitted on the points listed in overlay.py;

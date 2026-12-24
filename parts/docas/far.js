@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Doca de Santo Amaro for views from far away (from about 60 m): warehouse row, terraces, quay walls, pontoons, canopy in one draw call, about 200 boats in one per kind (9). far.glb is made by build.py -- --far.
 //   import { addFarDocas } from '/parts/docas/far.js';  const docas = await addFarDocas(scene);      // stands in its place; docas.visible = false hides it
 // Of the simple city it replaces the houses w765305458 to w765305480 and a strip of ground along the basin and both moles: see NOTES.md, "Where it meets the others".

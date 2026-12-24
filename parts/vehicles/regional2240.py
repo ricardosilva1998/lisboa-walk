@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Regional electric train, CP series 2240: end car with cab, middle car with pantograph, end car turned round; ribbed steel, yellow front. Frame of a car and names as in train.py (+Y its front, x > 0 its right side, z 0 top of the rail, a side built once for x > 0 and turned round), tools, seats, bogies, roof boxes from train.py and train2.py with the sizes below. Measures, look and state: REGIONAL.md
     uv run --with numpy --with pillow python parts/vehicles/tex_regional2240.py      first, once
     python3 tools/slot.py blender -b --factory-startup -P parts/vehicles/regional2240.py -- [--quick] [--shots p1,side]      builds, checks, writes out/regional.glb (--quick: does not) and pictures into cache/regional/new"""

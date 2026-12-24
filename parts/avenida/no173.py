@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Avenida da Liberdade 173, the tall pale stone house with the round glass bay, left of the Cinema Sao Jorge, as in 2022. Measures, sources, guesses: no173.md. Shared tools and options: houses.py, houses2.py, houses3.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/no173.py -- --shot photo,front,corner,close --ev .6        no173.blend, .glb, _far.glb and pictures
 Frame: o metres out from the house line (u = -41.60 + o), y = s - 392.69 (northwards, to the right seen from the avenue; the round bay ends and the straight front begins at y = 0), z up. Front: t = y. Side wall: t from its west end, X(c) = c metres from the corner. Round bay: t along the line 'v' from its west end, V(c) = c metres before the corner."""

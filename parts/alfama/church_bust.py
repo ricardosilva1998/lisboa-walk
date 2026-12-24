@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Bust of Júlio de Castilho in the garden of Santa Luzia, dark bronze (photos 1084, 1083, 257, 212): thick moustache, high forehead, hair combed back, coat with lapels over a buttoned waistcoat.
 python3 tools/slot.py blender -b --factory-startup -P parts/alfama/church_bust.py [-- shape]      sculpts church_bust.npz (v, f, colour; life size, front to -Y, foot at z 0) and four pictures cache/bust-<i>.jpg; shape: grey, no light mesh
 Figure, posing and cloth tools: parts/chiado/monuments.py. church.py puts the bust on its pedestal."""

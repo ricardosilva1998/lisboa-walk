@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The two houses north of the Calçada da Glória: the Café Palladium house (Norte Júnior: terracotta and white, two curved gables, one balcony along the front, slate roof) and the office tower beside it (raw concrete, a dark and a white band on every floor, slab roof on fins).
 python3 tools/slot.py blender -b --factory-startup -P parts/restauradores/north.py                -> north/part.blend, north.glb and test pictures
 python3 tools/slot.py blender -b --factory-startup -P parts/restauradores/north.py -- --far       -> north_far.glb

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the old entrance hall (pf_vest.py), all drawn here from looking at photos 154, 155, 466. No Blender:
 uv run -q --with numpy --with pillow python parts/cais_platforms/paint_vest.py      -> tex/pv_*.webp, tex/pv_sheets.json {sheet: {name: [u0, v0, u1, v1]}}
 pv_orn: strips that repeat along u (4.32 m = the whole width) over some single pictures; pv_win: everything that shines (glass, shops); pv_marble, pv_field, pv_border: stone."""

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/vehicles/check/rides.check.mjs : riding without a page: how long does somebody wait at each stop, are the shown minutes right, does nothing touch when a tram comes sooner; and a ride from stop to stop: eye and tram stay together, doors open at the end of the line
 import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { traffic } from '../run.js';
 const D = JSON.parse(readFileSync(new URL('../traffic.json', import.meta.url))), DT = .05, run = traffic(D); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rows = {};

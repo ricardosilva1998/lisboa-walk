@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Milliseconds a frame in the views a walker meets, whatever stands there; run on the package with us and without (speed.sh). Best of three, everything loaded first
 (async () => {
   const S = city.square.town, nap = (ms) => new Promise((r) => setTimeout(r, ms)), views = await (await fetch('/parts/aurea_south/views.json')).json(), out = {};

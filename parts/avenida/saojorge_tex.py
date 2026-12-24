@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the Cinema São Jorge, painted with numpy and pillow (nothing taken from photos).
 uv run -q --with numpy --with pillow python parts/avenida/saojorge_tex.py        writes into tex/
   saojorge_print_c.webp      1024 x 1024: two invented film posters at x 0-500 and 512-1012, y 0-768; the small house plate at x 0-440, y 790-1010

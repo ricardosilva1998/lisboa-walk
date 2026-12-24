@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // WALK=<site folder> node parts/ground/reach.mjs <list.json>      how near does a visitor come to a spot? list: [[place, kind, x, y, size], ...]. Walks out from the streets on a way 40 cm wide, with the page's own floors, walls and step heights, all neighbours loaded, no browser. (Not with the page's step(): tried in all directions it squeezes through thin walls.)
 // "reach": least distance a visitor's feet come to the spot; from 15 m of it, on a .5 m net. shortcut: sight is a straight line past walls (T.shut), not past drawn things; look at a picture before you call a spot seen.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'; import { resolve } from 'node:path';

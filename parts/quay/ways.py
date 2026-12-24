@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Writes parts/quay/waysout.json and parts/quay_east/waysout.json for tools/waysout.mjs: the map has no street over our edges, so every 20 m straight over the edge (1 m inside, before the bollards, to 3 m outside). After a new outline: python3 parts/quay/ways.py"""
 import json, math, pathlib
 R = pathlib.Path(__file__).resolve().parents[1]

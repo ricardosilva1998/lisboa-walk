@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Quick check without Blender and without the queue: far.glb through the solved photo cameras, flat colours, below the photo. About 1 second per picture.
 uv run -q --with numpy --with pillow python parts/docas/quick.py 5 21 28 30        writes parts/docas/cache/quick-<n>.jpg"""
 import pathlib,sys; sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'statues')); import cap   # stops above 1 GB of memory

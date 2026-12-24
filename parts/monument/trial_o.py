@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trial of the carving (step C4, O): python3 tools/slot.py blender -b --factory-startup -P parts/monument/trial_o.py -- uv check bake
 All light meshes laid out anew and the normals of sheet `low` baked, into cache/trial_o/ only (low.blend and bakes of the build stay). look.blend there: every light mesh in plain grey, pedestal and
 carving with their baked normals; see it with grey.py --lookblend parts/monument/cache/trial_o/look.blend --only none"""

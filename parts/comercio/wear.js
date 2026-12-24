@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Stains, paving strips and joints over the whole floor, green growth on the river steps and the beach (wear.webp, made by wear.py): multiplies the colour of every floor material by the place it lies at.
 import * as THREE from 'three';
 const picture = { value: null };

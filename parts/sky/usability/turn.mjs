@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Turning on the spot: does anything appear or vanish late? For each spot 8 directions: a picture at once and one 2.5 s later. OUT=folder node turn.mjs name:x,y ...     Pairs -a and -b must look the same. After it: a visitor inside a standing bus and tram walks out (as parts/vehicles/check/view.mjs)
 import {URL0,sleep,D,tell,until} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';
 const out=D+'turn/'; fs.rmSync(out,{recursive:true,force:true}); fs.mkdirSync(out,{recursive:true}); const b=await launch(), p=await (await b.newContext({viewport:{width:1280,height:720}})).newPage(), errs=[]; tell(p,errs); p.on('pageerror',e=>errs.push(e.message.slice(0,200)));

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The 33 figures: who stands where (read off photos 33 and 1 with the solved cameras) and their simple masses for the far version.
 python with numpy and openvdb (far.py says which)."""
 import sys; sys.path.insert(0, 'tools'); import guard      # ends the run over 2 GB outside the queue

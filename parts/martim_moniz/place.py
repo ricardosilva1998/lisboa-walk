@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where things stand, in metres of layout.json. The square has its own axes: s along it to the north-east, v to its left (north-west), origin in the middle of the half-round
 pool's straight side. Levels are read from the laser along s (study.py, cache/prof2.py), good to 2 cm. Outlines: OpenStreetMap."""
 import math

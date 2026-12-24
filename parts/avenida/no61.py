@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Avenida da Liberdade 59-61, the low cream corner house with the Leitaria Baiana, left of the yellow house, as in 2022. Measures, sources, guesses: no61.md. Shared tools and options: houses.py, houses2.py, houses3.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/no61.py -- --shot photo,front,corner,close --ev .6        no61.blend, .glb, _far.glb and pictures
 Frame: o metres out from the house line (u = -39.70 + o), y = s - 22.11 (northwards, to the right seen from the avenue; the corner with Travessa da Gloria is at y = 0), z up. The side is drawn in its own frame (side): t = metres from its west end, c = metres from the corner."""

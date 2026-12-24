@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plane tree and short date palm for the riverside -> parts/trees_lamps/river_trees.glb (our own textures in parts/props/tex, embedded).
   uv run -q --with numpy --with pillow python parts/trees_lamps/river_trees.py [--draw out.png]
 Nodes plane_0..2 (9 m high, crown radius 4, at most 850 triangles), plane_mid_0 (about 240), palm_0, palm_1 (trunk 1.8 m, at most 1,525).

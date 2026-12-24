@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/vehicles/inside/tram28/check.mjs [folder of the vehicle, default this one] [other inside.glb]    seconds, no page. Budget, eyes free, no face seen from behind out of any seat, inside within the outer skin, names in `hide`, nothing that stays of the present file in our faces
 import { readFileSync, statSync } from 'node:fs'; import * as THREE from 'three';
 const own = new URL('./', import.meta.url).pathname, dir = (process.argv[2] ?? own).replace(/\/?$/, '/'), veh = own + '../../', J = JSON.parse(readFileSync(dir + 'inside.json')), bad = [], ok = (c, t) => { if (!c) bad.push(t); };

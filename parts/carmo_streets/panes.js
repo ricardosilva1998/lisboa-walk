@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Panes that mirror the houses opposite (REVIEW1, rule 7): the ray from the eye is mirrored at the pane and followed to the fronts across the street, so the picture moves as one walks past.
 // tex/mirror.webp: 24 m of the east side, 24 m high, painted by looks.py
 import * as THREE from 'three';

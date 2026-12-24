@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground and our houses -> data/outline.json, place.json (outline, hide), shots/02-outline.png.
 uv run -q --with numpy --with scipy --with "shapely>=2.1" --with pillow python parts/mouraria/outline.py
 The page hides ground triangles, houses and trees of the simple city by their middle. So the outline is the exact edge of the triangles whose middle lies in DRAWN and in no neighbour's outline: nothing is left bare and nothing lies twice. After every rebuild of the simple city run it again, then floors.py (all three ways) and fronts.py."""

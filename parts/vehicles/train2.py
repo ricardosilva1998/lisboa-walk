@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Red suburban train, CP series 2300/2400 (Sintra and Azambuja lines): motor car with cab, two trailers, motor car turned round. Frame of a car, levels, names and moving parts as in train.py, whose tools, couplers, bogies, roof boxes, seats and checks are used here with the sizes below. Measures, look and running it: TRAIN2.md
     uv run --with numpy --with pillow python parts/vehicles/tex_train2.py      first, once
     python3 tools/slot.py blender -b --factory-startup -P parts/vehicles/train2.py -- [--quick] [--shots p5,p8,side]      builds, checks, writes out/train2.glb (--quick: does not) and pictures into cache/train2/new"""

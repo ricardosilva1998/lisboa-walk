@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shoes built round each rest-pose foot (MPFB's shoes are smooth clogs whose detail is only painted):
 a separate sole of real thickness with a ledge, a lofted upper, lace bars and eyestays, a sock into the trouser leg.
 Point attribute 'part': 0 sole, 1 upper, 2 laces, 3 sock; 'shoe_u': position along the shoe (0 heel, 1 toe).

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Convento do Carmo: the roofless church, its apse above Rossio, portal, nave and bell tower.
 python3 tools/slot.py blender -b --factory-startup -P parts/carmo/build.py                near version: part.blend, part.glb
 python3 tools/slot.py blender -b --factory-startup -P parts/carmo/build.py -- --far       far version: far.blend, far.glb (same shapes, coarser, one small picture)"""

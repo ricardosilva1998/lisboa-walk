@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plan of Saldanha from the city's CC0 layers (far/cache/city-*-north.json) and the laser scan (reference/dgt, 2 m).
 uv run -q --with numpy --with rasterio --with pyproj --with pillow python parts/saldanha/plan.py
 Writes data/city.json (houses with address and laser heights, trees, street levels, in project metres) and shots/01-plan.jpg."""

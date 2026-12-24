@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Palácio Lima Mayer (consulate of Spain), Rua do Salitre 1, the pale green palace with the round front behind the war memorial, as in 2022. Measures, sources, guesses: mayer.md. Shared tools and options: houses.py, houses2.py, houses3.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/mayer.py -- --shot photo,front,close        mayer.blend, .glb, _far.glb and pictures
 Frame: o metres out from the line u = -41.39 + o, y = s - 278 (northwards), z up. The whole front is drawn flat: t = metres from its south end on Travessa do Salitre, round the curve (t = 15.5 to 29.6), to its end up Rua do Salitre (t = 56.8)."""

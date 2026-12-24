@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The look of the ponds' water (material `pond_water` of ponds.glb): what it mirrors is followed up to the crowns and out to the trunks, not taken from the open sky. Photos 267, 405.
 // pondWater(material) once after loading; pondFlow(material, seconds) each frame.
 const ALONG = [-.273959, -.961741], ROW = 6.5;      // the avenue's direction in the page (x, z); trunks stand about this far from the middle of a pond

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Which baked normals of sheet `low` or `high` are thrown away (empty, `tex` fills them), per carved piece; shield faces apart, by height.
 python3 tools/slot.py blender -b --factory-startup -P parts/monument/measure/lost_pixels.py -- <low.blend> <bake_x_normal.npy> [object=carving]"""
 import sys, pathlib, bpy, numpy as np

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Lettering of the ticket kiosk, one picture: uv run -q --with pillow python signs.py -> tex/kiosk_c.webp"""
 import pathlib
 from PIL import Image, ImageDraw, ImageFont

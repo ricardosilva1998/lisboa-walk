@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Every kind of shadow shader the town needs, worn once by a shape without area while the loading picture is up. three.js makes a shadow shader only when the first such thing throws a shadow, and the browser stops the walk for it: 60 to 100 ms each (24 December). Found with WHO=1 in parts/sky/cache/w/quiet.mjs over four walks.
 import * as THREE from 'three';
 const { FrontSide: F, DoubleSide: D } = THREE;

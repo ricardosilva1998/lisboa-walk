@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Street things at the positions of data/places.json (places.py): lamps, light columns, tram poles with their wires, bollards, stone half balls, red seats, parasols with tables.
 Trees go into their own file, see trees(): python3 tools/slot.py blender -b --factory-startup -P parts/cais_do_sodre/things.py -- --trees  -> trees_far.glb, trees_near.glb: one tree of each kind in three levels, near.js places them.
 Photos: c244 ornate lamps, half balls; c15 red seats; c224, c322 modern lamps, bollards; c336 tram poles; p732, p763 light columns; p741 white parasols."""

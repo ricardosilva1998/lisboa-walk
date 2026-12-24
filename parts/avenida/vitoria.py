@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Former Hotel Vitória (Cassiano Branco, 1936), Avenida da Liberdade 170, as in 2022 without flags, party letters or posters. Measures and sources: vitoria.md.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/vitoria.py                 vitoria.blend, vitoria.glb, vitoria_far.glb
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/vitoria.py -- --far        only vitoria_far.glb

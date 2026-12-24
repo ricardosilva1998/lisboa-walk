@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The first public drive in the real walk, in a browser (route.mjs does the same in Node, without a picture). In the page /menu/?car, through drive/look.mjs:
 //   python3 tools/slot.py --pics node drive/look.mjs --page=/menu/ --query="car&nobrands" --ready="!!window.walk?.progress" --do "return (await import('/drive/route-page.js')).default({ top: 50 })"
 import { line, pilot } from './route-line.js';

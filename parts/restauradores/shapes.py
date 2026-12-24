@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes on top of the Carmo kit: carved bands, shafts and patches whose heights come from the sheet of paint.py, stepped buttresses, twisted cones.
 A front is drawn as o = out of the wall, y = to the right seen from the street, z = up."""
 import math, pathlib, sys

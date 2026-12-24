@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // One piece of the riverside in the shared walk (rocha, alcantara, junqueira). Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: floor.glb (carries the walking, always there), trees over 16 m.   full(): part.glb (rails, wires, window bars, rocks) and the near trees
 import * as THREE from 'three';

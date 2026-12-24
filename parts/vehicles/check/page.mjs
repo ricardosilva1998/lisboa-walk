@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What the trams ask of the page's own files (they belong to the sky session): [file, what stands there, what it becomes, why]. check/view.mjs puts them into the page it opens as long as they are not in the files; once they are, the line is skipped.
 export const PATCHES = [
   ['/app/places.js', 'areas: [d.outline, ...d.hide ?? []].map(', 'areas: [...d.line ? [] : [d.outline], ...d.hide ?? []].map(', 'a place along a line ("line": true in place.json) owns no ground: opening it does not sort all tiles again (513 ms)'],

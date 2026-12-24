@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Writes docs/polish/padrao.md: the plan, the figures still to do, and every "Still wrong" list of the HANDOVER files in full. python3 parts/padrao/measure/polish.py DONE,NAMES"""
 import pathlib, re, sys
 P = pathlib.Path(__file__).resolve().parents[1]; done = sys.argv[1].split(','); out = []

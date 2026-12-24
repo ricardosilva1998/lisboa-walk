@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // A real visit to the online version (or ROOT=<package>): landing page, Start walking, Play, two jumps. CHROME comes from tools/slot.py. OUT: folder for pictures
 import { URL0, sleep, tell, until } from './lib.mjs'; import { launch } from './s5lib.mjs';
 const errs = [], b = await launch(), ctx = await b.newContext({ viewport: { width: 1440, height: 810 } }), p = await ctx.newPage(), out = process.env.OUT; tell(p, errs); const warn = {}; p.on('console', m => { if (m.type() === 'warning' || m.type() === 'error') { const k = m.text().slice(0, 110); warn[k] = (warn[k] ?? 0) + 1; } });

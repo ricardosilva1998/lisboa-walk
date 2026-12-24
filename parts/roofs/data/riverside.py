@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Roofs ordered by the riverside (ORDERS.md of alcantara and rocha): uv run -q --with numpy --with shapely --with rasterio --with pyproj python parts/roofs/data/riverside.py -> alcantara.json, rocha.json.
 Outline and eaves from their data/footprints.json, slope from the laser. Houses: low hips, faded red tiles. Sheds: low gable, grey ribbed sheet, a row of flat skylights on both slopes."""
 import json, pathlib, random, sys

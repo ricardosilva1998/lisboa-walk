@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Laser heights along the avenue in its own directions, cut once: cache/scan.npz (ground, top; our z; every 0.5 m), s -140 to 1240, u -120 to 120.
 uv run -q --with rasterio --with pyproj --with shapely --with numpy python parts/avenida/scan.py"""
 import glob, pathlib, sys

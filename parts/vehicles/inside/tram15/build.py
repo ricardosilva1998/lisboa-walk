@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Inside of the long line 15 tram for who rides in it: python3 tools/slot.py blender -b --factory-startup -P parts/vehicles/inside/tram15/build.py -- [--fast] [--relight: light of the last bake]
 Frame while building: that of articulado.py (nose -y, z up over the rail, x > 0 left, middle of the car y = 0); soup.write of tram 28 turns it. An end is built with y outwards, d: side opposite the doors, and turned round for the front.
 Writes inside.glb (nodes of the three bodies, pivots at the joints) and inside.json"""

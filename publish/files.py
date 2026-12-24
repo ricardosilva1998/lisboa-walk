@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Does every file that the walk will ask for exist? Before a release, on the package: python3 publish/files.py [site folder]
 After it, on the server: python3 publish/files.py [site folder] https://lisboa-walk-production.up.railway.app
 Nobody lands before a place is complete (23 December 2026), so one missing file would keep visitors out for good.

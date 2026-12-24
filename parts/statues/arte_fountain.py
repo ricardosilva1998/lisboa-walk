@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Bulging marble pedestal of the fountain before the Arte Antiga museum: square with cut corners, four lion masks; the woman with the child (`standing.py mother`) stands on it. Photos arte_antiga-1, 8.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     $PY -W ignore parts/statues/arte_fountain.py [look]    (light, outside the queue)    -> cache/arte_fountain{,_far}.npz (v, f, n, col linear): pedestal, masks and figures in one piece

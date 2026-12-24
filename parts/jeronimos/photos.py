@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reference photos of the Mosteiro dos Jerónimos from Wikimedia Commons, for looking only (author and licence are in photos.json).
 python3 parts/jeronimos/photos.py list [<category>...] | thumbs <n>... | get <n>...    pictures go to reference/refs/jeronimos-<n>.jpg (-s = small; not in git)"""
 import sys as _s; _s.path.insert(0, __file__.rsplit('/', 3)[0] + '/tools'); import guard

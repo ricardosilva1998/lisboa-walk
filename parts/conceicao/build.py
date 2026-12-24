@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rua da Conceição and Rua de São Nicolau, two places each: west of Rua Augusta (parts/conceicao_west, nicolau_west) and Rua da Prata to Rua dos Fanqueiros (conceicao_east, nicolau_east). No Blender, half a minute; first houses.py:
 uv run -q --with numpy --with shapely --with scipy --with pillow python parts/conceicao/build.py
 cross.py makes each piece; here: which pieces, asphalt under the tracks, the rails of line 28 (parts/vehicles/lines.json), zebra crossings."""

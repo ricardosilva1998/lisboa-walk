@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rua dos Fanqueiros: walls from the map (docs/city/baixa-fronts.json), eaves and pavement from the laser -> data/fronts.json
 uv run -q --with rasterio --with pyproj python parts/fanqueiros/study.py        (data/floor.json comes from cache/ground.py)"""
 import json, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes without Blender and without the queue: finds crashes, counts triangles, draws a rough picture (colour and sun only, no textures).
 uv run -q --with numpy --with shapely --with pillow --with scipy python parts/sul_sueste/dry.py view[,view] [module,module] [--far]      (cams.json) -> cache/dry/"""
 import importlib, json, math, sys, types

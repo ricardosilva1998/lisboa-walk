@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test pictures of the docks from the solved photo cameras (cameras.json, row frame) or from any place. Light of parts/lift/preview.py; ground and water planes exist only here.
 python3 tools/slot.py blender -b --factory-startup -P parts/docas/preview.py -- --out parts/docas/shots/x [--photo 5,11,28] [--views deck_west,front (views.json)] [--pos=x,y,z --look=x,y,z --mm 35] [--w 960] [--h 0] [--samples 48] [--blend far.blend] [--build near|far|both]
 Several photos in one run (the queue is long): the number is added to the name. --build: make that version first."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plan of Santa Apolónia from the city's CC0 layers and the laser scan: parts/saldanha/plan.py with our box.
 uv run -q --with numpy --with rasterio --with pyproj --with pillow python parts/santa_apolonia/plan.py      -> data/city.json, shots/01-plan.jpg"""
 import pathlib, sys

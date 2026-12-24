@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Adamastor, Miradouro de Santa Catarina: a giant's head growing out of a limestone rock, a small bronze man on its ledge, a plain plate. State: NOTES-adamastor.md.
 Work frame ("plate frame"): metres, the plate faces -Y, +X to the viewer's right, z 0 = foot in front, the plate's middle at x 0, y 0. place() turns it into the frame the walk uses.
 

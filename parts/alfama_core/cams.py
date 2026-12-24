@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cameras 1.65 m above our floor -> cams.json.   $U parts/alfama_core/cams.py"""
 import json, os, pathlib, sys
 import numpy as np

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """part.blend from the finished files part.glb and trees_near.glb: python3 tools/slot.py blender -b --factory-startup -P parts/castle/build.py   (near.py and woods.py first)
 Images are packed in the file. The weathering of the stone is done in near.js, so the walls are paler here."""
 from pathlib import Path

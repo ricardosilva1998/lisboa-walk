@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/ground/strew.check.mjs <floor.glb> <regex of the floor's materials> <file.js> [export]     lays the strips of a list on the real floor, without a browser: how much of each lies, on what
 // the export is { model: [shapes] } or a function (ground) => that
 import { readFileSync } from 'node:fs'; import { resolve } from 'node:path'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'; import { floorOf } from '../../app/places.js'; import { strips } from './strew.js';

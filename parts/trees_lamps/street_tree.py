@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Young street tree of the kit: round thin trunk, narrow loose crown of small leaves. Plain numpy, no Blender.
 
     import street_tree as ST

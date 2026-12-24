@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What stands behind and beside the row, in world coordinates: Calçada do Carmo, the yellow house Y beyond Rua do Carmo, P's graffiti wall. Simple walls with windows set on them."""
 import math, random, types, numpy as np
 import elements, west_shops

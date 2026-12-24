@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """place.json and walls.json from the sizes of build.py: the outline (0.3 m inside the walls, so that the city's street runs under them; the garden is inside it), what you bump into, the floor of the closed yards.
 python3 parts/cordoaria/place.py"""
 import json, math, pathlib

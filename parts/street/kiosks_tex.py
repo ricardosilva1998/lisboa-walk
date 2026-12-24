@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Textures of the flower kiosks, all drawn here (no photo pixels). uv run --with numpy --with pillow python parts/street/kiosks_tex.py
 kiosk_steel / kiosk_turq: perforated sheet, 0.24 m tile; kiosk_paint: atlas of graffiti, map and residue (alpha); kiosk_flora: flower and leaf cards; kiosk_cloth: parasol canvas."""
 import json, math, pathlib

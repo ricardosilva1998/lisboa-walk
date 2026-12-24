@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Straighten a solved photo onto a plane or a drum, with a measuring grid.
 rect.py photo out plane:y0[:turn] u0 u1 z0 z1 [px per metre] [grid]     upright plane at distance y0 in front of the axis, turned by `turn` degrees (0 = south side, 90 = east)
 rect.py photo out drum:r a0 a1 z0 z1 [px per metre] [grid]              drum of radius r, angles in degrees (0 = south, + towards east); u = angle"""

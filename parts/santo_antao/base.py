@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes in plain code for this place: triangles in a building's own frame (u along its front, v into the house, z up), with light painted into the corners. No Blender.
 Frames: FRONT of the Casa do Alentejo and of the Coliseu, both seen from the street, left to right (plan.py)."""
 import math, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Carved relief as height fields (numpy only): every function returns heights in metres on a grid, row 0 at the bottom.
 build.py turns them into fine meshes on the faces and drums of the monument (to look at in grey now, to bake into normal maps later).
 Shapes are drawn from the photos named in NOTES.md; what could not be read there is marked 'invented' in the tables below."""

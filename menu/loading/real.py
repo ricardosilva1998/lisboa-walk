@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """uv run --with numpy --with scipy --with pillow python menu/loading/real.py      the realistic look of the loading screen (real.json): pictures of our own models, given one low evening sun. Writes real-*.webp. The second page is made in Blender by parts/loading/poster.py: real.py film [shot ...] turns those renders into real-<shot>-2.webp."""
 from pathlib import Path
 import numpy as np

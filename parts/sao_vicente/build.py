@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Builds church and monastery of São Vicente de Fora from shape.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/sao_vicente/build.py -P parts/sao_vicente/view.py -- --far --shots a,b      light version far.glb with pictures; without --far: part.glb
 Stone pictures are the Panteão's (parts/panteao/paint.py), trim Carmo's, tiles, plaster and paving Alfama's: run their paint scripts if tex/ is missing."""

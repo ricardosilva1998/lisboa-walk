@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """All picture maps of the Torre de Belém, painted with numpy (nothing taken from photos). Row 0 is the bottom. Noise, courses and save come from parts/carmo and parts/buildings.
 weather.webp: one sheet for all big walls (SHEETS): what age did to every single stone, by its place. The wall colour is multiplied by 2 x its value."""
 import math, pathlib, sys

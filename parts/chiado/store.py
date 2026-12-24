@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Sides of the Armazéns do Chiado that armazens.glb does not have: Rua do Crucifixo (east, 93 m) and the lower end of Rua Nova do Almada (west, 31 m), as fronts for rows.js -> data/store.json.
 Line: OSM way 96321698. Street heights and height of the walls: laser (parts/crucifixo/cache/scan.npz). Windows and shops are invented, we have no photo of these sides.
 uv run -q --with numpy python parts/chiado/store.py"""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What nobody sees from the Largo and the street, for the sky session: python3 parts/sao_domingos/hidden.py <log of walkview.mjs --probe who.js> -> table on the screen, all names in <log>.json
 An object counts as hidden only if it had not one pixel in any view of its group in which it was drawn."""
 import json, re, sys

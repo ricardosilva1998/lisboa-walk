@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test render of this part through a photo's exact camera (roll and shifted centre, which tools/render.py has not). Light and options are those of tools/render.py:
 python3 tools/slot.py blender -b --factory-startup -P parts/east/preview.py -- --photo 189 --out <x.png> --parts east [--width 1280] [--clay]
 --clay: flat light without shadows, for east_overlay.py."""

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/holes/side.check.mjs [out.json]      every side wall covers its whole outline, nothing sticks out of it, faces look outwards, few triangles, the same wall every time; out.json: the walls, to draw
 import assert from 'node:assert'; import { writeFileSync } from 'node:fs';
 globalThis.document ??= { createElement: () => ({ getContext: () => ({}) }) };

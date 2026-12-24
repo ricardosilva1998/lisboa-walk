@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Walks ways.json in the real page, with the page's own steps, and says where it stops (CHROME: tools/walkpage.mjs).
 // SLOT_LIMIT=360 python3 tools/slot.py --pics node parts/castle/pagewalk.mjs [walk|stairs [name,-name ... [numbers]]]      walk: without the five pictures; stairs: eight pictures of the long stairs instead (or only some: 125). -name: the other way round. After parts/alcantara/look.mjs
 import { mkdirSync, readFileSync } from 'node:fs'; import { walkPage } from '../../tools/walkpage.mjs';

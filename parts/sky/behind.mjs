@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Does app/behind.js hide only what nobody sees, and what does it save? Every standpoint is drawn three times: with the rule, with everything, with the rule again.
 // SLOT_FIRST=2 python3 tools/slot.py --pics node parts/sky/behind.mjs --out <folder> [--root <package or .>] [--places a,b] [--only name,name] [--grid 40]      then: uv run --with pillow --with numpy python parts/sky/behind.py <folder>
 // --back: instead, for every place of --places: a picture from the air 450 m away, then right up to it until it is drawn in full, then the same picture again. What a place switched off has to be back (the castle was gone, 23 December)

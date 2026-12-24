@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cameras from avenue directions. One: python view.py s u eye s2 u2 height2  prints --pos and --look for tools/render.py. All for view.mjs: python view.py --cams  writes cams.json
 (heights over the floor; uv run -q --with numpy python parts/avenida/view.py ...)"""
 import json, pathlib, sys

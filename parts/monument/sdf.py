@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Small signed-distance sculpting kit on a numpy voxel grid (copied from parts/statues/sdf.py on 2026-12-22, own copy). Negative is inside. Z up."""
 import numpy as np
 F = np.float32

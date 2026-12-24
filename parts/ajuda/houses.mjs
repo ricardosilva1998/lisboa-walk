@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/ajuda/houses.mjs      cache/houses.json: where the simple city's houses stand round us, 0.5 m cells, as the page's walker feels them. Before near.check.mjs; again after a new simple city
 import { writeFileSync } from 'node:fs';
 process.env.WALK ??= new URL('../../', import.meta.url).pathname; globalThis.walk = { covered: true }; globalThis.location = { search: '?places=ajuda' };

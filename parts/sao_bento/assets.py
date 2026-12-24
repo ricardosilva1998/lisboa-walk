@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Lions, four women, relief of the statues session (parts/statues/BENTO.md) and lamps of parts/trees_lamps set in place -> data/figures.glb (near), data/figures_far.glb (with the trees from afar, their near shapes stay in parts/trees_lamps/trees_sao_bento.glb); ground pictures from our own parts -> data/*.webp
 uv run -q --with numpy --with pillow --with scipy --with trimesh --with fast-simplification python parts/sao_bento/assets.py       (plain Python, seconds; again only when a source changes)"""
 import json, pathlib, shutil, struct, sys

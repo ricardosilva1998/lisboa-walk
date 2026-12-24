@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Martim Moniz in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   addMartimMoniz(scene, kit)   at once: light.glb (floor that carries the walking, buildings in plain colours), house rows from afar, trees and shrubs as plain crowns, the pines on the hill. full(): part.glb, houses of parts/chiado/rows.js, plants.glb
 import * as THREE from 'three';

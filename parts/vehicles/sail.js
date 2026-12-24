@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Where the two ferries to Cacilhas are: a plain function of the clock, no drawing (like rail.js). Check: node parts/vehicles/sail.check.mjs
 // A closed round, anticlockwise: from the dock to the south-west, over the river, a wide turn at Cacilhas, back in from the south-east. So no boat ever turns on the spot or sails backwards.
 import { track } from './run.js';

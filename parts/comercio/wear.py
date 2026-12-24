@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """wear.webp: one picture over the whole square, so that no stain comes back every six metres. Red: the pale floor (poured strips along the bands, joints, stains, tyres; photos 142, 501, 618), on the river steps and the beach green growth instead (0 none, 1 full; photos 538, 653). Green: all other floors (stains, broad tone, wheel tracks), and damp sand. wear.js puts it on the floor.
 uv run -q --with numpy --with scipy --with shapely --with pillow python wear.py          (floor.py first: the heights by the river come from it)"""
 import math, pathlib, numpy as np, floor as F

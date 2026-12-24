@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // After mouths.mjs, in a fresh page: the kerb of Praça do Comércio again (its near.js of 23 December 16:40), and the house front in Rua do Alecrim where mouths.mjs found a gap of 37 cm: pictures, and walks against and along the front.
 // SLOT_FIRST=1 SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/cais_do_sodre/after.mjs
 import { readFileSync } from 'node:fs';

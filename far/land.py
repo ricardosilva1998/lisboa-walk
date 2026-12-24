@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What one sees of the land beyond the map, from the laser scan (cache/around.npz, made by around.py): data/land.webp, a picture from straight above with roofs, woods, open land and the shadows of
 layout.json's sun, 8 m a pixel (see-through where there is no scan), and data/land.bin, plain blocks for the houses within REACH of the edge: x, y, foot, width, depth, height, turn, tone (2 bytes each).
 python3 tools/slot.py uv run -q --with numpy --with scipy --with rasterio --with pyproj --with "shapely>=2.1" --with pillow python far/land.py"""

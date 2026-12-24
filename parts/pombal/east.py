@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """North and east side of the Marquês de Pombal monument: Minerva in front of the porch (bronze) and the farm group with the ox at the plough (pale limestone).
 minerva(h): her own frame, soles at 0, 0, 0, facing north; place her at (0, 6.9, 48.7): in photo 707 she is 3.7 m to the crest and stands lower and nearer than the porch columns' feet.
 ox(h), reapers(h) (south end), north_end(h) -> Field, h = cell in metres. Frame: axis of the column 0, 0; x east, y north, z true height; pedestal top 49.95.

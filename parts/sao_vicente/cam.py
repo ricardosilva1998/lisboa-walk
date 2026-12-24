@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Camera of photo alfama-castle-1179 (Aurelia Teslaru, CC BY-SA 4.0, Portas do Sol, 2 February 2020), solved from laser points; answers heights: h(px, py, u, v). uv run -q --with numpy --with scipy python parts/sao_vicente/cam.py"""
 import math, numpy as np
 from scipy.optimize import least_squares

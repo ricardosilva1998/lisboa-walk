@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """East back row, traced on photo 1 (see relief.py and the TRACE part of figures-brief.md). x to the right, y down, pixels of the 1801 wide photo; depths in metres from each figure's own depth, plus = towards the viewer.
 Heads, the pillar and the cross stay from the kit figures of fig_east_back.py (keep)."""
 from relief import K, L, tubeline as T

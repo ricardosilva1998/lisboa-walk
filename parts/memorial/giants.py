@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The two giants of the war memorial (BRIEF.md) under the stone, south and north, each on rough rock: giants(h), by the tools of parts/king_jose and parts/pombal. Frame of BRIEF.md; preview: look.sh."""
 import pathlib, sys
 import numpy as np

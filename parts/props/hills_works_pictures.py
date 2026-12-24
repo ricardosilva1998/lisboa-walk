@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures, counts and GLB test of hills_works.py. python3 tools/slot.py blender -b --factory-startup --python-exit-code 1 -P parts/props/hills_works_pictures.py -- check,hills,works,levels [samples] [percent]
 Writes shots/hills-works-<mode>.jpg; the GLB of the check goes to cache/ and is removed again."""
 import sys, math, pathlib, traceback; D = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(D)); sys.dont_write_bytecode = True

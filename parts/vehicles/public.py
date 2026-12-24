@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """<file>_public.glb beside every file the walk loads: the same without the company signs (objects brand_*) and their pictures; publish/build.py takes it by itself. Run after every new build:
     python3 parts/vehicles/public.py        all files below, only those that changed"""
 import json, pathlib, struct

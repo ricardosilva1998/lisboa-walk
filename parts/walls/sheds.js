@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The painted brick port sheds of Rocha (order parts/rocha/ORDERS.md, photo riverside-200). Material only: brick, ribbed doors, spray paint in fields that nobody can read; all from a formula, no picture, no letters. next/shed.py paints the same without a browser
 //   portSheds(g)   in the dress of parts/rocha/floor.glb, before the dirt of the other houses
 import * as THREE from 'three';

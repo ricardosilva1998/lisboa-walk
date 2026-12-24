@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/stairs/cross.mjs [place ...]      which walls can the visitor of the game walk through? Every wall line of a place, crossed head on in its middle, both ways, by the rule of app/around.js, with an even floor on both sides.
 // Says nothing about the ground: a wall inside a house or in front of a drop may be harmless. --app <folder>: the same with changed app files, for instance after patches/crossing.py.
 import { readFileSync, readdirSync, existsSync } from 'node:fs'; import { pathToFileURL } from 'node:url'; import { resolve } from 'node:path';

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Holes, open houses, walls that begin in the air, loose pieces, bare walls: found from the walk's own files, no browser.     python3 tools/holes.py <place> [--with a,b | --alone] [--light] [--over folder] [--near x,y] [--pics 6] [--all]     (--test: the rules, seconds)
 parts/holes/dump.mjs runs the places (near.js) and the simple city in Node; from every street, stair and open spot, at eye height, rays go round, down and up as far as 120 m.
   void       nothing at all where the land should be: a pit, a missing piece of ground

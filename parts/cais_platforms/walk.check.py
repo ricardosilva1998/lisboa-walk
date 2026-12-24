@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk from the front doors to every platform? Level floor minus walls and posts, body .3 m, joined pieces. No Blender:
 uv run -q --with numpy --with shapely python parts/cais_platforms/walk.check.py [--map]"""
 import importlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Inside of the old orange ferry for somebody who rides: inside.glb, inside.json. Upper saloon after two photos (2013, 2017), lower deck, stairs and boarding places by the same hand; what is guessed stands in NOTES.md.
     python3 tools/slot.py uv run --with numpy --with pillow --with scipy --with shapely --with trimesh --with embreex python parts/vehicles/inside/ferry/build.py [quick]
 Boat's own frame, as in ferry.py: x starboard, s forward from amidships, h up from the water. While somebody rides, the present body_0 is hidden: this file closes on its own."""

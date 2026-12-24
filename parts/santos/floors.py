@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground of the whole place -> cache/floors.npz (one net: T triangles, K zone; kerbs; skirt), cache/plan.png.     ./run.sh floors.py
 Shapes of roads and pavements come from the loaded simple city (so they run on over our border), heights from the laser, within 4 m of a land border from the loaded tiles."""
 import functools, importlib.util, json, sys

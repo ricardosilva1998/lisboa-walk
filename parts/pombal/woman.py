@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The woman with the veil on the south pedestal of the Pombal monument (photos 697, 862), fully robed. Same frame and tools as south.py."""
 from south import *
 def woman(h=.025):

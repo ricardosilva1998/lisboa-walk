@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test pictures for eden.py and foz.py: builds a house, then photographs it on the real floor with plain blocks where the neighbours stand (glass needs something to mirror)."""
 import math, pathlib, runpy, sys
 import bpy

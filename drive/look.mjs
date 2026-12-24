@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node drive/look.mjs [--at x,y,heading] [--query "cars=…"] [--do "js"] [--shot file.jpg] [--res 1600x900]: opens the page in its own Chrome, runs steps, takes pictures.
 // --page and --ready: another page, and what must be true there before the steps start.
 // --root: another folder to show, such as a copy of the walk.

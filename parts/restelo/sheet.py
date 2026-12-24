@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Lays pictures of cache/ side by side -> cache/sheet.png.   ... python parts/restelo/sheet.py part_south part_avenue ..."""
 import pathlib, sys
 from PIL import Image

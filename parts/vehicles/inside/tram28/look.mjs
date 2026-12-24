@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // python3 tools/slot.py --pics node parts/vehicles/inside/tram28/look.mjs "shell=/parts/..glb&inside=/parts/..glb" <out folder> name "see([x,y,z],turn,up,fov,sunAt)" ...   pictures from inside a vehicle in the walk's light (look.html)
 import { spawn } from 'node:child_process'; import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import assert from 'node:assert';
 const root = new URL('../../../../', import.meta.url).pathname, out = root + process.argv[3] + '/', port = 41000 + process.pid % 8000, dir = mkdtempSync(join(tmpdir(), 'tram-')), sleep = ms => new Promise(r => setTimeout(r, ms)), server = spawn('python3', ['tools/serve.py', port], { cwd: root, stdio: 'ignore' });

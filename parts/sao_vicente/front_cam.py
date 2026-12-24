@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Camera of photo sao-vicente-343 (whole front, straight on), solved from laser points; on(px, py, u) gives v and z of a picture point on the plane u. Frame of shape.py.
 uv run -q --with numpy --with scipy python parts/sao_vicente/front_cam.py"""
 import math

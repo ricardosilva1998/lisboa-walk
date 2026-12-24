@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rossio station: windows of the first and second floor with everything carved round them, and the portrait medallions (photos 412 and 531). Tools: station_top_cut.py."""
 from station_top_cut import *          # noqa: F403
 from station_top_cut import FAR, K, L, Mesh, math, np, pane

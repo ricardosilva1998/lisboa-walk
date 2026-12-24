@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Heights of our floor against the neighbours' floors along each border, metres (ours minus theirs), before near.js bends our edge to them.   uv run -q --with numpy python parts/fanqueiros/seams.py"""
 import json, pathlib, struct, sys
 import numpy as np

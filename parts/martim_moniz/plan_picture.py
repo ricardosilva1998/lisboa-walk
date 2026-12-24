@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plan picture of the place: far/'s ground kinds, heights from the laser, houses with map ids, map ways and points -> cache/plan-<n>.png
 uv run -q --with numpy --with matplotlib python parts/martim_moniz/plan_picture.py x0 x1 y0 y1 name"""
 import json, pathlib, sys

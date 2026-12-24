@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Stairs, walls and railings as plain numbers: no three.js, so that the browser (stairs.js), Node and Blender builds (stairs.py) make the same thing.
 // City metres: x east, y north, z up. Each function returns { parts, walls, floors }: parts = { material: { pos, nor, uv, col, idx } }, walls = what stops a walker (app/places.js), floors = the surface to walk on.
 

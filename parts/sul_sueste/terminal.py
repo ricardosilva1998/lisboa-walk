@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The newer terminal in the same style: five closed glass bays, a windowless box of grey-blue tiles, the long gallery along the river (photo 27; river side from the scan only)."""
 from base import *
 from station import leaf_, bands

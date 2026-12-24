@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Walks through Ribeira das Naus in the real page, run by view.mjs: every way through and out; ways under 40 m in both directions, long ones in turn there or back. Each way is a list of points; the walker is steered from one to the next.
 // Tells where one is stopped (more than 2.5 m short of a point), and measures the floor every 10 cm along the way: holes and steps over 10 cm.
 (async () => {

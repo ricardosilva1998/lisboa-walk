@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pits in our ground: hollows out of which water could not run, deeper than 10 cm. The step tests only see sharp edges, and a pit of 38 cm before Bica's station passed them all (24 December).
 uv run -q --with numpy --with "shapely>=2.1" python parts/alecrim/pits.check.py [ground.npz]"""
 import heapq, json, pathlib, sys

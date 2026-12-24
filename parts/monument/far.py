@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The monument for everybody beyond 150 m and while the real one loads: part.glb thinned and with small pictures.
 python3 parts/monument/one.py blender -b --factory-startup --python-exit-code 1 -P parts/monument/far.py [-- in.glb]   -> part_far.glb (at most 40,000 triangles; 2 MB after the release's packing, `cache/packed.sh`)"""
 import pathlib, sys

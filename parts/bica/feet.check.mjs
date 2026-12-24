@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // How far the plinth's lower edge hangs above the pavement before each front, and whether the pavement reaches the wall.   node parts/bica/feet.check.mjs [folder with floor.glb and houses.json]
 import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { floorOf } from '../../app/places.js'; import { bender, prepare } from '../chiado/rows.js';
 const d = process.argv[2] ?? 'parts/bica', b = readFileSync(`${d}/${'floor.glb'}`), glb = await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset, b.byteOffset + b.length), ''), ground = floorOf(glb.scene, /^bica_floor_(sett|calcada|steps|edge)$/);

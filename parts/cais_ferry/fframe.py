@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shared by all scripts of the river terminal. Study: parts/cais_do_sodre/FERRY_TERMINAL.md. Helpers come from parts/cais_platforms/frame.py; here are this place's own frame, sizes, materials and pictures.
 Terminal frame: s metres west along the building from its south-east corner, t metres across (+ = north, land; - = river), z = height of the project. The frame is mirrored like the station's, so frame.py's helpers work as they are."""
 import json, math, pathlib, sys

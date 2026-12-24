@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk everywhere? Floods our floors in 1 m steps like the page does (highest floor not above knee height), blocked by data/solid.json, two levels included, 55 cm free round the body; lists steps over 22 cm and writes ways.json: the way from place to place, for look.mjs --walk to follow in the page.   ./run.sh walk_check.py"""
 import sys; sys.path[:0] = ['tools']; import guard
 import json, collections

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What a walker sees at eye level on the house fronts along the tram line: stone base, fallen plaster, tiles, old doors, barred windows, steps, pipes, meters, cables, numbers; and the bare gables below the viewpoint and the Se square.
 python3 tools/slot.py blender -b --factory-startup -P parts/alfama/street.py      -> cache/street_raw.glb (one material: street_low, street_high, street_hill, street_gables), street.blend; then street_pack.py -> street.glb.
 Reads data/street.json (street_fronts.mjs), data/street_cells.json and tex/street_* (street_paint.py), cache/context.npz (context.py).

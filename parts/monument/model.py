@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The monument as tables of measured sizes -> named closed meshes. Heights are metres above the foot of the marble base
 (build.py adds the paving and apron height). +Y = north (theatre), the king faces south (-Y). Numbers and how sure: NOTES.md.
 architecture() is what goes into part.glb; fine relief (arms, victories, garlands, letters ...) is made in relief.py and build.py."""

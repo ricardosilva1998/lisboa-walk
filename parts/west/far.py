@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Light version of the west row, for 60 m and more. After every whole-row build: python3 tools/slot.py blender -b --factory-startup -P parts/west/far.py
 Reads part.blend, writes part_far.glb and tex/far_c.webp. Same idea as parts/south/far.py: the full model is photographed straight on from every side into one picture
 (colour darkened in the hollows, without any brand_ object), which lies on a closed box per house up to the cornice (thinning a wall full of windows tears it) and, above that, on our own cornices, dormers and roofs, thinned out by Blender."""

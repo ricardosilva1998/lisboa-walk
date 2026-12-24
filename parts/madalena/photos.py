@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reference photos of Rua da Madalena from Wikimedia (free licences), screen size, for looking only -> cache/photos/<nn>.jpg and data/photos.md.
 /usr/bin/lockf -k .slotphotos.lock python3 parts/madalena/photos.py"""
 import json, pathlib, subprocess, time

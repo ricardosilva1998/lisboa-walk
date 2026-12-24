@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Joint fit of photo cameras and the round part of the monument (column foot to globe).
 World: metres, Z up, column axis at (0,0), +Y to the theatre. Run: uv run --with numpy --with scipy python camfit.py"""
 import sys; sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'tools')); import guard      # ends the script over 2 GB outside the queue

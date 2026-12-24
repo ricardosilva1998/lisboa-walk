@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Does a packed site hold every script its scripts ask for? python3 imports.py <site folder>
 A place whose near.js asks for a missing file never opens (r25: carmo_streets asked for parts/sao_domingos/near.js). Exit 1 if one is missing."""
 import os, re, sys

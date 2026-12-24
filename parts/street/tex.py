@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Paint and aluminium textures (copied from parts/signs/tex.py). uv run --with numpy --with pillow python parts/street/tex.py"""
 import math, pathlib
 import numpy as np

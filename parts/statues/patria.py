@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Patria, the stone group over the east gate of the Museu Militar (figure name `patria`). Brief and state: NOTES-patria.md. Order: parts/museu_militar/ORDERS.md.
 A grown woman, 2.4 times life, calling out: helmet, right arm out with an upright sword, left arm up on a leaning flag pole; at her feet a shield, a wreath, laurel and heaped cloth.
 SHE IS ALWAYS CLOTHED: the body is born as a dress (high collar, sleeves to the elbow, scale girdle, long skirt), there is no bare body in this file. No children. The face is women.greek_face, invented.

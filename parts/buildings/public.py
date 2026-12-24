@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """part_public.glb: part.glb without the real names (objects brand_<shop>), for the online version. build.py calls make() after every export; the work is done by the scripts of east and south (imported, not changed)."""
 import importlib.util, json, pathlib, re, struct, sys
 sys.dont_write_bytecode = True; HERE = pathlib.Path(__file__).resolve().parent

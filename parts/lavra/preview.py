@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Eye-level pictures of the whole place with the sun of layout.json, light and camera as in parts/sao_domingos/preview.py.
 Before: build.py, and node parts/chiado/rows.mjs parts/lavra/data/houses.json parts/lavra/cache/rows.glb --near=0,0 --r 900
 /usr/bin/lockf -k parts/sao_domingos/cache/.jobA.lock python3 tools/slot.py blender -b --factory-startup -P parts/lavra/preview.py -- --views foot,largo --ev 1 [--res 960x640] [--samples 48] -> cache/v_<name>.png"""

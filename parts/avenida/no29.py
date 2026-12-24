@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Avenida da Liberdade 29, BessaHotel Liberdade: cream stone front of about 1890, eight bowed windows a floor, as in 2022. Measures, sources, guesses: no29.md. Everything is drawn by houses4.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/no29.py -- --shot front,close        no29.blend, .glb, _far.glb and pictures
 Frame: o metres out from the house line (u = -(39.2 - o)), y = s + 39.5 (northwards, to the right seen from the avenue), z up."""

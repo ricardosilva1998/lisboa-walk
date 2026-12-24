@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/chiado/cover.check.mjs      the rule in rows.js that leaves out fronts nobody can see: a street of houses, and the Bairro Alto from its own standpoints
 import assert from 'node:assert'; import { readFileSync } from 'node:fs';
 globalThis.OffscreenCanvas = class { getContext() { return new Proxy({}, { get: () => () => ({}) }); } };

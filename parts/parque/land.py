@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground of the park: one height field, the surfaces and the net over them, all in the avenue's (s, u) (map.py there; mirrored against x, y).
 H(s, u) -> ground height; zones() -> {kind: area}; level(kind, s, u) -> height of a surface; net() -> {kind: triangles (n, 3, 3) in s, u, z}, upright faces between surfaces of different height.
 Heights: laser.npz, smoothed; at the border exactly those of the avenue (border.mjs) and of the simple city's triangles, blended in over 12 m."""

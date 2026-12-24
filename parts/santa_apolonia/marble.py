@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Two floors, drawn here, nothing taken from the photos.   ./run.sh marble.py
 Train hall and platforms: small cream stones, 5 to 6 cm, worn flat and shining (photos 635, 07) -> tex/hall_c.webp, 1.6 m wide.
 Entrance hall: pale pink-beige lioz slabs, 0.6 x 1.2 m, polished, thin joints (photo 252) -> tex/marble_c.webp, 2.4 m wide."""

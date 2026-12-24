@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/carmo_streets/grandella.check.mjs      the Grandella front: size, place, nothing in the way of the pavement
 import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { grandella } from './grandella.js';
 const f = JSON.parse(readFileSync(new URL('data/special.json', import.meta.url))).find((h) => h.id === 'E7'), g = grandella(f, { glass: new THREE.MeshBasicMaterial(), stone: {} }), L = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]);

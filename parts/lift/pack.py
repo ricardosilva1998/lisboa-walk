@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Surface directions (normals) of a .glb as whole numbers of one byte instead of three floats: a third less to read and to send to the graphics card. Positions stay as they are: near.js and the floors read them.
 python3 parts/lift/pack.py parts/lift/part.glb      (build.py does it after every export of the near version; a packed file stays as it is)"""
 import json, pathlib, struct, sys

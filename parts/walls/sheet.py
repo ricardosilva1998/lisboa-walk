@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """uv run -q --with pillow python parts/walls/sheet.py <folder under cache> <out.jpg>      one sheet: before, after, photo, one row per view; third argument: another folder for `before`"""
 import pathlib, sys
 from PIL import Image, ImageDraw

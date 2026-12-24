@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The weathered bronze of the fountain figures, painted with numpy from baked masks. Nothing comes from a photo. Colours are linear albedo.
 Two layers with a hard, broken border (048 and 231 enlarged): dark blue-green bronze below, a chalky matt grey-white crust on top. The crust is gone in vertical
 runs that follow the water, in hollows and where water stands; its edge is ragged, never a soft gradient. The figures differ (measured in 231, NOTES.md):

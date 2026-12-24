@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The landing page at / as a first-time visitor: ROOT=site OUT=folder node landing.mjs [page] [game] [link=<?place= value>]      CHROME: draws on the MacBook. The local server knows no Caddyfile, / is site/index.html as online
 import {URL0,sleep,D,tell,until,places} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';
 const BASE=URL0.replace(/menu\/$/,''), want=process.argv.length>2?process.argv.slice(2):['page','game'], out=D+'landing/'; fs.mkdirSync(out,{recursive:true}); const b=await launch(); let bad=0;

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Iron gallery house on Largo da Academia (photos sao-carlos 142, 166, 167): ten bays of dark green louvred shutters with round heads, cast-iron balustrade before them, below it a wide gate of thin bars with sky and hills behind. No file is loaded.
 //   scene.add(gallery())      near version only; the wall, its stone, the eave and the far version stay with the zone. 3 draws
 import * as THREE from 'three';

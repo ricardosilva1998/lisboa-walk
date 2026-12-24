@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Tram rails inside our outline -> data/rails.json (map way, points), and how far line 15 of parts/vehicles/lines.json runs from them.   ../belem_river/run.sh ../belem_palace/rails.py"""
 import sys; sys.path.insert(0, 'parts/belem_river')
 import json

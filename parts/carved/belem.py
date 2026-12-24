@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Carved pieces of the Palácio de Belém from the kit: the two kinds of white rings on the palace front (photos 7, 38, 25) and the open urn on its pedestal in the square (photos 13, 25). Order: parts/belem_palace/ORDERS.md.
 Every call returns a Piece in metres: o out of the wall, y to the right seen from the front, z up.
     import sys; sys.path.insert(0, '<root>/parts/carved'); import belem as B

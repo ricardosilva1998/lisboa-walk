@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Colours of the east row. Both are called by east.build(); the west side's skin.dress leaves these names alone."""
 from base import *
 SAP = HERE.parent / 'sapateiros/tex'; SIZE = dict(eplaster=5.2, eroof=2.64, estone=1.7, eframe=1.7)

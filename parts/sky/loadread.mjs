@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/sky/loadread.mjs folder [how many] [leg leg]: from what walkrec.mjs --mode profile wrote, where the time from PLAY to standing went (or between two legs of the walk): functions by their own time and with all they call
 import { readFileSync } from 'node:fs';
 const [dir, most = 30, a0, a1] = process.argv.slice(2), { mark, legs } = JSON.parse(readFileSync(dir + '/rec.json')), P = JSON.parse(readFileSync(dir + '/profile.json')), node = new Map(P.nodes.map(n => [n.id, n])), up = new Map(P.nodes.flatMap(n => (n.children ?? []).map(c => [c, n.id])));

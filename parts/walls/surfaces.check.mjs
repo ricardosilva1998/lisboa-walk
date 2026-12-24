@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/walls/surfaces.check.mjs      no browser: every finished model named in places.js gets its walls, loses no triangle, and the shader goes together
 import assert from 'node:assert'; import { existsSync } from 'node:fs'; import * as THREE from 'three'; import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 globalThis.location ??= { search: '' }; const { clothe } = await import('./surfaces.js'), { LOOKS, PLACES } = await import('./places.js'), io = new NodeIO().registerExtensions(ALL_EXTENSIONS);

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Paints over parts of a picture inside a packed GLB, for real names that no public object shows; all other bytes of the file stay as they are: uv run --offline --with pillow python parts/avenida/blank.py <glb> <picture name> x0,y0,x1,y1 [more boxes]"""
 import io, json, os, struct, sys
 from PIL import Image, ImageChops, ImageDraw

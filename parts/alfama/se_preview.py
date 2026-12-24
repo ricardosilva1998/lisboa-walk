@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test renders of the Sé with the light of tools/render.py. --shots a,b,c --dir <folder in the project, else cache/se>: several named views (SHOTS below, or photo numbers) in one Blender run.
 python3 tools/slot.py blender -b --factory-startup -P parts/alfama/se_preview.py -- --out <x.png> --parts '' [--photo 974 --width 1280 | --pos=.. --look=.. --mm ..] [--local] [--ev 1] [--samples 48] [--crop x0,x1,y0,y1]
 --photo: the exact camera of a photo (se_cams.json). --local: --pos and --look are in the church frame. --far: se_far.blend. --quick: flat shapes in a second. --crop: part of the picture, 0..1 from the lower left."""

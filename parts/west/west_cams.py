@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cameras of the photos (docs/square/west.md, 1193 and 84 from surroundings.md) for overlay.py and preview.py, with the camera maths of parts/north/cameras.py.
 Position; heading from +Y towards +X, pitch up, roll in degrees; focal length and downward shift of the picture centre in pixels of the photo's size."""
 import pathlib, sys, numpy as np

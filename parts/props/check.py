@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Overlap check on the finished terrace: python3 tools/slot.py blender -b --factory-startup -P parts/props/check.py"""
 import pathlib, sys
 import bpy

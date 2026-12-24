@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Elevador de Santa Justa from close by, as a place of the shared walk (form: parts/sky/NOTES.md, "How a new place plugs in").
 //   far.glb stands at once; full() brings part.glb. Railings, hoops, screens and twisted columns are real iron within REAL metres of the eye and a picture of the same iron beyond.
 import * as THREE from 'three';

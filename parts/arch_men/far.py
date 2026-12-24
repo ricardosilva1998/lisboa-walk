@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Light version for the far arch: far.glb, arch_man_*_far, about 700 triangles each, colours on the corners. After paint.py: SLOT_HERE=1 python3 tools/slot.py uv run -q --python 3.13 --with fast-simplification --with pillow python parts/arch_men/far.py"""
 import importlib.util, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent; sys.dont_write_bytecode = True

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the scene that is open, with the light of tools/render.py: shoot([names in cams.json]) -> cache/b/<name>.png. cams: [eye], [look], mm, shift up."""
 import json, math, pathlib, bpy
 from mathutils import Vector

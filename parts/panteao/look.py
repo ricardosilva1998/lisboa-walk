@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The finished glb files with pictures, sun and shadow, without Blender or browser (own small depth buffer), some 10 s a view:
 uv run -q --with numpy --with pillow python parts/panteao/look.py out.png b [--far] [--width 1000]          one camera of view.py, or x,y,z,lookx,looky,lookz,mm in project metres"""
 import io, json, math, pathlib, re, struct, sys

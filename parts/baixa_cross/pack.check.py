@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Does the packer (publish/build.py) find every file our places need? Runs its own rules for one place, writes nothing: python3 parts/baixa_cross/pack.check.py [place ...]      exit 1 if one is missing"""
 import json, os, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]; src = (ROOT / 'publish/build.py').read_text(); g = {'ROOT': ROOT, 're': re, 'json': json, 'pathlib': pathlib, 'os': os}

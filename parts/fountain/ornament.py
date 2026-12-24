@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cast ornament of the central bronze, as height functions shared by the mesh (arch.py) and the normal map (tex.py)."""
 import numpy as np
 from geo import fbm

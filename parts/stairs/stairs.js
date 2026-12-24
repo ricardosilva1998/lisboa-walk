@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Stairs, retaining walls and railings for a place in the walk. How to use: NOTES.md, "Ten lines". Shapes: shapes.js.
 import * as THREE from 'three';
 import { lean } from './bars.js';

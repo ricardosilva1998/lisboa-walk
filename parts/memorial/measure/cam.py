@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Photo pixel <-> metres of the memorial's frame with the cameras of cams.json (fit.py): on(275, (px, py), 'z', 0), pix(263, points). Used by parts/king_jose/splat.py:
 PART=parts/memorial python3 parts/monument/one.py zsh parts/pombal/bp.sh splat.py <refs/avenida> <out.jpg> 275 0,0,1280,2056 1400 body.body@.03"""
 import json, pathlib

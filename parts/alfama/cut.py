@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Heights of our ground on a grid.   $U parts/alfama/cut.py x0 x1 dx y0 y1 dy [folder]     every surface over a point, highest first; one row per y."""
 import pathlib, sys
 import numpy as np

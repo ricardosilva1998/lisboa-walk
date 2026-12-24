@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our piece of the map (OpenStreetMap, ODbL) with laser heights (DGT): uv run -q --with numpy --with shapely --with rasterio --with pyproj --with pillow python parts/duque/study.py  ->  data/map.json, cache/laser.npz (ground and top, 50 cm)"""
 import json, pathlib, sys; import numpy as np, shapely
 W = pathlib.Path(__file__).resolve().parent; R = W.parents[1]; sys.dont_write_bytecode = True; sys.path[:0] = [str(R / 'tools'), str(R / 'far')]

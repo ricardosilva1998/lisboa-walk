@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The square's piece of the city map (far/cache/osm-*.json, OpenStreetMap, ODbL) in layout.json metres -> parts/figueira/data/osm.json
 python3 parts/figueira/osm.py    prints what lies in and round the square"""
 import glob, json, pathlib, sys

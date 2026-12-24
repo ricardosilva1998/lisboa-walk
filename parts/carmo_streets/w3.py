@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The rest of W3 beside the sample: two more basket arches downhill (s 35 to 47), the plain part with five openings uphill (s 56 to 80.8), the wall above; and the two shops of W2 (its walls and windows: west.py), whose lamplight is baked in the same picture. sample.glb stays as it is:
 python3 tools/slot.py blender -b --factory-startup -P parts/carmo_streets/w3.py -- [quick]      -> w3.blend, w3.glb
 Same frame as arcade.py. Seen in photos: arches, capitals and lilies (25, 118), the shoe shop's black iron front (118, 25), blind arches, corner stones and cornice (1), a long pale metal awning over the upper shops (149), a smooth wall with a pipe left of Luvaria Ulisses (25, 44). Everything else of the shops is invented."""

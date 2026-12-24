@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test render of this part with the light of tools/render.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/jeronimos/preview.py -- --out <x.png> --parts jeronimos [--photo 104 --width 1280 | --pos=.. --look=.. --mm ..] [--ev 1] [--samples 48]
 --photo: the exact camera of a photo (cams.json).  --far: far.blend instead of part.blend.  --quick: flat grey shapes in a second, nothing but this part (outline check, no slot needed)."""

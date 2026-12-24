@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Priest of the museum of São Roque: bronze in a cassock, a small cross raised in his left hand, on a block of pink banded stone with a dark plaque. Invented face. The three children of the real group are left out on purpose.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY -W ignore parts/statues/priest.py [look]    -> cache/priest{,_far}.npz (bronze), cache/priest_stone.npz (v, f, n, col linear); look: pictures only

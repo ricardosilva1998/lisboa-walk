@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the near version -> tex/. Field-stone wall drawn here (stand-in until walls deliver), the rest taken over from ground, calcada and figueira.   uv run -q --with numpy --with pillow python parts/restelo/tex.py"""
 import pathlib, shutil
 import numpy as np

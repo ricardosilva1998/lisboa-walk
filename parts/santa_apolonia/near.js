@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Santa Apolónia: station, square, houses opposite. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   addApolonia(scene, kit)   at once: floor.glb (carries the walking), station, long sides and museum from far, painted house rows.  full(): paving with pinwheels, the real station with its hall (one can walk in), the real museum, the real rows
 // Museu Militar: parts/museu_militar. blocks: warehouses, backs of the row houses. trees: models of parts/cebolas, our own places. things (lamps, road lines, white gallery) stay in both versions. Not here yet: cars, a train. Not in app/places.json before main says so.

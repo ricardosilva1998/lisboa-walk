@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """uv run --offline -q --with trimesh --with shapely --with numpy python parts/vehicles/lines.py : the ways the trams run in the walk -> parts/vehicles/lines.json
 Track: the ways of the OpenStreetMap route relations (far/, parts/alfama, parts/chiado draw their rails from the same ways), corners rounded; where city/ has its own finer rails (Rua da Conceição, Rua da Prata) those.
 Points about 1 m apart in curves, up to 8 m on straights; stops as metres along the line. Heights are read from the ground while the tram runs."""

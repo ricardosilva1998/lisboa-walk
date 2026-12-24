@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cream limestone slabs of Rua da Vitória (Commons, "Traveling in Europe (42184870614)": rows across the street, .6 m deep, stones .8 to 1.5 m), painted by code: uv run -q --with numpy --with scipy --with pillow python parts/baixa_cross/slab.py  ->  tex/slab_b.webp, slab_n.webp (4.8 m)"""
 import pathlib; import numpy as np
 from PIL import Image; from scipy.ndimage import gaussian_filter

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The river bastion: battery with gun ports, terrace with shields, six watch turrets, courtyard, door side with the small outwork."""
 from shapes import *
 from tower import gargoyle

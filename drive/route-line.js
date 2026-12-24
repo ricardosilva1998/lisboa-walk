@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The first public drive as a line, one point every 10 cm, and a driver who follows it: for route.mjs (Node) and route-page.js (browser).
 import * as THREE from 'three';
 const { hypot, atan2, abs, min, max, PI, cos, sin, round } = Math;

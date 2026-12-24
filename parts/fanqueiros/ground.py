@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Roadway, kerbs, pavements, tram tracks and zebra crossings -> floor.glb. Materials and pictures are Figueira's own (their ground.glb), so nothing shows at the seam; the black key pattern of the pavements and the white paint are Rua Áurea's (their floor.glb). No Blender needed.
 uv run -q --with numpy --with shapely --with mapbox-earcut python parts/fanqueiros/ground.py"""
 import json, math, random, struct, sys

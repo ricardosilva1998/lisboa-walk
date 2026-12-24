@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The owner's songs while the city loads: one at random, streamed, faded by the sound card's clock (loading keeps the page itself too busy for even steps). No song, no list, no sound card: silence, and loading never waits for any of it.
 const HERE = new URL('music/', import.meta.url), LOUD = .5, LAST = 'lisboa-song';
 const read = async () => {      // music/list.json is written by publish/build.py; in the project folder the server's own listing stands in

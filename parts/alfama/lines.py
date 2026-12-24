@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What lies on the streets: tram rails, kerb stones, zebra crossings of white setts, stairs. Used by floors.py."""
 import json
 import numpy as np, shapely

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Lisbon windows, one shader for all: what stands behind a pane (dark or lit room, curtains, blind, inner shutters) and what the pane mirrors (houses opposite, sky). Nothing is loaded, everything is computed from the window's number.
 // How to use it: NOTES.md. Numbers of a window: id = habit of the house (0 to 7) + its own share (0 to 1), so a house looks lived in by the same people and no two windows are alike.
 import * as THREE from 'three';

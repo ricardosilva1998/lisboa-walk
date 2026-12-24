@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Upper group of the war memorial on the Avenida (BRIEF.md) as distance fields, by the tools of parts/king_jose and parts/pombal (west.py, south.py).
 top(h) = Patria with flag, cloak and wreath, the crouching soldier, their rock. h = cell in metres.
 Frame: x = front (east), y = north, z = 0 at the top of the lowest slab. Joints read from photos 275 and 263 with measure/cams.json. Faces invented.

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Calçada do Duque: black bands and a dark framed field on the small white landings, a pale strip along the houses on the dark ones (photos chiado-carmo 1343, 1345, 1356, 1358). flights: parts/duque/data/stairs.json, floor: the loaded floor.glb. Check: node parts/ground/areas.check.mjs
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), far = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 export function duque(flights, floor) {

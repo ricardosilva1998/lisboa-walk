@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Stone slabs with joints, runs below the sills and a dirty foot that follows the slope, for the office fronts of parts/avenida/modern.js. No picture to download, no triangle and no draw more:
 //   const pair = modern(list, stone, glass); offices(pair[0], list);      stone: a material without pictures. Each mesh gets a copy of it, with the runs of its own houses; the copy goes when the mesh's geometry goes
 import * as THREE from 'three';

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/sapateiros_south/lanterns.check.mjs: every wall lantern hangs at least .95 m from the middle of a window, and none twice at one place
 import { readFileSync } from 'node:fs'; import assert from 'node:assert';
 const F = JSON.parse(readFileSync(new URL('./data/houses.json', import.meta.url))), src = readFileSync(new URL('./street.js', import.meta.url), 'utf8'), body = src.slice(src.indexOf('export function lanterns'), src.indexOf('export async function')).replace('export ', '');

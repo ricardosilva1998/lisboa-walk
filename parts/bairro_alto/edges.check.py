@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What tools/zonecheck.py calls "cut away outside the outline", without the ground our own houses stand on: real holes at the border. uv run -q --with numpy --with "shapely>=2.1" python parts/bairro_alto/edges.check.py"""
 import gzip, json, math, pathlib, struct, numpy as np, shapely
 ROOT = pathlib.Path(__file__).resolve().parents[2]; P = ROOT / 'parts'; own = shapely.Polygon(json.loads((P / 'bairro_alto/place.json').read_text())['outline']).buffer(0)

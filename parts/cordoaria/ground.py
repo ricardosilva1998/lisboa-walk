@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Height of the streets round the Cordoaria from the laser scan, every 4 m in the building frame: ground.json (rows v, columns u). The lowest of five points, so kerbs and parked things do not lift it.
 uv run -q --with rasterio --with pyproj --with numpy python parts/cordoaria/ground.py"""
 import json, math, pathlib, sys

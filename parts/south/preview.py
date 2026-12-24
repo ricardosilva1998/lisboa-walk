@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """tools/render.py with camera roll, which that script lacks: blender -b --factory-startup -P parts/south/preview.py -- --roll 1.3 <render.py arguments>. Same light, same lock. The grey stand-in for the west row is left out, it covers half of W; --open leaves out the others too."""
 import math, pathlib, sys
 if '--roll' not in sys.argv: sys.argv += ['--roll', '0']

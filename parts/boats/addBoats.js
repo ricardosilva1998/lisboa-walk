@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The shared boats of every marina and quay.   const boats = await addBoats(kit, berths);  scene.add(boats.group);  every frame boats.update(eye, seconds);  at the end boats.dispose()
 //   berths: [x, y, z, turn, length, width, 'dock' | 'yard', end]   project metres; z water level or top of the cradle; the bow points to (-sin turn, cos turn); end: 1 when the pontoon is at the bow, -1 at the stern, 2 along the left side, 0 no ropes. A ninth value names a kind.
 //   boats.glb: seven kinds, each whole, middle and thin; one draw for each kind and level in view; the river's mirror gets light copies of the nearest dozen. Colours and loose gear differ per boat (attribute _LOOK, build.py).

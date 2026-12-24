@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """All pictures of the near version, painted by rule (no photo pixels): uv run -q --with numpy --with scipy --with pillow python parts/castle/paint.py [wall|ground|stain|grass|plants|flags] [--small]
 wall.webp + wall_n.webp   one sheet for all masonry, 12.8 x 12.8 m; REGION says where each kind of stone lies
 cobble, gravel (+ _n)     4 x 4 m, repeat;  stain.webp  water runs with alpha;  plants.webp  tufts and cypress with alpha;  soil.webp  earth round a foot"""

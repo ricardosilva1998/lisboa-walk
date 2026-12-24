@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Camera of photo 19 from the church front and its fence; prints ground positions of what the photo shows. uv run --with numpy --with scipy python parts/sao_domingos/cam.py"""
 import numpy as np, sys
 import place

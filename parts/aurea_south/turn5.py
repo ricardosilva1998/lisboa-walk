@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Longest pause and frames over 50 ms per street of the joint walk: python3 parts/aurea_south/turn5.py cache/t5-ours.json cache/t5-online.json"""
 import json, sys
 def street(x, y): return 'Rossio, Áurea north' if x < -30 and y > -198 else 'Áurea south' if x < -30 and y > -483 else 'Conceição' if y < -483 else 'Sapateiros south' if x < 0 and y < -342 else 'Vitória' if x < 139 else 'Douradores'

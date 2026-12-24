@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A grown man's head for bronzes and stone figures, invented, nobody's portrait: the good face of `women.greek_face` with skull, whole ears, heavier brow, nose, jaw and neck; beard as wished.
 field(h, beard): beard '' none, 'moustache', 'short' (rounded full beard with moustache), 'long' (falls to the breast). Units of greek_face: origin between the eyes, x to his left, y back, z up; chin -.24, crown .215, neck to -.42.
 Scale .52 for a man of 1.75 m. Keep it a piece of its own on this fine grid (a body's 4 mm grid melts the eyes): `join`. room: more grid round it for a hat."""

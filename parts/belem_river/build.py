@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Packs the place: floor.glb + marks_far.glb (light: at most 30,000 triangles together), near.glb (ground and buildings in three stretches), things.glb (trees, each kind once with its places), data/solid.json.   ./run.sh build.py [--light]
 floors.py, trees.py, paint.py first. No Blender in it."""
 import sys; sys.path[:0] = ['tools']; import guard

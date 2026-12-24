@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """After street.py: python3 parts/alfama/street_pack.py. cache/street_raw.glb -> street.glb in one move, so that a page never loads half a file. Smaller number formats, way of se_pack.py; positions stay exact, patches lie only millimetres in front of the wall."""
 import pathlib, subprocess, sys
 HERE = pathlib.Path(__file__).resolve().parents[1] / (sys.argv[1] if len(sys.argv) > 1 else 'alfama'); raw = HERE / 'cache/street_raw.glb'; f = HERE / 'street.glb'; tmp = HERE / 'cache/street_tmp.glb'

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """How much of a vehicle's sunny outside does its simple shade (the boxes `bodies` in near.next.js or ferry.js) wrongly darken, and the other way round? Straight vehicle, sun 40 degrees high from 8 sides, glass counts as wall on both sides.
     uv run --offline -q --with trimesh --with numpy --with networkx --with scipy --with pillow --with embreex python parts/vehicles/check/shade.py"""
 import json, pathlib, re, subprocess, sys, numpy as np, trimesh

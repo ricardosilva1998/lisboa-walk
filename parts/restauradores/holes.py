@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Is the floor whole? Drops a point every 40 cm onto floor + things + trees and onto the light floor and prints the bare spots. Run in this folder after square.py."""
 import numpy as np, trimesh, shapely
 import plan

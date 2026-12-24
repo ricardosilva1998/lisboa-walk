@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // [FLOOR=1] node parts/martim_moniz/ways.mjs [walk8]      the 32 lanes out of the place with the walk's own ground, houses and steps, in Node, without a picture (head from parts/sky/cache/w/ways.mjs)
 import { registerHooks } from 'node:module'; import { readFileSync, existsSync } from 'node:fs'; import { pathToFileURL } from 'node:url';
 const R = '', W = process.argv[2] ? R + 'parts/sky/cache/w/' + process.argv[2] + '/' : R, file = p => existsSync(W + p) ? W + p : R + p;

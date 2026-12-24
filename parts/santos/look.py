@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Picture in seconds without Blender, browser or queue: sun, shadows, pictures, one-sided faces (shader of parts/maat/quick.py). For judging shape, scale and colour while building; Blender's or the browser's picture decides.
 ./look.sh [camera ...] [--models near,cache/rows] [--trees data/trees.json] [--width 1280] [--bare]     -> cache/q-<camera>.jpg   (camera of cams.json, or "x,y,z>x,y,z@mm"; --bare: without the simple city)"""
 import io, json, math, pathlib, re, struct, sys, time

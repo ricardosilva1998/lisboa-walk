@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Everything the map and the city's lists know about the avenue, once, into cache/map.json, in metres of layout.json and as (s, u): s along the avenue from (-192, 480) towards bearing 326, u to the right of its middle.
 uv run -q --with numpy --with shapely python parts/avenida/map.py"""
 import json, math, pathlib, sys

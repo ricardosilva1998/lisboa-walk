@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // One ground and one picture for the whole walk: Rua Augusta (city/), Rossio once it is there (walk.js), the new places (places.js) and the simple city round them (around.js, far/).
 // city/main.js opens it while the street loads; walk.js joins Rossio to it. Heights: the street page is built flat and leans its camera, everybody else has true heights. true z = flat z + slope * (y + TURN).
 import * as THREE from 'three';

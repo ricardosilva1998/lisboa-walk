@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Sizes of the Cordoaria from real photos solved together: every camera and the building's measures are unknowns. Scale comes from the laser scan (distance of the end pavilions, 2 x 188.75 m) and from ground points with laser heights; no eye height is guessed.
 uv run -q --with numpy --with scipy python parts/cordoaria/measure.py     prints the measures and writes cameras.json (building frame: u = along the river front to the east, 0 = middle, v = towards Rua da Junqueira, 0 = laser line near the river wall, z = project height)"""
 import json, math, pathlib

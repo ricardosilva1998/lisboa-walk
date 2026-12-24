@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Checks the model on the photos. uv run --with numpy --with pillow python parts/east/east_overlay.py <photo> <render.png> <scratch folder>
 render.png: preview.py --photo <photo> --clay --width <width of the photo, at most 3840>. For every window, dormer and piece of cornice the same patch of wall is cut
 from render and photo through the solved camera, flat at 40 px per metre, and the shift that lays their edges on each other is the error (to the right, up; metres).

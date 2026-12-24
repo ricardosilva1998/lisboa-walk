@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Heights along the streets' middles: map line, laser and the simple city's own ground. uv run -q --with numpy --with shapely --with rasterio --with pyproj python parts/alecrim/profile.py"""
 import pathlib, sys
 import numpy as np, shapely

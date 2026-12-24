@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Monumento ao Calceteiro: two life-size bronze pavers on the paving in front of the ship emblem, one standing with a rammer, one kneeling with hammer and stone (poses read from the night photo 36).
 python3 tools/slot.py blender -b --factory-startup -P parts/restauradores/pavers.py [-- --far]     Clay picture in seconds: <Blender's python> pavers.py <standing|kneeling> <out.jpg> [turn] [tilt]
 Shaped as distance fields with the tools of ../king_jose; -y looks to the ship, x is the right-hand side seen from the ship, z = 0 the paving."""

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/stairs/fit.mjs [name] [folder of a far build]      does an edge() wall cover the drop of the simple city's ground? Cuts across the wall every metre with the city's real ground, no browser.
 import { readFileSync } from 'node:fs'; import { resolve } from 'node:path';
 const ROOT = new URL('../..', import.meta.url).pathname, [name = 'alegria', folder = 'far'] = process.argv.slice(2), FAR = resolve(ROOT, folder), file = u => u.startsWith('/far/') ? FAR + u.slice(4) : ROOT + u.slice(1);

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Riverside from Cais do Sodré to Santos in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: floor.glb (ground, carries the walking; object "far": plain quay and houses), far trees. full(): near.glb and the better trees.
 import * as THREE from 'three';

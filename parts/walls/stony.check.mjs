@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/walls/stony.check.mjs
 import assert from 'node:assert'; import fs from 'node:fs'; import { stony } from './stony.js';
 for (const p of ['crucifixo', 'sapateiros_south']) { const was = JSON.parse(fs.readFileSync(new URL(`../${p}/data/houses.json`, import.meta.url))), copy = JSON.stringify(was), now = stony(was), by = new Map(), n = {}; assert.equal(JSON.stringify(was), copy, 'the list itself is changed');

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Tall trees in the palace grounds (not in the city's list) from the laser: highest points at least 9 m apart -> data/palace_trees.json.   ../belem_river/run.sh ../belem_palace/pines.py"""
 import json, numpy as np, shapely
 from scipy.ndimage import gaussian_filter, maximum_filter

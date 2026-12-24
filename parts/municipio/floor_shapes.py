@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes that floor.py (plain Python) and plaza.py (Blender) share: ramps and stairs of the car park, bollards."""
 RAMP = [(-213.74, -597.2), (-214.68, -601.25), (-214.93, -621.57), (-220.33, -621.5), (-220.07, -601.18), (-219.2, -597.2)]      # down to the car park, from the north
 RAMP2 = [(-155.17, -544.7), (-155.52, -573.12), (-156.88, -576.26), (-160.06, -577.4), (-159.65, -544.7)]      # out of it, up to the north

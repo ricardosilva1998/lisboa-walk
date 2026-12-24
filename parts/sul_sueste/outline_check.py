@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our outline against the simple city, like tools/zonecheck.py's outline line, but the neighbours that load with us (quay, cebolas, comercio) count as ground.
 uv run --with numpy --with 'shapely>=2.1' python parts/sul_sueste/outline_check.py [far folder]"""
 import gzip, json, struct, sys, numpy as np, shapely

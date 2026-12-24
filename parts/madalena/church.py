@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stone of the church front on Largo da Madalena: pilasters, cornice, gable, late-Gothic portal, laid on the plain front of houses.py. No free photo of it was at hand: portal and order of the front from general knowledge, sizes from the map and the laser."""
 import json, math, place
 import numpy as np

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Small things of the Miradouro de Santa Catarina, all made in the page from data/floor.json and plan positions: terrace bars, railings, handrails, stone blocks, kiosk with tables, lamps, bollards, museum fence with gates, plants.
 // Photos: 06 07 08 11 (terrace), 09 14 24 (kiosk, upper square, terrace fence), 16 18 20 42 (museum, bend), 23 53 (stairs).
 import * as THREE from 'three';

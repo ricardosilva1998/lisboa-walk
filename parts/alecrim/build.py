@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Builds this part: part.blend, part.glb; with --far the light version far.glb and floor.glb (exact ground for the feet).
 python3 tools/slot.py blender -b --factory-startup -P parts/alecrim/build.py [-- --far] [-- --only street] [-- --shots]"""
 import importlib, json, pathlib, sys

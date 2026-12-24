@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/sao_carlos/near.check.mjs      the plug-in without a browser (form: parts/lavra/near.check.mjs): every way out is reached on foot from the Largo, in the light and in the real state, no step over 10 cm, triangles and draws per view
 // before: floors.py, houses.py, big.py, around.py (the simple city's ground at the ways out)
 import { existsSync, readFileSync } from 'node:fs';

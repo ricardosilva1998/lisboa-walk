@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Land of ours that carries neither ground nor building, seen from above: must be nothing. After every build.    ./run.sh bare.py"""
 import json, struct, sys, numpy as np, shapely
 sys.path.insert(0, '.'); sys.path.insert(0, '..'); import land

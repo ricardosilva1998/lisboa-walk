@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The heroine beside the column of Pinheiro Chagas, bronze: woman(h), garland(h) -> Field, h = cell in metres. Frame: model.py; stones: cache/STATE_woman.md; read by eye from photos 274 and 230 with solved cameras (cache/womanfit.py). In the original the neckline is open; here a pleated kerchief closes it up to the neck. Face, sides and back are invented.
 Alone, for looking in cells of .010 to .014: woman_head(h), woman_hand_r(h), woman_hand_l(h), woman_top(h)."""
 import pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stains as thin see-through sheets 12 mm before the walls: grey runs under parapets and gutters, black crust on west faces, rust-brown damp at the foot (places from photos 013, 682, 171)."""
 import math
 import numpy as np

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Which part draws what one sees: ROOT=site OUT=folder node who.mjs name:x,y,degrees:u,v;u,v ...      stands there as spot.mjs, takes the picture, and names the first things behind each point of it (u, v from the top left corner, 0 to 1), nearest first with distance, place, name and material
 import {URL0,sleep,D,tell,until,places} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';
 const out=D+'who/', errs=[]; fs.mkdirSync(out,{recursive:true}); const b=await launch(), c=await b.newContext({viewport:{width:1280,height:720}}), p=await c.newPage(); tell(p,errs); p.on('pageerror',e=>errs.push(e.message.slice(0,200)));

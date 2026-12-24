@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """After build.py: python3 parts/cordoaria/pack.py. Meshopt for part.glb; the place kit reads it. The raw file stays in cache/.
 Apart from build.py because the MacBook that builds has no gltf-transform."""
 import pathlib, shutil, subprocess

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // A bus or tram at given places of its line, seen from beside the road: ROOT=site OUT=folder node bus.mjs 736:717 736:759 ...   (line:number of the point in parts/vehicles/traffic.json)
 import {URL0,sleep,D,tell,until} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';
 const out=D+'bus/'; fs.mkdirSync(out,{recursive:true}); const b=await launch(), p=await (await b.newContext({viewport:{width:1280,height:720}})).newPage(), errs=[]; tell(p,errs); p.on('pageerror',e=>errs.push(e.message.slice(0,200)));

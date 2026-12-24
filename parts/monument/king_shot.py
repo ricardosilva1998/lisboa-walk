@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test pictures of the finished king (cache/king.npz, tex/king*.webp) in the light of tools/render.py (sky, sun, colour and exposure copied from it), on the real column top
 appended from part.blend (read only; plain stand-ins if that fails):  python3 tools/slot.py blender -b --factory-startup -P parts/monument/king_shot.py -- [6 7 8 9 10 11 5 4] [grey]
 Writes shots/king-NN-<what>.jpg. `grey` shows the light mesh in plain clay (with its normal map), to judge the form without the paint."""

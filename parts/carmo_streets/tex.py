@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Paving pictures from the ones this project already made (Rossio's square and road), in this street's colours: 10 s. uv run -q --with numpy --with pillow python parts/carmo_streets/tex.py -> tex/*.webp"""
 import pathlib
 import numpy as np

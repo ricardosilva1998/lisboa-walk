@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Opens the walk in a Chrome of its own, for tests and pictures: const w = await walkPage('figueira,madalena'); await w.run('js'); await w.shot('a.jpg', pos, look, mm); await w.close();
 // Start the script that uses it through `python3 tools/slot.py --pics node ...`; it must contain the word CHROME, or slot.py does not send it to the MacBook.
 import { spawn } from 'node:child_process';

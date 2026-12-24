@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The Comércio terrace in front of the zone's own wing, at eye level -> shots/terrace-comercio-N.jpg.
   python3 tools/slot.py blender -b --factory-startup -P parts/trees_lamps/terrace_shot.py"""
 import bpy, math, pathlib

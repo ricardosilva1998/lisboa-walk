@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """data/cams.json: the park's own views for tools/zonecheck.py; places in (s, u, metres over the ground).   parts/parque/run.sh cams.py"""
 import json
 from land import H, HERE, xy

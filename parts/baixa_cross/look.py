@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Both cross streets in Blender, houses by rule and the real ground: python3 tools/slot.py blender -b --factory-startup -P parts/baixa_cross/look.py -- parts/baixa_cross/cams.json parts/baixa_cross/cache/a
 First node parts/chiado/rows.mjs parts/<place>/data/houses.json parts/<place>/cache/rows.glb --near=x,y --r 90 for both places."""
 import pathlib

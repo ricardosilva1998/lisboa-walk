@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Heights of our floors against the neighbours' files and the simple city along each border (ours minus theirs, metres): uv run -q --with numpy --with shapely --with scipy --with pillow python parts/conceicao/seams.py
 Fanqueiros' file differs by up to its built height: when it loads, its meet() bends the last 3 m to the simple city's ground, which ours is."""
 import pathlib, sys; import numpy as np

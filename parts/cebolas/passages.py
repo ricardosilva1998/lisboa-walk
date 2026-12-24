@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The three arches that lead through the houses of Rua dos Bacalhoeiros up into Alfama (map: building_passage). floors.py lays their floor, rows.py cuts fronts, backs and walls and adds the vaults."""
 import math
 import numpy as np, shapely

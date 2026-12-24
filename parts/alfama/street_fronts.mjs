@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/alfama/street_fronts.mjs      what the house tool makes of our plain fronts -> data/street.json, read by street.py (Blender has no JavaScript). Run after rows.py
 import { readFileSync, writeFileSync } from 'node:fs';
 import { prepare, bender } from '../chiado/rows.js';

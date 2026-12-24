@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """uv run --offline -q --with trimesh --with shapely --with numpy python parts/vehicles/buses.py : the bus lines in the walk, with the trams they meet -> parts/vehicles/traffic.json (same form as lines.json, which stays as it is)
 Ways and stops: OpenStreetMap (route relations; 736 and 728 as in 2022). Each line is a closed round inside our area. A bus keeps to the right lane; where rails lie under that lane it drives on them, so that it stands in one queue with the trams."""
 import heapq, json, math, sys

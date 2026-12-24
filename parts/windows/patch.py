@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What the shared house tool needs for the windows of glass.js: a second upstairs glass beside the old one, only for rows that ask for it. Writes patched copies of the three files beside this one (trial_*, for the test page) and rows.json for their owners. Nothing outside this folder is changed.
 python3 parts/windows/patch.py; owners: python3 parts/roofs/patches/apply.py parts/windows/rows.json, before or after walls and roofs"""
 import json, pathlib

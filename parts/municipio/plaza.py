@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The square itself: floor (floor.py), pillory, ramps and stairs of the car park with their red railing, kiosk, bollards, flat roofs behind the house rows. Photos 827, 790, 822 (pillory), 856, 860 (kiosk, railing).
 Lamps, planters, parasols, benches and the bikes are placed by near.js from parts/props."""
 from common import *

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """All picture maps of the CCB, painted with numpy (nothing taken from photos). Noise and save helpers from parts/buildings/tex.py, normal() from parts/carmo/paint.py. Row 0 is the bottom."""
 import pathlib, sys
 import math, bpy, numpy as np

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Small glTF writer. Glb, noise: from parts/bica/glb.py (23 December), with pictures from our own tex/, copies of one mesh in one draw (EXT_mesh_gpu_instancing) and see-through mesh (alphaMode MASK)."""
 import json, pathlib, struct
 import numpy as np

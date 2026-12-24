@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What no29.py and no49.py share on top of houses3.py: a town house of about 1890 with bowed window heads, iron rails, mansard with dormers and lit shops, described by one dictionary Q:
 E length of the avenue front, C window middles, W window width, FL floors above the shops (foot, head, bow of the head, rail: 'in' the opening, 'c' along the front, 'e' one each), WALL and STONE colours, SIDE (corner points of the front round the corner, its window middles) or None,
 STRIPS upright stone strips (from, to), LEDGES string courses, CO cornice (foot, head), MAN mansard [(o, z) ...] from the cornice to the back, DORM (foot, head) of the dormers, SHOPS (from, to, kind) with kind 'shop', 'door' or 'gate', SHOP (head, sign height), CLOTH colour of the awnings, WEAR (seed, bleached, grime)."""

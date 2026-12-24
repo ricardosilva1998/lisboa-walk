@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground from the scripts Mouraria's lanes were made with, set to our box, border and streets: when their owner improves them we get it with the next run.
 U="uv run -q --with rasterio --with pyproj --with numpy --with scipy --with shapely>=2.1 --with pillow python parts/bairro_alto/ground.py"
 $U study      -> data/osm.json, cache/scan.npz       $U outline -> data/outline.json, place.json       (floors follow)"""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cameras of photos 275 (from the south-east) and 263 (from the north-east) together with the sizes of the memorial's body. Frame: x to the front (avenue), y north, z up from the top of the lowest slab, metres.
 Scale: the octagon of the map (corner radius 6.31, w663347632); the laser (laser.py) has the head at 9.9 and the block top at about 5.8 over the grass, it missed the thin spear. uv run --with numpy --with scipy python parts/memorial/measure/fit.py -> cams.json"""
 import sys; sys.path.insert(0, 'tools'); import guard

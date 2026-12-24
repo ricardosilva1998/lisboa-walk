@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Quick grey look at sculpted pieces without Blender: a ray caster for anything that can answer "how far is this point from the surface" (numpy + pillow).
   img = render(sample, lo, hi, pos, look, f=1.2, res=(800, 600))      sample(P (n,3)) -> distance (negative inside); lo, hi = box that holds the piece
 Helpers make `sample` from a distance field (field), from a relief on a wall (plane) or on a drum (drum), and join several (both).

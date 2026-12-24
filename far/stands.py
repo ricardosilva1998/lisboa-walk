@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What far.stand takes away under each landmark and finished place: data/hide.json, "stands" -> data/stands.json. build.py calls it; alone it takes seconds and changes no tile.
 uv run -q --with numpy --with "shapely>=2.1" python far/stands.py"""
 

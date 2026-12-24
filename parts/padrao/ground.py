@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The paved ground round the monument: outline, heights, quay walls and bank, in project metres. Shared by the far and the near version, no Blender."""
 import json, pathlib, sys
 import numpy as np

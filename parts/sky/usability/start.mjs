@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // CHROME: tools/slot.py looks for that word here before it gives a place on the MacBook
 // A first visit from the front page to the river: ROOT=<site> OUT=<folder> python3 tools/slot.py --pics node parts/sky/usability/start.mjs
 // Front page, tab icon, its button, first loading (a picture every 0.7 s), Play, landing, Rossio - Rua Augusta - arch - Praca do Comercio on foot, F8, Alt+Enter, Esc in full screen. Real keys. That Chrome itself keeps Esc for the page in full screen (keyboard lock) cannot be seen without a window

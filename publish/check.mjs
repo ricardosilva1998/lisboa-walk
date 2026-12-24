@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node publish/check.mjs [--part walk|exits|floor|start|sides|map|trips] [--url https://...] [--shot folder] [--views a,b: only these of the sides]   (no --part: all seven; sides only takes pictures; each part takes about a minute, only `walk` measures pauses, so run that one alone)
 //   the online package in its own Chrome: menu, drop into Rossio, walk to Rua Augusta, out through a side street and back. Fails on any page error, a lost picture or a wall in the way.
 import { spawn } from 'node:child_process'; import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';

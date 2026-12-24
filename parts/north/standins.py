@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Simple outlines of the three figures on the pediment, only for the light far version (far.py); near by stand the real ones of parts/statues: outline first, for 60 m and more (307, 308, 309).
 To remove them: delete this file and the word 'standins' in SECTIONS of build.py and in far.py.
 Local metres: x to the right as seen from the square, y away from the viewer, z up, feet at 0. Forms are plain bodies laid into each other, melted into one skin, then thinned out."""

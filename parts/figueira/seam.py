@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Seam with the detailed Rua da Prata (app/town.js: its box, y below -101.7, 32.3 m wide; heights: city/main.js, one even slope). The laser ground is 0.30 to 0.42 m
 lower there, so ground and doors rise to the street's height over the last 14 m. Used by ground.py (floor) and houses.py (doors). python3 parts/figueira/seam.py checks itself."""
 import json, pathlib

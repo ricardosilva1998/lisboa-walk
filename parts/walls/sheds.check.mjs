@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/walls/sheds.check.mjs      no browser: walls and doors of the three port sheds of Rocha, and only those, get the painted brick; no triangle is lost; the shader goes together
 import assert from 'node:assert'; import * as THREE from 'three'; import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 globalThis.location ??= { search: '' }; const { portSheds } = await import('./sheds.js'), root = new THREE.Group(), mats = new Map();

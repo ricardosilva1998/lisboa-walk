@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Half-size copies of the corner's textures, and 'field': the laid stones of 'plain' without the black dashes, with wider and darker joints. Called by build.py when tex/ is empty; -- --tex remakes them."""
 import bpy, numpy as np
 import base

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The tower in the real walk (/city/?places=torre_belem): the page to judge colours in, CONTRACT.md. From parts/maat/walkview.mjs.
 // python3 tools/slot.py --pics node parts/torre_belem/walkview.mjs --out <folder> [--only a,b]      pictures of views.json (free views; photo views stand where the photo's camera stood, level)
 // python3 tools/slot.py --web  node parts/torre_belem/walkview.mjs --eval <file.js>      asks the running page (the file's last expression). --root <folder>: another copy of the walk, e.g. the sky session's

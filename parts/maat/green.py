@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trees and shrub beds round the power station: green.glb (every kind once, near and light) and green.json (where the copies stand), read by near.js.
 python3 tools/slot.py blender -b --factory-startup -P parts/maat/green.py
 Trees come from parts/props/trees.py. Places, heights and widths from the laser (2 m cells), kinds from photos 012, 149, 156 and 201; ground of the beds: quay.BEDS."""

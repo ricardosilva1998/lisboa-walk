@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rua dos Douradores in three places, because the crossings of Assunção (west) and São Nicolau (Conceição session) lie between: parts/douradores_north, _mid, _south. No Blender, one minute; first houses.py:
 uv run -q --with numpy --with shapely --with scipy --with pillow python parts/douradores/build.py
 The way of parts/baixa_cross/build.py, used as it is; ours: the pieces and one front that stands on a neighbour's ground."""

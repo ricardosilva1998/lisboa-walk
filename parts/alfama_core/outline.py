@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Which ground and which houses are ours -> data/outline.json, place.json, shots/02-outline.png.   $U parts/alfama_core/outline.py
 First stage: from the viewpoint Portas do Sol down Rua Norberto de Araujo to Largo de Sao Miguel, Rua de Sao Miguel, Rua de Sao Pedro, Largo do Chafariz de Dentro, Rua da Regueira and the lower Rua dos Remedios."""
 import json, os, pathlib, sys

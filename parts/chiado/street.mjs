@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The shared house files (rows.js, build.js, look.js, bars.js) in one long street with many far balconies, Rua da Madalena, in a packed copy of the walk: old and new, one after the other.
 // python3 tools/slot.py --web node parts/chiado/street.mjs --pause --res 1920x1080 --root <package>      pauses of one run from Rua Augusta into the street, then frames a second at two spots; NEW=1 with the four new files
 // FRAMES=<folder> python3 tools/slot.py --pics node parts/chiado/street.mjs --res 1920x1080 --root <package>      48 frames one after the other while walking, at four spots: how much each pixel jumps back and forth (shimmer), with pictures

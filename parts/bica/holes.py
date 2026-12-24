@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Check: open ground of every triangle the page hides for us (its centre lies inside our outline) that our floor does not cover.   $U parts/bica/holes.py   (after paving.py)"""
 import json
 import numpy as np, shapely

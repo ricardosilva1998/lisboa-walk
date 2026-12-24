@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Wall tiles of no100.py, drawn after photo pr-01 (nothing copied from it): tex/no100_tile_c, 1.12 m wide, repeats sideways; tex/no100_rail_c, the cast-iron rail, 1.8 m wide, .95 m high (twice, for the two rows houses.railing knows). Lower three quarters: the wall pattern, three medallions of 2 x 2 tiles high; above it the blue border strip.
 uv run -q --with numpy --with pillow python parts/avenida/no100_tex.py"""
 import math, pathlib

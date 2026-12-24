@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Sizes of the lift from seven photos solved together: every camera and the tower's own measures are unknowns, scale comes from the map outline (skirt 15.0 x 8.5 m) and the laser heights of top deck, eaves, terrace and street.
 uv run -q --with numpy --with scipy python parts/lift/measure.py     prints the measures and writes cameras.json (tower frame: u = away from Carmo, v = north, z = project height)"""
 import json, math, pathlib

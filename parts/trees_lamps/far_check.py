@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Far and leaf-card materials as they leave Blender: no specular (pale glint against the sun, Ajuda; grey shards, Restauradores; 23 December).
   python3 tools/slot.py blender -b --factory-startup -P parts/trees_lamps/far_check.py"""
 import bpy, json, pathlib, struct, sys, tempfile

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // CHROME: tools/slot.py looks for that word here before it gives a place on the MacBook
 // Can a click on the map put a visitor into the small dock or the river? And: Space held jumps once. ROOT=<site> OUT=<folder> python3 tools/slot.py --pics node parts/sky/usability/basin.mjs
 import {URL0,sleep,D,tell,until} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';

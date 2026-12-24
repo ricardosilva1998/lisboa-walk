@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // CHROME: several pictures in one place of the queue. trial_all.mjs <folder>
 import { spawnSync } from 'node:child_process'; const out = process.argv[2], run = (name, place, ...more) => spawnSync('node', ['parts/windows/trial_view.mjs', '--out', `${out}/${name}`, '--cams', `parts/windows/cache/${place === 'fanqueiros' ? 'fan' : place}.json`, '--place', place, ...more], { stdio: 'inherit' }).status;
 const bad = [run('aurea', 'aurea', '--glaze', '^(ewindow|clay_glass)$'), run('alcantara', 'alcantara', '--glaze', '^riv_glass$', '--more', 'frame=white&stone=.12&across=60'), run('rocha', 'rocha', '--glaze', '^riv_glass$', '--more', 'frame=white&stone=.12&across=60')]; process.exit(bad.some(Boolean) ? 1 : 0);

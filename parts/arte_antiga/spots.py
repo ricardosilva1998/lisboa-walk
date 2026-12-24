@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground at named spots, median of 3 x 3 m, and tree tops of the place.   run.sh ../arte_antiga/spots.py"""
 from area import *; from scipy.ndimage import maximum_filter; import shapely; from shapely.geometry import Polygon, Point
 Q = dict(arte_antiga={'garden terrace middle': (-2100, -375), 'garden terrace west': (-2140, -376), 'street at palace door': (-2104, -326), 'street at museum west end': (-2190, -342), 'forecourt west front': (-2212, -365), 'forecourt lower': (-2212, -378), 'Jardim 9 Abril middle': (-2262, -362), 'garden parapet': (-2260, -386), 'top of stairs': (-2298, -390), 'landing middle': (-2299, -400), 'foot of stairs': (-2299, -415), 'avenue north pavement': (-2200, -424), 'avenue middle': (-2200, -433), 'chafariz foot': (-2107, -296), 'Largo top': (-2105, -266), 'Largo bottom': (-2100, -326)},

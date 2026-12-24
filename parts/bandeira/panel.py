@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The sunk field with the letters, and the stone pictures: zsh parts/arch_men/tools/py.sh parts/bandeira/panel.py. The stone is our own painted lioz of the King José at half size, no photo."""
 import pathlib, sys
 import numpy as np

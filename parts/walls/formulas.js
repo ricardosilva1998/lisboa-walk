@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Shader text only: walls and tiles painted by formula, in metres. surfaces.js lays the walls on models, patterns 21 and up are for `tiles` in a house list (city/look.js after next/tiles.json). Nothing is copied from a photo.
 // Keep to the small language that next/draw.py can read (no if, no ?:, no int): it paints the same text without a browser: next/draw.py <out.png>
 // c colour of the material (linear), p metres along the wall and height, up metres above the foot, down metres below the top edge (99 = not known), e size of a pixel in metres, o four numbers, A and B two more colours

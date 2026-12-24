@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Second half of flat.mjs: triangles seen straight on, sun from the upper left, as a picture."""
 import json, sys
 import numpy as np

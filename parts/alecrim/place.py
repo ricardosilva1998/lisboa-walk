@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Border and ground of this part, taken triangle by triangle out of the simple city (its ground fits the laser within 20 cm here), so no edge can step or gape.
 uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio python parts/alecrim/place.py      -> cache/ground.npz (T triangles, K kinds, rails), place.json"""
 import json, math, pathlib, sys

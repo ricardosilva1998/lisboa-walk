@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Outline and heights of our ground: cache/ground.npz, place.json. Ground is cut out against the neighbours' own outlines, so the seams are theirs exactly.
 uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio --with trimesh python parts/sul_sueste/plan.py"""
 import json, pathlib, sys

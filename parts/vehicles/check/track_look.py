@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Quick picture of the shared track with the train on it, no Blender: uv run --offline -q --with numpy --with 'shapely>=2.1' --with pillow --with trimesh --with embreex python parts/vehicles/check/track_look.py <out.png> <s along rail.json back> <beside, + north> <eye height> <look ahead m> <degrees>"""
 import json, pathlib, pickle, sys
 import numpy as np, trimesh

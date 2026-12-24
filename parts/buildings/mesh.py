@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Mesh kit. Local frame: o = metres out from the facade plane (+X), y = world Y (to the right seen from the square), z = up."""
 import math, bpy, numpy as np
 

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Floors the neighbours really load, as triangles in our metres -> cache/neigh.npz (maat, ccb: far.glb; padrao: height grid of walk.json).   ./run.sh neigh.py"""
 import sys; sys.path[:0] = ['tools']; import guard
 import json, struct

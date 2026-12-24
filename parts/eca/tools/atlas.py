@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Joins the picture sheets of several pieces into one, so that they are one draw: uv run -q --offline --with pillow python parts/eca/tools/atlas.py <part>, after paint.py and before build.py.
 model.SHEET = {sheet: (width, height, {piece: (x, y, side)})}, pixels from the upper left corner -> tex/<sheet>_{c,n,r}.webp; build.py moves the UVs with place()."""
 import pathlib, sys

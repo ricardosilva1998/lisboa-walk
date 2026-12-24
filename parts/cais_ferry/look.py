@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures under the project's sun and sky. python3 tools/slot.py blender -b --factory-startup -P parts/cais_ferry/look.py -- <folder in this part> <view,view|all> [cache/some.blend] [size, 1280] [page: sky light without shade indoors, as in the page; the only way to judge the inside]
 Views: views.json {name: [[s, t, z], [s, t, z], mm]} in the terminal frame (fframe.py)."""
 import json, math, pathlib, sys

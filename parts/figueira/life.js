@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What people hang out and put at the shop doors (photos 37, 88, 226): cloth blinds and banners on the first floor, boards over windows, dishes, card racks, clothes rails, menu stands. One mesh, one draw call, colours per point.
 // Fields in houses.json: cloths, banners, heads [floor, bay, colour], dish [floor, bay]. The stands follow from the kind of shop. No real names: banners carry plain shapes.
 import * as THREE from 'three';

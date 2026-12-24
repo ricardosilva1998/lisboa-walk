@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground triangles of one frozen build of the simple city, from its own tiles (far/cache/mesh.npz changes with every new build). Exact to 1 cm across, 4 mm in height."""
 import gzip, json, os, pathlib, struct
 import numpy as np

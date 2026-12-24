@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Garden things of the palace and park zones. Kit pieces stand at the origin, front toward -y, for the zone to place:
   kit_garden.glb: hedge_1m, box_ball, stone_bench, garden_lamp, small_bollard, fence_2m, gate_2m, park_lamp, park_lamp_far, cypress, cypress_far
 In place, project coordinates: hedges_parque.glb (hedges along data/plan.json), pergola_arte_antiga.glb, fig_estrela.glb.

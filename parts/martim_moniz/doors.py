@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Does any ground stand in the doorways? Along every street front (each .25 m, 3 to 25 cm behind the wall) the highest ground against the pavement 40 cm before it. Exit code 1 = more than 12 cm.
 uv run -q --with numpy --with scipy --with "shapely>=2.1" python parts/martim_moniz/doors.py [other ground.npz]"""
 import json, pathlib, sys, numpy as np, shapely

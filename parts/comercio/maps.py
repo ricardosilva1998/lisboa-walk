@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Paints the pictures of the square into tex/, all by code, no photo and no scan: uv run -q --with numpy --with pillow python parts/comercio/maps.py [name ...]
 Noise, stone and saving come from ../arch/paint.py (read only). Everything on a front repeats after exactly one bay, so bays join without a seam. Row 0 is the bottom. SIZE: metres one picture covers (across, up)."""
 import math, pathlib, sys

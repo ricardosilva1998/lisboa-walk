@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The one marble picture sheet of the north group: uv run -q --offline --with pillow python parts/writers/sheet.py -> tex/marble_{c,n,r}.webp, 2048 x 2048. After paint.py and pedestal.py."""
 import pathlib, sys
 from PIL import Image

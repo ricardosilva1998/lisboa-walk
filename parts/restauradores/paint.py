@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Picture maps of the station and the monuments, painted with numpy; nothing is taken from photos. Row 0 is the bottom.
 Carving is drawn as heights in metres on one sheet, W x H metres, that repeats along u. The same heights shape the mesh (station.band) and the normal map.
 blender -b --factory-startup -P parts/restauradores/paint.py -- [names]     paints them again"""

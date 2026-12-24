@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Outline of the place -> place.json, borders with heights -> data/borders.json, plan picture -> shots/01-plan.jpg.
 study.py and laser.py first, then:  uv run -q --with numpy --with 'shapely>=2.1' --with pillow python parts/sao_carlos/plan.py"""
 import json, pathlib, sys

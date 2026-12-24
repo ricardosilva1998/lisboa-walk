@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Things that stand in many places and share one mesh: capitals, windows, railings, doors, ceiling coffers.
 Every function returns a Mesh round its own origin: y = 0 on the axis, z = 0 at the foot (capitals: at the top), o = 0 on the wall plane. Sizes read from 306, 303 and 339."""
 import math, numpy as np

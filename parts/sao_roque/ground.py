@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground of São Roque and São Pedro de Alcântara: regions from the map and the simple city's street layout, heights from the laser (laser.py), as triangles -> data/floor.json, place.json, cache/ground.png
 uv run -q --with numpy --with scipy --with "shapely>=2.1" --with triangle --with pillow python parts/sao_roque/ground.py
 Every region has its own height. Where two neighbours differ, the edge between them becomes an upright face by itself: kerb, stair riser or garden wall, and above 35 cm also a line nobody walks through."""

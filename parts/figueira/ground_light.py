@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Third part of ground.py (runs inside it): floor.glb, the same walkable surface with few triangles and plain colours, for the version seen from far. Same height functions and kerb lines, so nobody jumps when ground.glb arrives."""
 def thin(p, hz, tol=.012, most=3.2, loop=True):      # drop points of a line that a straight stretch replaces within tol, sideways and in height
     p = np.asarray(p, float); q = np.c_[p, hz(p)]; q = np.r_[q, q[:1]] if loop else q; keep_ = [0]; i = 0; n = len(q)

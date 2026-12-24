@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Light version for views from afar: far.glb, at most 2,000 triangles, colours on the corners, same origin as part.glb. After paint.py: python3 tools/slot.py uv run -q --offline --python 3.13 --with fast-simplification --with pillow python parts/eca/tools/far.py <part>"""
 import importlib.util, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.dont_write_bytecode = True; part = sys.argv[1]; HERE = ROOT / 'parts' / part

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test pictures of the square with the sun of layout.json, several in one run.
 python3 tools/slot.py blender -b --factory-startup -P parts/comercio/preview.py -- --out x.png --view "x,y,z:x,y,z:mm[:ev]" [--view ...] [--sun x,y,z] [--res 960x640] [--samples 48]     -> x0.png, x1.png ..."""
 import argparse, json, math, pathlib, sys, bpy

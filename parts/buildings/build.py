@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """West facade of Rossio, y -76.5 to -28. blender -b --factory-startup -P parts/buildings/build.py [-- --noexport] [--trial]    (--trial writes part.blend, part.glb and tex/ to cache/trial/buildings/ and leaves the real files alone)
 Units, south to north: C cream house, N Cafe Nicola house, M Hotel Metropole (pediment), R start of the next house.
 Bay positions and heights were solved from photos 298, 123 and 111 (camera fit on the map's plot edges)."""

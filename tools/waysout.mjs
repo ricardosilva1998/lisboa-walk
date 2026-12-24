@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // WALK=<site folder> node tools/waysout.mjs <place>      every way out of a place, walked both ways on its middle line and 0.5 m to each side, with the page's own step and all neighbours loaded; no browser, about a minute.
 // Stricter than the page walk (tools/zonecheck.mjs), which goes round obstacles by up to 1.5 m and so missed the shut steps of Calçada da Bica Pequena (23 December 2026).
 // The ways: every street that crosses the outline in the place's place.json, and parts/<place>/waysout.json if it exists: [{"name": "door of the station", "path": [[x, y], ...]}] for doors, steps, terraces and corners the map does not know. They start on the highest floor there, or on the one nearest to z with [x, y, z] as first (and last) point.

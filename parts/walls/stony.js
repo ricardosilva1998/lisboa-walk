@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Ground floors of stone that one can tell from the plaster above, for house lists whose stone is all one pale tone (Rua do Crucifixo, Sapateiros south; photos baixa-grid 450, 472, 565). No data to build again:
 //   import { stony } from '../walls/stony.js';   addRows(scene, stony(houses), { street: 8, wear: 1 })
 const STONE = ['cfc6b4', 'bfb6a5', 'aaa396', 'cbb894'], PLASTER_FOOT = 3;      // pale, grey, dark grey, ochre limestone; one of three houses plastered down to the pavement stays so

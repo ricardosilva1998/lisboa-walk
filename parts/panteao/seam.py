@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground against the simple city's along the border: python parts/panteao/seam.py (after floor.py; numpy, shapely, scipy, pillow). Prints stretches where they differ by more than 5 cm, and what kind of ground the city has there."""
 import sys, numpy as np, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.argv = sys.argv[:1]

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Palacete Nunes Correia, Avenida da Liberdade 14 to 26, the long red and white palace on the corner of Largo da Anunciada, as in 2022. Measures, sources, guesses: no26.md. Shared tools and options: houses.py, houses2.py, houses3.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/no26.py -- --shot photo,front,close        no26.blend, .glb, _far.glb and pictures
 Frame: o metres out from the house line (u = 49.9 - o), y = -15.7 - s (southwards, to the right seen from the avenue; y = 0 is the corner), z up. The side front runs from o -21.9 to the corner."""

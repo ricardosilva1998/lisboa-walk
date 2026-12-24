@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground: streets and squares cut out of the simple city's surface (plan.py), the planked slope into the Tagus, the dry dock, the small dock's walls, quay walls, tram rails, the round bench."""
 import base, tiles
 from base import *

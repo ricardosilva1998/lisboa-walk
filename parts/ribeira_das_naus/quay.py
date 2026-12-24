@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The river side's stone work: courses and coping of the dry dock, the small dock's railing, outlet arch and planted rafts (photo p701), and east of the river steps rock armour, a low pale wall and a paved edge (p731, p741)."""
 from base import *
 import shapely

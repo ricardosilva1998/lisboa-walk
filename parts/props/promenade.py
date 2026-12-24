@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Bench, bin and cycle stand for a riverside promenade or park -> parts/props/promenade.glb
   uv run -q --with numpy --with pillow python parts/props/promenade.py [--draw out.png]
 Nodes bench (1.8 m, sitter looks to -Y), bin, cycle_stand (along X), lamp_two_arm (10 m, arms along Y), flood_mast (17 m). Origin on the ground; one material, so each is one draw when the place copies it instanced."""

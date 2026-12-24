@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 # uv run --with pillow --with numpy python parts/sky/castread.py <folder> [how many]   Finds moments in a recorded walk (walkrec.mjs --mode cast) where the picture jumps: each picture against the one before, in 32 x 18 blocks, after the usual change of the walk is taken off
 import sys, json, glob, os; import numpy as np; from PIL import Image
 d = sys.argv[1]; most = int(sys.argv[2]) if len(sys.argv) > 2 else 40

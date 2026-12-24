@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Runs tools/seams.js in the walk for tools/seams.py and takes pictures of the worst findings (CHROME: see walkpage.mjs).   node tools/seams.mjs --test: the rules without a browser
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

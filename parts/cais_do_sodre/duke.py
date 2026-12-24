@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The Duke of Terceira, bronze on the pedestal of pink.py: marshal's tunic, boots, sash, cords, cocked hat under his left arm, sabre, a tube in his right hand. No cloak (photos c244, c478, c484, c485, c158, c159).
 Made as King Pedro (parts/monument/king.py, imported, never changed): posed CC0 body -> distance field -> clothes sculpted on it here -> mesh, bake, paint. One step per call, from the project folder:
   B="python3 tools/slot.py blender -b --factory-startup --python-exit-code 1 -P parts/cais_do_sodre/duke.py --"

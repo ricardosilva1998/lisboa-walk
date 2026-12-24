@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The shaders of stone.py straight on the meshes, without a bake: a look at the stone in under a minute (colours only roughly those of the walk). The marble comes from its tiles in tex/ (run step tex after marble.py). --trial: meshes and pictures of cache/trial_s.
 python3 tools/slot.py blender -b --factory-startup -P parts/monument/stone_view.py -- <name> x,y,z,lx,ly,lz,fov,w,h[,stops[,x0,x1,y0,y1]] ...   one pair per picture -> cache/view_<name>.png; the last four: part of the frame, y from below"""
 import math, os, pathlib, sys

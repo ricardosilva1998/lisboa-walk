@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/stairs/bars.check.mjs      how much of the view the bars of a balcony cover, from straight ahead to along the wall; before and after. No browser, a second
 import { readFileSync } from 'node:fs'; import assert from 'node:assert'; import { bars, sides, leaning } from './bars.js'; import { loadPieces } from '../../city/build.js';
 const root = new URL('../..', import.meta.url).pathname, load = () => loadPieces(async (u, as) => as === 'json' ? JSON.parse(readFileSync(root + u)) : new Blob([readFileSync(root + u)])), was = await load(), P = bars(await load()), T = d => d.idx.length / 3;

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Carved bronze that is not a figure, sculpted with the same kit as the figures (sdf.py, figures.py are used as they are, not changed).
 console: what stands against the pier between two seated figures. Photo 171 shows a fan-shaped shell curling out under the cornice, a volute either side of it, a long hanging leaf below and a strand
 of fruit down each side; the scroll at the foot is behind the figures' rope and anchor. beast: the head that spouts water, four large ones on the finial, sixteen small ones round the upper bowl (1292, 231)."""

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/santo_antao/near.check.mjs [--now]     the place without a browser, with the page's own floor and obstacle code: every room reached on foot from the street, nobody falls out, triangles and draws, nothing left at the end
 // The neighbour's walls count too, with the two openings we ask for (GAPS). --now: without them, as the street stands today: nobody must get in. --next: with their own new walls (parts/sao_domingos/next), nothing cut by us
 import { readFileSync } from 'node:fs'; import assert from 'node:assert'; import * as THREE from 'three'; import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions';

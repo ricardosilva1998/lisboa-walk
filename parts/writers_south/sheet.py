@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The one bronze picture sheet of the south group: uv run -q --offline --with pillow python parts/writers_south/sheet.py [size] -> tex/bronze_{c,n,r}.webp. After paint.py."""
 import pathlib, sys
 from PIL import Image

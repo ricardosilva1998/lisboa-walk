@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The one key E: getting in and out of car, trams, buses and boats, with the line of text for it. app/game.js puts it on the walk as walk.enter; each kind of vehicle calls walk.enter.add(v) once and has no key, no text and no walk.beforeDraw of its own. v:
 //   offer(x, y, z)   four times a second on foot: null, or { door: [x, y, z], line, go() }. door: a free point just outside the door. line: [{ key, text, more }]. Without door and go it is only a notice, shown when nobody offers a door
 //   inside, step(now)   step runs before every picture, on foot too, and moves walk.camera while inside is true

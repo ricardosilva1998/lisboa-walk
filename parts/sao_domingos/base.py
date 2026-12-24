@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What every module here shares: the building kit of parts/buildings (imported, never edited), fronts that stand on their line, painted sheets, export.
 A module (church.py, palace.py, ...) has make(K): it adds objects through K and returns nothing. Build it with build.py, look at it with preview.py.
 Kit frame of a front: o = metres out of the wall, y = to the right seen from the street (0 = left end), z = up, true height."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The plain houses of Rua do Carmo -> data/houses.json, the list parts/chiado/rows.js builds.
 uv run -q --with numpy --with shapely python parts/carmo_streets/houses.py; then node parts/chiado/rows.check.mjs parts/carmo_streets/data/houses.json
 Facts: docs/city/carmo-streets.md (photos 1, 0, 24, 43, 46, 147, 148, 149). Windows from bottom to top: fr French, re tall, lo lower, sg small segmental."""

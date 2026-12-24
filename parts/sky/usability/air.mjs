@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Cost of the views from the air, not capped by the screen: ROOT=site node air.mjs      only with tools/slot.py --web, online and new by turns (airrun below in release-list.md). The start screen as it opens, then the city from three heights over Cais do Sodre as on the drop, and one over Rossio
 import {URL0,sleep,tell,until,places} from './lib.mjs'; import {launch} from './s5lib.mjs'; import {loadavg} from 'os';
 const errs=[], b=await launch(), c=await b.newContext({viewport:{width:1920,height:1080}}), p=await c.newPage(); tell(p,errs); p.on('pageerror',e=>errs.push(e.message.slice(0,200)));

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The three flower kiosks of the square and their stalls (photos 25, 1193, 82, 87, 1010, 17), in summer. Positions: layout.json `kiosks`.
 From build.py: `kiosks.build()` after `kit.start()`.
 Faces are modelled facing local -Y (x to the reader's right, y into the box), heights from the road. Vertex colour `wear` multiplies."""

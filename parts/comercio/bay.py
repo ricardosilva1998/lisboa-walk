@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One bay of the yellow wings as plain meshes, without Blender. Frame of a front: o out of the wall, y to the right of somebody looking at it, z up from the arcade floor; y = 0 is the axis of the arch.
 Sizes from photos 99 (front), 268, 342, 122 (arcade) and 1144 (mouldings), see NOTES.md. fine=False: the same bay for 40 m and more."""
 import math, pathlib, sys, types

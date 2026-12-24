@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """See the shapes in seconds without Blender: runs the same shape code, draws it with sun, shadows, pictures and one-sided faces. For judging shape, texture scale and colour while building; the real picture is Blender's or the browser's.
 uv run -q --with numpy --with pillow --offline --with moderngl --with mapbox-earcut --with triangle python parts/maat/quick.py [--far] [--only maat,station,quay] 092 "160,-60,5>165,20,0@28" ...     pictures: cache/look/ or the folder in LOOK_DIR, photo cameras by number or u,v,z of the eye > of the target @ lens in mm"""
 import json, math, os, sys, time, types, pathlib

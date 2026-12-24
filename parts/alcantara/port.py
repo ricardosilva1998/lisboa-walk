@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The port: quay cranes, yard cranes, containers, light masts, and the two passenger stations. Positions from the laser (cache/tall_*.npz), looks from photos riverside-602, 603, 634, 638, 806, 564. No names, no logos."""
 import pathlib
 import numpy as np, shapely

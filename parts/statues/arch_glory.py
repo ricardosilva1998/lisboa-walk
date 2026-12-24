@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Glory with her two wreaths on the Arco da Rua Augusta: 7.35 m to the star, seen from 25 to 90 m and from below (ARCH.md). Her seat: u 0, v -5.1, z 34.38; block x within 1.26, y -1.05 to 1.15.
 PY = /Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13, every run through tools/slot.py (SLOT_HERE=1 python3 tools/slot.py $PY parts/statues/arch_glory.py ...)
   look [cell cm] [views]     clay pictures of the fine shape in cache/arch_look/ (names in VIEWS; c407, c488 are the solved cameras of those photos)

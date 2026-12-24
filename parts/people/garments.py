@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Garments: cut from the rest-pose body as a shell, pulled taut and widened into real garment shapes
 (tubes for legs and sleeves, a straight drop below the chest), then given their own even mesh (quad remesh,
 about 9 mm edges: the body's topology and the slivers of the cuts made cloth crumple), skinned from the nearest

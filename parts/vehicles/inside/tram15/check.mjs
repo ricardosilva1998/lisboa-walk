@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/vehicles/inside/tram15/check.mjs    seconds, no page. tram 28's check on this car (its text, with the limits, frame and body of the long tram), then: is there floor in the joints when they bend, and over every walk rectangle
 import { readFileSync, writeFileSync } from 'node:fs';
 const here = new URL('./', import.meta.url).pathname, veh = here + '../../', C = veh + 'cache/inside/tram15/'; let t = readFileSync(here + '../tram28/check.mjs', 'utf8');

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """East half of the ruin: apse, side chapels, clock front, bell tower, transept with its free arches. Church frame, measures from cams.py (NOTES.md)."""
 from kit import *
 STONE, WARM, GREY, DARK, SOOT = (1, 1, 1), (1.03, 1.0, .95), (.80, .80, .79), (.62, .62, .61), (.40, .39, .37)

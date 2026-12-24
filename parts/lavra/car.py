@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The lift car at the lower stop -> car.glb.   uv run -q --with numpy --with 'shapely>=2.1' python parts/lavra/car.py   (then pack.mjs car)
 Read off photos 875, 876, 955 (sizes by eye): one level cabin, so the downhill end is a tall yellow front; the lower edge follows the rails. Left out on purpose: numbers, writing, adverts, graffiti.
 Shapes and the glTF writer come from parts/bica (models.py, glb.py), only read."""

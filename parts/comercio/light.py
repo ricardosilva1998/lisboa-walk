@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The light version: far.glb (houses, towers, river steps' stone) and floor.glb. python3 tools/slot.py blender -b --factory-startup -P parts/comercio/light.py [-- pictures]
 First, when a shape is newer than they are (or with "pictures"), it draws our own detailed bay and tower straight from the front in even light (tex/far_*.webp); the light version wears them on simple shapes. Before: maps.py, floor.py."""
 import json, sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))

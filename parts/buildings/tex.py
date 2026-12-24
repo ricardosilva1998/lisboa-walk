@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """All image textures, painted with numpy (sRGB 0..1). Poly Haven CC0 scans only lend their fine grain."""
 import math, pathlib, bpy, numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; TEX = HERE / 'tex'; PH = HERE / 'cache/ph'

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Walks the routes of walkview.mjs by calculation, against our own walls, posts and floor (no browser, ten seconds).   uv run -q --with numpy --with scipy --with shapely --with pillow python parts/santa_apolonia/routes.check.py      after floors.py and hall.py. The page has the last word."""
 import sys,json,re,math;sys.path.insert(0,'parts/santa_apolonia')
 import numpy as np

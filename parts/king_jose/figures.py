@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Figures of the King José monument as smooth volumes (parts/statues/sdf.py), in the monument's frame (see model.py). South = -y is where horse and king look.
 bodies(name, near) -> [(name, material, vertices, faces)]; names: king (horse, rider, snakes: bronze), east (Fame, elephant, fallen man), west (Triumph, horse, fallen man).
 Stage: masses. Positions read from the photos with measure/cam.py."""

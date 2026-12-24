@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What stands behind the station's front: the station's body, the long roof over the platforms and the retaining building beside Avenida Palace, as plain bodies with roofs at the laser's height -> hall.glb (same file near and far).
 uv run -q --with numpy --with shapely --with scipy --with triangle python hall.py"""
 import json, pathlib

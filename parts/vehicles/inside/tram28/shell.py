@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The near tram without its present inside, for look.mjs and check.mjs: python3 tools/slot.py blender -b --factory-startup -P parts/vehicles/inside/tram28/shell.py ; writes cache/inside/tram28/shell.glb. This is the split tram.py needs: inside(B) as an object of its own, `inside_0`"""
 import pathlib, sys
 VEH = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(VEH))

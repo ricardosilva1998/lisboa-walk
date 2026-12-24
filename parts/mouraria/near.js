@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Mouraria, the lanes between Martim Moniz and the castle hill, in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   addMouraria(scene, kit)   at once: light.glb (floor that carries the walking, never drawn; everything in plain colours), house rows from afar.  full(): near.glb and the houses of parts/chiado/rows.js
 import { addRows } from '../chiado/rows.js';

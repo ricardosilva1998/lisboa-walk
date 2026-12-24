@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground against Cais do Sodré's exact border heights (their data/border-west.json): steps over 10 cm.     ./run.sh border_check.py"""
 import json, numpy as np, shapely, floors
 R = json.loads((floors.ROOT/'parts/cais_do_sodre/data/border-west.json').read_text())['border']; o = []

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One look from above at the roofs of every place in a package that uses parts/roofs/roofs.js, as VIEWS for compare.mjs: python3 parts/sky/usability/roofviews.py <site>. Aims at the place's densest group of roofs"""
 import json, sys, os, glob, re, statistics as st
 S = sys.argv[1].rstrip('/'); on = json.load(open(f'{S}/app/places.json')); on = {p if isinstance(p, str) else p.get('folder') for p in (on if isinstance(on, list) else on.get('places', on))}; out = []

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Small street things of Rossio: the three flower kiosks (kiosks.py) and the rest (things.py).
 python3 tools/slot.py blender -b --factory-startup -P parts/street/build.py [-- --textures --next]
 Writes part.blend and part.glb. Textures: tex.py, kiosks_tex.py and things_tex.py through uv, remade when missing or asked for."""

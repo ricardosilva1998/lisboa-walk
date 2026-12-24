@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """uv run -q --with numpy --with shapely python parts/avenida_water/ponds.check.py      the finished ponds: every pool level, water under its rim everywhere, pools falling downhill, rim covers avenida's, bridges free"""
 import json, pathlib, struct, sys
 import numpy as np, shapely

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/avenida/seam.check.mjs      the join with parts/restauradores at y 405: both floors as they are drawn, heights and kind of surface every 25 cm on either side; fails on a step over 5 cm or a gap
 import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 globalThis.self ??= globalThis; globalThis.createImageBitmap = async () => ({ width: 4, height: 4, close() {} }); console.error = () => {};

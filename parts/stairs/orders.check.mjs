@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/stairs/orders.check.mjs      what is ready for single places: built as the page builds it, counted, on the owners' own lines
 import assert from 'node:assert'; import * as THREE from 'three'; import { readFileSync } from 'node:fs'; import { addStairs } from './stairs.js'; import { arteAntiga, saoCarlos, mouraria, aljube, duqueCourt, duqueBar, alegria } from './orders.js'; import { visitor } from './walk.mjs'; import { walker } from './shapes.js';
 globalThis.document = { createElementNS: () => ({ addEventListener() {}, removeEventListener() {} }) };      // no pictures here

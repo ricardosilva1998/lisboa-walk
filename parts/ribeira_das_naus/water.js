@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Still water of the small dock: the facades mirrored in it (photo p701). One picture all round, taken once from the middle of the dock; the look-up is corrected for the two house fronts, so windows stand where they belong.
 import * as THREE from 'three';
 const MIDDLE = new THREE.Vector3(-150, -8.72, 781), NORTH = 751.3, EAST = -118.1;      // page coordinates (x east, y up, z south): the fronts' planes

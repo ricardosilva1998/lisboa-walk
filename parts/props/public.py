@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """part_public.glb: part.glb without the brand_ objects, for the online version. build.py runs it after every export; alone: python3 parts/props/public.py
 The brand_ objects and their meshes go here; south's prune() (imported, not changed) drops what only they used and fails on a brand name left. No Blender needed."""
 import importlib.util, json, pathlib, struct, sys

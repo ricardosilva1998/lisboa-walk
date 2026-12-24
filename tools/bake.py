@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Bakes the indirect light of one part (sky and lamp light plus sun that has bounced; no direct sun) for the browser. All parts are loaded.
 blender -b --factory-startup -P tools/bake.py -- --part buildings [--light sky|sun] [--samples 256] [--density 12] [--size 4096]
 Run it once with --light sky and once with --light sun (about a minute each, same GPU lock as render.py). Order does not matter:

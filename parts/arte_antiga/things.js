@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // One of the three river buildings: the shared stretch of the riverside plus small things near by.   withThings(scene, kit, place, { files, hide, tiles, windows, iron, ...options of addStretch })
 // <place>/data/things.json (from site.py): { piece of trees_lamps/kit_garden.glb: [[x, y, foot z, turn in degrees, length factor], ...] }. files: models that stand in place already. hide: our own simple shapes with these materials go while the real pieces are there. tiles: colours of the roof tiles (parts/roofs). windows: a call of parts/windows/zones.js; what it hangs on the front is there near by only. iron: call of parts/stairs/orders.js, gets data/railing.json; its railing stands near by only, its walls always.
 // Only our own floor.glb is touched: the scene is shared, and the neighbours use the same material names.

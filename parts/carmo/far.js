@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Convento do Carmo for views from far away (from about 60 m): two draw calls, one small picture. far.glb is made by build.py -- --far.
 //   import { addFarCarmo } from '/parts/carmo/far.js';  const carmo = await addFarCarmo(scene);      // stands in its place; showFar(false) takes it away
 // Church, chapels, clock front, bell tower and churchyard. Of the simple city it replaces the church house, map way 96301719.

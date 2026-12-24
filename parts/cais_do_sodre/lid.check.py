@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Nothing of our station shell may stand in the halls of parts/cais_platforms: rays up through the concourse and west through the hall's window, against part.glb.
 uv run -q --with numpy python parts/cais_do_sodre/lid.check.py"""
 import pathlib, sys, numpy as np

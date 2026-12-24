@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Bands in a finished pavement: the Baixa's black key pattern, and gutters of dark basalt. For places whose floor is cache/floors.npz (T, M, uv) and parts/crucifixo/glb.py.
   put(H, keys=[...], gutters=[...])   cuts the bands out of the kind 'cubes' and names them 'key' and 'gutter'; heights stay. A band is (x0, y0, x1, y1, width): its edge at the road, the pavement on the left of the way 0 to 1.
   src = source(src); exec ...; kinds(g); g['main']()   teaches glb.py the two kinds.      Test: uv run -q --with numpy python parts/ground/strips.py"""

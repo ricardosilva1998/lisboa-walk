@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """West row of Rossio, from the table in west_houses.py. python3 tools/slot.py blender -b --factory-startup -P parts/west/build.py [-- --only P,A [--save]]
 The kit of parts/buildings is imported, never changed."""
 import hashlib, math, pathlib, random, sys, time, types

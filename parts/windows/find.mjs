@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/windows/find.mjs parts/x/part.glb ...      what glaze() finds in a model: windows, panes, sizes, per material. No browser, no pictures
 import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'; import { panesOf, PANES } from './glass.js';
 export async function bare(file) {      // the shapes without their pictures

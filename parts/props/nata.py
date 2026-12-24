@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pastel de nata on its blue-rimmed plate, for the loading page (menu/ renders it): saves nata.blend (collections `pastel_de_nata`,
 `pastel_de_nata_steam`; `test_studio` is only for our own test picture) and a picture shots/pastel-de-nata.jpg. Metres, z up, origin under the plate's middle.
 lockf -k <scratch>/blender.lock env SLOT_FIRST=1 python3 tools/slot.py blender -b --factory-startup --python-exit-code 1 -P parts/props/nata.py -- <percent> <samples> [name]"""

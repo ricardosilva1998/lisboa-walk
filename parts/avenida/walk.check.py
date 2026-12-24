@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk everywhere? Floods the floor from the south end round every wall and post of data/things.json (body .3 m) and reports dry spots and closed ways out. No queue, seconds.
 uv run -q --with numpy --with shapely --with scipy --with pillow python parts/avenida/walk.check.py"""
 import json, pathlib, sys

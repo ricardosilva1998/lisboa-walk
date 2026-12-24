@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the riverside ground: smaller copies of parts/cais_do_sodre/tex (512 points), and two of our own: bank (irregular pale slabs with dark joints) and track (ballast with sleepers).      ./run.sh tex.py"""
 import pathlib, numpy as np
 from PIL import Image, ImageFilter

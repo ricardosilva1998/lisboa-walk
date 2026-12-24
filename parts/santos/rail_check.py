@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Do the rails lie on the line the Cascais train follows (parts/vehicles/rail.json)?     ./run.sh rail_check.py"""
 import json, sys, numpy as np, shapely, floors, build
 from shapely.geometry import LineString

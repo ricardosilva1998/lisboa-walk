@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Inside of the old tram (28, 12, 25) for who rides in it: python3 tools/slot.py blender -b --factory-startup -P parts/vehicles/inside/tram28/build.py -- [--fast] [--relight: light of the last bake, new LIFT and HUE] [--beside: into cache/inside/tram28, to be checked and then moved here in one go]
 Places and most shapes are those of inside() in tram.py; new here: seats, floor, wall boards, window frames, light and all pictures (pictures.py). It takes the place of the whole inside() there. Frame while building: that of tram.py (nose -y, z up over the rail, x > 0 left); soup.write turns it.
 Writes inside.glb and inside.json"""

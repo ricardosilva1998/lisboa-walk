@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Carving for the ruins of the Carmo: frame of the Manueline twin window in the apse wall, leaves of the pier capitals and of the portal's capitals, finial over the front portal.
 Measured on photos 298 and 269 (window; scale: the two lights, 2.22 m over all), 357 (pier capitals; shaft .54 m), 210 (portal; block under the finial .60 m). Plain numpy, frame as in carved.py: o out of the wall, y right, z up.
 Meant for one stored copy each: the pier capital goes into the shape of the pier that build.py places many times."""

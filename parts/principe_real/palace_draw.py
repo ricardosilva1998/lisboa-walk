@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Small software picture of the palace in plain numpy: triangles with their paint, sun and shadow. For the tests without Blender and for the light version's picture."""
 import math, numpy as np
 import palace_shape as S

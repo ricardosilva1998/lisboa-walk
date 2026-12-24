@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The near Adamastor of the statues session (parts/statues/cache, 23 December) as one file -> adamastor.glb, in its own frame; near.js puts it at ADAMASTOR. After the model of parts/sao_roque/statues.py.
 uv run -q --with numpy --with pillow --with scipy python parts/santa_catarina/statues.py"""
 import pathlib, shutil, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Paving pictures from the ones this project already made (square and road): 8 s. uv run -q --with numpy --with scipy --with pillow python parts/chiado/tex.py -> tex/{light,sett,kerb}_{color,normal,orm}.webp and dark_color.webp"""
 import pathlib
 import numpy as np

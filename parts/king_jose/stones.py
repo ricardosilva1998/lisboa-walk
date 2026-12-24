@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The stonework one can touch: kerb, paving, side walls, steps and terrace, every stone a piece of its own with worn edges and a dark joint behind it (photos 19, 22: courses of 0.41 m, kerb stones of 1.2 m, steps in lengths of about 2 m).
 masonry() -> {name: (verts, faces, uv per corner in tiles, tint per corner)}; tinted() gives loose bodies (pillars, urns) the same uv and tint."""
 import numpy as np, sys

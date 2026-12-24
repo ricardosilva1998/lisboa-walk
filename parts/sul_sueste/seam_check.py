@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Largest height step to Campo das Cebolas and Praça do Comércio along the shared lines. uv run -q --with numpy --with trimesh --with shapely python parts/sul_sueste/seam_check.py"""
 import pathlib, sys
 import numpy as np, trimesh

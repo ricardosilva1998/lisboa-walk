@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // PROBE=drive/reach.mjs [WALK=<folder>] node drive/moving.mjs: where can the car get to? About a minute, no browser.
 // 1. From its parking place everywhere it can roll to, over kerbs, 95 cm from every wall: nowhere may lie where nobody can walk, or it drives through something that is drawn.
 // 2. Random keys from many places (SEED=<n>): never in a closed place, never under the ground, the visitor always gets out beside it.

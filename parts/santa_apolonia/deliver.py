@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our files for a release. r34-files.txt: "<sha256, first 12>  <file in the repo>  [-> path in the package, where it differs]".
 python3 parts/santa_apolonia/deliver.py list > parts/santa_apolonia/r34-files.txt      python3 parts/santa_apolonia/deliver.py into <package's site>      (checks every sum, then copies)"""
 import hashlib, pathlib, re, shutil, sys

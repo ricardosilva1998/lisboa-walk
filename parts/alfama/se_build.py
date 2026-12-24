@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The Sé, Lisbon's cathedral: shapes from se.py, pictures from se_paint.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/alfama/se_build.py               near version: se.blend, se.new.glb (se_pack.py turns it into se.glb, when no picture run is loading that)
 python3 tools/slot.py blender -b --factory-startup -P parts/alfama/se_build.py -- --far       far version: se_far.blend, se_far.glb (same calls, coarse)"""

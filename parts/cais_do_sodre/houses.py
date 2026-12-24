@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plain house rows round the square, Pink Street and Rua do Alecrim: map + my ground + facts from photos -> data/houses.json, built by parts/chiado/rows.js. After plan.py.
 uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio python parts/cais_do_sodre/houses.py"""
 import json, math, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Outline against the neighbours -> place.json, data/border.json; plan picture -> shots/01-plan.jpg.   ../belem_river/run.sh ../belem_palace/plan.py
 South: exactly the jagged north line of parts/belem_river/place.json (whole triangles of the simple city; footbridge and round stair stay theirs): run again whenever they change it. Elsewhere along house backs and garden walls; no border runs along the middle of a street."""
 import sys; sys.path.insert(0, 'parts/belem_river')

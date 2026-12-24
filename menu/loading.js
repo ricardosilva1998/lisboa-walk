@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The screen between a click and the flight, when the place is not loaded yet: a comic cover of our own, slanted panels of pictures in two layers, a title, a line about Lisbon, a true bar.
 // Pictures and lines are in loading/list.json: a new picture needs no code. All movement is transform and opacity (Web Animations), so it stays smooth while the city is being built.
 import { get } from './map.js';

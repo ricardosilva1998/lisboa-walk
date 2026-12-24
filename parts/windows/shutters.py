@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """White double doors with panelled leaves, shut, in a dark green frame (photo 25: fountain bay of the Palácio de Belém). For models built with Front of parts/terreiro_do_trigo/kit.py; no material and no draw of its own.
     from shutters import shutters      # parts/windows on sys.path
     shutters(f, y0, y1, z0, z1, deep=.12)      # f: Front, the opening, deep: how far the wall's pane lies back

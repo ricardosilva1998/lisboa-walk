@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """House fronts for parts/chiado/rows.js and plain bodies behind them: data/houses.json, data/bodies.json. After ground.py.
 zsh parts/sao_bento/run.sh houses; node parts/chiado/rows.check.mjs parts/sao_bento/data/houses.json
 After parts/santa_catarina/houses.py. Lines from data/footprints.json (map and laser), eaves from parts/roofs/data/sao_bento_bodies.json, feet from floor.json. Colours from the photos where one shows the house (LOOK), else dealt out. A front that climbs more than 2 m is cut into pieces: every piece has its own ground floor, the window rows above run through."""

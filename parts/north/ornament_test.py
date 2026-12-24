@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The carved ornaments on a plain wall at the real place, front in shade, in the light of tools/render.py; needs no part.blend.
 python3 tools/slot.py blender -b --factory-startup -P parts/north/ornament_test.py -- --set garlands,figures [--scale .5] [--samples 48]
 Sets: see SETS. Pictures go to cache/orn/. Always prints the triangles of every piece, one and with all copies."""

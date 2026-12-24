@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Map and laser heights of this place, cut once. uv run -q --with rasterio --with pyproj --with numpy python parts/sao_domingos/study.py
 -> data/osm.json (outlines and points in layout.json metres, OpenStreetMap, ODbL), cache/scan.npz (ground, top; 0.5 m, our z)"""
 import glob, json, pathlib, sys

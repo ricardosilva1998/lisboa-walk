@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The raised stone table between the station and the river terminal, the red lane along the station's kerb, covers and mended asphalt (photos cais-do-sodre 24, 27, 197). feet: the loaded floor.glb. Check: node parts/ground/areas.check.mjs
 // Estimated: the red lane beyond x -722 (the photo ends there), where the covers and mended pieces lie.
 import { dashes, parallel, round } from './strew.js';

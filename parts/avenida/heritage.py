@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Hotel Heritage, Avenida da Liberdade 28, corner of the lane to Largo da Anunciada: the blue house with 4 and 7 windows in a row, as in 2022. Measures, sources, guesses: heritage.md. Shared tools and options: houses.py, houses2.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/heritage.py -- --shot photo,front,corner        heritage.blend, .glb, _far.glb and pictures
 Frame: o metres out from the house line (u = 50.05 - o), y = 7.57 - s (southwards, to the right seen from the avenue; the corner is at y = E), z up. The side front is drawn in its own frame (side): t = metres from the corner."""

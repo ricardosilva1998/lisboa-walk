@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The laser scan round the station on a 1 m grid -> cache/grid.npz, with profiles through station and museum.
 uv run -q --with numpy --with rasterio --with pyproj --with pillow --with shapely python parts/santa_apolonia/measure.py      12 s the first time"""
 import json, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The shared shape kit (parts/terreiro_do_trigo/kit.py) with our folder and our materials, and a few shapes of our own."""
 import math, pathlib, sys, types
 import numpy as np, shapely

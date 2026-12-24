@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Capital of the column (step C4), built from single solid pieces that overlap: no height field, no blur, no thinning. Heights are metres above the foot of the marble base, as in model.py.
 Every piece is one formula sampled twice: closely for the bake (fine), coarsely for part.glb (light), so both surfaces lie on each other and the light one keeps every hollow.
 Side coordinates (u along the side, o distance from the axis, z). half = pieces that also come mirrored (8 times), side = pieces that come 4 times; a corner piece is a side piece on the diagonal.

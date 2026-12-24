@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Prudence (`mon_prudence`), the seated stone woman at the north-west corner of the Dom Pedro IV monument (parts/monument/WOMEN.md): clay only, laid out like fortitude.py and built with the ridges of women.py.
 A calm clothed mass cut to the outlines of three photos, long folds traced in photo pixels, then head, arms, mirror and feet as finer pieces; all ends as ONE closed skin. State: NOTES-prudence.md.
 Frame: she faces -Y, +X is her left, z 0 = top of the seat block, the pier's face at y 0. Metres at her real size.

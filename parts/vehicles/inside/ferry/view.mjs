@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Pictures from inside a vehicle (test page view.html).   SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/vehicles/inside/ferry/view.mjs <vehicle> <folder> [name,name] [back&sparkle]      sparkle: also moves the head a little and counts what jumps
 // shots.json of the vehicle: { name: [[eye x, y, z] or number of the seat, [turn to the left, down] in degrees or [x, y, z] to look at, degrees of view upright, "extra address"] }
 import { spawn } from 'node:child_process'; import { mkdirSync, readFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';

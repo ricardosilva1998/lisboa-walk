@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Free photos of the three river landmarks (arte_antiga, necessidades, congressos), for looking only; the tool is docs/city/photos.py.
 python3 parts/necessidades/photos.py list | palace | get <place> <n> [<n>...]     list -> data/photos/<place>.json, pictures -> parts/<place>/cache/m/"""
 import pathlib, sys

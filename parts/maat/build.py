@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """MAAT and Tejo power station.
 python3 tools/slot.py blender -b --factory-startup -P parts/maat/build.py -- --far       far version: far.blend, far.glb (colours only, no pictures)
 Without --far: near version part.blend and museum.glb, station.glb, ground.glb (needs the pictures of tex.py); --only station,ground builds just those files, without part.blend"""

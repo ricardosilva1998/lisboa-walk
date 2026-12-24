@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One man from his fine shape to a light mesh with a picture sheet, by the tools of the King José and Pombal: SLOT_HERE=1 python3 tools/slot.py blender -b --factory-startup -P parts/arch_men/sculpt.py -- ww -> cache/ww.npz"""
 import importlib.util, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent; sys.dont_write_bytecode = True

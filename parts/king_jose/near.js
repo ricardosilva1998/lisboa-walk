@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The King José monument for people who stand near it. Loads by distance: figures.glb (king, groups, carving) and part.glb (stone, fence); farther than `far` metres only far.bin is drawn.
 //   import { KingJose } from '/parts/king_jose/near.js';  const king = await new KingJose(scene).start();  ... each frame: king.update(camera.position)
 // look(material): called once for every material, for the light of the place. Our metres: x east, y north, z up are x, -z, y here.

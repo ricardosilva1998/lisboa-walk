@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Fortitude (`mon_fortitude`), the seated stone woman at the south-west corner of the Dom Pedro IV monument (parts/monument/WOMEN.md): clay only, by the method of Justice's last round
 (NOTES-women.md, "Folds in space"): cameras first, a plain cloth mass cut to the outlines of two photos, folds traced in photo pixels and cut last on the mesh; what is bare or hard
 (head with the lion hood, crossed arms and hands, paws, club, bare shin and boot) is made finer in its own field; everything ends as ONE closed skin. State: NOTES-fortitude.md.

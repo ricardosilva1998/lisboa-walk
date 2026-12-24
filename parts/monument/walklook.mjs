@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The column in the walk itself (needs CHROME): SLOT_LIMIT=300 python3 parts/monument/one.py --pics node parts/monument/walklook.mjs   -> cache/walk/*.jpg
 import { mkdirSync } from 'node:fs'; import { walkPage } from '../../tools/walkpage.mjs';
 const out = 'parts/monument/cache/walk/'; mkdirSync(out, { recursive: true });

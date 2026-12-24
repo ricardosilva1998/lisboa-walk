@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/municipio/edge.check.mjs [place]: can somebody walk from the simple city's streets into a building of the place? Names stretches of its outline that are neither open ground (walk.json `open`) nor shut by a wall. Loader from far/ways.mjs
 import { readFileSync } from 'node:fs';
 const ROOT = new URL('../..', import.meta.url).pathname,

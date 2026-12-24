@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plan of the Miradouro de Santa Catarina: map + 50 cm laser + the hand-read lines below -> data/plan.json, shots/01-plan.jpg, cache/laser.npz (ground and top every 50 cm).
 uv run -q --with numpy --with shapely --with pillow --with rasterio --with pyproj python parts/santa_catarina/plan.py        (20 s, 0.3 GB; ends with its self-check)
 Project metres: x east, y north, z = sea level + 10.3 lower. Lines read by eye from laser or photo say so; everything else is map (OpenStreetMap) or laser (DGT 2024)."""

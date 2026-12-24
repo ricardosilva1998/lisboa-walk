@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The kit's trees on each ordering zone's own tree list -> parts/trees_lamps/trees_<zone>.glb: nodes `<kind>` and `<kind>_far`, instanced,
 project coordinates. One material, so each kind is one draw.
   uv run -q --with numpy --with pillow --with rasterio --with pyproj python parts/trees_lamps/zone_trees.py [zone ...]

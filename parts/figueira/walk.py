@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 # python3 parts/figueira/walk.py [from [to]]      walks routes from..to (all by default; split over three runs side by side) of data/routes.json (check.mjs writes it) on foot in the shared page: a way out another part or the simple city closes shows here
 import json, pathlib, subprocess, sys
 R = pathlib.Path(__file__).resolve().parents[2]

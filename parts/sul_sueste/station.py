@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The hall of Sul e Sueste: north and south front, side walls, roof, and the room one looks through. Heights h above the ground at the door (study: docs/city/sul-sueste.md, photos 25, 26, 28, 30)."""
 from base import *
 DOORS, PIERS = ((2.05, 7.95), (9.7, 15.6), (17.35, 23.2)), (.70, 8.75, 16.65, 24.35); R, ZC = 2.825, 3.075      # the arched windows are half circles whose foot hides behind the canopy

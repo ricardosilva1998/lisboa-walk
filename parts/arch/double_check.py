@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Doubled faces in far.glb: rays on a 10 cm grid against each upright side (arch frame); two outward faces less than 3 cm apart draw stripes from 100 m on.  uv run -q --with numpy python parts/arch/double_check.py"""
 import sys, pathlib; sys.dont_write_bytecode=True
 import numpy as np

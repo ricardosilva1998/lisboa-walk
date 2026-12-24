@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Black pinwheels in the white paving before the station, as shapes: black = wheels(area), area and result in the station's frame (o metres out of the front, y from its north corner, see station.py).
 Read from Wikimedia photo santa-apolonia-614 (2017) laid flat, checked with 177 (2022). A wheel is four right-angled triangles, long side on the grid line, a quarter turn apart; the arms of two neighbours fill the line between them.
 Safe: middle part y 18 to 34, o 4 to 19. Beyond it the same rule goes on, shortcut: nobody has seen those parts, correct them when a photo from above turns up.

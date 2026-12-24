@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The test page runs these calls with ?next. g: a loaded model, f: its file
 import { glaze } from './glass.js'; import { stained, skylight } from './leadlight.js'; import { gallery } from './gallery.js'; import { ajuda, arteAntiga, belem, congressos, museum, necessidades, saoBento } from './zones.js'; export * from './zones.js';
 /** For places that build their panes in the page: after everything stands */

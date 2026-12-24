@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Hand models of the Bica street in plain Python (no Blender): lower station with its hall, ramp walls, two cars, wires, poles, lanterns -> cache/models.npz.   $U parts/bica/models.py   (after paving.py)
 Read off photos 401, 440, 461, 473, 482, 486, 518. Units metres; colours are sRGB hex in the code, linear in the file. Left out on purpose: graffiti, stickers, the station's sign text."""
 import numpy as np, shapely

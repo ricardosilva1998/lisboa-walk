@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground: streets, lanes, stairs, yards -> cache/ground.npz + cache/walls.json (near), with `light` cache/floor.npz (carries the walking), with `view` cache/view.npz (seen from afar). Layers and stairs work as in parts/martim_moniz/ground.py, whose code is borrowed.
 uv run -q --with numpy --with scipy --with "shapely>=2.1" python parts/mouraria/floors.py [light|view]"""
 import sys; sys.path.insert(0, 'tools'); import guard

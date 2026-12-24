@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Pictures in the real walk (CHROME: tools/walkpage.mjs), views.json from views.py.   SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/alecrim/pics.mjs [name,name] [--out folder]
 import { mkdirSync, readFileSync } from 'node:fs'; import { parseArgs } from 'node:util'; import { walkPage } from '../../tools/walkpage.mjs';
 const { values: o, positionals: [only] } = parseArgs({ allowPositionals: true, options: { out: { type: 'string', default: 'parts/alecrim/cache/page' } } });

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Laser heights of the CCB and the garden as pictures and a grid. uv run -q --with rasterio --with pyproj --with pillow python parts/ccb/laser.py
 Writes cache/laser.npz (x, y, ground, top; 1 m steps, z of the project) and cache/laser-*.png with a line every 50 m."""
 import pathlib, sys

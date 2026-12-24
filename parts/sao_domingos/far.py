@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Light version of the special fronts: every one photographed straight on from its finished model, all on one sheet with holes where the sky is.
 python3 tools/slot.py blender -b --factory-startup -P parts/sao_domingos/far.py [-- church palace ...]   -> tex/far.webp (2048 x 1024), data/far.json [a, b, z0, z1, u0, v0, u1, v1] for near.js
 Lit evenly from all sides without a sun, so the sheet holds colour and corner shade only; the page's sun does the rest."""

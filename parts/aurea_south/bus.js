@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 (async () => { // stands on the lane north of Santa Justa until a bus holds the walker up, then: does it leave by itself, can one step aside and walk on?
   const S = city.square.town, nap = ms => new Promise(r => setTimeout(r, ms)), at = () => [city.me.x, city.me.y].map(v => +v.toFixed(2)), log = [], t0 = performance.now(), T = () => +((performance.now() - t0) / 1000).toFixed(1);
   const cars = () => S.spots.all.filter(p => p.up && p.folder === 'vehicles').flatMap(p => [...p.solid(city.me.x, city.me.y, 3), ...p.up.solid?.(city.me.x, city.me.y, 3) ?? []]).map(w => [w.ax, w.ay, w.bx, w.by].map(v => +v.toFixed(1)));

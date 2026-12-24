@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Coloured windows with lead lines (photo 425, Casa do Alentejo) and a dirty glass roof (photos 381, 384). Drawn by formula in the browser, nothing is loaded; each material is one draw, as before.
 //   stained(model, { match: /^sa_colour$/ })      every pane of that material: a round one becomes the rose, an upright one the window. One bare face per pane, 2 cm apart or more, no bars
 //   skylight(model, { match: /^sa_glass$/ })    milky glass with dust lines where the sheets overlap; the iron ribs stay in the model

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reads the triangles of a GLB in project metres (x east, y north, z up), for measuring only: tris('parts/x/part.glb', box=(x0, y0, x1, y1)) -> [(node name, material name, n x 3 x 3)]"""
 import json, pathlib, struct
 import numpy as np

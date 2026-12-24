@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stone saints for the portals: CC0 base bodies (parts/statues/body.py), posed, dressed in cloth that hangs, hair and beard carved as locks, then one closed stone skin.
 python3 tools/slot.py blender -b --factory-startup -P parts/jeronimos/robes.py -- [peter,paul]       poses the bodies (cache/robes/<name>_body.npz), all without names; needed again only when a pose or a face changes
 R="uv run -q --python 3.13 --with numpy==2.3.4 --with scipy --with fast-simplification --with pillow python parts/jeronimos/robes.py"      no queue, about a minute and under 2 GB each

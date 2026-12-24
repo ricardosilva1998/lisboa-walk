@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Map, laser and simple city round Rua do Crucifixo, cut once -> data/osm.json, cache/scan.npz, cache/city.npz.
 python3 tools/slot.py uv run -q --with rasterio --with pyproj --with numpy --with shapely python parts/crucifixo/study.py"""
 import json, pathlib, runpy, sys

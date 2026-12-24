@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Measured numbers of the south row, nothing else. x, z in world metres (+x = east = left in the picture), o = metres out from the plaster of S2 and S3.
 Source: docs/square/south.md; the arch from photos 1000 and 1020 straightened onto the wall, depths from 1193 (seen from the side) with 1000 and 1020. See NOTES.md."""
 import math

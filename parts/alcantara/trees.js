@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Trees of the riverside: the shared files of cais_do_sodre, three levels a kind. addTrees: from parts/cais_do_sodre/near.js (23 December; not exported there), plus tall: from afar only trees of that height.
 import * as THREE from 'three';
 const NEAR = 32, MID = 110, TALL = 16;      // metres from which a tree shows its middle and far shape; from afar smaller trees stay away

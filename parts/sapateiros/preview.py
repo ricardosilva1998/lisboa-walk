@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """tools/render.py with the cameras of the photos: blender -b --factory-startup -P parts/sapateiros/preview.py -- --photo 1016 [--flat] --out parts/sapateiros/cache/x.png [render.py arguments]
 Same light. --photo: position, roll and shifted picture centre of a solved photo (cameras.py, cache/front.json). --flat: cache/flat.blend, the level street the photos were solved in, for comparing; else the real ramp, the camera at the same height above the pavement.
 Only our own part stands there: render.py's ground and stand-in blocks would cover the ramp. A plain floor stands in for the passage floor of parts/south."""

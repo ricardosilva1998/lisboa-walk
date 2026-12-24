@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Everything that lies on or stands along the roads and the railway: lane lines, crossings, cycle way, lamps, masts and wires of the overhead line.     ./run.sh street.py checks itself."""
 import math
 import numpy as np, shapely

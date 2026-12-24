@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Belém river front between MAAT and the Padrão in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   addBelemRiver(scene, kit)   at once: floor.glb (carries the walking) and marks_far.glb.  full(): near.glb, things.glb (trees) and the shared boats (parts/boats) at our berths
 import * as THREE from 'three';

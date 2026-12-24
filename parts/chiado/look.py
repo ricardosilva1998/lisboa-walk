@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the place in Blender under the project's sun and sky: python3 tools/slot.py blender -b --factory-startup -P parts/chiado/look.py -- <cams.json> <out folder> [name,name] [--rows parts/<place>/tex/rows.glb]
 Rows come from rows.mjs (no dirt, no signs), everything else from parts/chiado/part.blend when it is there. cams.json as for view.mjs."""
 import json, math, pathlib, sys

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Alfama, the tram 28 way, in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   addAlfama(scene, kit)   at once: floor.glb (carries the walking, shells of houses), painted house rows, the churches from far.  full(): near.glb, things.glb, rows, the churches
 import * as THREE from 'three';

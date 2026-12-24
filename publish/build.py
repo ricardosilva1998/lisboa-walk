@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Collects what the online preview needs into .public/ and nothing else: python3 publish/build.py, then: cd .public && railway up --detach --no-gitignore --service lisboa-walk
 Live at https://lisboa-walk-production.up.railway.app (/: the website, /menu/: the whole walk), Railway project lisboa-walk.
 Never copies reference/, notes, scripts or .blend files: only what is named here."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Simón Bolívar, bronze, on a dark smooth plinth with a rounded natural ground: bolivar(h) -> Field, h = cell in metres. Frame of model.py: he looks to -y, x = right in the photo = his left. Read by eye from photos 298, 269, 199; the face is invented, back and right side too (no photo).
 Alone, for looking in cells of .010 to .014: head(h), hand_r(h), hand_l(h)."""
 import pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The Commons photos this place is built from, for looking only -> cache/m/sao-domingos-<n>.jpg (n = row in docs/city/photos/sao-domingos.json, with author and licence)
 python3 parts/sao_domingos/photos.py            |   uv run -q --with pillow python parts/sao_domingos/photos.py sheet      contact sheets cache/sheet<k>.jpg"""
 import json, pathlib, sys

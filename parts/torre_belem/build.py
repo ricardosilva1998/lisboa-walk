@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Torre de Belém: tower, river bastion, footbridge and shore.
 python3 tools/slot.py blender -b --factory-startup -P parts/torre_belem/build.py              near version: part.blend, part.glb
 python3 tools/slot.py blender -b --factory-startup -P parts/torre_belem/build.py -- --far     far version: far.blend, far.glb (same shapes, coarser, one small picture)

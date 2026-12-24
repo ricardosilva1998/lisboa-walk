@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Fronts of Rua da Madalena for parts/chiado/rows.js -> data/houses.json, data/walls.json, cache/shell.npz.   $U parts/madalena/houses.py [--list]   then: node parts/chiado/rows.check.mjs parts/madalena/data/houses.json
 Every house edge that looks onto our floor: foot from the floor, eave from the simple city (laser), storeys from the eave. FACTS: what the photos show (numbers: data/photos.md); the rest is dealt out by the shares in docs/city/baixa-grid.md, section 10. Tools: parts/alfama/rows.py."""
 import os, json, math, sys, zlib

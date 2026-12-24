@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """cache/pubroot: the project as links, with the avenue's (and Restauradores') <name>_public.glb in place of <name>.glb, to see in the real page what visitors get:
 python3 parts/avenida/public.root.py; APP=$PWD/parts/avenida/cache/pubroot PAGE='places=avenida&nobrands' python3 parts/avenida/real.py lane,pond"""
 import pathlib, shutil

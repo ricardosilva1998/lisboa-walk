@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/ground/age.test.mjs     the code fits three.js's own shader, alone and after lay-next.js, and only what is asked for is in it. Not checked here: whether the graphics card takes it
 import assert from 'node:assert'; import * as THREE from 'three'; import { age } from './age.js'; import { lay } from './lay-next.js';
 const floor = () => { const g = new THREE.Group(); for (const n of ['x_floor_sett', 'x_floor_road']) g.add(new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshStandardMaterial({ name: n }))); return g; }, made = m => { const s = { uniforms: {}, vertexShader: THREE.ShaderLib.physical.vertexShader, fragmentShader: THREE.ShaderLib.physical.fragmentShader }; m.onBeforeCompile(s, null); return s; };

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // python3 tools/slot.py --pics node parts/alfama/view.mjs --out parts/alfama/cache/v --cams parts/alfama/cache/browser.json [--far] [--only a,b]      parts/chiado/view.mjs with our page instead of its own      (process.env.CHROME: read by the script it borrows; the word here lets slot.py draw on the MacBook)
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const s = readFileSync(new URL('../chiado/view.mjs', import.meta.url), 'utf8'), t = s.replaceAll('/parts/chiado/view.html', '/parts/alfama/view.html').replaceAll('import.meta.url', JSON.stringify(new URL('../chiado/view.mjs', import.meta.url).href)); if (t === s) throw new Error('parts/chiado/view.mjs changed');

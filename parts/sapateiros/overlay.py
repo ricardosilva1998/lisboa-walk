@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Lay the model over a photo in seconds, without Blender (idea: parts/south/overlay.py): a stand-in for bpy, a small z-buffer, the edges in cyan. The street is level here, as the photos were solved (street.PHOTO).
 uv run -q --with numpy --with scipy --with pillow python parts/sapateiros/overlay.py <photo> <out folder outside the project> [--units C,A,W1] [--crop x0,y0,x1,y1] [--wide 1800]   -> <photo>-edges.jpg, <photo>-model.png
 --points: only the numbers, distance in pixels and metres between measured points of 1016 and 1025 and the same points of the model."""

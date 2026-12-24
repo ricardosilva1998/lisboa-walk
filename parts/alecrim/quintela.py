@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Largo do Barão de Quintela: the low iron fence round the garden (photos 1402, 1438). Palms and pines stand in data/places.json. The monument is not built: docs/polish/alecrim.md."""
 import json
 from base import *

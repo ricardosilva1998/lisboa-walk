@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Several test pictures in one Blender job, each made by tools/render.py: blender -b --factory-startup -P parts/fountain/views.py -- <views.json> [name,name]
 views.json: {"parts": "fountain/cache/trial_x", "out": "parts/fountain/cache/<folder>", "res": "900x700", "seconds": 20, "views": {"name": ["x,y,z", "x,y,z", mm, ev]}}; paths from the project root."""
 import gc, json, pathlib, runpy, sys

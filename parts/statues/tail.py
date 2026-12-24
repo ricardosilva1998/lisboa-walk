@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Fish body, leaves and folds, shell and locks of the pool figures as explicit meshes (vertices, quads), kept beside the distance-field mesh instead of
 being blended into it: a voxel grid is too coarse for crisp scales and thin edges. Pure numpy. Life size, the figure's own axes."""
 import numpy as np

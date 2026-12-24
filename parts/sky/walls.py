@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Footprints of the simple city's houses that Rossio and the places (app/places.json) replace -> app/walls.json, so that nobody walks into them (app/around.js). Open stay: a place's own floor (asked in the page) and arched ways through.
 far/ hides these houses, and with them went their walls: on 23 December one walked through the theatre's front (online r19c).
 uv run --with shapely --with numpy python parts/sky/walls.py [<package>/.public/site]   (again for every package, after app/places.json: a place hides whole houses, wider than its own strip; from Rua dos Douradores one walked into those of Rua dos Fanqueiros)"""

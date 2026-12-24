@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What you walk on: the net of floor.py and the steps of the pillory. One material per kind of ground; near.js reads the kind from its name."""
 from common import *
 import json

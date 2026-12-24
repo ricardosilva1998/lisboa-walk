@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The fountains in the walk (/city/) with a trial build in place of part.glb; nothing on disk changes, only this browser's request is sent to the other file.
 // python3 tools/slot.py --pics node parts/fountain/view.mjs --out <folder> [--glb parts/fountain/cache/trial_water/part.glb] [--cams rim,bowls,...] [--bench]     (--bench: through --web, times count only there)
 import { spawn } from 'node:child_process'; import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { parseArgs } from 'node:util';

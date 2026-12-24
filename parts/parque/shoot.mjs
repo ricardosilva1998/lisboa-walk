@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Pictures of the park in the page while the avenue's old simple park still stands there: hides that one first (picture only, nothing is changed). CHROME: see tools/walkpage.mjs
 //   python3 tools/slot.py --pics node parts/parque/shoot.mjs <out folder> [view,view ...]      views: data/cams.json, from cams.py
 import { mkdirSync, readFileSync } from 'node:fs'; import { walkPage } from '../../tools/walkpage.mjs';

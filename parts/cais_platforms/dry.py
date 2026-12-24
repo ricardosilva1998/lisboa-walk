@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Runs the modules without Blender, in seconds: finds mistakes and counts triangles before a build waits in the queue.
 [uv run -q --with numpy] python parts/cais_platforms/dry.py [--far] [module,module]"""
 import importlib, math, pathlib, sys, types

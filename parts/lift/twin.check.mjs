@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/lift/twin.check.mjs   exactly one lift is drawn at any time: ours or the city's far one, whichever comes first, from high up too, and beside a neighbour that goes to rest. Real app/places.js, near.js and far.js, made-up models
 import assert from 'node:assert'; import { registerHooks } from 'node:module'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const mesh = () => new THREE.Group().add(new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial())), box = x => [[x, 0], [x + 50, 0], [x + 50, 50], [x, 50]];

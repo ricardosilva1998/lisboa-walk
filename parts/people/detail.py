@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """After the simulation, in the pose: which skin is hidden, thickness at open edges, seam and hem distances,
 cloth materials (procedural here, baked to pictures later), things in the hands."""
 import heapq, math

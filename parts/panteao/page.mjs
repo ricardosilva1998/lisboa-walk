@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The light version in the real walk: SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/panteao/page.mjs      pictures in parts/panteao/cache/page, page errors (CHROME: tools/walkpage.mjs)
 import { mkdirSync } from 'node:fs'; import { walkPage } from '../../tools/walkpage.mjs';
 const out = 'parts/panteao/cache/page', views = { stair: [[1188, -283, 30.8], [1222, -276, 37], 24], foot: [[1189, -273.5, 31], [1198, -280, 28.8], 24], wall: [[1212, -314, 26.4], [1226, -290, 34], 24] }; mkdirSync(out, { recursive: true });

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The light versions of landmarks and finished places, seen from above and from away: one list for the page of the simple city and for the walk.
 //   const above = addAbove(scene, far, { changed: () => ... });      far: what openFar gave. changed: something new stands there, draw the shadows again
 //   above.follow(camera.position);                                   once a frame; returns how many are on their way

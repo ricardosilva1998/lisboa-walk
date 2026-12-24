@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Overlay and local camera fit against the monument model (heights above the foot of the marble base).
 uv run --with numpy --with scipy --with pillow python ov.py fit 237 [--free f]   fit the camera of a photo to the model outline
 uv run ... ov.py show 237 [x0 y0 x1 y1]                                           draw the model outline over the photo

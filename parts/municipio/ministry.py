@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The other fronts of our own: the ministry in Rua do Arsenal (photos 784, 792, 957, 958), and the former church with the museum wing (827, 822, 793). Everything else round the square is rows of plain houses (houses.py)."""
 from common import *
 G, STRING, FIRST, HOODZ, THIRD, CORN, EAVE = -6.2, 1.05, 2.0, 5.75, 6.85, 9.1, 10.7      # ministry: ground, band between the floors, first-floor sills, hoods, small windows, cornice, top

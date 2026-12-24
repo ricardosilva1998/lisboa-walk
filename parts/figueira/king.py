@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """King João I on his horse in Praça da Figueira: a stand-in with the right outline; the statues session makes the real one.
 python3 tools/slot.py blender -b --factory-startup -P parts/figueira/king.py [-- shape finish look | -- shot 52 --out <x.png> --blend king[,ground]]
 shape: the bronze from its fine form to a light mesh with baked shade (cache/king.npz, about 2 minutes); finish: pedestal, pictures, king.blend, king.glb, king_far.glb. look: test pictures in cache/king. Without a word: shape finish.

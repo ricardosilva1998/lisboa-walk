@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Photos of the river front in the project's own lists (docs/city/photos), nothing downloaded: python3 parts/terreiro_do_trigo/photo_find.py"""
 import json, pathlib, re
 R = pathlib.Path(__file__).resolve().parents[2] / 'docs/city/photos'

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Walking on a phone, only in the online version: left half of the screen is a stick, right half looks around. It plays the keys and the mouse the pages already know.
 if (matchMedia('(pointer: coarse)').matches) {
   const on = t => t.target.tagName === 'CANVAS' && !t.target.closest('dialog'), down = new Set(), fingers = new Map();

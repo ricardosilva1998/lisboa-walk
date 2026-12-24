@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Tram tracks and zebra crossings of the map (OpenStreetMap, far/cache/osm-*.json) in our street -> data/tracks.json.   uv run -q --with numpy --with shapely python parts/fanqueiros/tracks.py"""
 import json, pathlib, sys
 from shapely.geometry import LineString, box

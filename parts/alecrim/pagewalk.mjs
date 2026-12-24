@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Pictures first, then every way out walked in the page, both ways, with the zone check's own steps (tools/zonecheck.js, ways(), without its long look at what is reached), plus the door of Bica's station and the paved corner to Cais do Sodré. (CHROME: tools/walkpage.mjs)
 // SLOT_LIMIT=480 python3 tools/slot.py --pics node parts/alecrim/pagewalk.mjs [view,view] [--out folder]
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'; import { parseArgs } from 'node:util'; import { walkPage } from '../../tools/walkpage.mjs';

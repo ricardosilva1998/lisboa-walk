@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """West back row, traced on photo 33 (see relief.py). x to the right, y down, pixels of the 1608 wide photo; depths in metres from each figure's own depth, plus = towards the viewer.
 The prow is to the right. Heads, hats, cross, palette and staff stay from the kit (fig_west_back.py) through `keep`."""
 from relief import K, L, tubeline as T

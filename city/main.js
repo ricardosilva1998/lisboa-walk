@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The street page: loads one street's data and the shared pieces, builds houses near you and forgets them behind you, lights and draws them.
 // Picture pipeline, sun and sky are Rossio's (app/shaders.js, parts/sky), written out again because app/main.js cannot be imported without opening Rossio.
 import * as THREE from 'three';

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the part alone in the light of tools/render.py, several cameras in one go:
 python3 tools/slot.py blender -b --factory-startup -P parts/martim_moniz/preview.py -- --cams plaza,hotel [--width 960] [--samples 24] [--ev 0] -> cache/v-<name>.jpg
 A camera is x,y,z (metres over the project's zero) to look at x,y,z with a lens in mm; CAMS lists them, the photo beside each."""

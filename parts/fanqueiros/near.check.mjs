@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/fanqueiros/near.check.mjs      walks the whole street without browser or queue, with the page's own ground and obstacle code (44 cm wide, steps up to 25 cm), light and near: every mouth must be reached, no hole and no step over 14 cm (kerbs are 12) outside the stairs. Then unloads. After parts/chiado/near.check.mjs. The sides of the neighbours: seams.py
 import { readFileSync } from 'node:fs'; import assert from 'node:assert'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 globalThis.self ??= globalThis; globalThis.requestAnimationFrame = f => setTimeout(f, 0); globalThis.createImageBitmap = async () => ({ width: 4, height: 4, close() {} });

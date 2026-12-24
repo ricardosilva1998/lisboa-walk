@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reference photos, for looking only. a<n> = position in docs/city/photos/alfama-castle.json, c<n> = in praca-do-comercio.json, r<n> = in riverfront.json (author and licence there).
 /usr/bin/lockf -k .slotphotos.lock python3 parts/cebolas/photos.py 500|1280|1920 a1385 c975 ...      pictures go to reference/refs/ceb-<n>.jpg (-s = 500 px; not in git)"""
 import json, pathlib, sys, time, urllib.error, urllib.request

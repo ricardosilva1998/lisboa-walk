@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Facts of Calçada do Duque: edges, flights, walls, whose house is whose. No output; plan.py and build.py read it. Metres: x east, y north, z = height above sea - 10.3.
 Heights: laser (cache/laser.npz, from study.py). Edges: feet of the houses and walls in OpenStreetMap (data/map.json). Photos: chiado-carmo 1340 to 1398."""
 import json, math, pathlib; import numpy as np, shapely

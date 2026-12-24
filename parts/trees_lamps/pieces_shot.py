@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The small pieces of 23 December side by side at eye level, to look at them -> parts/trees_lamps/shots/pieces-{1,2}.jpg.
   python3 tools/slot.py blender -b --factory-startup -P parts/trees_lamps/pieces_shot.py"""
 import bpy, math, pathlib

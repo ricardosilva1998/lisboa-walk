@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Monument to Rosa Araújo: woman(h) = the city of Lisbon in marble, stone(h) = step, plinth and block, bust(h) = bronze; each a Field, h = cell in metres. Frame: model.py; read by eye from photo 210, the only one, with the camera moved .05 to the right (cache/rosa_look.py).
 In the original her upper body is bare; here she wears a long, loose, opaque robe closed at the neck with a mantle over it. Sides, back and both faces are invented. Alone, for looking in cells of .010 to .014: head(h), hand(h), waist(h)."""
 import importlib.util, pathlib, sys, types

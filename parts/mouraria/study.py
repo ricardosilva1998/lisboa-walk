@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Map cut-out and laser grid of this place -> data/osm.json, cache/scan.npz. Same job as parts/martim_moniz/osm.py + study.py, for our box.
 uv run -q --with rasterio --with pyproj --with numpy --with shapely python parts/mouraria/study.py"""
 import sys; sys.path.insert(0, 'tools'); import guard

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where the marble bust west of the Museu Militar stands: camera of photo santa-apolonia-230 from the museum's west front, then the bust by its height (2.94 m) and its foot on our floor.
 uv run -q --with numpy --with scipy --with shapely --with pillow python parts/santa_apolonia/bust_place.py      pixels read by eye in the 1280 px photo, +- 2"""
 import math

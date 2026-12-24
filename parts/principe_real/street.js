@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Street furniture of Praça do Príncipe Real: garden lamps, benches, hedge and shrubs along the beds, on the tram road masts, wires, posts, a stop post and the direction signs. All from the floor mesh (bed edges, kerbs), made in the page.
 // street() is called once in addPrincipeReal (walls and posts must be there at once); shown with full().
 // Photos 24, 73 (masts, wires), 49, 167, 168 (lamps), 169 (benches; the ring round the cedar is cedar.py's), 99, 115 (posts, signs).

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plan of one place: reads <place>/data/plan.json, writes <place>/place.json (its edge along whole triangles of the simple city) and <place>/shots/01-plan.jpg, prints overlaps with every other place, border heights, houses inside.   run.sh ../arte_antiga/plan.py <place>
 data/plan.json: name, add, outline [[x, y] or {"follow": other place, "x": [from, to]}], ways [[x, y, text]], marks [[x, y, number]], own (map ids coloured as landmark), views {name: [x, y, tx, ty]}"""
 import sys; from area import *

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // WALK=<site> PLACES=aurea_south node parts/aurea_south/sidescan.mjs: from the middle of Rua Áurea, at every metre, how far east and west one can walk (steps of 10 cm: longer ones jump through walls)
 globalThis.walk = { covered: true }; globalThis.location = { search: '?places=' + (process.env.PLACES ?? '') };
 const { T } = await import('../../drive/route.mjs'), { Vector3 } = await import('three'), up = () => T.spots.all.filter(p => p.up).map(p => p.folder); const mid = y => -37.54 + (y + 200) * .0194, open = { east: [], west: [] };

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the west row that the kit does not have: canal tiles, office windows, graffiti. Painted with numpy through the kit's tex (its save, noise and scans); sRGB 0..1, row 0 at the bottom."""
 import math, numpy as np, tex
 from tex import fbm, smooth, hexc, save, inside

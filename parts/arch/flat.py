@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Straighten a photo onto an upright plane of the arch, in metres, to read sizes. Output goes to a scratch folder, never into the project.
 uv run -q --with numpy --with pillow python parts/arch/flat.py <photo file> <camera name> <v of the plane, or u=...> u0,u1,z0,z1 <pixels per metre> <out.jpg>"""
 import json, pathlib, sys, numpy as np

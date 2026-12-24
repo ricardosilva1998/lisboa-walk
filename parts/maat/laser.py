@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Laser heights round the MAAT as a picture and a table.  uv run -q --with rasterio --with pyproj --with pillow python parts/maat/laser.py x0 x1 y0 y1 out.png [surface|ground]"""
 import pathlib, sys
 import numpy as np

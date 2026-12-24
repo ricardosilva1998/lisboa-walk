@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/vehicles/sail.check.mjs : a round of the ferry without a browser: no jumps, no hard turns, clear of the quay and the other boat, exactly at the pier
 import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
 import { BERTH, sway, timetable } from './sail.js';

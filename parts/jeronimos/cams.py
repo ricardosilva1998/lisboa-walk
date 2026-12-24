@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cameras of the photos, solved together with the points seen in them. Like parts/carmo/cams.py, but the image centre may be shifted too (photos that were cropped or whose verticals were straightened).
 Our frame: u eastwards along the front of the long wing, v to the north (wall face of the wing = 0), z as in the whole project.
 uv run -q --with numpy --with scipy python parts/jeronimos/cams.py    prints the errors and writes cams.json

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the finished files with sun and shadow without browser or Blender (depth buffer of parts/panteao/look.py):
 sh: uv run -q --with numpy --with pillow python parts/estrela/look.py <view> [...] [--far] [--width 900]     -> cache/look-<view>.jpg. A view of VIEWS, or x,y,z,lookx,looky,lookz,mm"""
 import importlib.util as il, json, math, pathlib, sys

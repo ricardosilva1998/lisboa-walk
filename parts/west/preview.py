@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test render of this part. Options, light and camera are those of tools/render.py; it only takes away the plain blocks that stand where our houses are and fills in the paving.
 python3 tools/slot.py blender -b --factory-startup -P parts/west/preview.py -- --out <x.png> --parts west,buildings --ev 1 --pos=.. --look=.. --mm .. [--photo 82 --width 1280]
 --nobrands hides every chain's lettering.

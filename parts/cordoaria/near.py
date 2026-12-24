@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes of the near version, plain numpy: build.py uses them in Blender, dry.py draws them without it.
 Facade frame as in mesh.py: o out of the wall, y to the right seen from outside, z up. Every face brings its place in a picture (maps.py):
 stone (4 m sheet: smooth, rough, white plaster, dirty), clay (16 tiles x 12 rows), gates, rooms; 'paint' has only its corner colour. Shapes that repeat are built once (SHAPES) and placed (PLACES)."""

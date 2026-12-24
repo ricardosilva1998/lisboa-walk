@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """How much of the sky every corner of a mesh sees, baked in Blender. Corners touch other stone and would read 0, and whole walls came out dark; so each face is measured on a copy, a little inside its edges and 2 cm off the wall."""
 import bpy, numpy as np
 def seen(ob, distances):

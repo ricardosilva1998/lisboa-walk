@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The near version from cache/ and tex/: python3 tools/slot.py blender -b --factory-startup -P parts/eca/tools/build.py -- <part> -> parts/<part>/part.blend and part.glb, origin in the middle of its foot; then pack.py. A part with a stone.py also gets its stone and the inscription."""
 import importlib.util, pathlib, sys
 import bpy, numpy as np

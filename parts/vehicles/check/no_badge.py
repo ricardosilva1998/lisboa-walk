@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Wipes the shapes of brand_ meshes that no node shows any more (publish/build.py takes away only the link). python3 no_badge.py in.glb out.glb"""
 import json, struct, sys
 

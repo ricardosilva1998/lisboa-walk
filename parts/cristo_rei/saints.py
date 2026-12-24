@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The four evangelists on the corners of the base, white marble, as distance fields like figure.py. No Blender. After photo 65 (Luke); nobody published the other three close up, they follow the usual signs: lion, angel, eagle.
 uv run -q --with numpy --with scipy --with scikit-image --with fast-simplification python parts/cristo_rei/saints.py      writes cache/saints.npz for build.py
 u = right as seen from the front, y = front, z = up from the plinth's marble step, metres; corners come out as x = -u."""

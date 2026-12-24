@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The near version of the King José monument: blender -b --factory-startup -P parts/king_jose/build.py
 First sculpt.py for each piece (shapes and masks into cache/) and paint.py (pictures into tex/). -> part.blend (all), part.glb (stone and fence) and figures.glb (king, groups, carving); then python3 parts/king_jose/pack.py here (half the size); near.js loads both. Farther away far.bin is enough."""
 import pathlib, sys

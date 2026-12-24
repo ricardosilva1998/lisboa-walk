@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The boats with sun and shadow, without Blender or browser (depth buffer of parts/panteao/look.py). First check.mjs, which writes what stands where.
 uv run -q --with numpy --with pillow python parts/boats/look.py out.png kit | scene.json x,y,z,lookx,looky,lookz,mm [--width 1200] [--belem | --with place.glb]"""
 import json, math, pathlib, struct, sys

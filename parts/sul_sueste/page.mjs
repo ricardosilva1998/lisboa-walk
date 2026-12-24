@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Sul e Sueste in the real walk, without touching app/places.json (address ?places=sul_sueste). Frame from parts/buildings/cache/walk.mjs.
 // SITE=<absolute site folder of a trial copy> PLACES=a,b (default: this folder, sul_sueste,quay,cebolas)
 // python3 tools/slot.py --pics node parts/sul_sueste/page.mjs --out parts/sul_sueste/cache/page [--far] "name|x,y,z|x,y,z|mm" ..      --web and --speed: frames per second

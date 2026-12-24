@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Measures São Vicente de Fora in the laser scan and the map: plan picture and heights (docs/city/sao-vicente.md).
 uv run -q --python 3.13 --with rasterio --with pyproj --with shapely --with pillow --with numpy python parts/sao_vicente/study.py [x0 x1 y0 y1 step out.png]"""
 import sys; sys.path[:0] = ['tools', 'far']

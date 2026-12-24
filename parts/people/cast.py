@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The people: every number that makes one invented person different from the next.
 macro and targets are MPFB's (age 0.5 = 25 years, 0.75 = about 57, 1.0 = 90); nobody is modelled on a real person."""
 COTTON = dict(mass=0.25, stiff=15, bend=0.5)

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Branch skeletons by space colonisation (limbs grow towards free space inside lobed crowns), then tubes and leaf cards.
 Everything returns plain arrays: verts, faces, uv per corner, material index per face."""
 import numpy as np

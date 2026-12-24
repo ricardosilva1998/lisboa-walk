@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures all shops of the street share, after REVIEW1 (findings 4, 5, 15, 17): pale stone, wear of gold and of paint, leaded glass, the houses opposite for the panes. Painted from noise and own drawing, no photo. 40 s.
 uv run -q --with numpy --with pillow python parts/carmo_streets/looks.py      -> tex/stone2_*, wear_*, leaded2, mirror"""
 import math, pathlib

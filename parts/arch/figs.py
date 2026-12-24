@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The statues session's figures (parts/statues/cache/arch_set_<n>/arch_*.npz: v, f, col sRGB, n) -> parts/arch/figs.glb and figs_far.glb, each figure at its own origin; far.js puts them on their seats. No Blender, seconds:
    /Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13 parts/arch/figs.py"""
 import json, pathlib, struct, sys, numpy as np

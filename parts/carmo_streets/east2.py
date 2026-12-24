@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """East row, second file: E6 (with its side to Rua de Santa Justa) and E8, Armazéns do Chiado, in two pieces -> east2.blend, east2.glb (tex/east2_*).
 python3 tools/slot.py blender -b --factory-startup -P parts/carmo_streets/east2.py [-- quick | -- walls]      look: east_look.py -- east2 <names>
 E6 after photos 0, 147, 148 and lift 231; E8 after photo 0, heights from its proportions with the balustrade at 30.4 (docs/city/carmo-streets.md). Ground floors are guesses in size and place."""

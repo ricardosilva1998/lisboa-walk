@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The houses round the square, read off the photos (numbers in NOTES.md) and the laser -> houses.json, in the form city/build.js front() takes.
 python3 parts/figueira/houses.py
 a, b: ends of the front, left and right as seen from the street. y in metres from a. Heights above the ground at the house; base: that ground (laser), a house is lifted to it.

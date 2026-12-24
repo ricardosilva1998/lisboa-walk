@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """South fountain of Rossio, from scratch: blender -b --factory-startup -P parts/fountain/build.py [-- --q 0.5] [--fresh]
 Writes part.blend, part.glb and tex/. Figures come from parts/statues/ once they are accepted; until then stand-ins (my own first sculpts for the pool figures,
 made by sculpt.py and kept in cache/; --fresh sculpts them again). Steps and choices are in NOTES.md."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rua dos Sapateiros from Santa Justa to Conceição: one place in four stretches; the crossings between them belong to cross_justa, cross_assuncao, cross_vitoria, nicolau_west and conceicao_west. No Blender, half a minute; first houses.py:
 uv run -q --with numpy --with shapely --with scipy --with pillow python parts/sapateiros_south/build.py
 The way of parts/baixa_cross/build.py and the joined stretches of parts/aurea_south, used as they are. Our outline follows the neighbours' place.json: run again after they change."""

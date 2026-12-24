@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Light version for more than about 130 m: python3 tools/slot.py blender -b --factory-startup -P parts/north/far.py  (after build.py, reads its part.blend)
 Plain volumes with the main profiles; windows, joints, garlands and dirt are in one picture of 2048 x 2048, taken straight on from our own full model, colour only, with the dirt-dark of the hollows.
 Writes part_far.glb, part_far.blend and tex/far_c.webp."""

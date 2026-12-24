@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground height of the whole area on a 1 m grid in our own metres: far/cache/ground.npz (ground, where the laser is known) and top.npy (roofs, trees, bridges).
 Laser scan where reference/dgt/ has a tile (any MDT-2m or MDS-2m tile put there is picked up), the city's street levels everywhere else, blended over 60 m.
 python3 tools/slot.py uv run -q --with numpy --with scipy --with rasterio --with pyproj python far/ground.py"""

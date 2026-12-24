@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/mouraria/near.check.mjs      opens the place in Node with stand-ins for the two glb files: form of what it returns, walls, start and end. No picture, no browser
 import { readFileSync } from 'node:fs'; import assert from 'node:assert'; import * as THREE from 'three';
 const ctx = new Proxy({}, { get: (t, k) => k in t ? t[k] : k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(4 * w * h) }) : /Gradient/.test(k) ? () => ({ addColorStop() {} }) : () => {}, set: (t, k, v) => (t[k] = v, true) });

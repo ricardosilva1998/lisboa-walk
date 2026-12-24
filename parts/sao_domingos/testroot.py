@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test copy of the walk without the east side's stand-ins (until `replaces` is live): python3 parts/sao_domingos/testroot.py <new empty folder>, then walkview.mjs --root <folder>."""
 import json, os, struct, sys
 R, HIDE = os.path.abspath(sys.argv[1]), {'ginjinha_standin', 'far_church', 'far_cream', 'N2_back'}

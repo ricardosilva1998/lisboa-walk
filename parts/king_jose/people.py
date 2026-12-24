@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Posed people from the dumped CC0 bodies (base.py), without Blender: the posing functions of parts/statues/body.py on plain arrays.
 p = person('male', scale, hip centre in metres, ...) -> [(vertices, triangles)] of skin and eyes in the monument's frame."""
 import importlib.util, pathlib, sys, types

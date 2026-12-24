@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Step 7: stone, dirt, roof, floor and cloth. Two ways to dress a wall:
 - below the string course every stone is real: our repeating `lioz`, with its own tone in the vertex colours; feet and blocks read the strip `plinth`, pilasters the sheet `pier`, both with painted joints; the faces inside a groove are `joint`: colour only, no picture;
 - above it, and on the annexes, each section has its own painted sheet (tex.facade with its own seed), and crust() lays the black growth of 303, 314 and 318 over it.

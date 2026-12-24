@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The quay edge in the real walk (/city/?places=...). SITE=far/cache/next: with the simple city's next build. Frame taken from parts/carmo_streets/walkview.mjs.
 // python3 tools/slot.py --pics node parts/quay/walk.mjs [--out <folder>] [--only a,b] [--walk] [--places ...]      walks the routes and checks the floor where it meets the neighbours, then takes the pictures
 import { spawn } from 'node:child_process'; import { existsSync, mkdirSync, readdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { parseArgs } from 'node:util';

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Praça do Príncipe Real as a place of the shared walk (parts/sky/NOTES.md, "How a new place plugs in"), after the model of parts/sao_roque/near.js.
 // Ground, plain houses and small things are made in the page from data/: floor.json (ground.py), houses.json and bodies.json (houses.py). Trees are those of the castle and Cais do Sodré.
 import * as THREE from 'three';

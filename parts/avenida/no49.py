@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Avenida da Liberdade 49, Edificio Liberdade: pink front of about 1890 with white stone, on the corner of the lane before no. 59, as in 2022. Measures, sources, guesses: no49.md. Everything is drawn by houses4.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/no49.py -- --shot front,close        no49.blend, .glb, _far.glb and pictures
 Frame: o metres out from the house line (u = -(39.35 - o)), y = s + 17.2 (northwards, to the right seen from the avenue), z up. The front goes round a cut corner into the lane."""

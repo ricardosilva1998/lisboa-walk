@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cuts our piece out of the map once, so that every later script is small: data/map.json (lines and areas in our metres, trees of the city's list).
 uv run -q --python 3.13 --with shapely --with numpy --with scipy python parts/sao_bento/export.py"""
 import sys; sys.path[:0] = ['tools', 'far']

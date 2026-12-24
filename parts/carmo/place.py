@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What the shared walk needs to know (near.js): floor, walls and posts, found by walking through the finished part.glb on a 10 cm grid. Writes place.json and data/walk.json. Run again after every build.
 uv run -q --with numpy --with shapely python parts/carmo/place.py [--map picture.png]"""
 if __name__ != '__main__': raise ImportError('parts/carmo/place.py is a script that writes files, not a module')          # other parts have a place.py too and borrow kit.py from this folder

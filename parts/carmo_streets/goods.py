@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Own drawn pictures with a see-through ground, for things too fine for geometry (REVIEW2, 5, 9, 10, 11): gloves, chain heart, lace scroll, wreaths, print of the drums -> tex/goods.webp; soot below ledges, white drips, cracks -> tex/grime.webp. No photo. 15 s.
 uv run -q --with numpy --with pillow python parts/carmo_streets/goods.py"""
 import math, pathlib

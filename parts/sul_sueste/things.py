@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Loose things on the forecourt and the quay: disc lamps, slatted benches, bins, metro lift, stair parapets, vent shafts, pontoon entrances, café tables (photos 1222, 1223, 26, 28, 396)."""
 from base import *
 from ground import z

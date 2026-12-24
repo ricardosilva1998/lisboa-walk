@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk from the promenade to the deck and, over the gangways, to every pontoon? Floods walk.json in steps of 0.2 m (steps of at most 0.45 m up or down, 0.45 m clear of every wall, the walker of far/main.js).
 uv run -q --with numpy python parts/docas/walk.check.py      (after near.py or sketch.py has written walk.json)"""
 import collections, json, math, pathlib

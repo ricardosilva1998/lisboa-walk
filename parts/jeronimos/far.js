@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Mosteiro dos Jerónimos for views from far away (from about 60 m): two draw calls, one small picture. far.glb is made by build.py -- --far.
 //   import { addFarJeronimos } from '/parts/jeronimos/far.js';  const jeronimos = await addFarJeronimos(scene);      // stands in its place; jeronimos.visible = false hides it
 // Long wing with its four turrets, church, bell tower, transept, choir and the blocks round the courts; no ground.

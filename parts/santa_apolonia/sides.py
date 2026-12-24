@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Santa Apolónia station, one long side with its wing: corner bay is in station.py, then 11 bays, a gabled block with seven arches, 13 bays, an end block; roof of the wing, half the roof of the train hall.
 Built as the river side; the page sets the same piece mirrored about the middle of the station (y = E / 2 of station.py) as the north side.
 python3 tools/slot.py blender -b --factory-startup -P parts/santa_apolonia/sides.py -- --shot front,arches,far        sides.blend, .glb, _far.glb, shots/sides-*.jpg

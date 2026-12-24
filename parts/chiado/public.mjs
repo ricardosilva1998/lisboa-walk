@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/chiado/public.mjs      <name>_public.glb beside every glb with brand_ nodes: those meshes and their pictures taken out (publish/build.py takes these). Run by pack.sh
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, rmSync } from 'node:fs';

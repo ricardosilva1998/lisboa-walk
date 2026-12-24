@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Straightens photo 47 (whole compass rose, from the monument's top): camera from the 8 arrow tips on the inner disc. Prints its size and place; with a folder as argument it writes a straightened picture there, to look at only.
 uv run -q --with numpy --with scipy --with pillow python parts/padrao/measure/rose.py <photo> <out.jpg>"""
 import sys; sys.path.insert(0, 'tools'); import guard      # ends the run over 2 GB outside the queue

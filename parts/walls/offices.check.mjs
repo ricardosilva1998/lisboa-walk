@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/walls/offices.check.mjs      no browser: the office fronts of the Avenida keep mesh, material and triangles, their foot follows the pavement; and how long it takes
 import assert from 'node:assert'; import fs from 'node:fs'; import * as THREE from 'three'; globalThis.location ??= { search: '' };
 const { offices } = await import('./offices.js'), { modern } = await import('../avenida/modern.js'), json = f => JSON.parse(fs.readFileSync(new URL('../avenida/' + f, import.meta.url))), all = json('data/houses.json').filter(f => f.style && f.style !== 'marques').sort((a, b) => a.s - b.s);

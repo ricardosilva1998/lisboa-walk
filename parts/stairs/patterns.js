@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Iron patterns of railings, each described once: from it come the see-through picture for far away (inked) and the solid iron for near by (solid). No three.js.
 // Metres: x along the railing, 0 in the middle of a round, y up from the lower bar. What reaches over the end of a round comes in again on the other side.
 const arc = (cx, cy, r0, r1, a0, a1, n = 12) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, a = (a0 + (a1 - a0) * t) * Math.PI / 180, r = r0 + (r1 - r0) * t; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/ajuda/pack.mjs      last step of every build: <name>.glb -> <name>_public.glb, with the packer of parts/restauradores.
 // shortcut: that file knows only its own folder, so a copy pointed at ours runs from cache/; drop this once it takes a folder
 import { execFileSync } from 'node:child_process';

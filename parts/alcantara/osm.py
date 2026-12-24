@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """OpenStreetMap of the riverside in our metres (x east, y towards the theatre), cut to the strip of the three places alcantara, rocha, junqueira and kept in cache/strip.json: W ways (tags, pts), T nodes with tags.   Delete the cache to read the sources again."""
 import glob, json, pathlib
 from math import cos, radians, sin

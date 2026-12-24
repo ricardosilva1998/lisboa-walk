@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Chapel front of the Palácio das Necessidades from the kit, measured on photo 122 (three times enlarged: 98 px per metre at the porch, 88 at the wall behind). Order: parts/necessidades/ORDERS.md.
 Every call returns a Piece in metres: o out of the wall, y to the right seen from the front, z up from the square (17.0). Zero point of all of them: middle of the chapel, front of the upper wall (o 0), z 0 = square. The columns stand PORCH in front of it.
     import sys; sys.path.insert(0, '<root>/parts/carved'); import necessidades as N

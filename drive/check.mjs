@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node drive/check.mjs: the car's figures without a browser, against the maker's and test figures. Every line that starts with "!!" is outside its limits.
 import { createCar, MEGANE, SURFACES } from './car.js';
 import { wayBack } from './city.js';

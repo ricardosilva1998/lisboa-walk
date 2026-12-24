@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Builds the two grottoes of the Avenida ponds: west.glb, east.glb and their _far.glb, in project metres. No Blender and no queue: numpy, openvdb and OpenImageIO of Blender's python, 1 to 2 minutes.
 PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
 $PY parts/avenida_water/build.py            gods, rocks, plants, water -> the four files, with checks, in cache/next/; `live` writes them into this folder, which avenida packs: only after a word to avenida

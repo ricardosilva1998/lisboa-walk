@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // King José I on his horse in the middle of Praça do Comércio, for views from away (from about 60 m): made by far.py. One mesh, one draw call.
 //   import { addFarKing } from '/parts/king_jose/far.js';  const king = await addFarKing(scene);      // in its place in the city; king.visible = false hides it
 // It has no ground: it stands about 0.7 m into the city's own ground.

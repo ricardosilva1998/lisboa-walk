@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The figure as distance fields (numpy, no Blender): shapes(h) -> [(name, corners, triangles)].
 u = right as seen from the front (west), y = front (north), z = metres above the platform edge. Corners come out as x = -u, y, z.
 Every number is read off photos 28 (straight from the front), 33, 35, 292 and 325, see NOTES.md."""

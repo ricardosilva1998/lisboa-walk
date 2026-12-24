@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cais do Sodré pieces at eye level -> shots/cais-things.jpg. python3 tools/slot.py blender -b --factory-startup -P parts/trees_lamps/cais_shot.py"""
 import bpy, math
 from mathutils import Vector

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Sett layout and textures (numpy only). The tile is 7.5 x 3.75 m: 36 rows of stones laid one by one.
 Row joints 0, 9, 18, 27, 30, 33 and 36 are dead straight, so build.py can cut the tile into strips there
 and give each strip its own sideways shift: that is what hides the repeat."""

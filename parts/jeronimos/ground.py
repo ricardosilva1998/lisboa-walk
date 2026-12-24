@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Forecourt: lawn with hedge, pavement, the two roads and the lawn between them, and what stands on them. Drawn in the frame (u, v, z).
 uv run -q --with numpy --with scipy --with pillow python parts/jeronimos/dry.py --ground     writes place.json and walls.json (outline, walls, posts, steps in project metres)
 Heights: DGT laser 2024, read once into H, LOW, ISLE. Edges: OpenStreetMap, the same places as the steps in the laser."""

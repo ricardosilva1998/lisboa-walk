@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Riding: the visitor's eye hangs on a vehicle, gets on at an open door, gets off at a free spot beside it. No page in here: near.js brings the vehicles, board.js the page (app/enter.js), check/rides.mjs tries every stop without a browser.
 import * as THREE from 'three';
 

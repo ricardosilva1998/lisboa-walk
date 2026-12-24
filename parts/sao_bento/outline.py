@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground: hand-drawn open ground plus the houses we build -> place.json (outline), data/borders.json (every way in or out with its heights), data/footprints.json (houses with foot and roof from the laser). Stops when we touch another place.
 uv run -q --python 3.13 --with shapely --with numpy python parts/sao_bento/outline.py"""
 import sys; sys.path.insert(0, 'tools'); import guard

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cascais line train, CP series 3250: cab trailer, motor car, trailer, cab trailer turned round. Three levels, moving parts as own objects.
 Frame of a car: +Y its front, x > 0 its right side, z 0 on top of the rail, origin in the middle of the car. A side is built once for x > 0 with h along the car and turned round for the other side, so lettering is never mirrored. Measures, look and running it: TRAIN.md
     uv run --with numpy --with pillow python parts/vehicles/tex_train.py      first, once

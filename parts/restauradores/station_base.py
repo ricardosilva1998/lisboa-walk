@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Sizes and small shapes shared by station.py, station_doors.py and station_top.py. Sizes are pixels of photo 412: X(px) metres along the front from its left wall edge, Z(py) our height."""
 import math, pathlib, sys, time
 import bpy, bmesh, numpy as np

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shape of the bowl: two swept stands, their steps, and the ground round them. Used by build.py. Metres of the project; s runs round a stand (one unit = one block between two stairs), d outward from the pitch."""
 import json, pathlib
 import numpy as np, shapely

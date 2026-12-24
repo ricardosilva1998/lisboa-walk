@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Both stairs of the light version, foot by foot: from the simple city's street up the wide stair and up the podium. Fails on a gap over 6 cm, a step over 40 cm (the page climbs 1.1 m) or a wall in the way.
 uv run -q --with numpy --with shapely --with scipy --with pillow python parts/panteao/stairs.py      (after floor.py)"""
 import sys, pathlib, io, contextlib, json, numpy as np

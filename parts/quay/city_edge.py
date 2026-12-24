@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where the quay meets the SIMPLE city (no detailed neighbour online): steps at the border, city ground lying over our floor, holes just outside. Drawn as far/tiles.js does: a triangle goes when its middle is inside an outline.
 uv run -q --with numpy --with pillow --with "shapely>=2.1" python parts/quay/city_edge.py [far folder] [more places that go online with it ...]"""
 import json, pathlib, sys

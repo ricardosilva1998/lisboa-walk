@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Special tops of the east row, on top of the plain houses of data/houses.json (houses.py ends those walls at `top`; everything above is here): pink house r1389359, blue w96390009, blue-white w96390024, brown w96390012,
 cream w96390025, white corner house w96390031 with its bay windows and dome.
 python3 tools/slot.py blender -b --factory-startup -P parts/restauradores/east.py               -> east/part.blend, east.glb and test pictures; then python3 parts/restauradores/slim.py east

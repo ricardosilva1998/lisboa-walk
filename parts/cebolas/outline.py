@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Which ground and houses are ours -> data/outline.json, place.json, cache/outline.png.   $U parts/cebolas/outline.py     ($U = uv run -q --with numpy --with shapely --with scipy --with pillow python)
 The page drops the simple city's triangles, houses and trees by their middle point, so ours are chosen by the same rule: no gap at the border."""
 import json

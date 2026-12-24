@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Views for pics.mjs: the Blender cameras of pictures.py plus the borders, eyes 1.65 m over our ground.   uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio python parts/alecrim/views.py  -> views.json"""
 import ast, json, pathlib, re, sys
 import numpy as np

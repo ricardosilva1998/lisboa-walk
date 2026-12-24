@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The paving close up: every colour of art.py and chart.py as its own flat shape, cut out of the ones below it, so all lines stay sharp underfoot. No Blender.
 uv run -q --with numpy --with scipy --with shapely --with matplotlib python parts/padrao/floor.py      -> cache/floor.npz (corners, UV, tint, material), used by build.py; the self-check compares the areas."""
 import sys; sys.path.insert(0, 'tools'); import guard      # ends the run over 2 GB outside the queue

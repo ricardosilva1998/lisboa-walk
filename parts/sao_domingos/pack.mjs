@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/sao_domingos/pack.mjs [church palace houses street largo]      after build.py: cache/raw/<module>.glb -> <module>.glb and, where real names hang, <module>_public.glb without them (publish/build.py takes that one)
 // One mesh per material and house, all plain colours of a house in one material (a palette picture), and thinner versions of the same mesh for further off: same corner points, fewer triangles.
 // Names: <house>__<material>__<level>. near.js shows level 0 from close by, 4 from far; level x = the same from everywhere. brand_... objects keep their name and stay apart.

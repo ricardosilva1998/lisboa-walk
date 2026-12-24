@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground 5 cm inside the outline against what stands 5 cm outside, every half metre: the simple city's triangles, or a neighbour's floor.glb. Also looks for holes in our floor.   run.sh ../arte_antiga/border.py <place> [neighbour ...]"""
 import json, pathlib, sys
 import numpy as np, shapely

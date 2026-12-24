@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Map and laser of the three river landmarks (arte_antiga, necessidades, congressos), from files already here.
 run.sh area.py <place>  -> <place>/cache/map.json (W ways, T nodes, R relations), cache/scan.npz (ground, top; 1 m grid), list of what the map knows"""
 import json, pathlib, sys

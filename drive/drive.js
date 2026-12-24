@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The Mégane in a three.js scene: model, shadow, cameras, instruments, getting in and out. Any page can use it:
 //   const drive = await addDrive({ scene, camera, renderer, toSun, ground, solid, sight, inSun, river, nameAt, walker, cull });
 //   drive.place(x, y, heading);  then drive.each(now) once per frame, before the camera's matrices are worked out

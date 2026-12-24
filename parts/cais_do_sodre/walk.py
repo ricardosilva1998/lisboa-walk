@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Everything one bumps into -> data/walk.json {walls: [ax, ay, bx, by, z0, z1] (free side on the left from a to b), posts: [x, y, r, z0, z1], trees: {kind: [x, y, z, degrees, scale]}}. Called at the end of build.py; house rows bring their own walls."""
 import json, pathlib
 import numpy as np

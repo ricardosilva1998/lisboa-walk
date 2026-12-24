@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reference photos of the lanes, for looking only (list: docs/city/photos/bairro-alto-bica.json, author and licence there).
 /usr/bin/lockf -k .slotphotos.lock python3 parts/bairro_alto/photos.py 2 3 4      -> reference/refs/bairro/<nr>.jpg (not in git)"""
 import json, pathlib, re, sys, time, urllib.request

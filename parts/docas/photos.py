@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reference photos of the docks from Wikimedia Commons, for looking and measuring only (author and licence in photos.json). Uses parts/lift/photos.py.
 python3 parts/docas/photos.py find "<search words>" ... | thumbs <n>... | get <n>...    pictures in reference/refs/docas-<n>.jpg (-s = small; not in git)"""
 import json, pathlib, re, sys, time

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Quay edge as one light model -> dock.glb, in a second, without Blender and without the queue: uv run -q --with numpy --with pillow python parts/quay/build.py [quay_east]      (data/dock.json from plan.py; pictures from parts/cais_do_sodre/tex and parts/docas/tex, made by their build.py; file writer from parts/bica/glb.py)"""
 import io, json, math, pathlib, random, sys
 import numpy as np

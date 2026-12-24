@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Worn white bay lines for a car park, for any place's build.py.     from bays import bays
 bays(height, area, aisles, ok=('asphalt',)) -> [(four corners [x, y, z], (r, g, b))], flat strips 7 mm above the floor, to be drawn as quads of plain paint.
 height(x, y) -> (z, kind) or None, as in floors.py; area: outline of the car park; aisles: the lines cars drive on. Bays stand square to the aisle on both sides where a whole bay fits: inside the area, off every aisle, on asphalt.

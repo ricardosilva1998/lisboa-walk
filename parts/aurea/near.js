@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Rua Áurea from Rossio to the lift in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: floor.glb (carries the walking), far.glb (plain houses under a picture of themselves, far.py) and walk.json. full(): part.glb (houses only, the floor stays)
 import * as THREE from 'three';

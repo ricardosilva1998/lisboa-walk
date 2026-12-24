@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Paving of small stones, one by one, with the tool of parts/calcada/stones.py: the waves of Belém (Rossio's pattern 2.09 times as large, stones of the same size) and the plain field.
 python3 tools/slot.py blender -b --factory-startup -P parts/padrao/setts.py -- [wave|plain]      -> tex/setts_wave_*, tex/setts_plain_* (large; tiles.py shrinks them into tex/wave_*, tex/plain_*)"""
 import sys; sys.path.insert(0, 'tools'); import guard      # ends the run over 2 GB outside the queue

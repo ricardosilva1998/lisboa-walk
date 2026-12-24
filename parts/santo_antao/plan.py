@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Positions of this place, place.json and the plan picture. Metres of layout.json: x east, y north, z = height above sea - 10.3. Outlines: OpenStreetMap (ODbL); heights: DGT laser.
 uv run -q --with numpy --with shapely --with matplotlib python parts/santo_antao/plan.py     (writes place.json and shots/01-plan.jpg; stops if anything overlaps a neighbour)"""
 import glob, gzip, json, math, os, pathlib, struct, sys

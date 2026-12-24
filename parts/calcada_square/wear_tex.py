@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures for the wear on the paving, all with new names in tex/. worn_wave_color (4096, corner; _half 2048, square), worn_plain_color (the same two) and worn_field_color: the accepted pictures with calmer hues, sharper stones and sand or dirt in the joints;
 film_color: laid over the waves with the same uv, as alpha: the joints in broken lines, nothing on the stones; marks_color: the corner's decals (lower half) and the atlas of stains, grit, litter and weeds (upper half).
 Also cache/wave_stones.npz: where every stone of the waves lies.

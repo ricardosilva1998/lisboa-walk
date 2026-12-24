@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The last 6 m of our floor towards Praça do Comércio run onto the height their edge has in the page, like a lowered crossing (picture parts/sky/shots/109: 13 cm of open edge across Rua da Prata).
 Their near.js has corners only every few metres on that line, so their road climbs there where ours follows the kerb. Later near.js with dense() lays its edge onto ours: then this changes nothing.
 Works on the finished files, triangle by triangle, so nothing else moves: uv run -q --with numpy python parts/conceicao/ramp.py        ONCE after build.py (a second time is refused)"""

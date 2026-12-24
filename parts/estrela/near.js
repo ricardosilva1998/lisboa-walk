@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Basilica da Estrela, square, garden and Calcada da Estrela in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: far.glb (all buildings, plain), floor.glb (carries the walking), the houses from afar, trees over 16 m.   full(): part.glb, the house fronts, the near trees, tram wires. The trees stand in their own file: species and places
 import * as THREE from 'three';

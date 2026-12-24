@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures from the seats in Blender, in a plain street: python3 tools/slot.py blender -b --factory-startup -P parts/vehicles/inside/tram28/look.py -- <out dir> [view,view] [samples] [baked]. baked: the finished inside.glb (the one beside it in the cache, if there is one) as the walk's sky light shows it (picture times baked light, no shine, no lamps' glow), at the walk's exposure. Needs cache/inside/tram28/shell.glb (shell.py) and raw.glb (build.py): Cycles makes its own light, so the file without the baked one. Views: views.json, three.js frame"""
 import json, pathlib, sys, bpy
 from mathutils import Vector

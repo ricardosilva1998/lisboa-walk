@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // A seat of its own for the lift (place.json "extra"): the finished package at the lift's foot, entered through its menu as a visitor does.
 //   SLOT_LIMIT=600 python3 tools/slot.py --pics node parts/lift/first.mjs --root <site folder> --out <folder>     pictures of VIEWS with "extra" and (-old) without, then the walk Rua Áurea > terrace > Rua do Carmo and back;
 //        whenever another place turns detailed: the picture before and after, and where

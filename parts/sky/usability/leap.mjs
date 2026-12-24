@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // CHROME: tools/slot.py looks for that word here before it gives a place on the MacBook
 // The jump as a visitor: runs against walls, railings, edges and under low ceilings, jumping all the time. ROOT=<site> OUT=<folder> python3 tools/slot.py --pics node parts/sky/usability/leap.mjs
 // Each spot is run twice from the same place with the same keys, once without Space: both must end at the same place. Height of the jump, landing, picture at the top

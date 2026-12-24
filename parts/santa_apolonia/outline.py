@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground -> place.json (outline, houses replaced whose middle lies outside), shots/03-outline.jpg. Checks it against every neighbour's outline.
 uv run -q --with numpy --with shapely --with pillow python parts/santa_apolonia/outline.py"""
 import json, pathlib

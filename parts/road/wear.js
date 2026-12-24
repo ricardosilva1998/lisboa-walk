@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Road wear in three.js: tyre-polished tracks and dirty gutters. Only for a viewer without ROUGH_WEAR in its shaders; harmless to call otherwise.
 // Colour wear needs nothing (COLOR_0). Roughness wear is the vertex attribute _ROUGH, which three names `_rough`.
 export function applyRoadWear(root, maxAnisotropy) {

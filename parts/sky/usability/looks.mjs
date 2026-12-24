@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // One look at each new thing of a package, after PLAY and the landing: [ROOT=site folder] [OUT=folder] node looks.mjs   Pictures only. A place without height: set down there on foot, as the menu's map does. Castle: seen from 45 m above Rossio, where no house hides it, then near it for 20 s, then from Rossio again (it used to stay away)
 import {URL0,sleep,D,places,tell} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';
 const out=D+'looks/'; fs.rmSync(out,{recursive:true,force:true}); fs.mkdirSync(out,{recursive:true}); const b=await launch(), c=await b.newContext({viewport:{width:1920,height:1080}}), p=await c.newPage(), errs=[];

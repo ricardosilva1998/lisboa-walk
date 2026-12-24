@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Two of the plan's paths overlap at the upper end (s 808 to 919), so place.py set their furniture twice: takes out every second copy and the benches a lamp stands in, with their posts and walls. Changes nothing the second time.
 python3 parts/avenida/doubles.py [data/things.json]      after place.py (which writes the file anew) and before gaps.py"""
 import json, math, os, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Quay bollard and two-armed road lamp for the riverside, one instanced draw each -> parts/props/quay_<zone>.glb (nodes `bollards`, `lamps`).
   uv run -q --with numpy --with pillow python parts/props/quay.py
 Places: parts/<zone>/data/order_spots.json (x, y, z, heading in radians), read at every run. Bollard profile: parts/santos/quay.py `bollard` (round), a little smaller."""

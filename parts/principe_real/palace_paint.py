@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """All pictures of the palace, painted with numpy (the kit's noise, no photo pixels). Works in Blender and in plain Python; rows count from the bottom, as in uv space.
 walls: 4096 x 4096, the unrolled front, tower and side in two rows and a strip of plinth (palace_shape.wall_uv); stone, crust: 2.4 m tiles; dome: one lobe; rooms: 8 x 2 cells; roof: tile."""
 import hashlib, inspect, math, pathlib, random, sys, numpy as np

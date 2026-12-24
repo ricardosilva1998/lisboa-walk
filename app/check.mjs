@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // npm run check            page loads, no console errors, frame rate, walking and walls work. Needs Google Chrome.
 // npm run check -- --shot /folder/ [--cams waves,fountain] [--res 1280x853]    also saves a picture per layout camera
 // npm run check -- --walk    also walks from the street page /city/ into the square and back

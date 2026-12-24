@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """All five statues at their places in project metres, two draws: python3 tools/slot.py blender -b --factory-startup -P parts/writers/build.py -> statues_north.glb (project metres) and part.blend (in a row). Before: sculpt.py and paint.py of parts/eca/tools for each piece, pedestal.py, sheet.py."""
 import importlib.util, pathlib, sys
 import bpy, numpy as np

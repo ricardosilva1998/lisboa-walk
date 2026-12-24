@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One piece from its fine shape to a light mesh with a picture sheet, by the tools of the Pombal figures: python3 parts/monument/one.py blender -b --factory-startup -P parts/memorial/sculpt.py -- body giants top -> cache/<piece>.npz"""
 import importlib.util, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent; sys.dont_write_bytecode = True

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Chafariz do Carmo: the fountain in Largo do Carmo. Sizes from seven photos solved together (cache/fountain/fit.py), scale from the map and the laser scan.
 python3 tools/slot.py blender -b --factory-startup -P parts/carmo/fountain.py [-- --shots 28,30]     fountain.glb, data/fountain.json (and test pictures from the cameras of those photos)
 python3 tools/slot.py blender -b --factory-startup -P parts/carmo/fountain.py -- --far               fountain_far.glb

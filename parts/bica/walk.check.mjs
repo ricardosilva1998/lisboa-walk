@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Walks all routes of cache/routes.json without a browser, with the page's own floor and wall rules (app/places.js; step() as in app/around.js). Only our own ground: where a route leaves our outline it ends.
 // node parts/bica/walk.check.mjs [part of a route name]
 import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { floorOf, obstacles, away } from '../../app/places.js'; import { walls as fronts } from '../chiado/rows.js';

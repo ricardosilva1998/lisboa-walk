@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """parts/cais_do_sodre/base.py for this folder: same shapes, pictures and materials, plus the hall floor and the numbers of place_data.json."""
 import importlib.util, pathlib, sys
 _here = pathlib.Path(__file__).resolve().parent; _s = importlib.util.spec_from_file_location('cds_base', _here.parent / 'cais_do_sodre/base.py'); _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Where one can stand, as a small map, without a browser: WALK=<site> PLACES=a,b node parts/sky/usability/floormap.mjs x0,x1,y0,y1[,step]      . free  # shut or a house  (blank) no floor, first line = north
 globalThis.walk = { covered: true }; globalThis.location = { search: '?places=' + (process.env.PLACES ?? '') };
 const { T } = await import('../../../drive/route.mjs'), { Vector3 } = await import('three'), [a, b, c, d, s = .5] = process.argv[2].split(',').map(Number), want = (process.env.PLACES ?? '').split(',').filter(Boolean), up = () => T.spots.all.filter(p => p.up).map(p => p.folder), at = new Vector3((a + b) / 2, 5, -(c + d) / 2);

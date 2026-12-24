@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The one picture of the far version (tex/far_c.webp), painted with numpy, nothing taken from photos. Every wall has a patch that knows its windows, bands and ground, so the dirt sits where water runs. Row 0 is the bottom.
 Patch(key, w, z0, z1, mat, ...): metres; pack() gives each a place, uv() turns metres on the wall into the picture."""
 import math, pathlib, sys, zlib

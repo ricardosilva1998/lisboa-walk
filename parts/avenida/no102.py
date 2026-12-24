@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Avenida da Liberdade 102, corner of Rua das Pretas: the red jeweller's house with the green ribbon, as in 2022. Measures, sources, guesses: no102.md. Shared tools and options: houses.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/no102.py -- --shot photo,front,avenue        no102.blend, .glb, _far.glb and pictures
 Frame: o metres out from the house line (u = 49.05 - o), y = 136.3 - s (southwards, to the right seen from the avenue; y = 0 is the corner), z up. The side front along Rua das Pretas is drawn in its own frame (on): t = metres from its far end to the corner."""

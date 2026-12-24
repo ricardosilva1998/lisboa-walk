@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The relief on the rounded corner of the Condes cinema: Comedy and Tragedy with the mask, the winged Cinema in his film strip, Dance and Music with the harp. Shaped flat as a distance field (x = metres right of
 s = 12.85, y = 0 the wall, z = height), pressed to a third of its depth, then thinned and baked by ../king_jose/sculpt.py; condes.py lays it round the corner. Places were read from the unrolled photo 120.
 Clay picture in seconds: <Blender's python> condes_relief.py <out.jpg> [turn] [tilt] [size x y z]"""

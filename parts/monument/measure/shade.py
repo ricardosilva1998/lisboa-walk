@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Hill-shaded picture of a carved surface with cast shadows, in a second and without Blender: shade.py out.jpg gable | garland | laurel | string | capital | capital_fine [zoom]
 (uv run --with numpy --with scipy --with pillow python ...). Same light from the upper left as in photo 246."""
 import sys; sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'tools')); import guard      # ends the script over 2 GB outside the queue

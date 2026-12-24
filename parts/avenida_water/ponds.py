@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The long ponds of the Avenida: curved stone rim, sloping lining, water in level pools, low sills it runs over (photos 267, 282, 405). Numbers only, no Blender, no queue:
 uv run -q --with numpy --with shapely --with triangle python parts/avenida_water/ponds.py      reads avenida's plan and floor (cache/plan.pkl, cache/ground.npz, never written) -> cache/ponds.npz, data/ponds.json
 $PY parts/avenida_water/build.py ponds                                                      -> cache/ponds/ponds.glb, ponds_far.glb (or with `live`: into this folder)

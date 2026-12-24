@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/padrao/check.mjs      walks over walk.json with near.js's own floor, as the page does (steps up to 25 cm, body 30 cm wide): square, stairs to the door, round the monument, lamps, water's edge
 import assert from 'node:assert'; import { readFileSync } from 'node:fs'; import { floorOf } from './near.js'; import { PADRAO } from './far.js';
 const walk = JSON.parse(readFileSync(new URL('walk.json', import.meta.url))), place = JSON.parse(readFileSync(new URL('place.json', import.meta.url))), ground = floorOf(walk), A = (-4.2 * Math.PI) / 180, C = Math.cos(A), S = Math.sin(A), P = (u, v) => [-6172.5 + u * C - v * S, -340.5 + u * S + v * C], R = 0.3;

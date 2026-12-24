@@ -1,2 +1,3 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node menu/card.mjs shot.png teatro     makes a place's card (384x240) for PLACES from a picture of 16:10. The pictures, just as a visitor lands there: python3 tools/slot.py --pics node menu/check.mjs --only hop --res 1536x960 --shot folder, then folder/hop-<picture>-1536x960.png
 import sharp from 'sharp'; const [, , from, name] = process.argv, r = await sharp(from).resize(384, 240).webp({ quality: 80, effort: 6 }).toFile(new URL(`pictures/${name}.webp`, import.meta.url).pathname); console.log(name, r.width, r.height, r.size, 'bytes');

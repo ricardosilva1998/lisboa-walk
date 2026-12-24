@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Openings of Casa dos Bicos, read off ceb-a1385 (2022, straight on; numbers are pixels of its crop, four times enlarged) and ceb-a466; width 19.1 m from the map, eave 9.3 from the laser.
 u metres from the left end, z project height. n lights with columns; head: round ogee trefoil twin flat; rise above the springing z1. The hanging banner of 2022 is left out; the wall behind it (u 3.7-6.5, second row) is seen on no photo we have."""
 Z0, Z1, SQ = -6.85, 9.2, .277

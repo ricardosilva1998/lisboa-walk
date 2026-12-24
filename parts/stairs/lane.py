@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A stair lane from map and laser: heights, and the room on both sides up to houses and garden walls. -> data/<name>.json for lane() in shapes.js. Seconds, under 500 MB.
 uv run -q --with numpy --with shapely --with rasterio --with pyproj python parts/stairs/lane.py <name> <map way> <map way> ...      ways from data/census.json, foot first; pieces between them that are no stairs belong in too"""
 import json, pathlib, sys

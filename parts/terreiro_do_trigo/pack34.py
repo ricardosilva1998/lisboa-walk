@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trial copy for the cold pause run: r33go + Cebolas, Terreiro do Trigo, Santa Apolonia, both quays and the ferry station from their r34-files.txt + r34's city -> cache/r34/site.
 python3 parts/terreiro_do_trigo/pack34.py      A clone, costs almost no space; the package itself is never changed. After parts/quay/cache/together.py. Delete the copy afterwards."""
 import hashlib, json, pathlib, re, shutil, subprocess, sys

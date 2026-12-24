@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Outline of the docks for the walk (/city/) into place.json, from hide.json and map.json, and apron.json. The page hides the simple ground by whole triangles, by their middles (lesson of parts/cais_do_sodre/plan.py), so the
 outline is widened to whole triangles, and what they lose outside our own floor comes back as apron.json: the same triangles, cut at our edge. Run it again after every rebuild of the simple city (far/).
 uv run -q --with numpy --with scipy --with shapely --with rasterio --with pyproj python parts/docas/place.py"""

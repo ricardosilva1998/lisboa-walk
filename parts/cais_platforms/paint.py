@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the platforms, all drawn here: slotted slabs, yellow studs, worn mosaic floor, one sheet of signs, spray tags (invented). No Blender:
 uv run -q --with numpy --with pillow python parts/cais_platforms/paint.py      -> tex/pf_*.webp, tex/signs.json {name: [u0, v0, u1, v1, width / height]}"""
 import json, math, pathlib, sys

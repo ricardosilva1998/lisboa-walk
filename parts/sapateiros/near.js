@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Rua dos Sapateiros behind the Arco do Bandeira in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: floor.glb (carries the walking), the eight houses in the light form of parts/chiado/rows.js (front.json, by front.py) and their roofs and backs (walk.json, by build.py). full(): part.glb
 import * as THREE from 'three';

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // New places in the shared scene: loads and drops them by distance and answers for all of them where the ground is and what stands in the way. The form of a place: parts/sky/NOTES.md, "How a new place plugs in".
 import * as THREE from 'three';
 

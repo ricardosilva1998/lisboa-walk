@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Houses inside the blocks: our border hides the simple ones, but they have no front on a street, so parts/chiado/rows.js does not build them. Plain walls and a hipped tile roof -> cache/backs.npz for build.py. After ground.py outline.
 uv run -q --with numpy --with "shapely>=2.1" --with pillow python parts/bairro_alto/backs.py"""
 import json, math, pathlib

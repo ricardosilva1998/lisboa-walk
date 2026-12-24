@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground east and north of the church: terrace at the foot of the apse, the upper terrace with its bar, the stairs, and the house whose roof joins the lift's walkway.
 Written in world metres (x east, y north) from the laser scan and the map (NOTES.md), turned into the church frame at the end. Photos 104, 110, 111, 792.
 The way from the churchyard to the lift: under the great buttress, through the door in the house wall, up two flights, over the roof terrace (31.28), onto the walkway at x -86.3. check_way.py walks it in the finished file."""

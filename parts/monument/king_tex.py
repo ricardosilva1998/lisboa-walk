@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The king's bronze, painted with numpy from the baked masks (cache/king_masks.npz). Nothing comes from a photo; colours are linear albedo.
   uv run --with numpy --with pillow python parts/monument/king_tex.py [half]      (seconds; `half` paints at half size for tuning)
 What the photos show (242, 265 overcast; 215, 288, 201 in sun): red-brown, near black in hollows and inside the cloak, paler worn pink-brown in ragged patches on thighs, boots,

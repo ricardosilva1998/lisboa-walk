@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes without Blender, in seconds and outside the queue: draws the pieces from a photo's camera as grey picture, photo beside it, and counts triangles.
 uv run -q --with numpy --with pillow python parts/jeronimos/dry.py out.png [--far] [--photo 013 | --pos u,v,z --look u,v,z --f 1.2] [--only nave,tower] [--width 1200] [--crop x0,y0,x1,y1 of the picture, 0..1]
 Two stand-ins replace what the shape code takes from Blender: Vector and tessellate_polygon."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Alfa Pendular, CP series 4000, 6 cars: one end car and one middle car, used again along the train. Three levels. Measures, look, layout: ALFA.md
 Frame of a car: +Y its front, z 0 on top of the rail, origin in the middle between its two joints. d: metres back from the front joint, or from the tip of the nose. Both sides are mirrored; lettering is put on each side by itself.
     uv run --with numpy --with pillow python parts/vehicles/tex_alfa.py      first, once

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Eça de Queirós and Truth, bronze group on its rough rock: writer(h), truth(h), rock(h) -> Field, h = cell in metres. Frame and cameras: model.py; read by eye from photos 1438, 1403, 1474.
 In the original Truth is half bare; here she wears a long, loose, opaque robe closed at the neck. Faces are invented. Heads and hands alone, for looking: head_t(h), head_w(h), hand_r(h), hand_l(h)."""
 import pathlib, sys

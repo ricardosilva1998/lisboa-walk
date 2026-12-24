@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/aurea_south/lanterns.check.mjs [list]: runs street.js's own lines on the house list: every wall lantern at least .95 m from the middle of a window, none within 6 m of another on the same side
 import { readFileSync } from 'node:fs'; import assert from 'node:assert';
 const src = readFileSync(new URL('./street.js', import.meta.url), 'utf8'), from = src.indexOf('  for (const f of houses) { // bracket lanterns'), body = src.slice(from, src.indexOf('  return {', from)), all = JSON.parse(readFileSync(process.argv[2] ?? new URL('./data/houses.json', import.meta.url))), houses = all.filter((f) => f.id !== '689733366_ÁE'), L = [];

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Everything you bump into, in one list for near.js -> data/solid.json {walls: [[ax, ay, bx, by, z0, z1]] with the free side on the LEFT of a -> b, posts: [[x, y, r, z0, z1]]}. After ground.py, houses.py, plants.py and build.py:
 uv run -q --with numpy --with "shapely>=2.1" python parts/martim_moniz/solid.py"""
 import json, math, pathlib

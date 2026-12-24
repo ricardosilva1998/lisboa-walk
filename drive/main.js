@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Test page: the simple city's own page (far/main.js: light, river, sky, walking) with the Mégane in it.
 //   ?place=sodre starts at another place of far/ · ?at=x,y,heading in degrees puts the car there · ?view=seat · ?walk starts beside the car
 //   ?model=/path/of/another.glb · ?cars=x,y,heading;… parked cars to bump into

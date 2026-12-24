@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Longest pause walking in from MAAT for the first time: the release team's parts/sky/usability/stutter.mjs with our route (limit 400 ms).
 ROOT=<site> python3 tools/slot.py --web node parts/belem_river/cache/pause.mjs belem     after: python3 parts/belem_river/pause.py (writes that file)"""
 import json, pathlib, re

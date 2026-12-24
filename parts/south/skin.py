@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Materials of the row: gives every face its painted sheet or the kit's material."""
 from kit import *
 from plan import *

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/estrela/near.check.mjs      the page's code without a browser, with the real files: loads, full, light, dispose; no hole in the floor; one walks from the church steps with the page's rules (up 1.1 m, down 1.2 m, nothing within 30 cm)
 // to every garden gate, the bandstand, the paths, down the Calcada to Sao Bento and out along every way of the map
 import assert from 'node:assert/strict'; import { readFileSync, writeFileSync } from 'node:fs'; import * as THREE from 'three'; import { load, PARTS } from '../parque/offline.mjs'; import { floorOf, obstacles } from '../../app/places.js';

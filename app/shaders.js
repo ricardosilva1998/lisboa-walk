@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Changes to three's own material shader, then the full-screen passes. All light is linear until FINAL.
 import { ShaderChunk, WebGLRenderTarget, DepthTexture, RedFormat, NearestFilter, UnsignedShortType, UnsignedIntType } from 'three';
 

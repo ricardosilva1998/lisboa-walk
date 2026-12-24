@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The figures that wear simulated cloth (drape.py): their own pose and what they hold; the garment itself falls in drape.py.
 Henrique: simulated cloth from the shoulders to the belt, a carved skirt under it (skirt: flat planes, sawtooth folds), then collar, belt, cuffs, hat, hands, shoe and caravel; closed hollows are filled (flood)."""
 import os

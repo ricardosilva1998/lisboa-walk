@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """r33.sh aurea's log as a table: O online, W package without aurea_south, N with it; two rounds each, milliseconds a frame. Differences only count beyond how far one version differs from itself"""
 import re, sys
 def read(t):

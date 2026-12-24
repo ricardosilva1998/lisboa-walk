@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rossio station, the front of 1890: two horseshoe doors, neo-Manueline carving, clock turret.
 python3 tools/slot.py blender -b --factory-startup -P parts/restauradores/station.py                -> station/part.blend, station.glb
 python3 tools/slot.py blender -b --factory-startup -P parts/restauradores/station.py -- --far       -> station_far.glb (one light mesh)

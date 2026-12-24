@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Picture maps of the Jerónimos, painted with numpy (nothing taken from photos). Joints, noise and helpers come from parts/carmo/paint.py and parts/buildings/tex.py. Row 0 is the bottom.
 uv run -q --with numpy --with scipy --with pillow python parts/jeronimos/paint.py [-- names to paint again]        without Blender, in a minute; build.py paints what is missing"""
 import sys as _s; _s.path.insert(0, __file__.rsplit('/', 3)[0] + '/tools'); import guard

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Daylight in the train hall and the entrance hall, painted into the corners of the models. The page lights every room with the whole open sky: flat and without depth (parts/sky/NOTES.md). Here each corner gets what glass roof, open end, doors and lamps really send it, seen by an eye that has got used to the room.
 Same idea as parts/santo_antao/light.py. Goal: photos 635 (hall: pale floor, beige roof, bright walls) and 252 (entrance hall: white, lamps on).
 All in the station's frame: o out of the front, y from the north corner, z height."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Bica street: which ground and houses are ours, and the floor -> place.json, data/outline.json, cache/floors.npz, cache/place.png.   $U parts/bica/place.py
 $U = uv run -q --with numpy --with shapely --with scipy --with pillow python.   Recipe of parts/madalena/place.py: the floor is the simple city's own surface, so the border has no step; tools in parts/alfama (simple, lines)."""
 import json, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """part_public.glb: part.glb without the brand_ objects, for the online version; the work is done by the scripts of Rua dos Sapateiros, south and east (imported, not changed)."""
 import importlib.util, pathlib, re, sys
 sys.dont_write_bytecode = True; HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent / 'east'))

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Teatro Nacional D. Maria II, north side of the square. blender -b --factory-startup -P parts/north/build.py [-- --only front,portico,sides]
 Every section is made in the kit's frame (o out of the wall, y to the right, z up) and its finished mesh is turned to its side of the building.
 A section returns (name, mesh, frame) or, for a mesh that stands in several places, (name, mesh, frame, [(o, y, z)...]); the name of an earlier mesh instead of a mesh sets more copies of that one, in any frame.

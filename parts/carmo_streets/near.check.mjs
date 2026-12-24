@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/carmo_streets/near.check.mjs      the backs of E2 and E3, cut at Rua Áurea's back wall; the lift's steps, tread by tread against parts/lift/part.glb
 import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { floorOf } from '../../app/places.js'; import { flights, westOf } from './near.js';
 const all = JSON.parse(readFileSync(new URL('data/bodies.json', import.meta.url))), edge = (g, k) => [g.p[k], g.p[(k + 1) % g.p.length]].flat().join(), area = p => p.reduce((s, a, k) => { const b = p[(k + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0) / 2;

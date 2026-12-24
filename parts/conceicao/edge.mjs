@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/conceicao/edge.mjs <folder of a walk inside the project>: steps at our borders to Praça do Comércio with everybody's real floors loaded, as in the page (borders.mjs hands their file only the simple city: 13 cm there, 1 cm here). From parts/comercio/cache/kerb5.mjs
 import { readFileSync } from 'node:fs'; const ROOT = ''; process.env.WALK = process.argv[2] + '/'; globalThis.walk = { covered: true }; globalThis.location = { search: '?places=comercio' };
 const { T } = await import(ROOT + 'drive/route.mjs'), { Vector3 } = await import(ROOT + 'node_modules/three/build/three.module.js');

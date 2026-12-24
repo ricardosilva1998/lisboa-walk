@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What this street alone costs: each view measured with it and again with only its own objects hidden, everything else as it stands. (--speed of walkview.mjs compares two loads of the page, in which other places may stand in full.)
 // python3 tools/slot.py --web node parts/aurea_south/walkview.mjs --res 1920x1080 --eval parts/aurea_south/share.js
 (async () => {

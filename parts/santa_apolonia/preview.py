@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the place: preview.py of Terreiro do Trigo with our files, the north side mirrored as in near.js.
 context.py ; node parts/chiado/rows.mjs parts/santa_apolonia/data/houses.json parts/santa_apolonia/cache/rows.glb      first, then
 python3 tools/slot.py blender -b --factory-startup -P parts/santa_apolonia/preview.py -- square hall [--page] [--samples 40] [--width 1280]   -> shots/v-<camera>.jpg (cameras: views.json)"""

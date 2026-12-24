@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Curves of the MAAT read from the laser (roof edge, quay line) and the cameras of the photos that show it, solved together. Adds to cams.json, writes curves.json.
 uv run -q --with numpy --with scipy python parts/maat/lip.py"""
 import sys, pathlib

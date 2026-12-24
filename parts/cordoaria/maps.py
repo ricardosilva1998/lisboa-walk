@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the near version, painted with numpy, nothing taken from photos.
 uv run -q --with numpy --with pillow python parts/cordoaria/maps.py [stone clay gates rooms plaster]      the walls: dry.py --maps, because their places come from the shapes
 stone: 4 x 4 m in four strips (near.BAND); clay: 16 tiles x 12 rows; gates: west left, east right; rooms: 4 x 4 cells (near.behind); plaster_n: 2 m of fine relief; walls: every wall at 84 pixels per metre."""

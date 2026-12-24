@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Head of the CC0 human base mesh (assets/README.md) as head.npz for the Virgin on the terrace: v (out, y, z; one unit from chin to crown, middle at 0), f. Only when it must change:
 python3 tools/slot.py blender -b --factory-startup -P parts/torre_belem/head.py"""
 import pathlib, sys

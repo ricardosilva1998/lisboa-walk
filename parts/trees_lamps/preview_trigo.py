@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Proof of the kit's young tree on Terreiro do Trigo: their young trees (radius under 2.2) made with street_tree.py, written with their own GLB writer.
 PYTHONDONTWRITEBYTECODE=1 parts/terreiro_do_trigo/run.sh "$PWD/parts/trees_lamps/preview_trigo.py"   -> cache/trigo-young.glb"""
 import json, pathlib, sys

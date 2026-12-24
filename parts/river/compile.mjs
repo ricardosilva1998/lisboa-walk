@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/river/compile.mjs: do the shaders of water.js compile? Draws nothing. NEXT=1: water-next.js.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';

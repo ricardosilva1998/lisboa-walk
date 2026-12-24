@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the west row in Blender, light of tools/render.py. python3 tools/slot.py blender -b --factory-startup -P parts/carmo_streets/west_look.py -- name,name [width] [ev]"""
 import pathlib
 HERE = pathlib.Path(__file__).resolve().parent; T = (HERE / 'east_look.py').read_text()      # same light and camera code as the east row, other files and no plain blocks on our side

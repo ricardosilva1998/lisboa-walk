@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """rings.py photo x0 y0 x1 y1 k out z:r[:label] ...   draw front half rings (height above foot, radius) of the solved camera over a photo crop"""
 import sys; sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'tools')); import guard      # ends the script over 2 GB outside the queue
 import sys, json, numpy as np

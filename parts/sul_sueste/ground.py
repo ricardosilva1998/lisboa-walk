@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground: setts round the station, pale slabs on the forecourt, roads, domed lawns with their low wall, the raised deck with its ramp, the terminal's footing. Outline and heights: plan.py."""
 from base import *
 import mathutils.geometry as mg

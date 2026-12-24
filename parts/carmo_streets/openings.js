@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Ground-floor openings of the houses seen from far: stone surround, frame, glass that is darker at the foot and holds some sky at the top, fanlight or sign band. 10 to 40 triangles each, painted corners, no pictures.
 // Takes the place of the one dark block per shop that distant() of city/build.js draws. Check: node parts/carmo_streets/openings.check.mjs
 import * as THREE from 'three';

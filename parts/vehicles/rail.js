@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The timetable of the Cascais trains, without any drawing: where a train is at a time. A plain function of the clock: the trains never meet, because all run the same round, `apart` seconds one after the other. Track and stops: rail.json (track.py). train.js draws them; rail.check.mjs tests.
 // A train always looks east, towards the buffers of Cais do Sodré: driving west it backs, as the real one does (it has a cab at both ends).
 import { track } from './run.js';

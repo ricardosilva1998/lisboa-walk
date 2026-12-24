@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Igreja de Sao Domingos: front, closed nave with its roof, fence and lamps.
 Measured: photos 55 and 42 were given cameras by least squares (window corners, oval window, corner pilasters; 1455 as third view, errors 1 to 3 px), then flattened onto the wall; depths come from the shift between 55 and 42.
  The front is mirror-symmetric about y 12.45 (s = distance from there), side bays at s 7.53. String course 8.7 to 9.2, balcony rail top 10.15 standing 2.0 m out, cornice top 19.1, window an OVAL 4.4 x 3.8 with centre 22.4, gable tip 30.5, inner urns 31.6, cross 36.6.

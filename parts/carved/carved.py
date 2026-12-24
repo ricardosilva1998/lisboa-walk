@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Carved stone for every place: capitals, bases, columns, balusters, consoles, hoods and gables, frames, urns, scrolls, garlands, cartouches, clock faces.
 Plain numpy, no Blender. Every call returns a Piece; put it into the Mesh of parts/buildings/mesh.py with  m.join(piece, (o, y, z)),  or take triangles with  piece.tris().
 Frame: o = metres out of the wall, y = to the right seen from the front, z = up. Free pieces (column, baluster, urn) stand on z = 0 round their own axis; wall pieces have their back at o = 0.

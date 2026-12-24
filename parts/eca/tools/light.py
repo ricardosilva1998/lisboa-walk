@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Light mesh of a piece outside Blender, whose own thinning lost whole blocks of a carved stone (24 December 2026, Eduardo Coelho: up to 70 cm off; this one within 5 cm).
 uv run -q --offline --python 3.13 --with fast-simplification --with scipy --with pillow python parts/eca/tools/light.py <part> <piece> [check] -> cache/light_<piece>.npz, used by sculpt.py for pieces in model.LIGHT = {piece: cell of the shape it starts from}. check: only how far the finished cache/<piece>.npz lies from its shape."""
 import importlib, pathlib, sys

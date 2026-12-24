@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Mosteiro dos Jerónimos as a place of the walk (form: parts/sky/NOTES.md, "How a new place plugs in"): church, long wing, forecourt with road and lawns.
 // far.glb + floor.glb always; church.glb + wing.glb as the real thing; portal.glb: south portal within NEAR metres of it (fetched from LOAD on), west portal with the lobby's vault within 40 m of the gate.
 // Only church.glb and floor.glb hold pictures; wing and portal hold shapes and borrow the church's materials by name.

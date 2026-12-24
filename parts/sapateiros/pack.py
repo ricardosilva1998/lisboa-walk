@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """pack(file): vertex colours and light map coordinates of a .glb as 16 bit whole numbers instead of floats (plain glTF, no extension): saves 0.7 MB here. Run by build.py after the export; needs numpy only."""
 import json, struct, numpy as np
 def pack(f):

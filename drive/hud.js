@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The instruments on the picture, in the style of menu/: night, white, tram yellow, condensed capitals.
 const CSS = `:host { all: initial; --night: #101315; --panel: #101315d9; --white: #f5f4ef; --dim: #c3c6c4; --tram: #f8b90f; --red: #ff5a3c;
   font: 600 18px/1.35 "Avenir Next Condensed", "Roboto Condensed", Bahnschrift, "HelveticaNeue-CondensedBold", "Arial Narrow", sans-serif-condensed, sans-serif; color: var(--white); -webkit-font-smoothing: antialiased }

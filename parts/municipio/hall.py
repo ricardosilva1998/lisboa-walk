@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """City hall (Paços do Concelho). Heights h are metres above B, measured in the front-on photo 787 (43 px a metre) and checked against the laser: balustrade 15.0, pediment 17.5, dome 23.6, lantern 27.3.
 The map's outline lies 1.2 m too far north (laser), so SHIFT moves it."""
 from common import *

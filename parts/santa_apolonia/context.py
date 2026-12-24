@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The simple city round us, only for preview.py -> cache/context.npz (reader: parts/terreiro_do_trigo/simple.py).   uv run -q --with numpy --with shapely --with pyproj python parts/santa_apolonia/context.py"""
 import json, pathlib, sys
 import numpy as np, shapely

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The bare side wall of a Lisbon house: old plaster, patches of cement, the line of a roof that once leaned on it, a rain pipe, a few small windows. One call closes any open side:
 //   import { sideWalls } from '../holes/side.js';   scene.add(sideWalls([{ a: [x, y], b: [x, y], z: -1.2, top: 16.4 }, …]));
 // a, b: map metres, left and right end as seen from outside. z: foot, a number or [at a, at b]; put it 30 cm into the ground. top: a number, or points [metres from a, height] from left to right (a gable: [[0, 12], [5, 15.5], [10, 12]]).

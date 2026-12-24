@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The outline line of tools/zonecheck.py against the city of our package copy (the tool itself reads the repo's live city, for which our floor is not cut): uv run -q --with numpy --with shapely python parts/santa_apolonia/outline.check.py"""
 import pathlib, sys
 sys.path.insert(0, 'tools')

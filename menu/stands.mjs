@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Every landing spot of places.json on the real ground of a site, without a browser: free to stand on, and ways out of 16 that lead 8 m away. The simple city that check.mjs uses knows only its own plain blocks there.
 // WALK=<site folder> python3 tools/slot.py node --expose-gc menu/stands.mjs      about 10 minutes, under 1 GB. The way of loading is from parts/vehicles/check/rides.mjs.
 // Cristo Rei does not open without a browser (attachShadow): it says BAD with NOT LOADED, which proves nothing either way.

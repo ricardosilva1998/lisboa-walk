@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One-off of 23 December 2026: gave far.bin the colours of the repainted near version. It starts from the far.bin of 22 December (git show 0476a62d:parts/king_jose/far.bin > parts/king_jose/cache/kept/far.bin): far.py cannot build a new one until figures.py has a medal again."""
 import struct, numpy as np
 P='parts/king_jose/'; d=bytearray(open(P+'cache/kept/far.bin','rb').read()); n,i,_,_=struct.unpack('<4I',d[:16]); o=16+n*12

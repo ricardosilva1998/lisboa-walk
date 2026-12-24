@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The memorial from cache/ and tex/: python3 parts/monument/one.py blender -b --factory-startup -P parts/memorial/build.py -> part.blend, memorial.glb (project metres); then pack.py, far.py"""
 import importlib.util, pathlib, sys
 import bpy, numpy as np

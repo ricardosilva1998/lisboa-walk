@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 import {open,shot,until,sleep,URL0,ready,load,smooth,D} from './lib.mjs'; import {go,where,turn} from './walk.mjs'; import fs from 'fs';
 const only=(process.env.ONLY||'').split(',').filter(Boolean); const J=JSON.stringify; const T0=Date.now();
 let b,c,p; const S=async()=>{try{const w=await where(p);return `(${w.x.toFixed(1)},${w.y.toFixed(1)},${w.z.toFixed(2)}) ${w.scr} open=${w.o} lock=${w.lock}`}catch(e){return 'no walk'}};

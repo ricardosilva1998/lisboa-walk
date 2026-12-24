@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our pictures next to their photos, for looking only: uv run -q --with pillow python parts/ccb/pairs.py <folder of walkview> [<name> ...]   -> <folder>/pair-<name>.jpg"""
 import pathlib, sys
 from PIL import Image

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The page of the simple city: light, river, sky, a walking and a flying camera, the list of places. The city itself is in tiles.js.
 // ?place=rossio starts there without the list · ?stats shows the speed · ?hide leaves out what detailed parts replace (data/hide.json), H switches it
 import * as THREE from 'three';

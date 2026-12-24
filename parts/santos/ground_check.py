@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Faults of the drawn ground (cache/floors.npz) that a walk test does not see: cracks, steps, hills, houses in the air. Lists the places, exit code 1.     ./run.sh ground_check.py"""
 import sys, numpy as np, shapely, floors, build
 from scipy.ndimage import label

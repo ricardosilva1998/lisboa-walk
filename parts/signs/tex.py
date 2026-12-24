@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Textures of the signs part, all drawn here (no photo pixels). uv run --with numpy --with pillow python parts/signs/tex.py
 Tiling paint/metal: 1 x 2 m at 1024 x 2048. Atlases: info (map and timetable), posters (posters, Trams flag, line signs), signs (tsunami sign, stickers), lens / lens_on (signal lamps unlit / lit)."""
 import math, pathlib

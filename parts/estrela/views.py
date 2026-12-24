@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Views for walkview.mjs -> views.json, eye 1.65 m over our floor. sh: as houses.py"""
 import sys, pathlib; sys.dont_write_bytecode = True; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import json, ground as G, numpy as np
 W=lambda u,v:tuple(float(c) for c in np.array(G.O)+np.array(G.A)*u+np.array(G.B)*v)

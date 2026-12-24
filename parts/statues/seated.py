@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The two reclining bronze figures on the base of the south fountain: river_god and nymph (each placed twice). NOTES-seated.md has what the photos show.
 A posed CC0 base body (body.py) becomes a distance field; drapery, hair, beard and attributes are sculpted on it with numpy (sdf.py). Both wear drapery from the
 waist down at every stage, the nymph over the chest and left shoulder too (BRIEF.md, Modesty): dress() is the only way to a figure, there is no bare one.

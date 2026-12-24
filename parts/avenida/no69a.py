@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Avenida da Liberdade 69-A, the pale stone corner building with the David Rosas shop, right of the red house, as in 2022. Measures, sources, guesses: no69a.md. Shared tools and options: houses.py, houses2.py, houses3.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/no69a.py -- --shot photo,front,corner,close --ev .6        no69a.blend, .glb, _far.glb and pictures
 Frame: o metres out from the house line (u = -39.84 + o), y = s - 73.26 (northwards, to the right seen from the avenue; the corner with Rua da Conceicao da Gloria would be at y = 0 without its rounding), z up. The outside wall is drawn flat: t = metres from the west end of the side street front, round the corner, along the avenue; Y(y) and X(c) give t for a place on the front and for c metres from the corner on the side."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Dark stone of Praça de São Paulo's paving -> cache/star.npz (triangles on our ground); the white lies in the floor itself. Run after place.py.
 Measured in photo 627, flattened to a view from above (camera 3.45 m up, 11.35 m from the star's middle): 16 white rays with round heads that run out to a point at the border, a white spike between every two,
 border at 5.8 m, then dark and white bands, kerb of the roadway at 10.0 m. Lamps and sides: 627, 655. The half beyond the fountain is taken to be the mirror image.

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What the streets still missed: scooters, bicycles, crates and sacks, awnings, cables, air conditioners, washing, flower pots, bells, letter boxes, name plates, covers.
 
     import sys; sys.path.insert(0, '<repo>/parts/props'); import details

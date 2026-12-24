@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Tools for the upper part of the station: flat pierced stone cut from a drawn outline, twisted cords with real grooves, turned corners. Used by station_top*.py."""
 from station_base import *          # noqa: F403
 from station_base import FAR, K, L, Mesh, math, np, paint

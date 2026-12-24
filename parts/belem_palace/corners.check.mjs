@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Fronts whose windows are closed by the side wall of another front: mostly a missing `corner` in houses.json (parts/chiado/houses.py sets it).   node parts/belem_palace/corners.check.mjs [parts/<place>/data/houses.json]
 // shortcut: windows are taken as evenly spread and bays, floors and roofs are ignored; good enough to find the fronts, look at the page for the rest. Exit code 1 when there are any.
 import { readFileSync } from 'node:fs';

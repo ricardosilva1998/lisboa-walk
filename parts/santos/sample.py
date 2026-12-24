@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """First sample: the straight quay with its promenade, 50 m furnished -> sample.glb, data/sample_trees.json.     ./run.sh sample.py"""
 import json
 import numpy as np

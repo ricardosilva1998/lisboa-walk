@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The driving physics of one car. Knows nothing about a page, three.js or Lisbon: it gets a ground, obstacles and input, and gives back a pose.
 //   const car = createCar({ ground, solid });  car.place(x, y, heading);  each frame: car.update(seconds, input);  then read car.view
 //   traffic(x, y, r)  → optional: the walls round trams and buses, as solid gives them, with vx, vy (m/s) while they move; the car brakes for them by itself, and is pushed by one that runs into it

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Roofs of our houses: parts/roofs/make.py, then what photos show and its rule cannot know. After houses.py.     python3 parts/alecrim/roofs.py  -> data/roofs.json"""
 import json, math, pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parents[1]; OUT = HERE / 'data/roofs.json'

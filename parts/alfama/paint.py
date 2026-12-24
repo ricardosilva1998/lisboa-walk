@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the ground and the viewpoints, painted by rule, no photo pixels -> tex/<name>_c.webp, _n.webp.   $U parts/alfama/paint.py [sett cubes brick azulejo leaves water]
 sett 4 x 4 m dark basalt, rows across u (u = along the street); cubes 3 x 3 m limestone at 45 degrees; brick 2 x 2 m;
 azulejo 8 x 8 tiles of 14 cm (1.12 m): rows from below 0-4 pattern, 5 border, 6-7 band with sun flowers; leaves: left vine, right bougainvillea, alpha"""

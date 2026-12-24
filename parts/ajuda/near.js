@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Palacio da Ajuda, Torre do Galo and the Jardim Botanico in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: smooth ground with walls (carries the walking), palace, tower and houses from the far version, trees from afar. full(): real ground with stairs and hedges, palace, statues, near trees
 import * as THREE from 'three';

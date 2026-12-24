@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shops of the row. One table entry each (front['shops'] in west_houses.py); nothing about a single shop stands here.
 brand: name of a chain (its lettering becomes the object brand_<name>).
 kind: what is in it (STOCK below), or 'shutter', 'door' (house door), 'case' (a timber show case on the wall, no opening).

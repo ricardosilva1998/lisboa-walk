@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // From the start screen by MAP and a click to any spot, as a visitor does, and what is under the feet there: [ROOT=site] [OUT=folder] [MBIT=30] node fly.mjs name:x,y,z ...      z: true height of the ground there, for the aim. Each spot from an empty cache
 // CHROME: draws on the MacBook
 import {URL0,sleep,D,tell,until} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';

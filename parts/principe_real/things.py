@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Basin with its glass pyramids, fence and hedge, the two kiosks, two busts and loose benches of Jardim do Príncipe Real -> glb/things.glb, in project coordinates (x east, y north, z up): place it at 0, 0, 0.
 Build, needs no Blender:  uv run -q --with numpy --with pillow --with fast-simplification python parts/principe_real/things.py
 Pictures with Blender:    /usr/bin/lockf -k parts/principe_real/cache/.blender.lock python3 tools/slot.py blender -b --factory-startup -P parts/principe_real/things.py -- --shot [38 155 163 167 181 south 5]

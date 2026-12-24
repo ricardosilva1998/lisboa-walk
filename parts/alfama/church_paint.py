@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures for the two churches, painted by code (nothing copied from photos): pale limestone, lime plaster with rain, worn steps, blue and white tile pictures.
 uv run -q --with numpy --with pillow python parts/alfama/church_paint.py [stone plaster step tiles]      writes tex/church_*.webp. Row 0 of the arrays is the bottom."""
 import math, pathlib, sys

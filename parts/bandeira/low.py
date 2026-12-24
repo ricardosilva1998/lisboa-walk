@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Bronze at the foot of the Sá da Bandeira monument: the freed mother with her child on the front ledge and the two lions on the side ledges (photos 45, 48, 45_low). Frame: model.py.
 mother(h), lion_l(h), lion_r(h) -> Field; mother_head(h), child_head(h): only the heads, for looks in fine cells.
 The original mother is half bare; ours wears a loose blouse with half sleeves closed at the neck and the long skirt, the child a loose tunic. Faces are invented."""

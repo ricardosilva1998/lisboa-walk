@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A: the Arco do Bandeira in full, its passage and Rua dos Sapateiros behind it. u = metres from the arch axis, g = -1 east half, 1 west half."""
 from kit import *
 from plan import *

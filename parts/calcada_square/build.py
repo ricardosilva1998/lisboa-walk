@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Paving of the rest of Rossio round the accepted corner (parts/calcada): the wave field, the pavements before all four rows, their kerbs.
 blender -b --factory-startup -P parts/calcada_square/build.py [-- --tex] [--loose]   (run corner.py first; --tex remakes the textures, --loose skips the light map check, --out new writes the worn paving (wear.py) to cache/new/ and leaves the live files alone)
 Everything the corner can already do is run from its own build.py (base.py). Two levels: laid stones with joints and wear near the walking lines, single flat slabs elsewhere."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Tram overhead lines of the zones that ordered them -> parts/props/tram_<zone>.glb (one node `tram`, vertex colours, project coordinates).
   uv run -q --with numpy --with pillow --with shapely --with rasterio --with pyproj python parts/props/tram_lines.py [zone ...]
 Wires from parts/trees_lamps/wires.py; tracks from each zone's own map data; heights from the laser ground (tools/height.py); a cross wire

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """People's own test render: tools/render.py itself (same light, colour, lock), plus one extra .blend of people.
 blender -b --factory-startup -P parts/people/render.py -- --out x.png [--people parts/people/people.blend] [--parts calcada] --pos=x,y,z --look=x,y,z --mm 50 [--ev 1]
 --parts defaults to none (plain ground). People are not part of the street model yet, so they never live in a part.blend."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes of the Sé in the church frame of place.py (u east along the nave, v north). Measures: NOTES-se.md.
 Walls are laid stone by stone (Part.wall): every stone is its own face with its own piece of tex/se_blocks and its own colour, so nothing repeats; a dark joint wall 3 cm behind closes the cracks. With --far the same calls make flat walls."""
 import math, pathlib, sys

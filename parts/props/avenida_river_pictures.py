@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Counts and pictures of avenida_river. python3 tools/slot.py blender -b --factory-startup --python-exit-code 1 -P parts/props/avenida_river_pictures.py -- check,avenida,river,levels [samples] [percent]
 check: triangles, sizes, one mesh per call, export to cache/avenida_river.glb and back. The others write shots/ar-<mode>.jpg."""
 import sys, math, pathlib; D = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(D)); sys.dont_write_bytecode = True

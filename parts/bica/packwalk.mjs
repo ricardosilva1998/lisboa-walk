@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // All of Bica's ways and six pictures at eye height in a packed site, from its own start page, with the page's own keys: ROOT=<site> [ROUTES=file] OUT=<folder/> node parts/bica/packwalk.mjs      only with tools/slot.py --pics (CHROME comes from there). Walking code after parts/sky/cache/w/walk-late2.mjs
 import { URL0, sleep, tell, until } from '../sky/usability/lib.mjs'; import { launch } from '../sky/usability/s5lib.mjs'; import { mkdirSync, readFileSync } from 'node:fs';
 const R = Object.entries(JSON.parse(readFileSync(process.env.ROUTES ?? 'parts/bica/cache/routes_r33.json')).routes), V = JSON.parse(readFileSync('parts/bica/cache/v5/views.json')), OUT = process.env.OUT ?? 'parts/bica/cache/v33/'; mkdirSync(OUT, { recursive: true });

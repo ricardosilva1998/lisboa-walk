@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/restauradores/pack.mjs [names]      last step of every build: <name>.glb -> <name>_public.glb, the file visitors get (publish/build.py takes it). About 45 s for all, only what changed otherwise.
 // No logos (brand_), no second UV, equal corners once, numbers rounded (places .5 mm, pictures 1/8192, turn and colour 1/256) and packed with meshopt. They unpack to plain floats, so near.js finds what it finds in <name>.glb.
 import { createHash } from 'node:crypto';

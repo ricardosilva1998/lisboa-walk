@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Draws page views offline in seconds, our part.glb against the city's ground; magenta = nothing there, red = seen from behind (house rows are not loaded).   parts/bica/see.py <out prefix> <view of cache/v5/views.json> ...   (uv: numpy trimesh embreex shapely scipy pillow rasterio pyproj)"""
 import sys,json,numpy as np,trimesh,shapely; sys.path.insert(0,'parts/bica'); import tiles
 from trimesh.ray.ray_pyembree import RayMeshIntersector as R

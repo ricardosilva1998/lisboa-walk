@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Milliseconds a frame in the finished game, not capped by the screen: ROOT=site [SWAP=other part.glb of the fountain] node ms.mjs [rim,landing]      only with tools/slot.py --web (msrun.sh does it). Same cameras, page size and city.bench() as parts/fountain/view.mjs --bench, so the numbers can be compared with parts/fountain/NOTES.md; here every place of the package stands as well. Limit 18
 import {URL0,sleep,tell,until,places} from './lib.mjs'; import {launch} from './s5lib.mjs'; import {loadavg} from 'os';
 const CAMS={landing:{pos:[12,-65,1.7],look:[-5,-20,5],mm:26},rim:{pos:[7.6,-57.6,1.75],look:[.1,-50.5,2.6],mm:28}}, errs=[]; let swapped=0;

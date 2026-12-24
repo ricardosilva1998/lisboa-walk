@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The engraved world map in the middle of the rose: names, dates, ships, small roses, as shapes in the frame of the map (metres, middle 0, 0, x east, y north on the map). Places read off photo 131 (px = pixel of the straightened picture), drawings after photos 102 and 146 to 149; names no photo shows clearly are marked ? in NAMES."""
 import sys; sys.path.insert(0, 'tools'); import guard      # ends the run over 2 GB outside the queue
 import numpy as np

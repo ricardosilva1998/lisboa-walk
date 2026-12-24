@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can the whole length be walked? Floors and walls of the pieces and their neighbours on a 0.5 m grid, no browser.      ./run.sh reach.py [out.png] [--write]
 --write: the ways of ways.json go round walls and water, .9 m clear of them, and are written back.
 Neighbours count where their outline is (their own floor is their business), minus the wall lists they keep in files."""

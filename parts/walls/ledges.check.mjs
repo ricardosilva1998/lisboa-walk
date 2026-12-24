@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/walls/ledges.check.mjs [file.glb]      runs start below a sill and nowhere else, the walls do not touch each other in the picture; with a file: how many walls and ledges, time, longest step
 import assert from 'node:assert'; import * as THREE from 'three'; import { plan } from './ledges.js';
 const run = root => { const walls = []; root.traverse(o => { if (/wall/.test(o.name)) walls.push(o); }); let t = performance.now(); const r = plan(root, walls); r.first = performance.now() - t; const g = r.fill(); r.longest = 0; r.ms = 0; for (let d = false; !d;) { t = performance.now(); d = g.next().done; t = performance.now() - t; r.ms += t; r.longest = Math.max(r.longest, t); } return r; };

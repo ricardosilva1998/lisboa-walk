@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // One way walked without a browser, with the page's own step(): WALK=<site> PLACES=bica,alecrim node parts/sky/usability/way.mjs '[[x,y],[x,y],...]'      as parts/bica/realwalk.mjs; prints where it sticks and the floor heights around it. Places must be "up", or it proves nothing
 globalThis.walk = { covered: true }; globalThis.location = { search: '?places=' + (process.env.PLACES ?? '') };
 const { T, absent } = await import('../../../drive/route.mjs'), { Vector3 } = await import('three'), P = JSON.parse(process.argv[2]), want = (process.env.PLACES ?? '').split(',').filter(Boolean), up = () => T.spots.all.filter(p => p.up).map(p => p.folder);

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/bairro_alto/backs.check.mjs [place]      does the back or side of one house stand in the doors and windows of another front (less than 1.2 m behind it, or before it)?  shortcut: walls only, on the plan; look at pictures for roofs
 import { readFileSync } from 'node:fs'; import { prepare, within } from '../chiado/rows.js';
 const place = process.argv[2] ?? 'bairro_alto', list = prepare(JSON.parse(readFileSync(new URL(`../${place}/data/houses.json`, import.meta.url)))), bad = [];

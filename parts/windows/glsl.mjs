@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/windows/glsl.mjs [glass file]      compiles the window shader as C++ and runs it over some thousand windows: no browser, no pictures, a few seconds. Finds wrong names and types, numbers that run away and rooms that never turn up
 import assert from 'node:assert/strict'; import { execFileSync } from 'node:child_process'; import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
 const file = process.argv[2] ?? './glass.js', { paneShader } = await import(new URL(file, import.meta.url)), next = /next/.test(file), dir = mkdtempSync(join(tmpdir(), 'glsl-'));

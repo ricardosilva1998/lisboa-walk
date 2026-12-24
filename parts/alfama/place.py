@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where things stand, in layout.json metres (x east, y to the theatre, z = sea level - 10.3). Everything in this folder reads positions from here."""
 import math
 # Sé: church frame u = along the nave to the east, v = north. Origin = middle of nothing in particular, the west face of the towers is u -0.40, the porch wall u 0.98, middle of the front v 2.17

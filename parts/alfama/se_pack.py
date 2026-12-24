@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """After se_build.py: python3 parts/alfama/se_pack.py. Smaller number formats for the shapes, as parts/arch/pack.py does; three.js reads them without a decoder. Apart from se_build.py because the MacBook that builds has no gltf-transform."""
 import pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent; TOOL = str(HERE.parent.parent / 'node_modules/.bin/gltf-transform')

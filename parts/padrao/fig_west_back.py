@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The back half of the west row, from the prow backwards: Zurara (quill and chronicle), Nuno Gonçalves (cap, palette, brush), Camões (laurel, ruff, the sheet of verses),
 Frei Henrique de Coimbra (cross held up), Frei Gonçalo (praying, looks up), Mendes Pinto (bowed over a staff), Queen Filipa (kneels, prays), Infante D. Pedro (kneels, sword at the chest).
 One function per figure, called by sculpt.py. MARKS = pixels on photo 33 (1608 wide, the solved camera); the poses are read off them."""

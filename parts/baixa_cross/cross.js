@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // One cross street of the Baixa in the shared walk (parts/sky/NOTES.md, "How a new place plugs in"). At once: floor.glb (carries the walking, backs and roofs) and the house rows from far; full(): part.glb and the rows. In the cross streets part.glb stands from the start
 import * as THREE from 'three';
 import { lay, shade } from '../ground/lay-next.js';

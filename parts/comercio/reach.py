@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can every way out of the square be walked? Flood fill over walk.json with a walker 0.3 m wide, from under the arch. uv run -q --with numpy --with scipy --with pillow --with shapely python parts/comercio/reach.py"""
 import json, pathlib, numpy as np
 from PIL import Image, ImageDraw

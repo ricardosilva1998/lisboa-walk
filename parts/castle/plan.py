@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Castelo de São Jorge: every wall and tower once, for the far version (far.py) and the near one (build.py). Project metres, z = height above sea - 10.3.
 Plan and levels are read from the 50 cm laser scan (fitted boxes and cross sections), outlines checked with OpenStreetMap, battlements with photo sky-758 through a solved camera. NOTES.md says how sure each one is."""
 import math, pathlib, sys

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Campo das Cebolas in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   addCebolas(scene, kit)   at once: floor.glb (carries the walking; backs and simple forms of the big pieces), painted house rows, far trees.  full(): near.glb, bicos.glb, church.glb, rows, trees
 import * as THREE from 'three';

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/arte_antiga/near.check.mjs [place]     the page code of the place without a browser (from alcantara/near.check.mjs): loads, full, light, dispose; every way of <place>/data/ways.json walked there and back in steps of 10 cm: no hole, no step over 30 cm, no wall
 import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { floorOf, obstacles } from '../../app/places.js';

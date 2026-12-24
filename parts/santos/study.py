@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where we are, our map cut out once and laser heights -> data/osm.json, cache/scan.npz.     ./run.sh study.py
 The shared shape kit of parts/terreiro_do_trigo (kit.py, simple.py) asks this file for HERE, ROOT and the frame, so it works for our folder: import `kit` through `shared` below."""
 import json, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Igreja da Encarnação and Igreja do Loreto, the two church fronts of Largo do Chiado.
 python3 tools/slot.py blender -b --factory-startup -P parts/chiado/churches.py -- build encarnacao|loreto [light]     glb/<name>.glb or glb/<name>_light.glb
 python3 tools/slot.py blender -b --factory-startup -P parts/chiado/churches.py -- view <cam,cam,...> [light]          cache/churches/<cam>.jpg; several steps in one job: build loreto + view l1090

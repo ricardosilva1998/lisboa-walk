@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """List for sky of every file a package lacks for our seven places: python3 parts/conceicao/files.py <our checked copy, .../site> > parts/conceicao/r33-files.txt
 Roof lists depend on the neighbours in the package, so those of the checked copy are kept in parts/conceicao/r33set/ and listed from there. Stops when the folder and the copy differ."""
 import hashlib, pathlib, shutil, sys

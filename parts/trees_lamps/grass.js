@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The shared grass of the kit: patches of colour from noise, blade detail and relief from a picture drawn here in code, standing blades near the visitor.
 //   import { grass } from '../trees_lamps/grass.js';
 //   const lawn = grass(mesh, { kind: 'mown', posts });   // your lawn mesh: its triangles are the ground; kind 'mown' | 'dry' | 'bank' | 'soil' (a planted bed's earth); posts: [[x, y, r]] metres of trunks and posts, long grass stands round them

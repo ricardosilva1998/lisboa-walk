@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where closed houses stand and how high, one byte a square metre: app/solid.bin, for app/behind.js. Run again after far/make.sh:
 uv run --with numpy --with pillow python parts/sky/solid.py [--look out.png] [--root <package>/site] [--drawn <folder>/map.json,<folder>/cuts.json]
 --root: the houses of that package, and the map goes into it. --drawn: what behind.mjs --map found missing there, and what --carve looked through, is open, so that the map holds only what really stands. Every package gets its own that way.

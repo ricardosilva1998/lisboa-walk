@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/carved/relief.check.mjs: patterns stand upright, are not mirrored, start at the foot and lie the same on both sides of the middle, on walls that look in any direction
 import assert from 'node:assert'; import { existsSync } from 'node:fs'; import * as THREE from 'three'; import { carve, pictures, SIZE } from './relief.js';
 for (const kind of Object.keys(SIZE)) for (const a of [0, 1.25, 2.8, -1.7]) {

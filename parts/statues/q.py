@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Waits until fewer than two Blender jobs of parts/statues are queued or running, then ends. Use it in front of the direct call:
 python3 parts/statues/q.py && python3 tools/slot.py blender -b --factory-startup -P parts/statues/build.py -- child
 The order when several of us wait: mermaid and triton first, `python3 parts/statues/q.py first && ...`; the others stand back while a "first" is waiting."""

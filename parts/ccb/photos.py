@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reference photos of the CCB and the Praça do Império from Wikimedia Commons, for looking only. Uses the shared queue of docs/city/photos.py.
 python3 parts/ccb/photos.py list [<category>...] | get <n>... [--w 500]    list in photos/ccb.json (title, date, licence, author, w, h, x, y of the camera, category, thumb); pictures in reference/refs/ccb-<n>.jpg (not in git)"""
 import importlib.util, json, pathlib, re, sys

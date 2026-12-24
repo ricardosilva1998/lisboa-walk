@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Weathered limestone for the station's sides, seen from the Largo and the square (photo 585): pale blocks of different tone, dark joints, grey run-off, repairs -> tex/flank_c.webp, flank_n.webp, 7.2 m square, repeating.
 uv run -q --with numpy --with scipy --with pillow python flank.py"""
 import pathlib

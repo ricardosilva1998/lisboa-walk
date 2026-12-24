@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Draws what shapes.mjs wrote: python3 tools/slot.py blender -b --factory-startup -P parts/roofs/shapes.py -- name:camera,camera ...      cameras from cams.json, pictures into cache/shapes/. Colours and light only rough"""
 import json, math, pathlib, sys
 import bpy, numpy as np

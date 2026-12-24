@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Finishes a package whose files partly came straight from a team's folder (swap.py, lines with <): python3 parts/sky/borrow.py <site>
 1. place.json without "early" (the models fetched while Rossio is unpacked): made as publish/build.py does.
 2. Pictures and data a borrowed module names in full ('/parts/calcada_square/tex/kerb_color.webp') and that are not there: copied from the repo. Models are not copied: they may hold logos, so a missing one stops here."""

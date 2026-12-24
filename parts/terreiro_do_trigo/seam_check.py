@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our land border against the simple city's ground, every metre.   ./run.sh seam_check.py [far-2200: the tiles of that build]"""
 import sys, numpy as np, shapely, simple
 from floors import OUT, height, quay

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What one sees of the palace from the river: lowest visible height at each target, laser surface with houses and trees in between.   ../belem_river/run.sh ../ajuda/sight.py"""
 import sys; sys.path[:0] = ['tools']; import guard, numpy as np
 from height import height

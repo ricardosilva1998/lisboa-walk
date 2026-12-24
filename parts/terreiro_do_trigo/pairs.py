@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our picture beside the photo it is compared with -> cache/pair-<camera>.jpg (never committed: photos stay out of git).   ./run.sh pairs.py [camera ...]"""
 import json, re, sys
 from PIL import Image

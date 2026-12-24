@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """All picture maps of the Carmo ruin, painted with numpy (nothing taken from photos). Uses the noise and save helpers of parts/buildings/tex.py. Row 0 is the bottom."""
 import math, pathlib, sys
 import bpy, numpy as np

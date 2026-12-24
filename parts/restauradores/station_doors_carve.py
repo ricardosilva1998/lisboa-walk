@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Hand-carved pieces of the station's street level, as real shapes: vine, vine leaves, acanthus scrolls, square flowers, the uncial letters (photos 446 and 459).
 Every piece is drawn flat: o out of the stone, y to the right, z up; bend() lays it along an arch. Fixed random seed, no two pieces are quite equal."""
 from station_base import *          # noqa: F403

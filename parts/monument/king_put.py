@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Puts the king into part.glb as an object of his own, monument_king, without Blender (seconds). Run after every `build.py ... blend`, which writes part.glb without him.
   uv run --with numpy --with pillow python parts/monument/king_put.py [new] [in.glb] [out.glb]
 Reads cache/king_release/ (mesh and three pictures, a frozen copy, so that work on the next king never reaches a release half done); `new` first renews that copy from cache/king.npz and

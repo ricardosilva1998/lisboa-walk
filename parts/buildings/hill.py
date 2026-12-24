@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Far backdrop west of the row: Carmo's roofless apse and arches, its bell tower, the long yellow barracks. World coordinates.
 Placed by solving the cameras of photos 298, 123 and 180 and every skyline point together (3 px in all three). Cheap on purpose: never seen closer than 60 m."""
 import math, random, numpy as np

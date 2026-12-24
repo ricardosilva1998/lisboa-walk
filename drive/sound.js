@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // All sound is made here, nothing is downloaded: engine, tyres on setts, wind, squeal, horn, knocks. Measured by listen.js.
 // loudness and size (m) of the stones under the tyre
 const STONES = { sett: [1.3, 0.115], calcada: [0.75, 0.06], steps: [1.3, 0.3], loose: [1, 0.04], grass: [0.3, 0.1] };

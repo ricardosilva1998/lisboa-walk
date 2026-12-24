@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The king's clothes and things, sculpted with plain numpy on top of the posed body's distance field (cache/king_body.npz, made by king.py -- body).
 Runs inside Blender for the final mesh and outside it for quick looks (king_look.py), also at a coarser grid.
 Frame: metres, monument axes (x east = the king's left, he faces -y), z = height above the monument's foot."""

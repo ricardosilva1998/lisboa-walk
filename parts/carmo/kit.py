@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Gothic shapes on top of parts/buildings/mesh.py. A facade is drawn as (o out, y to the right, z up) and then stood on its line in the church frame (u east, v north)."""
 import math, sys, pathlib
 import numpy as np

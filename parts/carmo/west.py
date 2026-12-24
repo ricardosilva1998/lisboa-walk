@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """West half of the ruin: front with the portal, nave arcades, aisle walls, floors, churchyard, flying buttress. Same frame and measures as east.py."""
 from kit import *
 from east import STONE, WARM, GREY, DARK, CREAM, CLAY, LEAD, STAINS, LEAN, soft, string, buttress, pier, free

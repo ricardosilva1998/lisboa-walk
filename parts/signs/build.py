@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rossio test corner: bus stop, traffic signals, tsunami meeting point sign, tip of the traffic island.
 blender -b --factory-startup -P parts/signs/build.py [-- --textures]     (textures: tex.py through uv, remade when missing or asked for)
 Assemblies are modelled facing local -Y (reader's right is +X) and turned into place. Vertex colour `wear` multiplies the base colour."""

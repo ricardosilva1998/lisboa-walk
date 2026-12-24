@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Lion's head and woman's head for the green former bank, corner Rua do Crucifixo and Rua da Conceição (photos baixa-grid-569, 565). Bold forms only: 1,200 triangles near, 200 far, colour in the points.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     $PY -W ignore parts/statues/bank_heads.py [look] [lion|woman]    (0.7 GB, may run outside the queue)    -> cache/bank_<name>{,_far}.npz (v, f, n, col linear); look: pictures only

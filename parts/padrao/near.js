@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Padrão dos Descobrimentos with its square as a place of the walk (form: parts/sky/NOTES.md). Light version: far.js; the real thing: part.glb (stone, metal, paving) and figures.glb (the 33 figures).
 // walk.json (walk.py) holds the heights, steps, walls and the places of lamps, bollards and chains.
 import * as THREE from 'three';

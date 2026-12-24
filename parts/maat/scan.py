@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The laser heights in the building's own frame (u along the power station's river front, v towards the city), kept in cache/scan.npz.
 uv run -q --with rasterio --with pyproj --with pillow python parts/maat/scan.py [out.png]     frame: world() and local() below, angle fitted to the station's walls"""
 import math, pathlib, sys

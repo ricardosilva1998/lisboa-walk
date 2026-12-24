@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures and test of the carved pieces without Blender or browser: a small software camera (about 0.2 GB).
     uv run -q --with numpy --with pillow python parts/carved/look.py [name part] [--lod 0]     -> cache/look/<name>.png, backs of faces in red
     uv run -q --with numpy --with pillow python parts/carved/look.py --check [--lod n]          -> triangles per level, faces that show their back, wrong numbers"""

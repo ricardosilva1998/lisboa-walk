@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Casa do Alentejo, inside: hall, twenty steps, Moorish courtyard with the walk behind its arches. Frame of the house: u along the front from (8.1, 251.5), v inwards, z. After photos 381, 384, 386, 391, 392, 444 (STUDY.md); looking only.
 Sides of the courtyard are drawn once: x along the side, y outwards from the middle, z above the courtyard floor."""
 import math

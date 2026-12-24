@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/vehicles/check/people.check.mjs : somebody on foot and the vehicles, everywhere along the bus lines, without a browser: does it stop before them, does it drive on once they step aside, does it ever wait for somebody beside it or inside it?
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

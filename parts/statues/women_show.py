@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A finished woman of the monument (light mesh with her sheets) from any camera of the monument, without Blender; invented side sun, so the shaded sides can be judged. No other figure, no cast shadow of the column.
     python3.13 parts/statues/women_show.py mon_temperance out.png px,py,pz lx,ly,lz width_m [folder with cache files]"""
 import sys, math, pathlib; H = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(H))

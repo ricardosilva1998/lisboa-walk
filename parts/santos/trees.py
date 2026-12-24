@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where the trees stand: the promenade's own rows (things.py), the rest where the laser sees a crown; kinds of parts/cais_do_sodre/trees_*.glb -> data/trees.json {kind: [[x, y, z, degrees, scale]]}.   ./run.sh trees.py"""
 import json, math
 import numpy as np, shapely

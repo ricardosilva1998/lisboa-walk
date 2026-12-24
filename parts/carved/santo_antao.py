@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Carving for the large fronts of Rua das Portas de Santo Antao: garlands, shell, scrolls and window crests of the Politeama, oak branches of the Ateneu, capitals and friezes of the Associacao Comercial.
 Measured on photos 333 and 375 (Politeama; scale: name panel 7.6 m, side panel 4.64 m, door 2.54 m), 335 (Ateneu), 363 (Associacao; arches 4.5 m apart). Plain numpy, frame as in carved.py: o out of the wall, y right, z up.
 POLITEAMA lists every place as (piece, y from the middle of its axis, z, mirrored); masks and arms belong to parts/statues and are not here."""

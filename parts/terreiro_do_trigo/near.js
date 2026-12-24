@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Alfama's river front (Chafariz d'El-Rei, Terreiro do Trigo, Museu do Fado, cruise terminal) in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   addTrigo(scene, kit)   at once: floor.glb (carries the walking), marks_far.glb, painted house rows.  full(): near.glb and the real rows
 import { addRows } from '../chiado/rows.js';

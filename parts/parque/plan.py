@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The plan of the park from the map (far/cache/north-00.json), the city's tree list and our laser grid (laser.py): data/plan.json, place.json, shots/01-plan.jpg.
 Frame of the avenue: s = metres along its axis, u = metres right (east) of it; the files are in project metres x, y.
 uv run -q --with numpy --with shapely --with pillow python parts/parque/plan.py"""

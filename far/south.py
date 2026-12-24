@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The far bank for the menu's map: northern Almada and Cacilhas, far/cache/almada-*.json (OpenStreetMap) -> far/data/map-south.json, the same keys and path data as menu/map.json
 (outlines in half metres, x east, y south): land, block, green, square, rail, tram, road, street, plus names, spots and edge. Only to look at: nobody walks there except at Cristo Rei.
 uv run -q --with numpy --with scipy --with "shapely>=2.1" python far/south.py [picture.png]"""

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 import {chromium} from './lib.mjs'; import {spawn} from 'child_process';
 export async function launch(){ const args=['--headless=new','--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--mute-audio','--no-first-run','--window-size=1920,1080','--disable-background-timer-throttling','--disable-renderer-backgrounding'];
   if(!process.env.CHROME){ const b=await chromium.launch({channel:'chrome',headless:true,args:args.slice(1,4)}); console.log('where this Mac'); return b; }

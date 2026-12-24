@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // [GLB=parts/monument/cache/trial/part_king.glb] python3 tools/slot.py --pics node parts/monument/glbtest.mjs [picture.png x,y,z,lookx,looky,lookz,upright angle[,width,height]] ...
 // loads part.glb (or GLB) once in a page of its own, under the walk's sky, sun and colours (tools/look.js; GAIN= stops, .35 in the sun): errors, broken numbers, triangles, time per frame, one picture per camera
 import { spawn } from 'node:child_process'; import { createServer } from 'node:http'; import { readFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';

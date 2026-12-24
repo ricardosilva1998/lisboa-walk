@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk everywhere? Joins floor squares of 25 cm on every level (streets under the arches too) round all walls and posts, body .3 m, steps up to 40 cm. Lists floor nobody reaches and ways out that are closed. No queue.
 uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio python parts/cais_do_sodre/walk.check.py      (--map also draws cache/walk.png)"""
 import json, sys

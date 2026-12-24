@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The inner size of the picture follows the computer: slow frames for some seconds make it smaller in small steps, a long calm stretch makes it larger again, never above what the visitor chose in Settings.
 // tick(ms): once per drawn frame while walking. share: factor on width and height. The middle of 60 frames counts, not the worst: one long pause (a shader, a place that opens) says nothing about the size
 export function pace(start = 1) {

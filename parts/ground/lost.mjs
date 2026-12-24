@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Inside a site: node parts/ground/lost.mjs <place> [min m2] [x0,y0,x1,y1 ...]      city ground triangles that a place's `hide` rings take away whole (their middle lies in a ring) although at least min m2 of them lie outside every ring.
 // With boxes it writes place.json: gives each such middle inside a box a hole of 10 cm in its ring, joined to the edge by a slit without width, so the page keeps that triangle. Prints what comes back and how much of it lies inside rings, where the place draws its own.
 import { city } from './borders.mjs'; import { readFileSync, writeFileSync } from 'node:fs';

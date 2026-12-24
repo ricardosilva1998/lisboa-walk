@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/parque/border.mjs      heights of the avenue's real floor along our common line -> data/border_avenida.json [x, y, z], for land.py. Run again when avenida builds a new ground.
 import { readFileSync, writeFileSync } from 'node:fs'; import * as THREE from 'three'; import { load, PARTS } from './offline.mjs'; import { floorOf } from '../../app/places.js';
 const { outline } = JSON.parse(readFileSync(new URL('parque/place.json', PARTS))), { outline: them } = JSON.parse(readFileSync(new URL('avenida/place.json', PARTS)));

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Surfaces of different colour that lie in one plane and overlap flicker in the walk (REVIEW1, finding 26). Lists them for the sample, no Blender:
 uv run -q --with numpy --with shapely --with pillow python parts/carmo_streets/coplanar.py"""
 import collections, pathlib, sys

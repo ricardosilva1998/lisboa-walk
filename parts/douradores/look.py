@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our three pieces in Blender, with the ground of the crossings between them: python3 tools/slot.py blender -b --factory-startup -P parts/douradores/look.py -- parts/douradores/cams.json parts/douradores/cache/a [names]
 First node parts/chiado/rows.mjs parts/douradores_<x>/data/houses.json parts/douradores/cache/<x>.glb --near=x,y --r 95 for north, mid, south. After parts/conceicao/look.py."""
 import pathlib, sys

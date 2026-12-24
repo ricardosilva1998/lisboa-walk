@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Igreja de São Paulo. Drawn as (o out of the front, y to the right from the front's left end, z up) and stood on its map line; carved pieces come from parts/chiado/churches.py.
 Sizes: map outline (front 20.5 m, its middle at y = 14.0; left of it a low annex), heights from photo 662 (44.5 pixels a metre) and the laser (church_laser.py): cornice 9.5, ridge 14, tower tips 22. Photos 626, 627, 633, 662."""
 import base

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Generated textures. Everything is made with numpy from a fixed seed; nothing comes from a photo. Colours are linear albedo."""
 import numpy as np
 from geo import fbm, nmap, save_tex

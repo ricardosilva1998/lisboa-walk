@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Orders of Terreiro do Trigo (young street trees, bougainvillea on the terrace) and Lavra (lift posts, green hanging over the garden walls).
   uv run -q --with numpy --with scipy --with shapely --with pillow --with mapbox_earcut --with triangle python parts/trees_lamps/lavra_trigo.py
 -> trigo_green.glb (young_0..3, young_far_0..3 instanced, bougain), lavra_kit.glb (posts, posts_far, ivy). Project coordinates, add as they are."""

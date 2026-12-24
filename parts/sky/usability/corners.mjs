@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Is anything missing or late when you come round a corner? [ROOT=site folder] [OUT=folder] node corners.mjs [name,name]      After PLAY it goes round each corner in steps of 0.35 m, as on foot, looking half left and half right,
 // and compares three pictures of every step: as the page draws it, with everything drawn (city.square.sparing = false), as the page draws it. What only the middle one shows is missing. Sky's behind.mjs does the same from fixed spots.
 import {URL0,sleep,D,tell} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/figueira/edge.mjs          the simple city's ground height just beyond each way out -> data/edge.json, which ground.py builds its aprons to. Run after far/ is rebuilt, then build the ground.
 // node parts/figueira/edge.mjs check    after the build: from our edge 1.5 m out there is floor everywhere (ours or far/'s) and no step over 13 cm
 import { readFileSync, writeFileSync } from 'node:fs'; import { gunzipSync } from 'node:zlib'; import assert from 'node:assert'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Tourist tuk-tuk, 3.95 x 1.52 x 2.06 m, wheelbase 3.10, six seats and driver. Origin under the middle of the wheelbase, front to -Y."""
 import numpy as np
 from surf import *

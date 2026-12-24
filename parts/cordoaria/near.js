@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Cordoaria Nacional as a place of the walk (form: parts/sky/NOTES.md, "How a new place plugs in"). Closed building: you walk round it, the yards inside are only seen through the gates.
 // far.glb is the light version. part.glb has one group per section (sections.json: u0, u1, v0, v1 in the building's own frame): a section shows within NEAR metres of the eye and takes the place of the same piece of the light version.
 // walls.json and place.json: place.py. ground.json, street heights from the laser scan: ground.py.

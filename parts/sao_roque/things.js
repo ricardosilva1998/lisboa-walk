@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The hand-made things of the place, built in the page: railing of the garden, benches. church(), fountain() and the rest follow the photos (STUDY.md).
 import * as THREE from 'three';
 import { church, museum } from './church.js';

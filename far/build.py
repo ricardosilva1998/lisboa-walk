@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Streets, squares, rails, parks and quays of far/: map outlines + ground height -> far/tiles/*.tile and far/data/*.json.
 python3 tools/slot.py uv run -q --with numpy --with scipy --with rasterio --with pyproj --with "shapely>=2.1" --with triangle python far/build.py
 1. every outline is drawn into one plan, 2. each piece of the plan gets one kind of surface (no overlaps, no gaps), 3. the plan is cut into triangles that follow the ground, tile by tile."""

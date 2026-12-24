@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Plain house rows for any place: the houses of Rua Augusta (city/build.js) on any front line and on sloping streets, built in the page from a list of fronts. How to use it: parts/chiado/NOTES.md, "House rows".
 // The browser builds them (about 11 ms a house), so a place brings a few kB of data and all places share one set of pieces and pictures. Runs in Node too (rows.check.mjs).
 import * as THREE from 'three';

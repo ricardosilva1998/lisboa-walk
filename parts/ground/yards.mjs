@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // WALK=<site folder> node parts/ground/yards.mjs x,y[,radius] ...      open edges a visitor can walk up to: floor ends, no wall stands there. Every kind of ground, also yards inside blocks, which borders.mjs skips (it counts streets only). Walks like reach.mjs: light forms, 40 cm wide way, .5 m net.
 // Not every one is a hole: a drawn bank too steep to walk on, or a drawn house front without a walking wall, shows here too. Look (raycast or picture) before reporting.
 // Prints clusters: how many half metres of edge, the middle, and how much ground is missing behind it (up to 400 m2 counted).

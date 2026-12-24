@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Every position of the theatre, once. World metres as in layout.json; numbers from docs/square/north.md unless a comment says otherwise. Plain python: build, overlay and preview all read it.
 x runs along the front, y into the theatre. Depths of the front are given as o = 99.6 - y: metres out from the plain wall towards the square."""
 from collections import namedtuple

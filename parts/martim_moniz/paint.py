@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Surfaces of the place -> tex/<name>_c, _n, _r.webp; painted by rule, no photo pixels. uv run -q --with numpy --with scipy --with pillow python parts/martim_moniz/paint.py [name ...]
 SIZE (place.py) = metres one picture covers. calcada, lioz and grass are the finished pictures of other parts, saved smaller."""
 import pathlib, sys

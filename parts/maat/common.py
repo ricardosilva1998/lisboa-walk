@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What maat.py, station.py and quay.py share. Everything is drawn in (u, v, z) of scan.py; build.py puts it in place."""
 import json, math, pathlib, sys
 import numpy as np

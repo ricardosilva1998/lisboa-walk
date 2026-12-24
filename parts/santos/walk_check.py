@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk everywhere? Takes the floor out of floor.glb and the walls out of data/walk.json, half-metre cells, steps up to 45 cm, and lists what cannot be reached, which way out is open and where one could fall off.     ./run.sh walk_check.py   -> cache/walk.png"""
 import json, sys
 import numpy as np, shapely

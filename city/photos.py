@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reference photos of Rua Augusta from Wikimedia Commons, for looking only. Same rules as docs/square/more_photos.py.
 list | thumbs | get <n>...      list in city/data/photos.json, pictures in reference/refs/aug-<n>.jpg (not in git)"""
 import json, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request

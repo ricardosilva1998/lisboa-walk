@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Lion bracket under the ledge of the Coliseu front, Rua das Portas de Santo Antão: lion's head on a scroll, a ring of cloth knotted at both ears and hanging down in folds (photo sao-domingos-294, seen in part only; street.py `lion()` has the places).
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     $PY -W ignore parts/statues/coliseu_lion.py [look]    (0.5 GB, may run outside the queue)    -> cache/coliseu_lion{,_far}.npz (v, f, n, col linear); look: pictures only

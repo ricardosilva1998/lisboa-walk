@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """python3 parts/sky/usability/table.py <folder of s5run.sh>: every run in the order it was made, then new against old for each pair"""
 import glob, json, os, sys
 runs = [(f, json.load(open(f))) for f in sorted(glob.glob(sys.argv[1] + '/*/s5/*-time*/sum.json'), key=os.path.getmtime)]

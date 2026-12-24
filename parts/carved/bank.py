@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The two fronts of the green former bank, corner Rua do Crucifixo and Rua da Conceição (house w97035329), complete: wall with openings, glass, gates, carved work, balconies, gable, iron rail on the eave. Photos baixa-grid 565, 569, 574; camera of 569 solved (seven axes 3.1 apart, eye 1.6 m up), both photos solved together with 565: eave 19.47 there, 19.40 here; gable top by laser.
 Frame: o out of the wall, y to the right seen from the street, h height over z Z0 (street at the corner); world() gives metres of the project.
     sys.path.insert(0, '<root>/parts/carved'); import bank as K

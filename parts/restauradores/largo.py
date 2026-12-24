@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Largo do Duque do Cadaval with Rua 1º de Dezembro (y 5 to 82): its ground (added to the square's floor by floor.py), street things (square.py), and the built edges: retaining wall under the Calçada do Carmo, arcade block with its deck and red steel roof, the station's south side -> largo.glb, largo_far.glb.
 uv run -q --with numpy --with shapely --with scipy --with triangle --with pillow --with mapbox_earcut python largo.py      after square.py; once with --laser --with rasterio --with pyproj for cache/largo_laser.npz
 Read from photos 584 to 587 (from the deck), 1396, 1160, 1300, 509 and the laser. A front is drawn as o = out of the wall, u = to the right seen from outside, z = up."""

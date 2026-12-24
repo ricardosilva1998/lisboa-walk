@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Which fronts there are: every edge of a house outline that looks onto a street, with its ground levels (field.json, from floor.py) and eave. python3 parts/chiado/fronts.py  -> data/fronts.json
 a front runs from a (left end seen from the street) to b. z: ground at 9 places from a to b. Everything else about a house is dealt with in houses.py."""
 import json, math, pathlib, sys

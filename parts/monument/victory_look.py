@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the victories' LIGHT mesh (cache/victory_low.npz with tex/victory*.webp) on the real column foot from cache/ (drum, ledge, leaf band, garland band; those in one plain stone colour).
   python3 tools/slot.py blender -b --factory-startup -P parts/monument/victory_look.py -- [01 02 03 04] [--dir <folder>] [--flat] [--samples 64]
 01 = through the solved camera of photo 246, 02 = of 237 enlarged, 03 = from the ground 12 m off at eye height, 04 = face and hands close up. Default: all four into shots/victory-0N-*.jpg.

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Pictures of the riverside in the real walk (CHROME: tools/walkpage.mjs).   SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/belem_river/look.mjs [name,name or part of a name] [--places a,b] [--out folder] [--walk]
 // --speed: 1920 x 1080, milliseconds with and without this place: SLOT_LIMIT=300 python3 tools/slot.py --web node parts/belem_river/look.mjs --speed
 // Views: views.json, true heights. Every line: the whole frame with shadows and the river's mirror, then our own share of it. --walk: follows ways.json there and back in the page's own steps; says where it stops.

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """<name>_public.glb of every file in place.json, the ones visitors get (publish/build.py takes them): no brand_ objects, numbers rounded and packed. Last step after every build; only what changed is packed again.
 python3 parts/avenida/public.py      uses parts/restauradores/pack.mjs as it is, on plain-float copies in cache/pub (it cannot read our whole-number positions)"""
 import array, concurrent.futures, json, math, pathlib, shutil, struct, subprocess

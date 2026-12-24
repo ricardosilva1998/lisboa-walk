@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The beat grid of one song: uv run --with numpy python3 parts/film/beat.py <song> <from s> <to s>"""
 import subprocess, sys, numpy as np
 R, H = 22050, 256; f, a, b = sys.argv[1], float(sys.argv[2]), float(sys.argv[3])

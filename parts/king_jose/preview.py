@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test pictures of part.blend in the project's own light: python3 tools/slot.py blender -b --factory-startup -P parts/king_jose/preview.py -- --out <prefix> [--photos 19,21] [--views "x,y,z>x,y,z>mm;..."] [--ev 0] [--sun x,y,z]
 --photos: through the solved camera of a photo (measure/cams.json); --views: eye > target > lens, in the monument's own frame (south = -y, the street 6.5 m below zero). Sun, sky and colours as tools/render.py. PART=<folder> before the command: another part with the same files."""
 import argparse, json, math, os, pathlib, sys

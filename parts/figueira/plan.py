@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plan picture shots/01-plan.jpg from the map, the laser and houses.json. uv run -q --with matplotlib python parts/figueira/plan.py"""
 import json, pathlib
 import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Coordinates along the streets (metres along, metres across), so that setts lie across the street, bends included."""
 import numpy as np
 from outline import WAYS

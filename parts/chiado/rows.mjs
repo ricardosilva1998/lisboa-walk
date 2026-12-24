@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/chiado/rows.mjs <fronts.json> <out.glb> [--near x,y] [--r 60]      the same houses as a GLB, for pictures in Blender (tools/render.py, reviews next to churches and ground). The walk does not load it: there rows.js builds them.
 // Colours sit on the vertices, one material per kind of surface (stone plaster clay wood ...). Without --near every house is built fully; with it, only houses within r metres of x,y are, the others get their light walls. No dirt, no signs: those need a browser's canvas.
 import { readFileSync, writeFileSync } from 'node:fs'; import { parseArgs } from 'node:util';

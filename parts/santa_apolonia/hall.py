@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Santa Apolónia inside and before the door: train hall, entrance hall, tracks out to our border, glass shelter -> hall.glb, data/solid.json (what one bumps into). No Blender: kit.py of Terreiro do Trigo writes the file.
 Frame of station.py: o metres out of the front, y from the north corner; F = floor (laser: platforms -5.7, ballast -6.36, roof 2.5 at the walls, 5.0 at the ridge). Looks: Wikimedia photos 635 (2015, walls blue then), 45 (2024), 252 (2025), shelter 614 and 177.
 uv run -q --with numpy --with scipy --with shapely --with pillow python parts/santa_apolonia/hall.py      after floors.py"""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Temperance (`mon_temperance`), the seated stone woman at the north-east corner of the Dom Pedro IV monument (parts/monument/WOMEN.md): clay by the method of her sisters (women.py, fortitude.py):
 a plain clothed mass cut to the outlines of two photos, long folds traced in photo pixels, what is bare or hard in finer fields, everything one closed skin. Photos: 281 (front), 247 (her right side), 268 (face).
 Frame: she faces -Y, +X is her left, z 0 = top of the seat block. Metres at her real size. Build: women.py -- all mon_temperance. Look (no Blender): python3.13 parts/statues/temperance.py quick out.npz | clay"""

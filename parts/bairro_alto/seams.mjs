@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/bairro_alto/seams.mjs      the neighbours' floor heights along our outline -> data/seams.json [[x, y, z], ...]; floors.py brings our streets to them. Run it when a neighbour's floor changes
 import { readFileSync, writeFileSync } from 'node:fs'; import * as THREE from 'three'; import { load } from '../ground/borders.mjs'; import { floorOf } from '../../app/places.js';
 const json = f => JSON.parse(readFileSync(new URL(f, import.meta.url))), us = json('./place.json').outline, out = [], count = {};

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The MAAT from close by: folded tiles, moulding in pieces, sloping edge slabs, stepped roof, railings, sunken way in, passage and glass front. Shapes come from maat.py."""
 from common import *
 import maat

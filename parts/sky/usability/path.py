@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A free way on foot round every wall and post of some places: uv run -q --with numpy --with shapely --with scipy python parts/sky/usability/path.py cais_do_sodre,cais_platforms x,y x,y ...   -> WAY for park.mjs"""
 import json, sys, heapq, math, shapely
 from shapely.geometry import LineString, Point

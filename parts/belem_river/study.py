@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Laser heights, the simple city's loaded ground and the neighbours' floors round here -> cache/scan.npz, cache/city.npz.   ./run.sh study.py"""
 import sys; sys.path[:0] = ['tools']; import guard
 import gzip, json, pathlib, struct

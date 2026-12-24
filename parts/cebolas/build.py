@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground, square, backs and roofs -> near.glb (textures) and floor.glb (light version: colour per corner; carries the walking all the time), data/solid.json.   $U parts/cebolas/build.py      (first paint.py, floors.py, rows.py)"""
 import json
 import numpy as np

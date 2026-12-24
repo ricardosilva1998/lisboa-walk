@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/vehicles/check/ferry.check.mjs : ferry.js without a browser, with the real part tree of out/ferry.glb: which way it points, the gate meets the pontoon, walls, dispose
 import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import * as THREE from 'three';
 const near = await import('../near.js'), { addFerry } = await import('../ferry.js'), f = readFileSync(new URL('../out/ferry.glb', import.meta.url)), g = JSON.parse(f.subarray(20, 20 + f.readUInt32LE(12)));

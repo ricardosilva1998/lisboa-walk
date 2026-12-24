@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Textures of the vehicles, all drawn here (no photo pixels). uv run --with numpy --with pillow python parts/vehicles/tex.py [name ...]"""
 import pathlib, sys
 import numpy as np

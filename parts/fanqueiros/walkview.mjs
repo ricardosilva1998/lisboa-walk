@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Rua dos Fanqueiros in the real walk: parts/maat/walkview.mjs (its usage) with our routes. Cameras: views.py -> views.json. The neighbours are loaded too, except for --speed, which counts what our street adds.
 // python3 tools/slot.py --web node parts/fanqueiros/walkview.mjs --walk      --speed --res 1920x1080      python3 tools/slot.py --pics node parts/fanqueiros/walkview.mjs --out <folder>
 // Chrome's path comes from the environment, CHROME, in parts/maat/walkview.mjs: tools/slot.py looks for that word here before it draws on the MacBook.

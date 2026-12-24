@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the place with the light of tools/render.py and the simple city round it.
 ./run.sh context.py ; node parts/chiado/rows.mjs parts/terreiro_do_trigo/data/houses.json parts/terreiro_do_trigo/cache/rows.glb      first, then
 python3 tools/slot.py blender -b --factory-startup -P parts/terreiro_do_trigo/preview.py -- [camera ...] [--light] [--samples 40] [--width 1280]   -> shots/v-<camera>.jpg (light: shots/far-<camera>.jpg)"""

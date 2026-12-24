@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cuts this place out of the finished ground plan of Cais do Sodré at x -465, where its paving changes kind: cache/ground.npz, data/places.json, data/houses.json, place.json.
 uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio python parts/ribeira_das_naus/seam.py            (after parts/cais_do_sodre: plan.py, houses.py, places.py)
 --west also writes the other half to parts/cais_do_sodre/cache/west/: only for that session. --check only looks at what is written, 20 s"""

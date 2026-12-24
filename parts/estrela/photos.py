@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Free photos of the Basílica da Estrela, its square and the garden from Wikimedia Commons, to look at and measure only.
 /usr/bin/lockf -k .slotphotos.lock python3 parts/estrela/photos.py -> docs/city/photos/estrela.json (rows as in docs/city/photos.py; pictures: docs/city/photos.py get estrela <n> --to parts/estrela/cache/m)."""
 import json, pathlib, re, sys

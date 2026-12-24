@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/ground/strew.test.mjs     strips, dashes and zebras without a browser
 import assert from 'node:assert'; import * as THREE from 'three'; import { strew, strips, dashes, zebra, parallel } from './strew.js';
 const slope = (x, y) => x < 0 || x > 100 ? null : { z: .05 * x + (y > 5 ? .14 : 0) };      // a street that climbs 5 %, a kerb of 14 cm at y 5

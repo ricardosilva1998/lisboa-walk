@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Praça Dom Luís I, west half (Cais do Sodré keeps the east): low iron fence between stone posts round the monument, red kiosk, benches, lamps. Shapes from OpenStreetMap; fence and kiosk from photo 48, benches and lamps by rule.     ./run.sh square.py checks itself."""
 import numpy as np, shapely, json
 from shapely.geometry import LineString, Point, Polygon

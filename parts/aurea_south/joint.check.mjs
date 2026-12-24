@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Can the joint walk (joint.json) be walked at all? Straight from point to point in steps of 10 cm, no browser: WALK=<site> node parts/aurea_south/joint.check.mjs
 import { readFileSync } from 'node:fs'; globalThis.walk = { covered: true }; globalThis.location = { search: '' };
 const { T } = await import('../../drive/route.mjs'), { Vector3 } = await import('three'), W = JSON.parse(process.env.WAY ?? readFileSync(new URL('./joint.json', import.meta.url))); let [x, y] = W.from, z, bad = 0, m = 0;

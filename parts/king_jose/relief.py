@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The low relief on the round north end (royal generosity raising Lisbon): figures posed in a flat space (x = right for the viewer, y = into the wall, z = height), then squashed and bent onto the wall."""
 import numpy as np
 from groups import posed, put, hair, eyes, FAME, MAN

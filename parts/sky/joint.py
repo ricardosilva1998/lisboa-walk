@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The list for parts/sky/batch.sh from the teams' own lists: python3 parts/sky/joint.py <base package> <name> [south]      writes cache/w/batch/<name>.txt, .sums and .places
 Takes every line "<first 12 of sha256> [+] <file>" of parts/<place>/r34-files.txt whose file differs from the base package. A file changed after its list was written: the listed version is taken from cache/w/batch/listed/ (every good run stores it there) and named; stops when there is none. TEAMS below is the only thing to change when a place becomes ready."""
 import hashlib, json, pathlib, re, subprocess, sys

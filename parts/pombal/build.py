@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The figures of the Pombal monument from cache/ and tex/: python3 tools/slot.py blender -b --factory-startup -P parts/pombal/build.py -> part.blend, top.glb (project metres); then pack.py"""
 import importlib.util, pathlib, sys
 import bpy, numpy as np

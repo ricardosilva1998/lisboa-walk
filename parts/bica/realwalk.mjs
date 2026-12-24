@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Walks ways offline with the page's own step(), real far/ and near.js of the places: WALK=<root folder> node parts/bica/realwalk.mjs [name part]   (WALK defaults to cache/r32mix)
 import { readFileSync } from 'node:fs';
 process.env.WALK ??= 'parts/bica/cache/r32mix'; globalThis.walk = { covered: true };      // no warming up of materials: Node has no renderer

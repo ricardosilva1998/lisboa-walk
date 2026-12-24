@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Quick check without a browser: node parts/municipio/walk.check.mjs. Floor everywhere in reach, no step over 10 cm except kerb and pillory, all four ways out reachable past walls and posts.
 import { readFileSync } from 'node:fs';
 import { addRows, prepare } from '../chiado/rows.js';

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Front of Nossa Senhora da Vitória, Rua da Vitória (Commons "Igreja de Nossa Senhora da Vitória (Lisbon) 01", 2016; "Traveling in Europe (42184870614)" for its height beside the yellow house).
 front(a, b, foot) -> triangles (n, 3, 3) in project metres and linear colours (n, 3). Heights above the door step are read off the photos, +-0.4 m. Check: python vitoria_church.py"""
 import numpy as np, shapely

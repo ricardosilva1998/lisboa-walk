@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Writes the data file of one street: python3 city/street.py  ->  city/data/rua-augusta.json
 Every house comes from the map (city/map.py) with the block's usual type; HAND adds what the photos show. A new street needs its axis, its sides and,
 where photos show more than the usual type, lines in HAND. Fields are explained in city/NOTES.md."""

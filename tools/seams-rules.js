@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What counts as a fault at a border: pure numbers, so node can test it without a browser (node tools/seams.mjs --test).
 export const STEP = .25, REACH = 1;      // one profile across the border every 25 cm, 1 m to each side, one height per cm
 export const LIMIT = { step: .10, edge: .05, gap: .03, deep: .25, same: .02, feet: .05, light: 1.3, hue: 1.2 };      // metres; light, hue: times

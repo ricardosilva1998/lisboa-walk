@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Fronts of the lanes' houses -> data/houses.json (list for parts/chiado/rows.js), cache/shell.npz (backs and roofs), data/walls.json.   $U parts/alfama_core/fronts.py [--list]
 Does the work with parts/alfama/rows.py; here only the facts of these houses. Photos: reference/refs/alfama/alfama-castle-{252,302,340,341}.jpg."""
 import json, os, pathlib, sys

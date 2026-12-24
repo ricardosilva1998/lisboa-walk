@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Our places in the real walk: python3 tools/slot.py --pics node parts/duque/look.mjs <out folder> <places> <cams.json>[,<cams.json>...] [only,only]      CHROME: slot.py sends it to the MacBook
 import { mkdirSync, readFileSync } from 'node:fs'; import { walkPage } from '../../tools/walkpage.mjs';
 const [out, places, files, only] = process.argv.slice(2), cams = Object.entries(Object.assign({}, ...files.split(',').map(f => JSON.parse(readFileSync(f))))).filter(c => !only || only.split(',').includes(c[0])); mkdirSync(out, { recursive: true });

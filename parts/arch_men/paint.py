@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the four men, painted with numpy by the tools of the King José; no photo in them: <python with numpy, pillow> parts/arch_men/paint.py [ww w e ee] -> tex/"""
 import importlib.util, pathlib, sys
 import numpy as np

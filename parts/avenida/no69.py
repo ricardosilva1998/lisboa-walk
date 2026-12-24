@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Avenida da Liberdade 69, the red corner house with the COS shop, as in 2022. Measures, sources, guesses: no69.md. Shared tools and options: houses.py, houses2.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/no69.py -- --shot photo,front,corner --ev .6        no69.blend, .glb, _far.glb and pictures
 Frame: o metres out from the house line (u = -40.2 + o), y = s - 53.58 (northwards, to the right seen from the avenue; the corner is at y = E), z up. The north side is drawn in its own frame (side): t = metres from the corner."""

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/sky/corner.test.mjs: you slide round the corner of a cafe terrace when it is only just in the way, and stop in front of its middle. Reads the rule for `solids` out of city/main.js
 import { readFileSync } from 'node:fs'; import assert from 'node:assert';
 const line = readFileSync(new URL('../../city/main.js', import.meta.url), 'utf8').split('\n').find(l => l.includes('of solids) {')); assert(line, 'the rule has moved');

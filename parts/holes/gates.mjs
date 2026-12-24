@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Walls for walking against the walk's own ground: which mapped streets, stairs and passages are closed by a wall line, and where does one line let you into a house?
 //   node --max-old-space-size=6000 parts/holes/dump.mjs --walk <out.json> --light --places $(python3 -c "import json;print(','.join(json.load(open('app/places.json'))))")
 // dump.mjs starts every place (near.js) and the simple city as the walk does; here the page's own step rule (app/around.js) runs on them. Not here: Rossio, Rua Augusta and Rua da Prata (city/), cars, trams.

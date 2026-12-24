@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plan of the place over the laser heights -> shots/01-plan.png.   uv run -q --with numpy --with pillow python parts/terreiro_do_trigo/plan_picture.py [x0 x1 y0 y1 px_per_m out]"""
 import json, sys
 import numpy as np

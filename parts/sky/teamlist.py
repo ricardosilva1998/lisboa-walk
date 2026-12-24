@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A team's list for a package -> lists for batch.sh, sums compared: python3 parts/sky/teamlist.py <name> <list>      writes cache/w/batch/<name>.txt and .sums
 A line: "<first 12 of sha256>  <file in the repo> [-> <place in the package>]". x_public.glb is served as x.glb, as publish/build.py does. Anything else but comments and empty lines stops it."""
 import hashlib, pathlib, re, sys

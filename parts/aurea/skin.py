@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Materials for both rows and the ground: names of the shapes become tiled pictures with a tone. Pictures: our own tex/ (ground) and those of Rua dos Sapateiros (read only)."""
 from base import *
 import skin_east

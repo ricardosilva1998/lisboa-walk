@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Step 5 of docs/workflow.md, the machine check of one zone:     python3 tools/zonecheck.py <zone> [--no-browser] [--with a,b | --alone]     (--test: the rules, seconds)
 One line per check: ok, BAD (with what and where), look (a person has to see it), ?? (could not measure) or none (not run). Exit code 0 no BAD, 1 BAD, 2 something could not be measured.
 First without a browser (under a minute): the zone's own near.check.mjs and house rows, the models, the public files, the outline against the simple city, names painted into pictures (a sheet).

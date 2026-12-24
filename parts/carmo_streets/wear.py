@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Wear of the carriageway that must show from far: tyre lines, repair patches, marks round covers and drains -> tex/wear.webp; wear of the pavements -> tex/pave.webp. near.js lays it over the setts of both floors by the place in the street, so it costs no triangles.
 uv run -q --with numpy --with pillow --with shapely --with scipy python parts/carmo_streets/wear.py
 Picture: across the street off -4..4 m (column), up the street s 8..200 m (row). Linear data: R tone factor / 2, G asphalt, B sandy dust, A polish. Photos 63, 147, 149: the middle is dark and patched; where the patches lie is invented."""

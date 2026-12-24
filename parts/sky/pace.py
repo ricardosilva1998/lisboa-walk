@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 # python3 parts/sky/pace.py from to folder...: picture times on one stretch of the walk, also with the computer's load taken out. Yardstick: the fountain's water (picture in river/water.js), the same work in every version
 import json, re, subprocess, sys
 a, b, *dirs = sys.argv[1:]; rows = []

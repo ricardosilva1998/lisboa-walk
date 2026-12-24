@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cameras of the south side's photos 697, 719, 866 and 862 (reference/refs/avenida) in the format of cams.json: brings over the solved ones of parts/avenida/marques.py (PHOTO) and cams_west.json.
 python3 with numpy: parts/pombal/measure/fit_south.py -> cams_south.json, prints where the pedestals' edges fall beside where they are seen. Frame: axis of the column 0, 0; x east, y north; z true height."""
 import ast, json, pathlib, re, numpy as np

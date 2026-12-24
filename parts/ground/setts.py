@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Setts drawn by rule, no photo in them; _c or _b = colour (sRGB), _n = bumps (y up). One tile is 3 m x 3 m, rows run across the picture.
   tex/worn_c, worn_n: old, large and uneven, grey-brown, for lanes, yards, between rails: set a darker material colour there.   tex/basalt_b, basalt_n: small even cubes of about 11 cm, dark blue-grey, for the narrow streets of the Baixa and gutters (photos baixa-grid 503, 504, 928)
   tex/pale_c, pale_n: small pale limestone cubes of about 9 cm laid diagonally, thin sunken dark joints, for promenades and squares (photos riverside 1558, 1804)

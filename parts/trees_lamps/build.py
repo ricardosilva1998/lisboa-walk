@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trees, tree pits, lamp posts and benches of the Rossio corner. blender -b --factory-startup -P parts/trees_lamps/build.py
 Writes part.glb first (Principled + image textures only), then gives the leaves real translucency and writes part.blend."""
 import bpy, bmesh, json, math, pathlib, sys

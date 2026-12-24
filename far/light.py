@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Bakes the light of the fixed sun and sky into one picture of the whole city (data/light.bin). Run after houses.py:
 uv run -q --with numpy --with scipy --with rasterio --with "shapely>=2.1" --with pyproj python far/light.py
 Per 2 m cell: the height below which a point there lies in shadow, how much sky the surface sees, and how high the houses round it are."""

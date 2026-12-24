@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Smooth ground outside the blocks: laser heights, pulled to our own levels where a block can be walked on to, and to the agreed border heights in the south. No Blender.
 uv run -q --with numpy --with scipy python parts/ccb/heights.py -> levels.json (2 m grid, centimetres)"""
 import json, pathlib, sys

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Puts the square into the simple city, only for looking and testing; no page needs this file.
 import * as THREE from 'three';
 import { VIEWS } from './views.js';

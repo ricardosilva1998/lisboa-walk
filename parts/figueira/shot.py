@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test picture of this place's own blends with the light of tools/render.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/figueira/shot.py -- --out <x.png> --blend front[,ground,king] [--photo 62 | --pos=x,y,z --look=x,y,z --mm 24] [--stage] [--res 1280x853] [--samples 48] [--ev 1] [--views "name:x,y,z:x,y,z:mm;..."]
 --views: more pictures from the same start, <out>-<name>.png.

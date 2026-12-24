@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Eduardo Coelho in bronze: bust(h) on top of the shaft; bits(h) = medal on the shaft and the heap of newspapers with laurel behind, in one field. Frame and cameras: model.py; read by eye from photos 1221, 1225, 1224, 751. The face is invented: only the type and the age.
 Head alone, for looking: head(h); medal(h), papers(h) = the two halves of bits."""
 import pathlib, sys

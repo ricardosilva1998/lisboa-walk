@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Surface pictures of Cristo Rei, all calculated or drawn here, no photos.
 uv run -q --with numpy --with scipy --with pillow python parts/cristo_rei/tex.py [name ...]        writes tex/<name>_{base,normal,orm}.webp
 Row 0 is the top. 'stone', 'plain', 'slabs', 'brick', 'ground', 'grass', 'cobble' and 'blocks' repeat without a seam; 'tiles' and 'bronze' are sheets, their fields are in SHEET."""

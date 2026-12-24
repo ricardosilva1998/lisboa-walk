@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Footbridge, arc of steps, quays on both sides, sand of the cove (heights from the laser), low walls in the water and rocks. Outlines: map; see NOTES.md."""
 from shapes import *
 from bastion import RIM, SKIRT

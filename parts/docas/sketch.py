@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The near version in seconds, without Blender and without the queue: the same shapes and pictures written straight to cache/sketch.glb, for view.mjs --file cache/sketch.glb. No lettering, no furniture of parts/props (both need Blender).
 uv run -q --with numpy python parts/docas/sketch.py"""
 import json, pathlib, struct, sys

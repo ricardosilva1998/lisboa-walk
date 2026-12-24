@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Lamp posts, benches and tree pits as plain arrays (see trees.Mesh). Local origin at paving level, z up."""
 import numpy as np
 from trees import Mesh, tube, unit

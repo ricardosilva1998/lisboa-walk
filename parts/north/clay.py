@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shallow carving as height fields: Clay is a slab seen from the front, every form is laid over what is there and hides what lies deeper.
 Centimetres everywhere, (0, 0) at the lower left corner of the slab. Plain numpy, so a piece can be looked at without Blender."""
 import math, numpy as np

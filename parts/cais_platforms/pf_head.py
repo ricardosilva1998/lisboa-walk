@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Everything that hangs and stands on the platforms: gate line, roof over the cross passage, signs, boards, machines, benches, tags. Photos (parts/cais_do_sodre/cache/platforms): 13 gates, signs, machine; 232, 454 machines, tags; 465 mast numbers, 5|4 boxes; 470 passage roof, boards, ticket machines."""
 from frame import *
 from pf_track import bar

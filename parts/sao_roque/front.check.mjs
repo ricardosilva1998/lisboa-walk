@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/sao_roque/front.check.mjs      the front builder: faces look outwards, sizes are right
 import assert from 'node:assert'; import * as THREE from 'three'; import { Front, meshes } from './front.js';
 const f = new Front([0, 0], [10, 0], 5).wall('w', [[0, 0], [10, 0], [10, 8], [0, 8]], [{ s: 5, z: 1, w: 2, h: 3, arch: 1 }]), m = Object.fromEntries(meshes([f], {}, 't').map((o) => [o.name, o.geometry]));

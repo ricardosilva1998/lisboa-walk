@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Builds the avenue: floor by sections, later its furniture. Sections go out without pictures (near.js hands them the shared materials of stuff.glb).
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/build.py [-- --sections 0,1] [--floor | --stuff] [--scene -90,190]
 writes ground_<i>.glb, light.glb, stuff.glb and part.blend (part.blend only for pictures)"""

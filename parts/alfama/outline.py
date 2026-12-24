@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Which ground and which houses are ours -> data/outline.json, shots/02-outline.png.   $U parts/alfama/outline.py
 The page drops the simple city's triangles, houses and trees by their middle point, so ours are chosen by the same rule: no gap at the border."""
 import json, sys

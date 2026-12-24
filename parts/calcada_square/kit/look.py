@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The kit laid flat, seen from above: checks places and size of the drawings.   ... python parts/calcada_square/kit/look.py <out.png> x0 y0 x1 y1 [pixels per metre]   (Marques ring, middle 0, 0, avenue along +y)"""
 import math, sys
 import numpy as np

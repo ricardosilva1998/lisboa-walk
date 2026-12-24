@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The station's open doors from the square, with the files as they go online: first while parts/cais_platforms is still held back (our dark room must close the view), then with the hall. Then what the hall costs from the square, shown or not, in turns.
 // python3 tools/slot.py --pics node parts/cais_do_sodre/front.mjs   (CHROME: set by slot.py)
 import { mkdirSync } from 'node:fs';

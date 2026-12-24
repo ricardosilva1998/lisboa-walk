@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Clay picture of the sculpted figures (cache/fig_*.npz) with the monument behind them, in seconds, without Blender or a browser.
 uv run -q --python 3.13 --with scipy --with pillow python parts/padrao/look_figs.py <out.png> <names with commas | all> [view ...] [--px 520] [--box x0,y0,x1,y1] [--crop 0,0,1,.3] [--beside <folder of the photos>] [--marks]
 view: 33 or 1 (solved photo cameras), 23 (photo 23, fitted roughly on the heads), walk:<degrees>:<metres> (a walker's eye; 0 = from the south, 90 = from the west), level:<degrees>:<metres> (the same at the figures' height),

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The power station from close by: the same fronts as station.py, drawn with real openings, steel glazing, moulded bands, pilasters, ornaments, plus what stands around. Replaces the building blocks of station.py."""
 from common import *
 import station as S

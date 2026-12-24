@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The two river gods on the half pediments of the Arco da Rua Augusta (ARCH.md), numpy signed distances, no Blender needed but its python:
 <Blender python> parts/statues/arch_river.py w|e|both [save|saved] [views, see VIEWS]   the pictures go to $OUT/river_<w|e>.jpg. Photos 445, 488, 407 for looking only.
 Points are written as (a, y, z) in metres: a = out from the arch along the scroll (x = -a west, +a east), y back, z up, in the figure's frame of FIGURES.md.

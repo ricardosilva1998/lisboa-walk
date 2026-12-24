@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Broad, deeply cut Manueline carving for both portals and the window reveals: solid blocks, bands and bowls that carry the sculpted sheet of relief.py (sheet, band, drum, plate), knots of rolled leaves, twisted shafts (photos 1418 to 1424). Nothing here is thinner than a hand."""
 import math
 import numpy as np

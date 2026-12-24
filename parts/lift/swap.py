@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Puts pictures of tex/ into part.glb without a new build: uv run -q python parts/lift/swap.py plaque_c plaque_n plaque_r"""
 import json, pathlib, struct, sys
 HERE = pathlib.Path(__file__).resolve().parent; F = HERE/'part.glb'; b = F.read_bytes(); n = struct.unpack('<I', b[12:16])[0]; J = json.loads(b[20:20 + n]); old = b[28 + n:]; new = bytearray()

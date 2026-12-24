@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Relief in the pediment of the Parliament (São Bento): a seated woman on a high throne, robed men and women standing, sitting and lying down towards both corners. Everybody fully clothed, faces of nobody.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY parts/statues/bento_relief.py [look]   -> cache/bento_relief.npz (v, f, uv), tex/bento_relief{,_n,_orm}.webp; look: only the grey picture

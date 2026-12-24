@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/sapateiros_south/cars.check.mjs      parked cars: nothing about a surface or its copies may change once kit.load has given the file back (the page would make it again in the middle of the walk, 850 ms on 23 December), and every car stands in its place
 import { readFileSync } from 'node:fs'; import assert from 'node:assert'; import * as THREE from 'three'; import { parked } from './cars.js';
 const root = new URL('../../', import.meta.url).pathname, cars = JSON.parse(readFileSync(root + 'parts/crucifixo/data/cars.json')), ready = new Map(), state = m => [m.version, m.customProgramCacheKey(), !!m.map, m.blending, m.ior].join();

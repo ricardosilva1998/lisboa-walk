@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Near version, steps 5, 6, 8: boats (one rich mesh per kind of the far version, same names and places), pontoons with fingers, floats, piles and gangways, the canopy. Photos 5, 17, 33, 36, 37, 42. Boats: bow to +y, middle at 0, 0, water at z 0."""
 import math, random
 import numpy as np

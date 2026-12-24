@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The page routes of walkview.mjs walked offline on our own floors: how much of each line is ours, and whether we stop it. node parts/baixa_cross/routes.check.mjs
 import { load } from '../ground/borders.mjs'; import { floorOf } from '../../app/places.js'; import { visitor } from '../stairs/walk.mjs'; import * as THREE from 'three'; import { execFileSync } from 'node:child_process'; import { readFileSync } from 'node:fs'; import assert from 'node:assert';
 const R = JSON.parse(execFileSync('node', [new URL('./walkview.mjs', import.meta.url).pathname, '--list'])), U = [];

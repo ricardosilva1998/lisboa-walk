@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Materials of the generated streets. Rossio's own shader changes (app/shaders.js: soft sun, honest bumps, share of indirect light) stay as they are; this adds
 // the light volume, wall textures without unwrapping, rooms behind the windows and the paving.
 import * as THREE from 'three';

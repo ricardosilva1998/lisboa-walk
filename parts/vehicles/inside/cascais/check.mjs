@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/vehicles/inside/cascais/check.mjs    seconds, no page (from ferry/check.mjs). Reads cache/inside/cascais/placed.glb and split.glb (quick.py, split.py): the three cars in their places. Budget, size of the file, eyes free, no face seen from behind out of any seat, inside within the outer skin, names in `hide`
 import { readFileSync, statSync } from 'node:fs'; import * as THREE from 'three';
 const own = new URL('./', import.meta.url).pathname, dir = own, veh = own + '../../', work = veh + 'cache/inside/cascais/', J = JSON.parse(readFileSync(dir + 'inside.json')), bad = [], ok = (c, t) => { if (!c) bad.push(t); };

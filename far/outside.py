@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The land beyond the edges of far/: far/data/outside.json (points x y z, triangles). Heights from the laser scan as far as it reaches (cache/around.npz, made by around.py), hills by eye further out; the shore from the scan, beyond it and on the far bank rough points set by hand.
 python3 tools/slot.py uv run -q --with numpy --with scipy --with rasterio --with pyproj --with "shapely>=2.1" python far/outside.py   (1.8 GB)"""
 

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Draws the cast iron of the lift by formula (no photo pixels): six arcade panels and six belts with relief and real holes, the far pictures of the railings (strokes from iron.py), plain painted iron, riveted posts, soffit, concrete, wood.
 uv run -q --with numpy --with pillow --with scipy python parts/lift/draw.py      writes tex/*.webp and cache/plates.npz (outlines for build.py)"""
 import math, pathlib

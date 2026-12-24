@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Gives a test page the walk's own colours: call walkLook(renderer) once, after scene.environment is made and disc.value = 1. ?gain= sets the gain in stops, not ?ev=, which old scripts send for three.js's own curve (.35 on sunny ground, up to 1.1 looking into shade).
 import * as THREE from 'three';
 export async function walkLook(renderer) {

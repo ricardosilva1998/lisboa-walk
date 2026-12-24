@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 import assert from 'assert'; import { pace } from './pace.js';
 const run = (p, secs, ms) => { let t = 0, moves = 0; while (t < secs * 1000) { const d = ms(p.share, t); t += d; moves += p.tick(d); } return moves; };
 let p = pace(); run(p, 120, () => 16.7); assert.equal(p.share, 1);      // a quick computer keeps the full picture

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A trial package for our walks: main's base for r34 (r33go as online, city far-2200), Rua dos Douradores, the crossing at Assuncao, and Madalena's working copy: python3 parts/douradores/site.py -> cache/site (a clone, costs no space). Delete it afterwards.
 Takes from the working copy: those places and what they import that the package does not have. Shared files it has stay as they are (rows.js, city/, stairs: Chiado is changing them, next.md 23:42), but not parts/ground: cross_assuncao_east needs its new lay-next.js (shade)."""
 import json, os, pathlib, re, shutil, subprocess

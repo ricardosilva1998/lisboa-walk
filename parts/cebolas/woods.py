@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trees: six shapes in three levels -> trees_near.glb, trees_mid.glb, trees_far.glb (one empty per shape, same names in all three), and where they stand -> data/trees_placed.json.
 python3 tools/slot.py blender -b --factory-startup -P parts/cebolas/woods.py      (first crowns.py and floors.py). The trees themselves: parts/props/trees.py."""
 import json, math, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the east row in Blender, light of tools/render.py. python3 tools/slot.py blender -b --factory-startup -P parts/carmo_streets/east_look.py -- name,name [width] [ev]"""
 import json, math, pathlib, sys
 import bpy

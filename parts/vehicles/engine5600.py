@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Intercidades as it stands in Santa Apolónia: CP's red electric engine 5611 with five Corail coaches, two of 1st class (violet) and three of 2nd (green). One coach model, used five times. Three levels. Measures, look, layout: INTERCIDADES.md
 Frame of a car: +Y its front, x > 0 its right side, h along it from its middle, z 0 on top of the rail. A side is built for x > 0 and turned round for the other one, so lettering is never mirrored; the real engine is alike in the same way.
     uv run --with numpy --with pillow python parts/vehicles/tex_engine5600.py      first, once

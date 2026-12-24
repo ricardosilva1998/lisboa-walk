@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Files of this place for a package, with sums -> r34-files.txt.   python3 parts/terreiro_do_trigo/files.py [package site]
 Ours, and every module, picture and model our modules name that the package lacks or has in another version (+)."""
 import hashlib, json, pathlib, re, struct, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Objects delivered as parts/trees_lamps/cais_things.glb: height over our ground, distance to the terminal's columns and to the ways to its doors."""
 import sys,json,struct,numpy as np,shapely
 sys.path.insert(0,'parts/cais_do_sodre'); import plan

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Runs inside the walk page, loaded by tools/seams.mjs. Looks straight down along a place's border with the walk's own materials, once at the place alone and once at everything else, and compares both with the floor one walks on.
 import * as THREE from 'three';
 import { inside } from '/city/road.js';

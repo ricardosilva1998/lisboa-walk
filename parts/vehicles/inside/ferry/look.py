@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Quick pictures of an inside.glb without browser and Blender: our own light, the walk's film curve. Close to the page, not the same; faces seen from behind are MAGENTA.
     uv run -q --with numpy --with pillow --with trimesh --with embreex python parts/vehicles/inside/ferry/look.py <vehicle> <folder> [name,name] [fine]      views: shots.json, as in view.mjs"""
 import io, json, math, pathlib, struct, sys

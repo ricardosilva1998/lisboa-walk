@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Draws the palace without Blender and lays it beside the photos: python3 tools/slot.py uv run -q --with numpy --with pillow python parts/principe_real/palace_test.py [--views 24,1,73,67,win] [--scale .75] [--paint [folder of pictures, tex]] [--far: the light version, needs --paint]
 Pictures: cache/palace/. Cameras of the photos: cache/palace/cams.json (fitted, see palace.md)."""
 import sys; sys.path.insert(0, 'tools'); import guard

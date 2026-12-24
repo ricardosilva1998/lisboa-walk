@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Builds floor.glb (light version: ground, quay, rock bank, railway, fences, plain houses), data/walk.json and place.json of one piece.      ./run.sh build.py alcantara|rocha|junqueira"""
 import json, pathlib, sys
 import numpy as np, shapely

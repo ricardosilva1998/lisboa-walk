@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test pictures of this folder's .blend files, several views in one Blender run; same light and lens rules as tools/render.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/restauradores/preview.py -- --out <start of name> --scene station --views front,doors [--res 1280x853] [--samples 48]"""
 import argparse, json, math, pathlib, sys

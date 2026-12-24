@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Laser heights inside each house outline: ground (median just outside), eaves (median 1 to 2.2 m inside the edge), top (95 %), tree tops.   run.sh ../arte_antiga/measure.py <place> x0 y0 x1 y1"""
 import sys; from area import *
 from shapely.geometry import Polygon, Point; import shapely

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Canopies, columns, masts and wires. Photos (parts/cais_do_sodre/cache/platforms): 13 soffit, round lamps, pipes, skylight; 232, 454 frames; 465, 470 masts and wires."""
 from frame import *
 BAY = 4.05; S0, S1 = -10., 206.                                                                         # the canopies reach over the cross passage to the halls

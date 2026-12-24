@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Our place in the real walk (/city/?places=sao_domingos): the page to judge colours in, CONTRACT.md. From parts/maat/walkview.mjs.
 // python3 tools/slot.py --pics node parts/sao_domingos/walkview.mjs --out <folder> [--only a,b] [--res 960x960]      pictures of views.json: name: [[eye], [look], mm of 36], heights above the ground
 // python3 tools/slot.py --web  node parts/sao_domingos/walkview.mjs --walk                           walks the routes below, over every border, measures pauses

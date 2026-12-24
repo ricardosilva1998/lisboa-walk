@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Real cloth for the figures of fig_*.py, in plain numpy. In a figure's function: dress(G, hem=.., slit=.., fall=dict(..)) right after G.body(...), then head, hair, belt, boots and what it holds.
 python3 tools/slot.py uv run -q --python 3.13 --with scipy --with fast-simplification --with pillow python parts/padrao/drape.py <name> [--h .027] [--only cut | fall | wear]
 cut = a loose garment round the bare posed body, fall = gravity (ten seconds), wear = back into the figure's fields, then the finished figure in cache/fig_<name>.npz. Files between: cache/drape_<name>_in.npz, _out.npz. build.py takes a dressed figure before a traced one."""

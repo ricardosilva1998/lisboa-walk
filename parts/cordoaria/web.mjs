@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // addFarCordoaria in Chrome with plain light: pictures web-<view>.jpg; faces that show their back glow magenta and are counted (must be near 0).
 // python3 tools/slot.py --pics node parts/cordoaria/web.mjs parts/cordoaria/shots
 import { spawn } from 'node:child_process'; import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';

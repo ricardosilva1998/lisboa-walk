@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trees of the zone from the laser: every crown top over 4 m high that is not a building -> data/trees.json [x, y, foot, height, crown radius, kind from the city list or null].
 uv run -q --python 3.13 --with shapely --with scipy --with numpy --with rasterio --with pyproj python parts/estrela/trees.py"""
 import sys; sys.path[:0] = ['tools', 'parts/estrela']

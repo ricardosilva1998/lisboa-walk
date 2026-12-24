@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 # python3 parts/sky/cause.py <folder> [last leg]: what a recorded walk (walkrec.mjs) had to do besides drawing: files fetched, shaders made, pictures and shapes sent. These do not depend on how busy the computer is
 import json, sys
 from collections import defaultdict

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """All houses round the Largo and the lane as a list for Chiado's house tool (parts/chiado/rows.js), and which houses of the simple city go. One line of FACTS per piece of lav.OUTLINE (its number), clockwise from our seam; a piece without a line is a garden wall (things.py).
 uv run -q --with numpy --with shapely python parts/lavra/fronts.py -> data/houses.json, data/gone.json; check: node parts/chiado/rows.check.mjs parts/lavra/data/houses.json"""
 import json

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the Sé, painted with numpy (nothing taken from photos): tex/se_*.webp. Row 0 is the bottom.
 python3 tools/slot.py blender -b --factory-startup -P parts/alfama/se_paint.py -- [blocks dressed ...]     paints what is missing, or the named ones again
 `blocks` is no tiling wall but a sheet of single stones: se.py lays every stone of the building as its own face and picks one of the 170 stones for it, so no repeat can show."""

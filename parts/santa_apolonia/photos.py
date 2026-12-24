@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Free photos of Santa Apolónia from Wikimedia Commons, to look at and measure only (as docs/city/photos.py; 10 questions a minute, one job at a time for all sessions).
 /usr/bin/lockf -k .slotphotos.lock python3 parts/santa_apolonia/photos.py list | get <n>... --to reference/refs/santa_apolonia [--w 1280]      list -> docs/city/photos/santa-apolonia.json"""
 import json, pathlib, re, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rays straight down on the whole square: finds open holes, faces upside down and two surfaces that nearly touch (flicker). About 2 min.
 python3 tools/slot.py blender -b --factory-startup -P parts/calcada_square/check.py   -> cache/check.txt, cache/check.png (one colour per mesh, black = open, white = double). With -- --out new: the same for the trial files, results in cache/new/"""
 import colorsys, pathlib, sys

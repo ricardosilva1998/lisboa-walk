@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The seven photo cameras solved in docs/square/east.md, and 1274 (solved here on the windows of N23 to N27, the column and the north fountain, within 14 px of 3840), in pixels of the files in reference/refs/ (all files have the size the study used).
 Position; yaw from +Y towards +X, pitch up, roll (degrees); focal length (mm on 36 mm film); downward shift of the picture centre (px); width, height."""
 import math, numpy as np

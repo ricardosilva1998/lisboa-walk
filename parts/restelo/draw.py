@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rough pictures of the finished files without browser, Blender or queue (numpy only, back faces hidden as in the page; magenta = seen from behind). For shape, not for colour.
 uv run -q --with numpy --with pillow python parts/restelo/draw.py [floor|part] [view ...] -> cache/d_<file>_<view>.png"""
 import json, pathlib, struct, sys

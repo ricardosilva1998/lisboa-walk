@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Builds modules of this place, each on its own: python3 tools/slot.py blender -b --factory-startup -P parts/sao_domingos/build.py -- church [palace ...] [--noglb]
 -> cache/<module>.blend (for preview.py), floor.glb and green.glb; the others go to cache/raw/ and are finished by: node parts/sao_domingos/pack.mjs <module>"""
 import importlib, pathlib, sys, time

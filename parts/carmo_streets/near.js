@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Rua do Carmo in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: floor_light.glb (carries the walking), painted houses. full(): floor.glb, sample.glb and the plain houses of parts/chiado/rows.js
 import * as THREE from 'three';

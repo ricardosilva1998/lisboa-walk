@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The upright edge of a terrace from the laser: a rough line is pulled onto the steepest place, with the height above and below. -> data/<name>.json: [{ line: [[x, y]...], top: [...], foot: [...] }], for edge() in shapes.js. Seconds, small.
 uv run -q --with numpy --with rasterio --with pyproj python parts/stairs/edge.py <name> "x,y x,y ..." ["x,y ..." ...]      rough lines, up to 2.5 m off, high side on the left or right"""
 import json, pathlib, sys

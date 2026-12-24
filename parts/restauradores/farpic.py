@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The light version of a house gets a picture of its own fronts, so that the change at HOUSE_NEAR is not one from cardboard to stone (review 2, finding 1).
 The near GLB is looked at straight on from each direction the house shows to the square (rays; colour x vertex colour x picture, darker in hollows) and the picture is laid on the faces of <name>_far.glb that face that way:
 no new triangles, one more draw call, roof and outline as before. Signs (brand_) are neither painted into the picture nor touched.

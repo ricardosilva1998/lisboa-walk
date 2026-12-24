@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node app/trips.test.mjs [folder,folder]: every trip from every card of the menu, the middle of every place and the start screen to every card and every place, with the real rules of places.js, the real outlines and cards, and made-up models. A trip whose places never all come leaves the visitor on the loading screen for ever
 // Without names: all places that have a place.json, more than any release holds, and the list of app/places.json
 import assert from 'node:assert'; import { existsSync, readdirSync, readFileSync } from 'node:fs'; import { registerHooks } from 'node:module'; import * as THREE from 'three';

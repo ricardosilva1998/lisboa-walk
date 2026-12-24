@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test render of this part with a stand-in for the paving round the theatre, which other parts make later. Light, camera and options are those of tools/render.py:
 python3 tools/slot.py blender -b --factory-startup -P parts/north/preview.py -- --out <x.png> --parts north --pos=.. --look=.. --mm .. [--photo 306]
 --views front,west2 [--scale .5]: several named views of cameras.py in one run; --out is then a folder.

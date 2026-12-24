@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The foot of the Calçada da Glória, up past the first bend: its ground (added to the square's floor by floor.py) and the tracks, wires, poles and lower stop (square.py).
 s = metres up the street from the foot of the tracks, u = metres to the left of it looking uphill (u < 0: the north side, where the stop is).
 The ground beyond our square is flush with the simple city's (same height model, no kerb), so no edge has a step. No car yet: the lower one stands on the north track (u = -.68), s 2 to 10.5; keep that free."""

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The simple city (far/) and all new places round Rossio and Rua Augusta, in one scene with true heights, drawn first into the same picture. town.js calls it, places.js fills it.
 // Two slices share the picture: everything beyond 6/7 of what the detailed parts' camera sees first, then the depth is emptied and the near city comes in the same depth as the detailed parts, so houses hide each other correctly.
 import * as THREE from 'three';

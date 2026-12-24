@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node far/ways.mjs [from x] [to x]     walks every way of cache/ways.json (ways.py) in both directions with the rules of main.js, without a browser. Where the walk ends it looks
 // for a way round within 45 m; BLOCKED means there is none. Loads the real tiles.js, but not the landmarks. About 10 minutes for all, so run stretches side by side.
 import { readFileSync } from 'node:fs';

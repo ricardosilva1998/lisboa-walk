@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Does the browser stay open? ROOT=site OUT=folder node caiswalk.mjs [rounds=4]. On this Mac, its own Chrome with a profile of its own: CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' python3 tools/slot.py --pics node ...
 // CARD='Avenida da Liberdade': lands at that card and stops there, no walk.
 // Each round a fresh Chrome: menu, PLACES, the card of Cais do Sodre, landing, along the river to Praca do Comercio at 4 m/s. Memory of all of Chrome's processes (physical footprint, as in the Activity Monitor) after each step. ROSSIO=1: one more round, PLAY and 30 s in Rossio, for comparison

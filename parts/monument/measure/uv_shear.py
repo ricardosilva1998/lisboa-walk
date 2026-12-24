@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """How far the unrolled uv of the built pieces is sheared: per piece the share of its area whose texels are stretched more than 4 : 1 (a browser picks its mip level by the long side, so such faces melt). uv run --with numpy python uv_shear.py [kind]"""
 import sys; sys.path.insert(0, 'tools'); import guard
 import numpy as np, pathlib

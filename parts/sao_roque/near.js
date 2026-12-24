@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Largo Trindade Coelho (São Roque) and the garden of São Pedro de Alcântara as a place of the shared walk (parts/sky/NOTES.md, "How a new place plugs in").
 // Everything is made in the page from data/: floor.json (ground.py), houses.json and bodies.json (houses.py). Own model: statues.glb (statues.py); the monument to Eduardo Coelho is parts/coelho/part.glb; the hackberries are those of Restauradores.
 import * as THREE from 'three';

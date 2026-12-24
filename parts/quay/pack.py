@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Main's package with both quays and the ferry station in it: python3 parts/quay/pack.py <site folder of the package>  -> parts/quay/cache/site (a clone, costs almost no space; the package itself is never changed). After parts/aurea_south/pack.py.
 Files the package has stay as they are; only our three places and what they import and it lacks come from the working copy. Also city/index.html, which no package has: parts/quay/walk.mjs opens that page. Delete the copy afterwards."""
 import hashlib, json, os, pathlib, re, shutil, subprocess, sys

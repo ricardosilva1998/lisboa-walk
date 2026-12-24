@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where the trees stand -> data/trees_placed.json, without Blender.   $U parts/cebolas/place_trees.py      (after crowns.py and floors.py). Only woods.py, which makes the six shapes, needs Blender; its KINDS must say the same heights and widths."""
 import json, pathlib
 import numpy as np

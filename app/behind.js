@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What closed rows of houses hide from where you stand, for every scene and every place: a map of the houses (solid.bin, made by parts/sky/solid.py) is walked in all directions, and a box counts as hidden when houses nearer than it reach higher than it all along its width.
 // Geometry, not a picture of the frame before: nothing appears too late when you come round a corner. Metres: x east, y north, z true height.
 import * as THREE from 'three';

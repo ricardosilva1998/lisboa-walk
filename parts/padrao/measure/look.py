@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Quick picture of a far.bin through the solved photo cameras, without Blender or a browser: sun, soft sky, shadows. About 10 s.
 uv run -q --with numpy --with pillow --with scipy python parts/padrao/measure/look.py <out folder> [--near | --bin=<another far.bin>] [33 1 19 14 | u,v,z:u,v,z:f ...]      (own frame: eye, target, focal length / width)"""
 import sys; sys.path.insert(0, 'tools'); import guard      # ends the run over 2 GB outside the queue

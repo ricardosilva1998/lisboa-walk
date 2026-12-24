@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shape or painted colour of the pieces through a photo's camera, beside the photo, in seconds and without Blender. Stays under 2 GB: draws 200,000 triangles at a time.
 python splat.py <folder of photos> <out.jpg> <photo> <x0,y0,x1,y1> <height> <piece> ...   photos and cameras: measure/cams.json; PART=<folder> before the command: pieces and cameras of another part
 piece: king.rider@.012 (sculpts it now, cell in metres), front (light mesh from cache/), front+ (painted colour from cache/ and paint.py). A cell under .010 m needs over 2 GB: start it with tools/slot.py."""

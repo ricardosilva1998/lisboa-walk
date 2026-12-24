@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Sul e Sueste in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in". Trees are the kinds of Cais do Sodré, from its files.
 import * as THREE from 'three';
 import { addTrees } from '../ribeira_das_naus/near.js';

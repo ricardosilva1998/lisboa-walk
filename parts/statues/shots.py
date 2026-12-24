@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Several test renders of the pool figures in one Blender job, each through tools/render.py (the shared light), from the test scene parts/statues/test/part.blend:
 blender -b --factory-startup -P parts/statues/shots.py -- <out prefix> <shot>[,<shot>...] [seconds each] [build:<figure>,repaint:<figure>,...]
 (one place in the queue for a build, a repaint and all pictures)

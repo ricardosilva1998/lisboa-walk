@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Near version, step 3: what stands on the terraces (photos 5, 11, 17, 28, 37). Chairs and tables are the shared ones of parts/props/cafe.py; so are the umbrellas; hedges, screens, heaters are drawn here. All are kinds with many copies."""
 import math, random, sys
 import numpy as np

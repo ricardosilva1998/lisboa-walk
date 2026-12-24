@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The speed line: ?speed in the address, or the key F8 (off again the same way). One picture of it says what makes the walk stutter.
 // card / processor: milliseconds for one picture, so the larger of the two is the brake; card needs a timer that not every browser has. new shaders: made since you landed
 export function speedLine(renderer, size, on) {

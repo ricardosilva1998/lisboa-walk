@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ways a visitor takes through Bica -> cache/routes.json.   $U parts/bica/routes.py, then
 python3 tools/slot.py --pics node parts/lift/walkway.mjs --places bica --routes parts/bica/cache/routes.json"""
 import json, pathlib, sys

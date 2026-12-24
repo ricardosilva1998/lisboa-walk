@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shared tools for all vehicles, runs inside Blender: mesh collector, primitives with rounded edges, panels cut from a body
 surface (surf.py), wheels, materials, objects per level of detail, glb export and the test stage."""
 import json, math, pathlib, struct

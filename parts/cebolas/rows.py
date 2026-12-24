@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Fronts of our plain houses -> data/houses.json (built by parts/chiado/rows.js), cache/shell.npz (backs, side walls and roofs behind them), data/solid_houses.json (walls to bump into).   $U parts/cebolas/rows.py [--list]
 Every edge of a house outline that looks onto our streets, with the ground at its foot from floors.py and the eave from the laser (simple city). FACTS: what the photos show (numbers = photos.py). Bays and doors are dealt out as Alfama's are (its rows.py: fill, mix)."""
 import importlib.util, json, math, sys

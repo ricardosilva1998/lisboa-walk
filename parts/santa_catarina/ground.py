@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground of the Miradouro de Santa Catarina: plan.py's surfaces with heights from the laser, stairs step by step, walls -> data/floor.json, place.json, cache/base.wkt, cache/ground.png
 uv run -q --with numpy --with scipy --with "shapely>=2.1" --with triangle --with pillow --with rasterio --with pyproj --with trimesh python parts/santa_catarina/ground.py       (about 30 s, no Blender)
 After the model of parts/principe_real/ground.py: every region has its own height, and where two neighbours differ the edge between them becomes an upright face by itself. Heights are planes fitted to laser cells that can be seen from the point: a cell behind a retaining wall never counts. At an open border the ground runs into the neighbour's own height (Bica's floor.glb, else the simple city)."""

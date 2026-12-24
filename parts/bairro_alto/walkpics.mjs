@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Stills in the real walk with neighbours and any simple city. CHROME: read in walkbase.mjs, so slot.py may send this to the MacBook.
 // PLACES=sao_roque,bairro_alto VIEWS=<views.json> python3 tools/slot.py --pics node parts/bairro_alto/walkpics.mjs --root <folder with far> --out <folder> [--only a,b]      views {name: [eye, look, mm]} in true heights; the first of PLACES must come in full
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';

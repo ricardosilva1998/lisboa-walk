@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // A moving car in the detailed walk, which blends each picture with the ones before (TAA_FS in app/shaders.js) and takes everything as standing still.
 // follow() is the change that shader needs: pixels of the car (alpha about 2) look for their past where the car was, and ground the car has just uncovered starts anew.
 // The page must also keep drawing while the car moves in front of a still camera. The page sets, before drawing TAA_FS: carMoves = the car's matrix changed since the last picture; `same` = false and `moving` = true while it does;

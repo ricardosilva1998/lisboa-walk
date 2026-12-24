@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The Castelo de São Jorge from close by. Loads when you come within 320 m and then takes the place of the far walls; beyond 380 m the far version is back.
 //   import { addFarCastle } from '/parts/castle/far.js'; import { addNearCastle } from '/parts/castle/near.js';
 //   const near = addNearCastle(scene, await addFarCastle(scene));   and once per frame:  near.follow(camera.position)

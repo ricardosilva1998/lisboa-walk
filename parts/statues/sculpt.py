@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One figure from its high-detail meshes to a game mesh: blender -b --factory-startup -P parts/statues/sculpt.py -- <figure> [voxel mm] [triangles] [texture px]
 The high set (figures.<name>().parts(): the field's mesh, the finer head, the fish body, leaves, shell, locks; they cross each other) is joined as it is. The low mesh is one clean
 shell: a voxel remesh of that set at 3.5 mm, decimated and unwrapped. Normals, occlusion at three sizes, slope, noises and position are baked onto it from a 2 mm remesh, and

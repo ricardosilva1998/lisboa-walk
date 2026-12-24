@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What ran in the longest frames of the pause walk (PROFILE=1 in walkview.mjs; method of parts/sky/cache/w/stop.mjs): own time and time with callees per function, in ms
 export function longest(P, F, mark, n = 8) {
   const N = new Map(P.nodes.map(q => [q.id, q])), up = new Map(P.nodes.flatMap(q => (q.children ?? []).map(c => [c, q.id])));

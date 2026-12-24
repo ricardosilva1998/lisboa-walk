@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The churchyard's south wall. The city's ground there, and what we laid again of it, lies up to 3 m above our paving and ends open and ragged: before, one looked in under it.
 One straight wall along the edge of our paving (v -33.35), as high as the ground behind it, with a coping; and the small step at the Largo's end.
 After skirt.py, once: uv run -q --with numpy --with shapely python parts/carmo/face.py <far folder> <walk.json>      writes `face` into walk.json; near.js draws it; `walls` gets a line on both its sides, and what hung in the air at the archway goes"""

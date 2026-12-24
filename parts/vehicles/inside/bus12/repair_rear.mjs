@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // repair.mjs <old.glb> <new.glb>: the rear wall of the 12 m bus takes the calm strip of pale plastic (that of the ceiling cover) once over its whole face, instead of the
 // scuffed foot-of-the-wall picture repeated up to the ceiling. Only one block of the file changes (TEXCOORD_0 of the inside); all others keep their bytes, later ones move.
 import { MeshoptDecoder as D, MeshoptEncoder as E } from 'meshoptimizer'; import { readFileSync, writeFileSync } from 'node:fs'; import assert from 'node:assert';

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Lamps, trees, benches (from parts/trees_lamps), bollards, railing, tram masts and wires (made here) -> glb/things.glb, data/things.json (what you bump into), collection 'things' in things.blend.
 python3 tools/slot.py blender -b --factory-startup -P parts/chiado/things.py"""
 import json, math, pathlib, sys

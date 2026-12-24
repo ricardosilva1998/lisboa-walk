@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the King José monument, painted with numpy; no photo and no scan in them.
 uv run -q --with numpy --with pillow python parts/king_jose/paint.py [name ...]
 Sheets (steed rider east west front pedestal): from cache/<name>.npz (sculpt.py): place, direction, bumps and shade of every pixel. Every noise hangs on the place in space, so nothing repeats and no seam shows.

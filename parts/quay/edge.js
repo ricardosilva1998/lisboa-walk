@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The land edge of the quay follows the ground that is really beyond it: the simple city, or the detailed neighbour once it stands. Used by parts/quay/ and parts/quay_east/.
 import { meet } from '../comercio/near.js';
 

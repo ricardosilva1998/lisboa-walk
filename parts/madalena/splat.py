@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rough picture of GLB files in seconds, no Blender, no browser: points thrown on every triangle, nearest wins. Flat colours; magenta = back of a face.
 uv run -q --with numpy --with pillow python parts/madalena/splat.py cams.json out/ file.glb ... [--only a,b]"""
 import sys, json, struct, numpy as np

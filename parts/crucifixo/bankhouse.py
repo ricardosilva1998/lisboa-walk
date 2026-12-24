@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The former bank w97035329: carved fronts of parts/carved/bank.py in its two lighter levels (the finest is 9 MB for one house) -> bank.glb; the plainest level also for floor.glb (glb.py adds it); and its roof behind the iron cresting -> data/roofs.json.
 uv run -q --with numpy --with pillow --with shapely --with scipy python parts/crucifixo/bankhouse.py      after parts/roofs/make.py. near.js leaves the two plain rows out (BANK there)"""
 import json, sys

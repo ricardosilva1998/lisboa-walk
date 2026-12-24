@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Dock 3: covered gallery on its concrete beams, truss gangway, pontoon with hut, piles, lamps, bitts, the opening to the boat; docks 1, 2 and 4 as simple shapes made by the same functions.
 Photos: 152 and 153 gallery and gangway, 49 and 150 whole pier, 44 deck, 206 lamps."""
 from fframe import *

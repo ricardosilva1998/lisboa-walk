@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The simple city's OpenStreetMap files in our metres (x east, y towards the theatre): W ways, N nodes, T tags of nodes, R relations."""
 import glob, json, pathlib
 from math import cos, radians, sin

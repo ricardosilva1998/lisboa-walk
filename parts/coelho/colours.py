@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Colours of the Eduardo Coelho monument: dark bronze with little green (photos 751, 1221), white lioz with grey runs (1224, 1225). The newspaper's name on the front is left out: it still exists."""
 import numpy as np
 BACK = [('A', .055, 0, 2.605, .070), ('EDUARDO  COELHO', .67, 0, 2.485, .075)]; DATES = [('23 - IV - 1835', .30, 0, 2.405, .045), ('14 - V - 1889', .30, 0, 2.340, .045)]

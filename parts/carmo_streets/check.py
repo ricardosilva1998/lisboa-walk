@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Walks Rua do Carmo on the floor that carries the walking (floor_light.glb) and on the full one: every 10 cm along the axis and both pavements, and along the seams.
 uv run -q --with numpy --with shapely --with scipy --with pillow python parts/carmo_streets/check.py      after every build of the ground"""
 import json, sys

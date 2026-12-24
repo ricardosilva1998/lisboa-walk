@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """part_public.glb: part.glb without the brand_ objects (the house lettering), for the online version. Run after build.py: python3 parts/ccb/public.py
 Our plants hang under one parent node, so the simple "flat list" removers of other parts do not fit: the node stays, empty and without its name; south's prune() (imported) drops what only it used."""
 import importlib.util, json, pathlib, struct, sys

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // walkview.mjs --probe parts/sao_domingos/who.js      one picture of the page taken apart: triangles and draws by pass and owner, then every object of the main passes painted once more in a colour of its own: how many pixels show it. Last line = JSON for hidden.py
 // (asking the graphics card with occlusion queries called everything hidden, also what stood in front of us)
 (async () => {

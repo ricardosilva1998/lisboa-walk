@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Keys and controller → what the driver does. Only listens while somebody drives: then it takes its keys before the page sees them (like menu/).
 const KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'hand', KeyH: 'horn', KeyZ: 'lower', KeyX: 'higher', KeyQ: 'lookLeft', KeyF: 'lookRight', KeyB: 'lookBack' },
   ONCE = { KeyC: 'camera', KeyE: 'leave', KeyL: 'lights', KeyT: 'stability', KeyR: 'rescue', Comma: 'left', Period: 'right' },

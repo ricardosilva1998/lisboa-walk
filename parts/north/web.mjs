@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Pictures of the theatre in the real browser page, one run for all views:
 // python3 tools/slot.py --web node parts/north/web.mjs --out parts/north/cache/web [--views ramp,portico] [--parts north,road,calcada_square] [--res 1280x853]
 import { spawn } from 'node:child_process'; import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';

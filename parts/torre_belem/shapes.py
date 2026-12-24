@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The carved vocabulary of the Torre de Belém on top of parts/carmo/kit.py: ropes, drilled fringe, watch turrets, shields, corbels, crosses, spheres.
 Facade pieces are drawn as (o out, y to the right, z up); kit.stand / kit.out put them on their wall. L(near, far) picks the detail."""
 import math, pathlib, sys

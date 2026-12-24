@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The free way on foot from the front door to platform 3 round every wall and post -> data/route.json, walked by station.mjs. After new walk.json files.
 uv run -q --with numpy --with shapely --with scipy python parts/cais_do_sodre/route.py"""
 import json, math, pathlib, numpy as np, shapely

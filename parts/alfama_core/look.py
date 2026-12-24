@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the lanes without a browser: parts/alfama/preview.py with our files -> cache/look/<camera>.jpg.   python3 tools/slot.py blender -b --factory-startup -P parts/alfama_core/look.py -- [camera ...] --rows core   (first: node parts/chiado/rows.mjs parts/alfama_core/data/houses.json parts/alfama_core/tex/rows_core.glb)"""
 import pathlib
 here = pathlib.Path(__file__).resolve().parent; __file__ = str(here.parent / 'alfama/preview.py'); new = pathlib.Path(__file__).read_text()

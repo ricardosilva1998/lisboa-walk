@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Every floor of the place -> cache/floors.npz (read by floor_build.py) and data/kerbs.json.   $U parts/alfama/floors.py
 Streets: the simple city's own triangles whose middle lies inside our outline (so no gap at the border), cut out where the terraces lie. Terraces: flat, laid out by zones.py, fitted to the street where they meet it."""
 import json, sys

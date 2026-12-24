@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Small mesh kit in the palace's own axes: x = u, y = v, z up. A Face is one stretch of wall: s along it, o out of it, z up; its free side lies on the right of the way from a to b (round a building counter-clockwise)."""
 import math, numpy as np, mapbox_earcut, land
 from shapely import Polygon

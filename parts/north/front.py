@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The front beside the portico, and the shapes portico.py and sides.py share with it.
 Kit frame of the front: o = 99.6 - world y (out of the wall), y = world x, z up. build.py turns the finished mesh."""
 import math, random, numpy as np

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk everywhere? Flood fill with a walker of 30 cm over our floor, walls and posts. uv run -q --with numpy --with scipy --with shapely --with pillow python parts/sul_sueste/walk_check.py -> cache/walk.png"""
 import json, pathlib, sys
 import numpy as np, shapely

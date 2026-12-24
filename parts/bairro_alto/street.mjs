@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // One walk through São Roque, Bairro Alto and Santa Catarina in a packed copy: pauses frame by frame, then milliseconds a frame at some spots (BENCH=0: without).
 // python3 tools/slot.py --web node parts/bairro_alto/street.mjs --pause --res 1920x1080 --root parts/bairro_alto/cache/r34b/site      --bare --root <copy without the three>: the same walk through the simple city
 // Uses parts/conceicao/walkbase.mjs, as parts/chiado/street.mjs does (CHROME: read there)

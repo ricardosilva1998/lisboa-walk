@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the eye-level work: preview.py with street.glb added -> shots/street-<camera>.jpg.   python3 tools/slot.py blender -b --factory-startup -P parts/alfama/street_look.py -- st_white --rows street --width 960      (rows: see NOTES-street.md)"""
 import pathlib
 __file__ = str(pathlib.Path(__file__).resolve().parent / 'preview.py'); src = pathlib.Path(__file__).read_text(); new = src.replace("'things'):", "'things', 'cache/street_raw'):").replace("shots/v-{k}.jpg", "shots/street-{k.removeprefix('st_')}.jpg"); assert "'cache/street_raw')" in new and 'shots/street-' in new, 'preview.py changed'; new = new.replace("names = a or list(CAMS)", "CAMS.update(json.loads((HERE / 'data/street_cams.json').read_text())); names = a or list(CAMS)"); assert 'street_cams' in new, 'preview.py changed'; exec(compile(new, __file__, 'exec'))

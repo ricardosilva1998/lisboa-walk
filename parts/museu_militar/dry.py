@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Draws the whole museum without Blender and counts triangles, faces without area and faces lost by a bad outline: finds mistakes in seconds, no queue.
 uv run -q --with numpy --with mapbox-earcut python parts/museu_militar/dry.py [--far]"""
 import math, pathlib, sys, types

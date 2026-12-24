@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Writes a GLB straight from arrays, without Blender: for the floor and the small things of the street.
 save(path, items, looks): items = [dict(name, mat, P=(n,3,3) triangles in city axes (x east, y north, z up), N=(n,3,3), uv=(n,3,2) with v up, light=(n,3,2) or None, tint=(n,3,3) or None)], looks = {mat: dict(c=, n=, r= picture files, rough=, col=, metal=, emit=)}"""
 import io, json, pathlib, struct, subprocess

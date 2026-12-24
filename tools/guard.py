@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """First line of every numpy / trimesh / photo script: the script ends itself when it takes over 2 GB outside the queue, before it brings this Mac down.
     import sys; sys.path.insert(0, 'tools'); import guard
 Through `python3 tools/slot.py uv run ... script.py` it may take 8 GB. Counts compressed memory too, which `ps` does not show. Test: python3 tools/guard.py"""

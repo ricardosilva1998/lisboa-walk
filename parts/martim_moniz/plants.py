@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where trees and shrubs stand: map trees, and crowns the laser sees on the lawns and streets -> data/plants.json [kind, shape, x, y, z, height, turn].
 uv run -q --with numpy --with scipy --with "shapely>=2.1" python parts/martim_moniz/plants.py [picture]"""
 import json, math, pathlib, sys

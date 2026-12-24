@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Slivers between our outline and a neighbour's: the page hides the simple city's triangle there (its middle lies in a neighbour's outline), and nobody's floor reaches it. We lay them, at the city's own height.
 uv run -q --with numpy --with "shapely>=2.1" python parts/bairro_alto/fill.py      -> data/fill.json [[x, y, z] * 3, ...]; build.py adds them to both floors. Run it after a new simple city or a new outline of Bica, Chiado, São Roque, Santa Catarina"""
 import json, pathlib, numpy as np, shapely

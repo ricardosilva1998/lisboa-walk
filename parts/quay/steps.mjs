@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // steps over the whole land edge of both quays as the page itself has them (all places standing): node parts/quay/steps.mjs <site folder>
 process.env.WALK = process.argv[2]; globalThis.walk = { covered: true }; globalThis.location = { search: '' };
 const { T } = await import('../../drive/route.mjs'), { Vector3 } = await import('three'), { readFileSync } = await import('node:fs');

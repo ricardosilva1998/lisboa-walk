@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Each photo alone: camera + one scale factor on the jointly fitted profile (fit1.json). Shows what size each photo wants and how well it knows it.
 options: --nof (no focal prior)  --hc (camera height prior 1.6 +- 0.25)"""
 import sys; sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'tools')); import guard      # ends the script over 2 GB outside the queue

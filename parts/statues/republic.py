@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The Republic of Príncipe Real: monument of 1925. Four stacked boulders on a low plinth, a round bronze portrait on top (invented face), a robed bronze woman seated on the right end, looking up at it.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY -W ignore parts/statues/republic.py [look]    -> cache/republic_{bronze,rock}{,_far}.npz (v, f, n, col linear); look: pictures only

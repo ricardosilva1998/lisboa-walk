@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where everything stands: trees, lamps, benches, fences, kiosks, plants, and what one bumps into. Writes data/things.json for near.js and build.py: {name: [[x, y, z, turn, scale, s], ...]}, walls and posts.
 uv run -q --with numpy --with shapely python parts/avenida/place.py   (after ground.py)"""
 import functools, json, math, pathlib, sys

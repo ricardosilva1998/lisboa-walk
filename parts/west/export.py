@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """part.glb from a finished part.blend. python3 tools/slot.py blender -b --factory-startup parts/west/part.blend -P parts/west/export.py
 With `-- --public` it writes part_public.glb instead, without any brand_ object: that one goes online (publish/build.py refuses brand_ names).
 Written beside the old file first and swapped in only when it holds every object, so the page never meets a broken one. No meshopt here: that comes at the merge (parts/sky/NOTES.md)."""

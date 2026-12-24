@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Grey looks at the king without Blender (numpy + pillow), from a saved field: cache/king_body.npz (bare body) or cache/king_form.npz (dressed).
   uv run --with numpy --with pillow python parts/monument/king_look.py views <field.npz> <out.jpg> [names]      free views: front, left, back, right, ground, ...
   uv run --with numpy --with pillow python parts/monument/king_look.py photos <field.npz> <folder outside the project> [numbers]

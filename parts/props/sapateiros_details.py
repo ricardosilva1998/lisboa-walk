@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Street details of Rua dos Sapateiros, placed by rule, few and irregular: one mesh (one draw per material) in sapateiros_details.glb.
 python3 tools/slot.py blender -b --factory-startup --python-exit-code 1 -P parts/props/sapateiros_details.py
 parts/sapateiros/street.py (read only) gives the walls, the ground heights and the openings. World metres, +Y north, true heights.

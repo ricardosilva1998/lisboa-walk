@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground of the lanes -> cache/floors.npz (T triangles, M material, uv), as parts/alfama/floors.py makes it.   $U parts/alfama_core/floors.py
 The simple city's own triangles inside our outline (no gap at the border); every stairway of the map gets real steps."""
 import json, os, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Materials, texture coordinates and the vertex colour 'wear' (paint colour, fading, dirt, rust). Used by build.py."""
 import math
 import bpy

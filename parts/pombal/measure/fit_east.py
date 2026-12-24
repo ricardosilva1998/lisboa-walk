@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Camera of photo 707 (Felipe Tofani, CC BY-SA 2.0), solved from columns, pediment and shaft (parts/avenida/marques.md), and the solved ones of 697 and 719 from cams_south.json -> cams_east.json.
 Photo 707 is published MIRRORED: the inscription reads backwards, and the quarrymen stand left. All its pixels here are those of the picture flipped back, x = 1279 - x.
 uv run -q --with numpy --with scipy python parts/pombal/measure/fit_east.py   prints the errors in pixels. Frame: axis of the column 0, 0; x east, y north; z true height."""

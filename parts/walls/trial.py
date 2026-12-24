@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """python3 parts/walls/trial.py      a copy of the walk made of links (cache/trial/), in which only our changes to files of other teams are real files. Their files stay as they are.
 patches/<name>.json: {file: [[old text, new text], ...]}. Every old text must stand there exactly once, or the owner has changed the file and the patch has to be looked at again.
 python3 parts/walls/trial.py --apply <name>      for the OWNER of the files: writes that patch into the real files."""

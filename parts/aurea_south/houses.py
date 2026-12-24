@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our houses on Rua Áurea south of Santa Justa, every street front of each, by the rules of city/baixa.py -> data/list.json   (facts from photos: data/hand.json)
 uv run -q --with numpy --with rasterio --with pyproj python parts/aurea_south/houses.py      The corner houses at Santa Justa and Vitória are west's, those at São Nicolau, Conceição and São Julião conceicao's."""
 import json, pathlib, sys

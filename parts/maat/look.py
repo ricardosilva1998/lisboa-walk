@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Build and look in one job: builds (unless --keep) and draws flat quick pictures from photo cameras or free places, into parts/maat/cache/look/.
 python3 tools/slot.py blender -b --factory-startup -P parts/maat/look.py -- --far --views 028 092 "160,-60,5>165,20,0@28"      free view: u,v,z of the eye > of the target @ lens in mm"""
 import json, math, pathlib, sys

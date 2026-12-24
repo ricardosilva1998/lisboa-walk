@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """data/yard.json: paving for the yard behind the passage of w98544542 (gate in fronts.py): the simple city's bare ground there, piece by piece, 3 cm higher, up to the houses round it. near.js lays av_sett on it in the full version.
 python yard.py <tiles> <index.json> [other tiles, other index.json: only compares the heights]"""
 import json, pathlib, sys

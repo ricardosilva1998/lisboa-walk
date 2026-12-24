@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Our floor against the ground beyond it as the page puts them together (near.js moves our corners with meet()), every 10 cm along every open border, neighbours light or full: no step over 5 cm but at a kerb of theirs.
 // node parts/municipio/border.check.mjs [folder of the simple city; without one: the city of r33]
 import { load, city } from '../ground/borders.mjs'; import { floorOf } from '../../app/places.js'; import * as THREE from 'three'; import { readFileSync } from 'node:fs';

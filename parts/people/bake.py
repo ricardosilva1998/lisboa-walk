@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Low-poly pieces, one atlas per person, baked pictures, final materials.
 Opaque pieces pack into u 0..0.79; the strip u 0.8..1 belongs to hair (hair.py) with brows and lashes below v 0.28."""
 import fcntl, math, pathlib

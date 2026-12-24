@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Centro Cultural de Belém, garden of the Praça do Império, avenues and the tunnel to the river, as a place of the walk (form: parts/sky/NOTES.md, "How a new place plugs in").
 // far.glb is also the floor for walking: its stairs are smooth slopes. floor.json: walls and posts, written by walls.py.
 import * as THREE from 'three';

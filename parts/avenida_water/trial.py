@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ponds in the walk before avenida has built them in: python3 parts/avenida_water/trial.py pond,grotto_w,...      cameras of parts/avenida/cams.json and data/cams.json here; pictures in cache/trial/
 Serves a folder of links to the project in which only near.js of avenida is a changed copy (it loads ponds.glb, takes out avenida's own water, sills and inner walls inside data/ponds.json) and avenida_water holds cache/ponds/. Nothing of theirs is written. BEFORE=1: the page as it is."""
 import json, os, pathlib, shutil, subprocess, sys

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // CHROME: the ground floor patch (ground.json) in three rows, one place of the queue. python3 tools/slot.py --pics node parts/windows/trial_ground.mjs <folder>
 import { spawnSync } from 'node:child_process'; const run = (cams, rows, more) => spawnSync('node', ['parts/windows/trial_view.mjs', '--out', process.argv[2], '--cams', `parts/windows/cache/${cams}.json`, '--windows', '--rows', rows, ...(more ? ['--more', more] : [])], { stdio: 'inherit' }).status;
 const place = (cams, name) => spawnSync('node', ['parts/windows/trial_view.mjs', '--out', process.argv[2], '--cams', `parts/windows/cache/${cams}.json`, '--windows', '--place', name], { stdio: 'inherit' }).status;      // Conceicao: are the shops really black in the page?

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk from the viewpoint down to the Largo and out of every lane? Fills the floor like water, 0.3 m off the house walls, steps up to 0.32 m.   $U parts/alfama_core/walk_check.py   -> shots/03-reach.png"""
 import json, os, pathlib, sys
 os.environ['PLACE'] = 'alfama_core'; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'alfama')); sys.dont_write_bytecode = True

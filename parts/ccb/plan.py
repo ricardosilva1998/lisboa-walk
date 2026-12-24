@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The Centro Cultural de Belém as data, in project metres (x east, y north, z up). Everything else reads this: shapes, floors to walk on, collision, the laser check.
 B: blocks, later ones win where they overlap: (x0, x1, y0, y1, z, kind[, z2, axis])  z2: height at the other end (y1, or x1 with axis 'x').
 D: things you can walk under: (x0, x1, y0, y1, underside, top, kind).

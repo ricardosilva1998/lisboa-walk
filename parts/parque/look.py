@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Small pictures of the built park without Blender or a browser: flat colours, sun, no shadows, trees as plain crowns; for shape and position only.
 parts/parque/run.sh look.py <out.jpg> <far|near|bare> s,u,height over ground  s,u,height (looked at)  [focal length in mm, 28]"""
 import json, sys

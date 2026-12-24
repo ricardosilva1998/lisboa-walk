@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Our seven places in the real walk with their neighbours: walkbase.mjs (a copy of parts/maat/walkview.mjs of 21:52, its usage; that file is being worked on) with our routes. Cameras: cams.json (heights true). (CHROME: read there, so slot.py may send this to the MacBook.)
 // SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/conceicao/walkview.mjs --walk      all ways at running pace, then the pictures named in BEST, all in one job of 300 s; what no longer fits is named. A busy MacBook takes 18 s a way: WAYS=2/3 walks the second third, BEST=c_1084,m_west names the pictures, PASSED=<walk.txt,...> leaves out the ways that were ok there. Only pictures: --out <folder> [--only w583]. --web ... --speed --res 1920x1080
 import { readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';

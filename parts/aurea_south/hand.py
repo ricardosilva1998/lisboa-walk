@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The two fronts everybody knows, by hand but without Blender: the lions' bank (Edifício dos Leões, map way 689733366) and Grandella's lower front with 13 m of its side (96321689) -> hand.glb (near), hand_far.glb.
 uv run -q --with numpy --with shapely --with scipy --with pillow python parts/aurea_south/hand.py      Checks itself: closed pieces face outward, size, triangles.
 Sources: photos baixa-grid 221, 240, 269 (bank, straight on) and 326 (Grandella), heights set to the laser (bank's attic 17.5, Grandella's flat roof 24.7). Banks' and shops' names are left out.

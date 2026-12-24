@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """e, inner right: the Marquês de Pombal. Frame and tools as men.py; the tools below are his own (round 2)."""
 from men import *
 from men import A, unit

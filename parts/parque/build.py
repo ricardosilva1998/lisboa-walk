@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Builds the park's main structure in plain code (step 2):      parts/parque/run.sh build.py
 floor.glb   always there, also from 400 m: ground, water, houses, pavilion, greenhouses, pillars, flag, lamps, hedges in simple form ('light_' goes when part.glb stands)
 part.glb    near: stairs, full hedges, the pavilion's fronts, balustrade, memorial

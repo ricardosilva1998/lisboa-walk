@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """part_public.glb: part.glb without the brand_ objects and without the metro's letter in the print atlas, for the online version.
 build.py runs it after every export; alone: uv run -q --with pillow python parts/street/public.py"""
 import importlib.util, io, json, pathlib, struct, sys

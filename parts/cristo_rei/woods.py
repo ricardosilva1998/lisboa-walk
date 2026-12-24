@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The trees round Cristo Rei, every kind once near and light: woods.glb, planted as copies by near.js.
 python3 tools/slot.py blender -b --factory-startup -P parts/cristo_rei/woods.py
 Shapes, leaves and barks: parts/props/trees.py. near.js knows the sizes below (SIZE) and stretches the copies to the heights of the laser scan."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Near version of the side towards Rua da Junqueira: naval house, low wall, corner houses, garden sides. Same frames and materials as near.py; build.py calls the section functions.
 Openings stand in near.SPECIAL: name -> (half width and heights of the hole, function that closes the hole up to a round frame, or None); the shape of that name brings frame, window and what lies behind, in real heights."""
 import math

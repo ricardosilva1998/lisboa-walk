@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Contact sheet of the small reference photos: python3 parts/municipio/sheet.py out.jpg <n>..."""
 import sys, pathlib   # /usr/bin/python3 has PIL
 from PIL import Image, ImageDraw

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What the page needs to walk here, for near.js: heights of the ground, steps, walls, posts, places of the lamps, benches, bollards and chains -> walk.json; and place.json.
 uv run -q --with numpy --with scipy --with shapely --with matplotlib --with fast-simplification python parts/padrao/walk.py"""
 import sys; sys.path.insert(0, 'tools'); import guard      # ends the run over 2 GB outside the queue

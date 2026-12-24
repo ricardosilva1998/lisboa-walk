@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Laser heights and the city's loaded ground round the palace -> cache/scan.npz, cache/city.npz; relief picture cache/relief.png.   ../belem_river/run.sh ../belem_palace/study.py"""
 import sys; sys.path[:0] = ['tools', 'parts/belem_river']; import guard
 import pathlib, numpy as np, study as S

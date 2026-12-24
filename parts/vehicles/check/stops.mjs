@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/vehicles/check/stops.mjs : every stop where a visitor can get on (ride.js, RIDES), for the menu's map: ../ride_stops.json. at: where the vehicle stops; stand: a free spot beside its door, from the last run of rides.mjs over that line (cache/ride/stops_<line>*.json). A stop without a name takes the one of the nearest named stop within 80 m
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 const V = new URL('../', import.meta.url), json = (f) => JSON.parse(readFileSync(new URL(f, V))), { traffic } = await import('../run.js'), { RIDES, title } = await import('../ride.js'), run = traffic(json('traffic.json')), out = []; let old = '';

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Laser profiles in the palace's own axes (origin main door, u along the front to the north-east, v into the building) -> printed tables for STUDY.md.
 uv run -q --with rasterio --with pyproj --with numpy python parts/sao_bento/measure.py"""
 import pathlib, sys, numpy as np

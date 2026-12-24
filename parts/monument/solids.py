@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Carving from single solid pieces that overlap, sharp where they meet (step C4, part O; the way of capital.py for flat faces and drums). numpy only.
 Every piece is a grid of points (x to the right, y up, h out of the wall, metres) built twice from the same formula: closely for the bake, coarsely for part.glb, so both surfaces lie on each other.
 A light piece brings its own unrolled uv in metres: its sides get their own picture (they were stretched to slices before). Test: python solids.py"""

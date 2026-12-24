@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Contact sheets of the photos -> cache/sheet-<k>.jpg, 9 each.   uv run -q --with pillow python parts/sao_bento/sheet.py"""
 import pathlib
 from PIL import Image, ImageDraw

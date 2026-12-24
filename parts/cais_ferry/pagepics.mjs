@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Only the page's pictures (tools/zonecheck.py spends its time on the borders first). SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/cais_ferry/pagepics.mjs [view,view] [places]      -> shots/page/<view>.jpg, one line of numbers each
 import { mkdirSync, readFileSync } from 'node:fs';
 import { walkPage } from '../../tools/walkpage.mjs';

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Solves the cameras of the reference photos from known corners (map, laser) and flattens the photo onto the floor or a front, to read measures off it.
 uv run -q --with numpy --with scipy --with pillow python parts/figueira/cams.py solve [photo..]        residuals in pixels
 ... floor <photo> x0 x1 y0 y1 z px_per_m          ... wall <photo> ax ay bx by z0 z1 px_per_m      -> cache/m/*.jpg with a metre grid"""

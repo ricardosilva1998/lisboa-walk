@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One piece from its fine shape to a light mesh with a picture sheet: blender -b --factory-startup -P parts/king_jose/sculpt.py -- <piece> [again]
 "again" keeps the light mesh of the last run and only bakes.
 Writes cache/<piece>.npz: v, f, uv (n x 3 x 2) and, per pixel of the sheet (row 0 = bottom), where it lies (pos), which way it faces (nor), the bumps of the fine shape (tan) and

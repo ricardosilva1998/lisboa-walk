@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Roofs of a place built with parts/chiado/rows.js, from what is there: fronts (data/houses.json), outlines (map), heights (laser scan).
 uv run -q --with numpy --with shapely --with rasterio --with pyproj python parts/roofs/make.py fanqueiros [--out file]      writes parts/roofs/data/<place>.json and names the houses it left out
 A front that carries a new roof gets bare: true (rows.js does that by itself from the list): then city/build.js leaves its own roof, gables, back, dormers and chimneys out."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A trial package with our street in it: python3 parts/aurea_south/pack.py <site folder of the package> [new folder, default parts/aurea_south/cache/site]. The package itself is never changed; the copy is a clone and costs almost no space. After parts/douradores/site.py.
 From the working copy come: our street, the neighbours it borders on (NEW), Carmo's cut at Grandella (CARMO) and what these import that the package lacks. Shared files the package has stay as they are (rows.js, city/, stairs/, windows/, walls/), but not ground/ (shade, unbroken white bars), baixa_cross/ and conceicao/ (code of NEW), roofs.js (the package's own does not know `by` in our roof lists)."""
 import hashlib, json, os, pathlib, re, shutil, subprocess, sys

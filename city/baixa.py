@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plain Baixa houses for a new street: a list for parts/chiado/rows.js out of docs/city/baixa-fronts.json, by the rules of docs/city/baixa-grid.md.
 uv run -q --with numpy --with rasterio --with pyproj python city/baixa.py parts/<place>/data/houses.json "Rua do Crucifixo" "Rua da Vitória:-100..-60"
 After a colon: only fronts whose middle lies there, metres along y for the long streets, along x for the cross streets.

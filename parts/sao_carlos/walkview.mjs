@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // São Carlos in the real walk with its neighbours: parts/maat/walkview.mjs (its usage) with our ways. Cameras: cams.json (heights true). (CHROME: read there, so slot.py may send this to the MacBook.) Form: parts/conceicao/walkview.mjs
 // Run by walk.sh. WAYS=2/3: only the second third of the ways. --pause [--bare]: one long walk from Rossio by Rua Garrett through the place, with it and without it.
 // shortcut: works on cache/walkbase.mjs, a copy of parts/maat/walkview.mjs of 21:53, because that file is being worked on; copy it again when a new version is needed, the swaps say what no longer fits

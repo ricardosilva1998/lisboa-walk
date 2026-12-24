@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Frames per second at given spots in the finished game: ROOT=site OUT=folder node fps.mjs name:x,y>lookx,looky[,lookheight] ...      only with tools/slot.py --web (alone on this Mac); 1920 x 1080, 10 s standing each, limit 55; one picture each
 import {URL0,sleep,D,tell,until,places} from './lib.mjs'; import {launch} from './s5lib.mjs'; import {loadavg} from 'os'; import fs from 'fs';
 const views=process.argv.slice(2).map(a=>{ const [n,v]=a.split(':'), [f,t]=v.split('>').map(q=>q.split(',').map(Number)); return [n,f,t] }), out=D+'fps/', errs=[]; fs.mkdirSync(out,{recursive:true}); if(!views.length||views.some(([,f,t])=>[...f,...t??[NaN]].some(Number.isNaN))) throw new Error('name:x,y>x,y[,height]');

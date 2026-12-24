@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rua Áurea from Santa Justa to the lions' bank: one place in four stretches; the crossings between them belong to cross_justa, cross_assuncao, cross_vitoria and nicolau_west, all south of y -465 to conceicao_west. No Blender, half a minute; first houses.py:
 uv run -q --with numpy --with shapely --with scipy --with pillow python parts/aurea_south/build.py
 The way of parts/baixa_cross/build.py, used as it is; ours: the stretches held together by slits 2 cm wide (an outline is one polygon), the key pattern of the pavement, the white lines. Our outline follows the neighbours' place.json: run again after they change."""

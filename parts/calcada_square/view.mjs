@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Paving in the real walk: python3 tools/slot.py --pics node parts/calcada_square/view.mjs <folder for the pictures> [new] [a,b,...]    "new": takes corner.glb and part.glb from cache/new/, the live files stay
 // PATCH=<file>: the page gets this file instead of app/rossio.js (trying out a change before its owner takes it in).
 // Every view is drawn twice, the second time 2 mm to the side: prints how many pixels jump, so layers that flicker show up.

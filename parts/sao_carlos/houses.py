@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plain houses for parts/chiado/rows.js: every edge of a house that looks onto a street is a front -> data/houses.json; the bodies behind them -> data/gone.json. Facts from photos in FACT, all else dealt out by the house's number.
 parts/sao_carlos/run.sh houses.py, then: node parts/chiado/rows.check.mjs parts/sao_carlos/data/houses.json"""
 import json, math, random

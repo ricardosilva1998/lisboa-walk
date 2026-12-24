@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Solves the cameras of the west group's photos 859, 856 and 862 (reference/refs/avenida) from the edges of its two pedestal blocks and the walls of parts/avenida/marques.py.
 uv run -q --with numpy --with scipy python parts/pombal/measure/fit_west.py  -> cams_west.json, prints the errors in pixels. Frame: axis of the column 0, 0; x east, y north; z = 0 at the pedestal top (true 49.95)."""
 import json, pathlib, numpy as np

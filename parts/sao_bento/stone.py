@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Carved stone of parts/carved (sao_bento.py) as shapes of the page -> data/carved.glb. Pieces that repeat, near (0) and further off (1, 2), placed by palace.js: axis_tri, axis_arc, axis_round (the three windows of one axis with their stone), rail (balustrade of one axis), column. 2 is for beyond 80 m.
 What stands once is one mesh in the palace's own axes: front (portico, near form) and rest (cornices, the closed sides in the plainest form).
 uv run -q --with numpy --with trimesh python parts/sao_bento/stone.py"""

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Passage no. 29: steps through the house W8 up to the inner yard (docs/city/carmo-streets.md, W8). Way and heights are those of the city's own steps there (far/), which our house stands on.
 // The opening in the shop row is `open` of W8 in data/houses.json (houses.py); W8's two back walls are open in data/bodies.json and stand here, with the way out. Check: node parts/carmo_streets/passage.check.mjs
 import * as THREE from 'three';

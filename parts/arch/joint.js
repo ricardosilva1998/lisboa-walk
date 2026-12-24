@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Joint of Rua Augusta with the floor under the arch, every 2 cm: is there an open strip?  node city/check.mjs --res 1280x853 --js "$(cat parts/arch/joint.js)" --cams "{pos:[30,-625.2,1.65],look:[30,-626.6,0]}" "--ev=-99&places=comercio" --shot <folder>   (through tools/slot.py --pics)
 (async () => {
   const nap = (ms) => new Promise((r) => setTimeout(r, ms)), t0 = performance.now(), say = [];

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Palacete Ribeiro da Cunha (EmbaiXada), the shape. Plain Python with the kit's Mesh, no Blender needed: palace_test.py draws it, palace.py builds it.
 Plan frame: X = depth from the front on the square, Y = along the front away from the round corner, both 0 on the wall planes (they meet in front of the tower), z over Rossio's road.
 Unit frame (the kit's): o out of the wall, y to the right seen from the street, z up. A unit stands at (X, Y, z, theta): theta is where o points; front 180, corner 225, side 270 degrees.

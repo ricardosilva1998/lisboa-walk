@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Eça de Queirós and Truth. addEca(scene, { x, y, z, turn }) -> { group, update(camera.position) }; our metres: x east, y north, z = lawn; turn in degrees, 0 = looking south, 90 = east. dispose() takes it away again, also while a file is still loading.
 // part.glb is loaded when someone comes within 1.5 x `near` metres and drawn within `near`; before that and farther away far.glb stands there. look(material): called once for every material.
 import * as THREE from 'three';

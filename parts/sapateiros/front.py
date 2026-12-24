@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The eight houses and their two sides to Santa Justa as fronts of parts/chiado/rows.js, for the light version in near.js: python3 parts/sapateiros/front.py. Measures from street.py, no Blender."""
 import json, pathlib, sys
 H = pathlib.Path(__file__).parent; sys.path.insert(0, str(H))

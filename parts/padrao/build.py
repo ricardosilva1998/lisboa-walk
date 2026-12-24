@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The near version for the browser: python3 tools/slot.py blender -b --factory-startup -P parts/padrao/build.py [-- figures]
 Before it: tiles.py (tex/), stand.py and floor.py (cache/), sculpt.py (figures). Writes part.blend and part.glb: stone, metal, paving; with `-- figures` figures.blend and figures.glb; lamps, bollards and chains once each, near.js sets their copies from place.json's list `copies`."""
 import json, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Building elements: window, balcony, cornice, balustrade, roof, dormer, awning... Reusable for the rest of the square."""
 import math, random, bpy, numpy as np
 from mesh import *

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Triangles of a built .glb, in our axes (x east, y north, z up)."""
 import json,struct,numpy as np
 def tris(f,pick):

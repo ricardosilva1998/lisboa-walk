@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Terraces as loose triangles for look.py (pictures without a browser; the walk copies the shared pieces itself).   node parts/cebolas/terraces.mjs   -> cache/terraces.f32: x y z r g b per corner, project metres
 import { readFileSync, writeFileSync } from 'node:fs';
 const root = new URL('../..', import.meta.url).pathname, { loadPieces } = await import('../../city/build.js'), P = await loadPieces(async (u, as) => as === 'json' ? JSON.parse(readFileSync(root + u)) : new Blob([readFileSync(root + u)])), out = [];

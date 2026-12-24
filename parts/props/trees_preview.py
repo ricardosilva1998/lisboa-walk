@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures and checks of trees.py. python3 tools/slot.py blender -b --factory-startup -P parts/props/trees_preview.py -- <view> --out parts/props/cache/x.png [options of tools/render.py]
 Several pictures in one job: put ` + ` between them.
 Views: `all` (every kind, near), `mid`, `far`, each also with `:<kinds, comma>` (two shapes of each), a kind (its three shapes, near), `levels:<kind>` (near, middle, far side by side), `street:<kind>` (an avenue of it, near to far, planted by trees.stand). `check` or `check:<kinds, comma>` prints triangles and tests every kind.

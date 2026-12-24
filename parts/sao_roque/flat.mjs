@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Draws a hand-made front without a browser, seen straight on, to lay beside a photo: node parts/sao_roque/flat.mjs church:museum 0 out.png [light]    (file:function, number of the front in its list)
 import { writeFileSync, mkdtempSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
 const [what = 'church', which = '0', out = 'parts/sao_roque/cache/flat.png'] = process.argv.slice(2), here = new URL('.', import.meta.url);

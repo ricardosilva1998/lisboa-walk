@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // How long the place's own work on every file holds the page in one piece, without a browser (real shapes, no pictures; reading, shaders and the graphics card are not in it).   node parts/santa_apolonia/pieces.mjs
 globalThis.requestAnimationFrame ??= f => setTimeout(f, 0); globalThis.self ??= globalThis; globalThis.ProgressEvent ??= class {};
 const pen = new Proxy(function () {}, { get: (t, k) => k === 'getImageData' ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h }) : pen, apply: () => pen, set: () => true });

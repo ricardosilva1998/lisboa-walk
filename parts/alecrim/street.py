@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground (cut out of the simple city by place.py), tram rails and wires, dark stone of the square, drains; lamps and kiosk: lantern.py."""
 import json
 import base

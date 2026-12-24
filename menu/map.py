@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Draws the map for the menu: far/ (streets, squares, parks, rails, river) -> menu/map.json, menu/relief.webp.
 uv run -q --with numpy --with scipy --with pillow --with pyproj --with rasterio --with "shapely>=2.1" python menu/map.py
 Outlines are SVG path data in half metres (x east, y south, ours turned upside down), so the browser's own Path2D reads them. Needs far/cache (sh far/make.sh)."""

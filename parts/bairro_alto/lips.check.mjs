@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/bairro_alto/lips.check.mjs      real step at our border to each neighbour with a floor of its own: 5 cm to either side, every 25 cm (parts/ground/borders.mjs also counts kerb ends)
 import * as THREE from 'three'; import { readFileSync } from 'node:fs'; import { load } from '../ground/borders.mjs'; import { floorOf } from '../../app/places.js';
 const J=n=>JSON.parse(readFileSync(new URL(`../${n}/place.json`,import.meta.url))), get=async n=>{const s=J(n),kit={load,floor:floorOf,drop(){},bring(){},defines:{},renderer:{capabilities:{getMaxAnisotropy:()=>1}},far:new THREE.Group(),ground:()=>null,toSun:new THREE.Vector3(-.766,.643,.025)};return (await (await import(`../${n}/near.js`))[s.add](new THREE.Scene(),kit)).ground};

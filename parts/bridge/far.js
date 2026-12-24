@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The Ponte 25 de Abril for views from far away (from about 300 m): 60,000 triangles in 4 draw calls, made by far.py.
 //   import { addFarBridge } from '/parts/bridge/far.js';  const bridge = await addFarBridge(scene);      // in its place in the city; bridge.visible = false hides it
 // Works with any light, fog and shadow map of three.js. Our metres: x east, y north, z up are x, -z, y here.

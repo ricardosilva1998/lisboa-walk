@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """West row of Rua do Carmo: the houses W1 and W2 and the roof walk on the arcade house W3 -> west.blend, west.glb (tex/west_*). The shops of W2 and all of W3 below the roof: w3.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/carmo_streets/west.py [-- quick]      then west_look.py for pictures
 Heights and windows from photo 1 laid flat on the fronts, W1 level with house Y of parts/west beside it; roofs, gable and roof walk from photos 43 and 149. Tools and picture maker of the east row (east.py, east_out.py), import only. Frame: o out of the wall, u from the uphill end down along the front, z up."""

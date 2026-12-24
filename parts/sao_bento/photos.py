@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Free photos of this place, for looking only; the tool is docs/city/photos.py.  /usr/bin/lockf -k .slotphotos.lock python3 parts/sao_bento/photos.py ...
 list      -> data/photos/sao-bento.json
 get       -> the rows named in data/picks.txt (numbers, read when the turn comes), at most 40, into cache/m/"""

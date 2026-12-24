@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The arch as meshes, in its own frame (u east, v north, z up from the pavement, origin in the middle of the passage). fine=False is the light far version. Sizes: solve.py and the straightened photos, see NOTES.md."""
 import math, types, numpy as np
 from geo import *

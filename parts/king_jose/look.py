@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Quick grey pictures of meshes without Blender (numpy + pillow, a second or two, no queue): photo(bodies, 19) sees them through the solved camera of a photo, side(bodies, 90) flat from the east.
 bodies = [(name, material, vertices, faces)]; answers an (h, w, 4) uint8 picture, clear where nothing is. Points are scattered over every face and the nearest one per pixel wins."""
 import numpy as np, sys, pathlib

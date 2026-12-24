@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Map outlines of the station's platforms and tracks in the station frame -> data/osm.json {platforms: {way: [[s, t]...]}, rails: {way: [[s, t]...]}, points: [[s, t, tags]...]}. Once: uv run -q --with numpy python parts/cais_platforms/osm.py
 Station frame (parts/cais_do_sodre/PLATFORMS.md): s metres west from the head of the tracks, t metres across, + north."""
 import json, math, pathlib

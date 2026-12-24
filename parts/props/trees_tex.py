@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures for trees.py, all computed; barks start from Poly Haven scans (CC0) in cache/ph. uv run -q --with numpy --with pillow python parts/props/trees_tex.py [pine olive plane palm nettle coral oak] [far | far2]
 Every picture is stored with a mean of GREY (linear): the real colour comes from the mesh's vertex colour, so one sheet serves every colour.
 Leaf sheet 1024 x 1024: four cells of 512 x 480 (palm: two half fronds of 1024 x 240 on top, two fans below); lowest 64 px: bark on the left, closed foliage on the right, for the far versions."""

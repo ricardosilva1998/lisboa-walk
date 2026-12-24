@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground and plain house shells of the lanes without Blender: cache/floors.npz, cache/shell.npz -> near.glb, floor.glb.   $U parts/alfama_core/ground.py [folder for a trial]
 Same names, colours and pictures as parts/alfama/build.py --place alfama_core made; part.blend (for Blender pictures) still comes from there."""
 import pathlib, subprocess, sys

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // parts/maat/walkview.mjs (--pause [--bare], --speed) with our cameras and one long walk; the neighbours of r34 stand in both runs. Started by speed.sh. (CHROME)
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 const NB = process.env.NB ?? 'cebolas,alfama_core,quay,quay_east';      // NB= (empty) for a finished package, its own list has them all

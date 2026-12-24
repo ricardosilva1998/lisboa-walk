@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Getting on, riding and getting off in the page. app/enter.js has the key E, the line of text and the time before every picture; here is what it asks a vehicle (its head says what). ride.js does the rest
 // where somebody can stand (the page's own rule for landing, walk.spot, but on the level of the tram, not on a roof or bridge over it) and whether one can walk on from there. city: null without a page
 export function feet(T, city) {

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Iron of heritage.py and no69.py, drawn with pillow after the photos (nothing copied from them): tex/heritage_rail_c (upper half: open wrought scrolls, lower half: dense cast iron, each 1.8 m wide and repeating sideways), tex/no69_rail_c (one window panel, 2 : 1). Alpha = iron.
 uv run -q --with numpy --with pillow python parts/avenida/houses2_tex.py"""
 import math, pathlib

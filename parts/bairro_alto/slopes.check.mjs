@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/bairro_alto/slopes.check.mjs      no hill in the paving: every floor triangle of near.glb steeper than 32 % that is wider than a kerb, in clusters of 6 m (Rua da Vinha, 24 December: a wall of cobbles 4 m high that every way check walked past)
 import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 globalThis.self ??= globalThis; const quiet = console.error; console.error = () => {};

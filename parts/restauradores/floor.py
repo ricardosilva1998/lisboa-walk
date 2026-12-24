@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The floor of the place as triangles: cache/floor.npz (for square.py), cache/height.npz (road level every half metre) and data/floor.json (trees, stairs, crossings, outline).
 Method and names from parts/avenida/ground.py, here straight in x, y.
 uv run -q --with numpy --with shapely --with scipy --with triangle --with pillow python parts/restauradores/floor.py"""

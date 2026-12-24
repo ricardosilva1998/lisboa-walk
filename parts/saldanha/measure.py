@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Levels and widths along the axis, from the laser scan: s metres from the start point, free width between houses, ground at the middle and 12 m to each side.
 uv run -q --with numpy --with rasterio --with pyproj python parts/saldanha/measure.py      (tools/height.py opens every tile per call, so the whole area is read once and kept in cache/grid.npz, 1 m)"""
 import math, sys, pathlib

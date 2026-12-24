@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Praça do Município. python3 tools/slot.py blender -b --factory-startup -P parts/municipio/build.py -- [--far] [--only hall,...]
 --far: light version far.blend, far.glb and the floor alone, floor.glb (plain colours). Without it: part.blend, part.glb (every picture once) and things.glb; with --only no glb, for pictures. --all: both, the light one first. --shot name,...: also pictures of the cameras in cams.json, straight from the scene."""
 import json, os, pathlib, sys, time

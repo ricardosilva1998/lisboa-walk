@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The bronze of the poet Chiado, made by the statues session (parts/statues, 23 December) -> glb/poet.glb, glb/poet_light.glb (with a plain pedestal). No Blender. The pedestal in full: monuments.py, chiado_statue.
 uv run -q --with numpy python parts/chiado/poet.py      after a new line from them; shape and pictures belong together, never mix old and new files"""
 import math, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Whose front is it? A front belongs to the street it faces: that street is always in full there, a third place is not (main, 24 December: the ground floor of 95417323 was flat grey beside the pavement).
 python3 parts/aurea_south/fronts.py: data/houses.json without the bank's back (Sapateiros south has it) and with Rua do Crucifixo's two fronts on Rua Áurea -> data/houses_r34.json; Crucifixo's list without them -> cache/crucifixo-houses.json. Only together."""
 import hashlib, json, pathlib

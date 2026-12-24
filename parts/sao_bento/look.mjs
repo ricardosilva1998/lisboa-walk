@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // A plain picture without browser or Blender, to find faults of shape: every triangle in its mean colour, one sun, no shadows, no textures. Used by near.check.mjs look; writes cache/look-<name>.ppm
 import { writeFileSync } from 'node:fs';
 import * as THREE from 'three';

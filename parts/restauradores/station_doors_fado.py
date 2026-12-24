@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The two cast figures left of the station doors, singer and guitarist (photos 412, 478 and 492: same place and pose on three dates). Pose, dress and guitar as there, no portrait.
 Same way as station_doors_king.py: distance field on the body of ../king_jose, light meshes kept in cache/station_fado.npz and made again when this file is newer; outside Blender with Blender's python (openvdb):
 station_doors_fado.py raw, then uv run --with numpy --with fast-simplification python station_doors_fado.py light"""

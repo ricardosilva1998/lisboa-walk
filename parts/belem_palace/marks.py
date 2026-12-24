@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Everything that stands here, one maker each: maker(m, fine). Heights: STUDY.md and the laser. WALLS (ax, ay, bx, by, z0, z1) and POSTS (x, y, r, z0, z1) stop the visitor.
 Plain code; what the specialists deliver replaces the stand-ins (roofs, ovals, urns, benches, trees, posts)."""
 import json, math, sys

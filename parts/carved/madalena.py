@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Whole front of Igreja da Madalena from the kit: wall with its holes, portals, windows, beams, gable with scrolls, bell tower (photos: list in data/photos-madalena.json, no 31 straight on, 4 and 6 near, 10 tower; heights: laser).
 Frame: o out of the wall, y to the right from the left corner (point a of house w96319771_1 in parts/madalena/data/houses.json), z of the project. The front is END = 21.3 m long: the bay under the bell tower lies beyond the end of the church on the map (18.56). Laser along the line: gable's middle 9.9, tower 17.3 to 21.4.
     sys.path.insert(0, '<root>/parts/carved'); import madalena as F

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // CHROME: tools/slot.py looks for that word here before it gives a place on the MacBook
 // Tram and bus as somebody who has never seen them. ROOT=<site> OUT=<folder> python3 tools/slot.py --pics node parts/sky/usability/ride.mjs 28_east,3518,2 [more rides]      line, metre of the stop, how many stops to ride
 // On foot from 25 m away to the stop, reads only the line of text, waits, E, sits, looks everywhere, walks about, Space, Esc and back, E twice (get off, stay on), E, off. Real keys. Measures: eye in the vehicle, ground and room where one gets off. NAMES.jpg: pictures, burst-*: 24 pictures in a row while driving (flicker.py)

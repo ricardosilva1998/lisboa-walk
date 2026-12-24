@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Floor of the square, river steps, quay wall and beach as plain meshes in project metres, and what a walker bumps into; no Blender. Lines from OpenStreetMap, heights from the laser scan (cache/, made by plan.py).
 uv run -q --with shapely --with scipy --with numpy python parts/comercio/floor.py  -> cache/floor.npz (mesh), walk.json (outline, open edges, walls, posts), cache/floor.png (plan to look at)"""
 import json, math, pathlib, sys

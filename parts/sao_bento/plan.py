@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plan picture shots/01-plan.jpg: outline, houses, streets, borders with heights.   uv run -q --python 3.13 --with shapely --with numpy --with matplotlib python parts/sao_bento/plan.py"""
 import sys; sys.path.insert(0, 'tools'); import guard
 import json, pathlib, numpy as np, scan

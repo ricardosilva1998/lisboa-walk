@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // This place in the real walk: every room on foot from the street door and from the passage, as a visitor does it, and what the page draws there (draws, triangles, longest pause; pauses count only on a quiet machine)
 // At every point the room must also be drawn, not black: the page shows only two places in full, so this place loads its rooms itself.
 // python3 tools/slot.py --pics node parts/santo_antao/page.mjs [other places, as sao_domingos] [--out folder [--only door,court]]: afterwards also the pictures of views.json      (CHROME: slot.py sends it to the MacBook)

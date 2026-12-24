@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What the rule-built fronts of the two palaces lack: pilasters, pediment, chimneys, arched doors. One mesh with vertex colours, near and far alike. Photos 16, 20 (museum), 18, 09 (Verride).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';

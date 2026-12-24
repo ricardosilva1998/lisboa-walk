@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/walls/wear.check.mjs      the wear picture: tiles without a seam, is spread evenly, few pits and cracks; and it is quick to make
 import assert from 'node:assert';
 const { paint } = await import('./wear.js'), n = 512, best = []; let s;

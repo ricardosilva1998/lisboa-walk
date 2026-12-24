@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Our place in the real walk (/city/?places=ccb): the page to judge colours in, CONTRACT.md. Frame taken from view.mjs.
 // python3 tools/slot.py --pics node parts/ccb/walkview.mjs --out <folder> [--only a,b]      pictures of cams.json
 // python3 tools/slot.py --web  node parts/ccb/walkview.mjs --walk                           walks the routes below, measures pauses and the floor's steps

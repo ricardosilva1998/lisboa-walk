@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """data/park_streets.json: streets of the simple city that lie along the edge of our simple park, as whole triangles, in (s, u): park.py cuts them out, so the city's own road shows (Alameda Edgar Cardoso in the west was lawn). Not behind the roundabout (the box): that view and its ways in stay as proved on 23 December. Measured against the uncut park: python streets.py <tiles> <index.json>, then park.py"""
 import sys, json, pathlib
 HERE = pathlib.Path(__file__).parent; s = (HERE / 'cache/edgecity.py').read_text(); s = s[:s.index('ring=reg.exterior')]; a = 'x0,y0=rx.min(0)-5; x1,y1=rx.max(0)+5'; assert a in s

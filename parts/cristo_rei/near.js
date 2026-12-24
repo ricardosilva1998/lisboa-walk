@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Cristo Rei from close by, with finer ground round it. Loads within 300 m and then takes the place of the far monument: far.js gets a hole of 900 m. Beyond 380 m the far one is back.
 //   import { addFarCristoRei } from '/parts/cristo_rei/far.js'; import { addNearCristoRei } from '/parts/cristo_rei/near.js';
 //   const near = addNearCristoRei(scene, await addFarCristoRei(scene));   and once per frame:  if (near.follow(camera.position)) redraw the shadow map

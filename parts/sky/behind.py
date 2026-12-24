@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Compares the pictures of behind.mjs: what is there with everything drawn (b) but not with the rule (a, c)? uv run --with pillow --with numpy python parts/sky/behind.py <folder>"""
 import sys
 from pathlib import Path

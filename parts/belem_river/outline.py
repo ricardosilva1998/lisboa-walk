@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our outline against the neighbours' real ones -> data/outline.json, place.json.     ./run.sh outline.py
 North: on the pavement 1.5 m behind the north kerb of Avenida da Índia (read from the city's asphalt); east: the line (-4943, -426) to (-4925.77, -372.09) of parts/junqueira; west: exactly on the lines of CCB and Padrão;
 MAAT: its west edge, and its own kerb line ROAD(u) along the avenue (asked 23 December, parts/maat/quay.py); south: foot of the bank, 9 m outside the map's coastline."""

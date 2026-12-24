@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground: the simple city's own triangles inside the outline, cut along the real pavings -> cache/floors.npz (T triangles, M material).   $U floors.py
 Same surface, so the border fits to the millimetre. Only the fountain's basin is dug out (photo 8: 1.2 m below the pavement)."""
 import json, sys

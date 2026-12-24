@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Chafariz de São Paulo: round steps, four basins, lion masks, a gadrooned bowl and an obelisk with an armillary sphere. Sizes from photo 655 (44 pixels a metre at the steps, whose size the map gives: radius 3.9) and photo 610."""
 from church import *
 import street

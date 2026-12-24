@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Puts a front of this folder together: shapes -> objects -> place in the city -> <name>/part.blend, <name>.glb or, with --far, <name>_far.glb, and test pictures in the same run.
 A building file draws in front coordinates (o out of the wall, y to the right seen from the street, z = city height) and ends with
     HOUSE = work.House('eden', PIECES, a=(x, y), b=(x, y), end=width in the drawing, back=metres the wall stands behind the line a-b, ground=lambda y: z, ledges=[z of every cornice], mats=extra)

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """floor.glb by plain code, a second instead of an endless Blender job (smart_project never ended on the many loose steps, 23 December): the triangles of floor.py, painted, and the lamps.
 uv run -q --with numpy --with pillow python parts/panteao/ground.py        after floor.py"""
 import json, math, pathlib, sys

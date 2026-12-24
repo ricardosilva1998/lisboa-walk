@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Photo point to place: at(photo, x, y, 'u'|'v'|'z', value) cuts the sight line with a plane of the building frame; px(photo, points) is the way back. Pixels of the 1920 wide pictures."""
 import json, math, pathlib
 import numpy as np

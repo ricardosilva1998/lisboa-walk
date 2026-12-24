@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground at our open ends that would be missing: the page hides a triangle of the simple city as a whole when its middle lies in our outline (place.json), up to 2 m beyond our floor nobody could walk (found 23 December with walkview.mjs --walk). Those triangles come back, cut along our floor, at the city's own heights.
 uv run -q --with numpy --with "shapely>=2.1" --with scipy python parts/carmo_streets/apron.py      -> data/apron.json (read by near.js)
 shortcut: only the end towards Rua 1o de Dezembro; the strip at Rua Garrett (y -282 to -285) belongs to Chiado's floor and closes when that place is on."""

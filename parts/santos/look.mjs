@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The riverside in the real walk (CHROME: tools/walkpage.mjs): pictures of cams.json, or the ways of ways.json there and back in the page's own steps.
 // SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/santos/look.mjs [names] [--places a,b] [--out folder] or --ways a,b [--once: not back]
 // Speed, alone in its queue: python3 tools/slot.py --web node parts/santos/look.mjs [names] --speed [--places without santos]: 6 s with the key held from each camera; limits 18.2 ms a frame, no pause over 250 ms

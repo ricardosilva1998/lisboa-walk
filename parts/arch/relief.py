@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ornament over both arches as a height picture (metres out of the wall), drawn with strokes from the straightened photos. No photo pixels. 1 pixel = PX metres; u -5.36..5.36, z 16.2..29.0."""
 import functools, math, random, numpy as np
 U0, U1, Z0, Z1 = -5.36, 5.36, 16.2, 29.0

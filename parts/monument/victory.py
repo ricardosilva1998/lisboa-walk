@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The four winged victories on the column drum. Everything of them from scratch (about five minutes):
   python3 tools/slot.py blender -b --factory-startup -P parts/monument/victory.py
   ... -P parts/monument/victory.py -- body      one step: body, mesh, low, bake, colour, pics (each about a minute; one step per call while the Macs are full)

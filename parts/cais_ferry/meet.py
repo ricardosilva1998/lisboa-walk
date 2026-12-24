@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Border with Santos: the strip of old ground round the terminal takes the heights of their floor, metre by metre, and gets a skirt below, so that no slit shows. Run after zone.py and whenever parts/santos/floor.glb changes at the line:
 uv run -q --with numpy --with shapely python parts/cais_ferry/meet.py      -> data/zone.json (strip changed, skirt new). Heights further than STEP from ours are left alone."""
 import json, math, struct

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rua de Santa Justa and Rua da Vitória between Rua Áurea and Rua Augusta, Rua da Assunção (ground only) on both sides of the finished middle: four places, parts/cross_*. No Blender, half a minute:
 uv run -q --with numpy --with shapely --with scipy --with pillow python parts/baixa_cross/build.py      (first houses.py, when the list changes)
 Floor: the simple city's own surface cut along our outline (Crucifixo's clip), so the border has no step. Houses: data/houses.json, feet set on this floor. Backs and roofs: the simple city's own bodies."""

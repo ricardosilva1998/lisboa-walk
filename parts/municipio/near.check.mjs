@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/municipio/near.check.mjs: loads near.js without a browser (loader from parts/alcantara/near.check.mjs), light and near: does it open, do the kits find their windows and walls, does the light form stay under 30,000 triangles and 20 draws?
 import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { floorOf, obstacles } from '../../app/places.js';

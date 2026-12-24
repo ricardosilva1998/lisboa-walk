@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Materials of the ground and the viewpoints: our own pictures (tex/) and those of the pavings of Rossio; everything else from parts/buildings/mats.py."""
 import pathlib, sys
 import bpy, numpy as np

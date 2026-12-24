@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/roofs/view.mjs [job.json]      pictures of roofs on a place (browser part from parts/aurea/cache/view.mjs)
 // The job is read when the turn comes, not when the line starts: it can still be changed while waiting. Default parts/roofs/cache/job.json: { "out": folder, "runs": [{ "name": "new", "place": "aurea", "roofs": "/parts/roofs/data/aurea.json", "far": false, "try": false, "only": ["lift"], "res": [1280, 853] }] }
 // Cameras: cams.json, { "name": [[eye x, y, z], [look x, y, z], mm, [width, height]] }. One run that fails does not stop the others.

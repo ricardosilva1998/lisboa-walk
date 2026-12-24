@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """From a collector of kit.py to inside.glb, for both trams: gives every face its picture and metres, cuts large faces, bakes the light that comes in through the windows into the corner colours (Blender Cycles) and writes the file itself."""
 import json, pathlib, struct
 import numpy as np

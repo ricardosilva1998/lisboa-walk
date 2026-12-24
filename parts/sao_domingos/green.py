@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trees of the place: olives from parts/props/trees.py, the umbrella pine by hand (photo 69): thick leaning forked trunk, wide crown of rounded clumps that hides the limbs.
 Positions, heights and widths from the laser. Photos 19, 41 (olive in the Largo), 69, 98 (pine, terrace olives).
 z: which floor zone the tree stands on. The dark evergreen of the palace court has no kind of its own there: an olive with darker leaves."""

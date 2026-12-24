@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Bare party walls that zones asked for by house number: parts/holes/side.js makes shape and dirt, here stand the walls themselves.
 //   import { blank } from '../walls/blank.js';   const wall = blank('100546805'); scene.add(wall);   and wall.removeFromParent() in dispose()
 import { sideWalls } from '../holes/side.js';

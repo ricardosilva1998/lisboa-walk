@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shared helpers of the small street things: mesh builder, materials, paving height. Copied from parts/signs/build.py (that part is not touched).
 Meshes are modelled facing local -Y (reader's right is +X). Vertex colour `wear` multiplies the base colour."""
 import math, pathlib, random

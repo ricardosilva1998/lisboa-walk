@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Height of the ground from the laser, smoothed over 2 m, cut at walls: on both sides of a retaining wall the ground keeps its own height. Everything else in this folder asks here.
 plan.py and laser.py first. Z(p, toward): heights at points p, each seen from the side of `toward` (needed only beside a wall)."""
 import json, sys

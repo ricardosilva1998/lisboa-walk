@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Does any wall of the ground stand in front of the house fronts? (22 December: white boards in every door.) After floors.py. uv run -q --with numpy --with "shapely>=2.1" python parts/bairro_alto/doors.check.py"""
 import json, pathlib, numpy as np, shapely
 HERE = pathlib.Path(__file__).resolve().parent; d = np.load(HERE / 'cache/ground.npz'); T = d['V'][d['F']].astype(float); A = json.loads((HERE / 'data/houses.json').read_text()); K = d['mats'][d['M']].astype(str)

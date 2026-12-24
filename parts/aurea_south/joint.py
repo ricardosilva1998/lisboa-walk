@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One trial copy with Rua Áurea south, Rua dos Sapateiros south and Rua dos Douradores together, for one speed turn (main, 24 December): python3 parts/aurea_south/joint.py parts/sky/cache/w/r33go/.public/site -> parts/aurea_south/cache/joint
 Files by the three lists (r34-files.txt), sums compared; three places in full at a time (MOST 3), as Douradores needs it."""
 import hashlib, json, pathlib, re, subprocess, sys

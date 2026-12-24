@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Wall lanterns, posts on the kerbs, and what the walker bumps into -> data/spots.json, data/solid.json. After houses.py and floors.py (all three ways).
 uv run -q --with numpy --with scipy --with "shapely>=2.1" python parts/bairro_alto/things.py"""
 import json, math, pathlib, sys

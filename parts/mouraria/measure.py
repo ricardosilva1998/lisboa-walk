@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Streets, houses and border points as tables (Markdown, for NOTES.md): uv run -q --with numpy --with scipy --with "shapely>=2.1" python parts/mouraria/measure.py"""
 import sys; sys.argv.append('light')
 from floors import *

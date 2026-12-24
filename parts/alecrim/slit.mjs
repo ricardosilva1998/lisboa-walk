@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Can one look through the ground at the border to Cais do Sodré? Sight lines against the finished files of both places, without the houses (west of x -545.5 one stands).   node parts/alecrim/slit.mjs
 import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 globalThis.self ??= globalThis; globalThis.createImageBitmap = async () => ({ width: 4, height: 4, close() {} }); THREE.TextureLoader.prototype.loadAsync = async () => new THREE.Texture(); console.error = () => {};

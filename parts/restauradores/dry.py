@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Runs a building file without Blender: catches errors, counts triangles, prints extents. cd parts/restauradores; uv run -q --with numpy --with mapbox_earcut python dry.py station
 With --doubles (and --with trimesh --with embreex) it also lists faces that lie on each other and both look outwards: they flicker in the browser."""
 import sys, types, time, importlib; sys.path.insert(0,__file__.rsplit("/",1)[0])

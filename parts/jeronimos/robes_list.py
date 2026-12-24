@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Who stands on the portals (poses after photos 1421 to 1428 and 1611, only looked at; faces invented). See robes.py: metres, facing -Y, +X the figure's own left = the viewer's right. Body 1.70 tall, shoulder 1.32, hip .84.
 arms: 1 left, -1 right. head, trunk: (nod, tilt, turn) in degrees, turn + = towards the viewer's right."""
 def m(side=1, line=None, **k): return dict(side=side, **({'across': True, 'line': line} if line else {}), **k)

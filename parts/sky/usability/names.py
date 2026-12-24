@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Real shop names in a packed site: python3 names.py <site> <part> name [name ...]
 Looks through every file of parts/<part> for the names (any case, with and without accents) and for objects called brand_. Words painted into a picture are not found: look at the views for those. Ends with 1 if something is found."""
 import sys, json, struct, unicodedata

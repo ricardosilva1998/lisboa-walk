@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Places for the small-objects session -> data/order_spots.json: `bollards` [x, y, z], `posts` [x, y, z, x and y of the delivered post it replaces].     run.sh spots.py
 Bollards: thin black ones, 1.6 m apart, .3 m behind the kerb, both sides of the bend at the opera's corner (photos 221, 44) and on the west side where the street narrows (58). Posts: on the pavement close behind the kerb."""
 import json, numpy as np, shapely

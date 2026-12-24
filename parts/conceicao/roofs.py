@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Roofs and back walls of our houses, by the tool of parts/roofs (LISTS.md there): parts/<place>/data/roofs.json. After every change of the fronts:   python3 parts/conceicao/roofs.py
 WITH: who stands in the walk. A place missing there needs our walls towards it: take it out here and run again.
 python3 parts/conceicao/roofs.py <package>: writes them into that package instead, for the neighbours it really has."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground against the simple city along our outlines, where no other place borders: metres and highest step.    ./run.sh town.py [--write]
 --write: data/border_<piece>_city.json for land.py, our ground goes over into those heights. Again when far/tiles changes, then build. Left out: bridges and slopes (over 0.9 m off the laser)."""
 import json, os, sys, numpy as np, shapely

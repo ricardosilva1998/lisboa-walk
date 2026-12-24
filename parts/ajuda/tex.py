@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Own drawn pictures (no photo pixels) -> tex/*.webp.   sh parts/ajuda/run.sh tex.py
 front: 4.45 m of the palace front as one picture for the far version, bands from below: see BAND. window: the three palace windows side by side."""
 import pathlib, numpy as np

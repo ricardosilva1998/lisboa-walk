@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Builds the church São Miguel: miguel.glb, miguel_far.glb, data/miguel.json, cache/miguel.blend, and checks triangles, wall feet and steps. Shapes: miguel.py.
 uv run -q --with numpy --with pillow python parts/alfama_core/miguel_build.py --paint      once: the two tile pictures -> cache/miguel_azulejo_c.webp
 /usr/bin/lockf -k parts/alfama/cache/.blender.lock python3 tools/slot.py blender -b --factory-startup -P parts/alfama_core/miguel_build.py -- [--shots front,side,corner,portal,steps,top,far] [--no-build]

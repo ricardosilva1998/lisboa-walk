@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test of upload.py: pack, unpack as the build does, compare with the package. A local server plays the live site.
     python3 publish/upload.check.py                  a small made-up case, a second
     python3 publish/upload.check.py <package> <live>  the real folders (.public), a few minutes, nothing leaves the Mac"""

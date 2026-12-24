@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Moves a body 60 cm wide between the walls and posts of floor.json (25 cm steps): every place on foot from every other, on both sides of the railway.
 uv run -q --with numpy --with scipy python parts/ccb/walk_test.py"""
 import json, pathlib, sys

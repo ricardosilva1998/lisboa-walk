@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The project's page server, for `npm start` and every browser test: python3 tools/serve.py <port> [folder]
 Like `python3 -m http.server`, but 128 requests may wait instead of 5: on a busy Mac the usual one drops files (ERR_CONNECTION_RESET)."""
 import functools, http.server, sys

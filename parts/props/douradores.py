@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rua dos Douradores: the slim iron post and the cafe table and chair of photo parts/douradores/cache/photos/baixa-grid-503.jpg -> parts/props/douradores.glb
   uv run -q --with numpy --with pillow python parts/props/douradores.py [--draw out.png]
 Nodes post_grey, post_green (1.0 m), cafe_table, cafe_chair (sitter looks to -Y). Origin on the ground in the middle of the foot; the street places copies."""

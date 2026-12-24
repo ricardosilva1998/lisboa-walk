@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Eight robed figures for the front of the Basílica da Estrela, from the kit `parts/jeronimos/figs`: four on the columns, four in the niches, 2.6 m high, seen from 12 m below. Photo 460; who stands where after the zone's four must-fixes of 23 December.
     /Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13 -W ignore parts/statues/estrela.py    -> cache/estrela_figures.npz
 For each slot below: <slot>_v, _f, _n, _col (linear) and the light _far_v, _far_f, _far_n, _far_col. Metres; origin = middle under the feet, front towards +x (out of the front), z up. All one stone: one material, joined they are one draw."""

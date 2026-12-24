@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Largo de São Carlos: bronze man in a coat with an open book for a head, hands behind his back, on a low dark plinth.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY -W ignore parts/statues/bookman.py [look]    -> cache/bookman{,_far}.npz (v, f, n, col linear); look: pictures only

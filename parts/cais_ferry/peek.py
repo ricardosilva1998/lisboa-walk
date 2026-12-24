@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Quick pictures without Blender or browser, for shapes, signs and holes only: faces from behind stay open as in the page, no shadows, no reflections. About 10 s a view:
 uv run -q --with numpy --with pillow python parts/cais_ferry/peek.py <view,view|all> [--far]      -> cache/peek/<view>.jpg, views from views.json. A view inside (IN) gets no sun."""
 import importlib, json, sys

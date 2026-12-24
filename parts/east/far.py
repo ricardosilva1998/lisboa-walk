@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Light version of the row, for 40 m and more and for the first seconds of a visit. Run it again after every build.py (it reads part.blend):
 python3 tools/slot.py blender -b --factory-startup -P parts/east/far.py
 Plain volumes from the same tables and roof code under one picture taken straight on from our own full model: colour only, hollows darkened, no brand_ object in it. The background stands in it too, in plain colours.

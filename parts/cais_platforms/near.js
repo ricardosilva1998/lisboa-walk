@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Platforms, tracks, concourse and old entrance hall of Cais do Sodré station. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: far.glb (canopies, masts, tracks), room.glb (dark room behind the front doors), floor.glb (exact ground for the feet, never drawn). full(): part.glb (platforms, gates), halls.glb (concourse, entrance hall).
 const json = async p => { const r = await fetch(new URL(p, import.meta.url)); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); };

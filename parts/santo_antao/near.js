@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Behind the doors of Rua das Portas de Santo Antao: Casa do Alentejo (hall, stair, Moorish courtyard), roofs and dome of the Coliseu, passage to the Patio do Tronco. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: outside.glb (roofs, dome, church: near and far the same) and floor.glb (never seen, carries the walking).  update(): the insides, loaded and drawn by the distance to their own doors
 // No full() on purpose: the page shows only the two nearest places in full (MOST in app/places.js), here Restauradores and sao_domingos; the rooms would stay black, the passage always (158 m from our outline)

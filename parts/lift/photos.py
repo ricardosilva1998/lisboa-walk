@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reference photos of the four monuments from Wikimedia Commons, for looking only (licence and author are in the list).
 python3 parts/lift/photos.py list <part> | thumbs <part> <n>... | get <part> <n>...    list in parts/<part>/photos.json, pictures in reference/refs/<part>-<n>.jpg (-s = small; not in git)"""
 import concurrent.futures as cf, json, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request

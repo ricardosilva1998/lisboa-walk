@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What you see from Cristo Rei's platform: ground, roads, houses and trees within ROUND metres, from the laser scan (2 m grid). No Blender.
 uv run -q --with rasterio --with pyproj --with scipy --with pillow --with fast-simplification --with "shapely>=2.1" python parts/cristo_rei/around.py
 Writes round.bin (read by near.js: counts of ground corners, ground indices, house corners, trees; then the data) and the ground's pictures round_in.webp (240 m across the middle), round_mid.webp (840 m) and round_out.webp.

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground of the Palácio da Ajuda: palace axes, heights, walls, stairs, zones, triangle net.   sh parts/ajuda/run.sh land.py -> cache/site_*.png (heights, zones, obstacles) and the self-check
 z(x, y, near) is laser ground, smoothed but not across walls. Every wall on the map is a break line: beside it the height of 3 m further out on the same side counts, so terraces stay flat and walls upright. PATCH overrides it: stairs (walked as ramps), passages, courtyard."""
 import sys; ROOT = '.'; sys.path[:0] = [ROOT + '/tools', ROOT + '/far', ROOT + '/parts/ajuda']; import guard

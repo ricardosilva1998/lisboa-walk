@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Miradouro de Santa Catarina as a place of the shared walk (parts/sky/NOTES.md, "How a new place plugs in"), after the model of parts/sao_roque and parts/principe_real.
 // Everything is made in the page from data/: floor.json (ground.py), houses.json and bodies.json (houses.py), roofs.json (parts/roofs, delivered 23 December), small things (things.js). Trees are those of the castle and Cais do Sodré, the Adamastor (adamastor.glb: statues.py) comes from the statues session, the evergreen behind it and the planted bank from trees_lamps.
 import * as THREE from 'three';

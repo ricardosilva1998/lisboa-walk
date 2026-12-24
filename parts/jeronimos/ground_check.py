@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Walks the forecourt without a browser: flood fill of a person 0.3 m wide over walls.json, from the south-west corner. Fails if a goal cannot be reached, a building can be entered, a step is too high or the seam with the CCB is off.
 uv run -q --with numpy --with scipy --with pillow python parts/jeronimos/dry.py --ground"""
 import collections, json, math

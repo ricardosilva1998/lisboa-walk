@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The carved leaf flower of the station front (photo 446), shared by the string band, the cornice and the side arches.
 rosette(mesh, centre, size, turn, variant): centre = (o, y, z) on the stone, size = width in metres, turn = quarter turns (fractions are allowed, for arches), variant = 0, 1, 2. About 250 triangles, relief .16 x size."""
 import math

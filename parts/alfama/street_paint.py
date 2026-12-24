@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One picture for everything street.py puts on the house fronts at eye level, painted by rule, no photo pixels -> tex/street_{c,n,m}.webp, data/street_cells.json.   $U parts/alfama/street_paint.py
 Colour 2048 with holes, relief 1024, roughness 512. Cells that repeat carry 16 px of their own other side round them, so that no neighbour shines in from afar."""
 import json, sys

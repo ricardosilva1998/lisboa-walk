@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What is shown in detail is decided from one fixed point per shot (its end, or "lod": [x, y]), so nothing switches while the camera moves.
 // Films the walk picture by picture: the page's clock stands still between two pictures, so nothing stutters and water and trams still move.
 // ROOT=<package site> python3 tools/slot.py --pics node parts/film/film.mjs --shots parts/film/shots.json --out <folder> [--only arch,tram] [--still 0,1] [--res 2560x1440] [--fps 60]

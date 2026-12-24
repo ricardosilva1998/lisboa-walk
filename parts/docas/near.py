@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Near version of the docks, for 2 to 40 m: part.blend and part.glb. Run through build.py (without --far), then python3 parts/docas/pack.py.
 Fixed things are the objects docas_<name>; things that stand in many places (chairs, umbrellas, boats) share one mesh per kind: docas_i_<kind>_<nnn>. Names of shops: brand_<shop>."""
 import json, sys, time

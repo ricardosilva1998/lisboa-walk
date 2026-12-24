@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A man beside the photos, through their own solved cameras, without Blender: zsh parts/arch_men/tools/py.sh parts/arch_men/tools/look.py <ww|w|e|ee> [cell .035] [head]
 -> cache/look/<name>[_head].jpg: photo 407, figure, photo 418, figure; then the figure alone from 30 m in front of the arch on the pavement (as in the walk) and at level height, half from his right. Photos to look at only."""
 import pathlib, sys, time

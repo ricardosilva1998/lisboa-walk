@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The arch for views from the sky, 400 m and more: far.glb with its nine figures, every corner pulled onto a coarse grid, colours in the corners only. No Blender, seconds; same place and floor (height 0) as far.glb:
    /Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13 parts/arch/above.py [cell in metres]"""
 import json, struct, sys, numpy as np

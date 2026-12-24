@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Checks part.glb itself (needs numpy and pillow): python check.py. Fails loudly when a contract rule is broken."""
 import io, json, pathlib, struct
 import numpy as np

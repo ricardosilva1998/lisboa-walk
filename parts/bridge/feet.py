@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where the bridge stands in the way of a walker: every pillar and anchor block of part.glb cut 1 m above the ground, as walls in the city's metres -> walk.json, read by near.js.
 python3 tools/slot.py uv run -q --with numpy --with shapely python parts/bridge/feet.py"""
 import json, math, pathlib, struct, sys

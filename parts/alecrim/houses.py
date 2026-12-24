@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """House rows: map outlines + our ground + facts from photos -> data/houses.json, built by parts/chiado/rows.js. After place.py.
 uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio python parts/alecrim/houses.py"""
 import json, math, pathlib, random, sys

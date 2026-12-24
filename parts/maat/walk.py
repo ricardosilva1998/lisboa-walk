@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where can one walk? Floods all floors of the near version from the promenade with the rules of near.js and far/main.js (up 1.1 m, down 1.2 m, 45 cm free round the body), without Blender or a browser, and names what must be reached.
 uv run -q --with numpy --with pillow --offline --with moderngl --with mapbox-earcut --with triangle python parts/maat/walk.py [map.png]      ends with OK or the places it did not reach"""
 import sys, pathlib

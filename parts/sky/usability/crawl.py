@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Flicker of two versions from crawl.mjs's frames: uv run -q --with pillow --with numpy python parts/sky/usability/crawl.py <folder old> <folder new> <sheet.jpg>
 A pixel flickers when a frame differs from the mean of the ones before and after. Tiles of 80 x 60: the ones where new flickers most above old are shown in six frames in a row, three times enlarged, old above new"""
 import sys, glob, os, numpy as np

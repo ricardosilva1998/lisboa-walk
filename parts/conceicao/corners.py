@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 # Rooms of shops that stand in a window round the corner: every pair of fronts of a place that share a corner, with the real triangles of the pieces.
 # uv run -q --with numpy python parts/conceicao/corners.py [place ...]      0 = good. Rule that prevents it: houses.py, "A shop's room"
 import gzip, json, math, sys, numpy as np

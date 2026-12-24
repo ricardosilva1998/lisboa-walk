@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The long wing: bays, buttresses, end bays, four turrets, middle pavilion, the blocks behind. Measures from cams.py (photos 952, 013, 682), laser for roofs."""
 import math
 import numpy as np

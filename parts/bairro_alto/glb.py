@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Small glTF writer, copied 23 Dec 14:20 from parts/bica/glb.py (Glb, noise), so that work there does not stop us. Changed: picture() asks a table (LOOK of build.py) for the file."""
 import json, pathlib, struct
 import numpy as np

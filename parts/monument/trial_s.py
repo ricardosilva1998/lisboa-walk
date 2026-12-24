@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trial of the marble alone, beside the last finished build: python3 tools/slot.py blender -b --factory-startup -P parts/monument/trial_s.py -- uv|bake|blend ...
 Light marble and apron new, all else and its pictures as they were (cache/trial_s/low_old.blend, tex/). Writes only cache/trial_s/ and the two bakes marble and apron."""
 import pathlib, sys

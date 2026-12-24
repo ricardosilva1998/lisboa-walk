@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/carmo_streets/openings.check.mjs      the painted ground-floor openings: right heights, on the street, facing it, under the triangle limit
 import { readFileSync } from 'node:fs'; import assert from 'node:assert'; import * as THREE from 'three';
 const { prepare } = await import('../chiado/rows.js'), { lightHouses } = await import('./openings.js'), read = n => JSON.parse(readFileSync(new URL(`data/${n}.json`, import.meta.url)));

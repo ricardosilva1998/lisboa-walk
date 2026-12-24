@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Everything that stands, close up: architecture with courses, stairs, portal, shields, armillary-sphere lamps on their benches, bollards and chains. No Blender.
 uv run -q --with numpy --with scipy --with fast-simplification --with shapely --with matplotlib python parts/padrao/stand.py      -> cache/stand.npz: per piece corners (n, 3), triangles, corner UVs, corner tint, material; build.py makes the file for the browser from it.
 Measured in photos 1, 19, 33 (solved cameras), forms from 5, 7, 59, 64, 86. Own frame (shape.py)."""

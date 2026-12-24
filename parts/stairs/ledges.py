@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Steps beside a lane that should have a low wall: found in a place's own floor model. -> data/<name>.json like edge.py, for edge() in shapes.js.
 uv run -q --with numpy --with pillow python parts/stairs/ledges.py <name> <file.glb> <floor names, regex> <picture.png or -> "x,y" "x,y" ...      looks 4 m round every point; seconds, small"""
 import json, pathlib, re, struct, sys

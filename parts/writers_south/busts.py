@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Three bronze busts of the Avenida: chagas(h), ohiggins(h), chopin(h) -> Field, h = cell in metres. Frames: model.py; read by eye from photos 274, 203 and 180, 251 (front only: sides and backs are invented, and so are the faces: only age, hair and beard).
 One kit for all: trunk() = a body of rounded sections with coat, bands or cloth as relief seen from the front, man() + face() = the head, stump() = a sleeve cut off. Heads alone, for looking in cells of .010 to .014: chagas_head(h), ohiggins_head(h), chopin_head(h)."""
 import pathlib, sys

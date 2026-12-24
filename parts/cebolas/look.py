@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Eye-level pictures of our finished model files, without Blender and browser: real sun with shade, sky light, pictures of the materials.
 $U parts/cebolas/look.py <out folder> <files,comma> <view> ...    view = name in cams.json or x,y,z,x,y,z,lens(px at 1280 wide). A cam with "photo" gets the photo beside it."""
 import io, json, pathlib, struct, sys, time

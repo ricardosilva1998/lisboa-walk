@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Avenida da Liberdade 155-157, the narrow yellow house with the round nose behind the war memorial (restaurant Ribadouro), as in 2022. Measures, sources, guesses: no157.md. Shared tools and options: houses.py, houses2.py, houses3.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/no157.py -- --shot photo,front,close --ev .5        no157.blend, .glb, _far.glb and pictures
 Frame: o metres out from the house line (u = -41.16 + o), y = s - 319 (northwards), z up. The whole front is drawn flat: t = metres from the far end on Rua do Salitre, round the nose (t = N0 to N1), to the far end on the avenue; t = y + D there."""

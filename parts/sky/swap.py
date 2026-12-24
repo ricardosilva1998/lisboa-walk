@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A new package from a tested one with only the named files exchanged: python3 parts/sky/swap.py r16 r17 <list.txt>
 list.txt: one path under site/ per line (app/walk.js, or a folder ending in /). `lift/part.glb < parts/lift/cache/x.glb`: that file instead of the one in the folder.
 The folder as it is now is packed once beside it (parts/sky/cache/w/fresh), so that an exchanged file has gone through publish/build.py like all others."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The east row as one table. Needs no Blender. Source: docs/square/east.md and layout.json; what was read again on the photos in step 1 says so.
 Frame of a front: o out of the wall, d along it to the right seen from outside, z up. d starts at the front's left corner."""
 import json, pathlib, numpy as np

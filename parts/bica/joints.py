@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground against the simple city's along our outline: prints where they differ by more than 12 cm.   $U parts/bica/joints.py [--all]   (after paving.py)"""
 import numpy as np, json, shapely
 import place, lines, tiles

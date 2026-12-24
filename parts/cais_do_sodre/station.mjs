@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The open station in the real walk: from the square through the middle door, entrance hall and gates to platform 3 and back out, then from the street into the river terminal; pictures and speed. Neighbours: cais_platforms, cais_ferry, comercio.
 // SLOT_LIMIT=600 python3 tools/slot.py --pics node parts/cais_do_sodre/station.mjs [folder] [views]
 import { mkdirSync, readFileSync } from 'node:fs';

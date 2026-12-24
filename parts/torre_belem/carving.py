@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The worn band of beasts, scrolls and a winged head round the door (photos 36, 170) as a height map, numpy only.
 uv run -q --with numpy --with pillow python parts/torre_belem/carving.py <picture.png>   draws it, lit from the upper left."""
 import math, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Recreates the statues from scratch (fixed seeds): blender -b --factory-startup -P parts/statues/build.py [-- figure ...]
 Without names it makes every finished figure, about three minutes each; with names only those (one per call keeps a run short). A run leaves its baked masks in
 cache/masks/, and `-- <name> repaint` then only paints again (tex.py; `python tex.py <name>` prints the shares without Blender). For each it writes

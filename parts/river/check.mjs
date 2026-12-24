@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // python3 tools/slot.py --web node parts/river/check.mjs [--views shore,above] [--shot folder] [--old] [--bench] [--lost] [--sleep] [--zoom x,y,w,h] [--real: on the page of Praça do Comércio] [--walk: in the realistic walk (/city/), with the river line of app/around.js swapped on the way to the browser] [--places comercio,maat: with these places in it] [--js code] [--pre code, before the pictures]
 // Opens the test page in its own Chrome, takes the views, fails on any page error. --bench: milliseconds per picture with the old river, the new one, and no water, in turn. --lost: graphics card reset. --sleep: ten seconds asleep.
 import { spawn } from 'node:child_process';

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Prince Henry at the prow and the first figures of the west side: one function per figure, called by sculpt.py.
 MARKS = pixels on photo 33 (1608 wide, the solved camera) of head, hands and knees; the poses are read off them with G.see(pixel, metres from the axis)."""
 from sculpt import *

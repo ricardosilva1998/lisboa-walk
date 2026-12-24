@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A folder of links to walk on: a trial package (its `site` folder) with the test tools beside it. What the package has is used as it is; only files it lacks come from the repo.
 python3 parts/santa_apolonia/root.py <package>      -> cache/root/"""
 import json, pathlib, shutil, sys

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Rua dos Douradores as one place of three pieces; why: join.py
 import { street } from './street.js';
 export const FILES = ['north/place.json', 'north/data/houses.json', 'north/data/walls.json', 'north/data/roofs.json', 'north/data/things.json', 'mid/place.json', 'mid/data/houses.json', 'mid/data/walls.json', 'mid/data/roofs.json', 'south/place.json', 'south/data/houses.json', 'south/data/walls.json', 'south/data/roofs.json']; // what street.js reads; publish/build.py finds the files by these names

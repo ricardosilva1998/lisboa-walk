@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One cross street as a place: floor, feet of the houses, backs, place.json, near.js, both .glb. Copy of make() of parts/baixa_cross/build.py (west session, 23 December); used by build.py here."""
 import json, math, pathlib, sys, types; import numpy as np, shapely
 from scipy.spatial import cKDTree; from shapely.geometry import Polygon, box; from shapely.ops import unary_union

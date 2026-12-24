@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """White marble busts for the plinths of São Pedro de Alcântara's lower garden: poet (curls, beard) and seafarer (flat cap, beard), draped shoulders, round foot. Invented faces.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY -W ignore parts/statues/busts_garden.py [look]    -> cache/bust_garden_{poet,seafarer}.npz (v, f, n, col linear); look: pictures only

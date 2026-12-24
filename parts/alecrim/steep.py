@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """No paving stands up. Our ground (place.py): no triangle steeper than stairs and taller than a kerb. The pieces along the border (slivers.py): no corner further than 35 cm above or below our nearest ground.
 uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio python parts/alecrim/steep.py  -> ends with 1 when one is found"""
 import pathlib, sys

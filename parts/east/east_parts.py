@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pieces that stand many times in the row: sashes, balcony railing, wall lantern, dormers, air conditioners, terrace. One mesh each, centred on y = 0; build.py places copies.
 Shapes and sizes read on photo 18 (full size), through its solved camera."""
 import math, numpy as np

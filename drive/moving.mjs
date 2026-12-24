@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node drive/moving.mjs: jumping (city/main.js) and the one key E (app/enter.js) in Node, in about 15 seconds, with the page's own code, real tiles and places and the real car. WALK=<folder> checks a patched copy, LISBON=<repo> when this file lies elsewhere. Lines with "!!" have failed.
 // Not the page's own: the picture (nothing is drawn, only the decision to draw), the page's elements, and the menu, of which only "keeps every key while it is open" is played.
 import module from 'node:module';

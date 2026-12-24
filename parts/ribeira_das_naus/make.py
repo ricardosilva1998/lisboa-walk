@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Builds Ribeira das Naus without Blender, in under a minute (main, 23 December): part.glb and data/walk.json;  --far: far.glb, floor.glb.   After seam.py, from the project folder:
 uv run -q --with 'numpy<2.3' --with shapely python parts/ribeira_das_naus/make.py [--far]
 The shapes are those of build.py (same modules); what Blender did there (triangles, texture layout, slow patches of tone, file) is done here."""

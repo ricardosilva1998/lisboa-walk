@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Light version for views from far: memorial_far.glb, one mesh with colours on the corners, about 1,600 triangles. After paint.py: python3 parts/monument/one.py uv run -q --python 3.13 --with fast-simplification --with pillow --with shapely python parts/memorial/far.py"""
 import importlib.util, json, pathlib, struct, sys
 import numpy as np

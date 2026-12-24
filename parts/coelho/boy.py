@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The running newsboy of the Eduardo Coelho monument (photos 751, 1217, 747, 1226), bronze, with the plate he stands on. Frame of model.py: metres, z up, he runs to -y, x = his left.
 boy(h) -> Field, h = cell in metres; boy_head(h), boy_hands(h), boy_paper(h), boy_feet(h) = small fields to judge the fine parts in cells of .006 to .010. Face invented. Tools of other parts are imported, read only."""
 import pathlib, sys

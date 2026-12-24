@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The back half of the east row, from the prow backwards: João de Barros (quill, the sheet of the Décadas), Estêvão da Gama (armour, a broad sword before him), Bartolomeu Dias (cloak, steadies the pillar),
 Diogo Cão (seen from behind, raises the stone pillar with the arms of Portugal and a cross = the padrão, made in his function), António de Abreu (behind, only head and shoulders),
 Afonso de Albuquerque (long beard, hands on a sword), Francisco Xavier (kneels, prays, looks up), Cristóvão da Gama (kneels behind him, sword at the hip).

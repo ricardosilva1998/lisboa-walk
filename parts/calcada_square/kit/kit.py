@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The paving kit: pictures of black and white calcada, and drawings that say where they go. How to use it: ten lines at the top of ../NOTES.md.
 uv run -q --with numpy --with pillow --with scipy --with shapely python parts/calcada_square/kit/kit.py [name ...] [--small]     makes <name>_c/_n/_r.webp and kit.json"""
 import json, math, pathlib, sys

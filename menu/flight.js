@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The way down into a street and back up: legs with a short stop between them. Numbers only, no page and no three.js, so check.mjs can test it alone.
 // A pose is { x, y, g, h, yaw, pitch, fov }: our metres, ground height g, height h above it, yaw 0 = towards the theatre, turning left; radians, fov in degrees.
 export const DOWN = -Math.PI / 2, STOPS = [900, 300, 95], LENS = 32;      // heights of the stops in metres; the narrow lens keeps houses upright from above

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/docas/near.check.mjs      our near.js with its real files in Node (no browser, no queue): the shared boats (parts/boats) take the place of the old ones near by and give it back, no invisible wall at an empty berth, nothing left after dispose. Stand-ins for the browser: parts/chiado/near.check.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const here = new URL('./', import.meta.url); let s = readFileSync(new URL('../chiado/near.check.mjs', here), 'utf8'); s = s.slice(0, s.indexOf('for (const w of place.walls)'));

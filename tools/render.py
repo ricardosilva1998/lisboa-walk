@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shared test render, same light for everyone. One GPU render at a time (file lock).
 blender -b --factory-startup -P tools/render.py -- --out /path/x.png [--parts calcada,road] [--cam fountain | --pos x,y,z --look x,y,z --mm 35] [--res 1280x853] [--samples 96] [--seconds 45]
 Loads parts/<name>/part.blend (all collections in it). A plain ground stands in when calcada/road are not loaded."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 # read by rows.py: houses with a model of their own, and what the photos show of the others (a.. c.. = photos.py)
 SPECIAL = {'w96628628', 'r1388356', 'w983756127', 'w983756108', 'w96595218', 'w96595221', 'w96319788', 'w935203993', 'w935203997', 'w935203994'}      # Casa dos Bicos, ministry's fountain, covered wall, patent office, old hall, Conceição Velha, two dock cafes, dock restaurant
 def rows(first, last, *kinds, rail='bars'):

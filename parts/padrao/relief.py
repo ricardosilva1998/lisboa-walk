@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stone figures from traced layers. On a photo with a solved camera every piece one sees (cloth panel, arm, finger, face) is an outline in photo pixels with a depth and rounded edges, folds are lines cut into it;
 the nearest layer wins, so steps, shadows and outlines fall exactly where they are in the photo. The result is one carved surface with a plain round back.
 Heads and free things (cross, flag, pillar) come from the kit sculpt.py: they are seen from all sides.

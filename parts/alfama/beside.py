@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures from the shared walk (city.sh) beside their photos: shots/v-<camera>.jpg, and all on one sheet, shots/04-walk-beside-photos.jpg.   python parts/alfama/beside.py"""
 import json, pathlib
 from PIL import Image, ImageDraw

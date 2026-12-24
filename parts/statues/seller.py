@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Lottery seller of Largo Trindade Coelho (São Roque): bronze man of life size without a plinth, flat cap, jacket, wide trousers, tickets in one hand, the other open beside him. Invented face.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY -W ignore parts/statues/seller.py [look]    -> cache/seller{,_far}.npz (v, f, n, col linear); look: pictures only

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The light far version. blender -b --factory-startup -P parts/arch/far.py  -> cache/far.glb, copy it to far.glb when it looks right (one mesh, colours in the corners with soft shade baked in) and cache/far.blend for preview.py."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import bpy, numpy as np

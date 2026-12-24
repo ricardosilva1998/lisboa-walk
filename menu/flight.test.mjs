@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node menu/flight.test.mjs     the way down and up as numbers: right start and end, no jumps, waits where it must, about 3 to 4 seconds
 import assert from 'node:assert'; import { across, down, up, play, DOWN, LENS } from './flight.js';
 const above = { x: 0, y: -300, g: 4, h: 2600, yaw: -.316, pitch: DOWN, fov: LENS }, slant = { x: 500, y: -1450, g: 0, h: 330, yaw: .3, pitch: -.3, fov: 34 }, stand = { x: 420, y: -610, g: 4, h: 1.65, yaw: 2.9, pitch: -.02, fov: 55 };

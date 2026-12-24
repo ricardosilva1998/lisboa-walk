@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What the simple city's ground looks like in a box: kinds, ways, steep faces.   $U parts/alfama/ground_at.py x0 x1 y0 y1"""
 import collections, json, sys
 import numpy as np, shapely

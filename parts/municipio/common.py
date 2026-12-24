@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What hall.py, ministry.py, church.py and square.py share. Fronts are drawn as (o out, y to the right seen from the street, true z) and stood on their line with stand(m, piece, left end, right end); everything else in project metres.
 One code for both versions: L(near, far) picks; the far version has plain colours only."""
 import math, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Terrace layout with rectangles instead of meshes, quick look before the real build: uv run -q --with numpy --with pillow python parts/props/layout_sketch.py out.png"""
 import sys, types, math, numpy as np
 sys.dont_write_bytecode=True

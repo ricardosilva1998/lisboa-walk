@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // [WALK=<site>] node parts/ajuda/walk.check.mjs [0.6]      every way of ways.json with the page's own step, no browser, about a minute. 0.6: turns as loosely as look.mjs --walk
 import { readFileSync } from 'node:fs'; import { resolve } from 'node:path';
 process.env.WALK = resolve(process.env.WALK ?? '.') + '/'; globalThis.walk = { covered: true }; globalThis.location = { search: '?places=ajuda' };

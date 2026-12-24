@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // A visitor and the trams: ROOT=site OUT=folder node tram.mjs <test>:<street> ...      tests: side (walk against a standing tram), pass (walk against one that passes), rails (stand on the rails, then step off), close (stand still 1.75 m from the middle of the rails while one passes)      streets: comercio, prata
 // CHROME: draws on the MacBook. The trams come by themselves, as for a visitor: up to 6 minutes each. gap: metres from the eye to the nearest body, below 0 is inside it
 import {URL0,sleep,D,tell,until} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';

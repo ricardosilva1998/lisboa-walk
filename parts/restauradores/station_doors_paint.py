@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Two pictures for the station's street level, painted with numpy; nothing comes from a photo. Row 0 is the bottom. station_shop: what is seen dimly behind the side windows (412, 414, 478).
 station_marble: grey-white marble with pink-brown veins for the foot of the station's great doors (photo 446), painted with numpy.
 Station.py paints them when they are missing. Without Blender: uv run --with numpy --with pillow python station_doors_paint.py"""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """data/things.json 'gaps': the simple city hides ground triangles by their middle; those with the middle inside the park (data/park.json) that reach out over its line leave holes in the streets round it. Here are the pieces outside, at the city's own height, [x, y, z] * 3 and lawn or not: near.js draws and carries them with the park. After place.py: python gaps.py <tiles> <index.json>"""
 import sys, json, pathlib
 HERE = pathlib.Path(__file__).parent; s = (HERE / 'cache/edgecity.py').read_text(); s = s[:s.index('ring=reg.exterior')]; a = 'x0,y0=rx.min(0)-5; x1,y1=rx.max(0)+5'; assert a in s

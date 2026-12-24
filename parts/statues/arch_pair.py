@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The two seated figures beside Glory on the Arco da Rua Augusta: arch_valour (west) and arch_genius (east). Order, places and photos: ARCH.md.
 PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13 (numpy and openvdb only, no bpy):
 SLOT_HERE=1 python3 tools/slot.py $PY parts/statues/arch_pair.py look|save [valour|genius] [cell in mm] [--out <folder>] [--views 407,488,412,below,face,side,back] [--part body|head|lion|wings]

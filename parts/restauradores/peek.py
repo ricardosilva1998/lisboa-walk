@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """A quick look without Blender: small ray-traced picture of GLB files or building files, with textures, sun, shadow and sky light. For finding mistakes, not for judging the final look.
 cd parts/restauradores; uv run -q --with numpy --with mapbox_earcut --with shapely --with pillow --with trimesh --with embreex python peek.py <out.jpg> <view or x,y,z:x,y,z:mm> [--w 960] [--samples 6] floor.glb things.glb eden station ...
 A name without .glb is a building file with HOUSE. Views come from views*.json."""

@@ -54,4 +54,10 @@ The scripts don't run from this repository alone either. Most of them read map d
 
 ## Licence
 
-Open source under the [MIT licence](LICENSE): use it, change it and build your own city with it. Map data, free materials and the logos of other projects keep the licences of their makers, listed in the [credits](CREDITS.md).
+Open source under the [Apache License 2.0](LICENSE). Use it, change it and build your own city with it.
+
+**Keep the credit.** If you share this work or something built from it, keep the [NOTICE](NOTICE) file and the copyright line in each file. They say that Lisboa was originally made by [ricardosilva1998](https://github.com/ricardosilva1998). The licence requires it.
+
+If you put your own version online, a visible line such as "Based on Lisboa by ricardosilva1998", with a link to this repository, would be very kind.
+
+Map data, free materials and the logos of other projects keep the licences of their makers, listed in the [credits](CREDITS.md).

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Photos 288, 242, 212 beside our renders king-06, 11, 07, 08 at the same figure height:  uv run --with numpy --with pillow python parts/monument/king_beside.py <folder outside the project>
 Writes <folder>/king_final_beside.jpg. Photo pixels never go into the project. Cameras as in king_shot.py (SHOTS): change both together."""
 import sys; sys.path.insert(0, 'tools'); import guard

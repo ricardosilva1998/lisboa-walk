@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reference photos of Alfama's river front from Wikimedia Commons, for looking only. Uses the shared queue of docs/city/photos.py.
 python3 parts/terreiro_do_trigo/photos.py list [<category>...] | get <n>... [--w 500]    list in photos/trigo.json (title, date, licence, author, w, h, x, y of the camera, category, thumb); pictures in reference/refs/trigo-<n>.jpg (not in git)"""
 import importlib.util, json, pathlib, re, sys

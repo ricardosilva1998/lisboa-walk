@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The lift's terrace: ROOT=site OUT=folder node terrace.mjs      CHROME: draws on the MacBook
 // 1. on it, looking east: which places are full, does Rua dos Sapateiros show bare walls. 2. set down there without a height, as the map does: is one under the floor, and does one get out again with W in eight directions (6 s each)
 import {URL0,sleep,D,tell,until,places} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';

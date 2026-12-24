@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Palácio de São Bento as a place of the shared walk (parts/sky/NOTES.md, "How a new place plugs in"), after the model of parts/santa_catarina. Main structure, 23 December: plain, right sizes, everything walkable.
 // Everything is made in the page: floor.json (ground.py), houses.json and bodies.json (houses.py), palace.js, things.js; figures of the statues session, lamps and far trees (assets.py), near trees parts/trees_lamps/trees_sao_bento.glb.
 import * as THREE from 'three';

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The garden of São Pedro de Alcântara, after STUDY.md: fountain, railing with the view, hedges, benches, lamps, rock niche, monument base, paving bands. Every object is a Front with its own origin: s to the right, z up, o towards the reader.
 // garden(ground, data) -> { fronts, posts, walls }; ground(x, y) = height of the floor
 import * as THREE from 'three';

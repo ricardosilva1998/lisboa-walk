@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rua dos Sapateiros, first 60 m: every measured number. Not called plan.py: the kit of parts/south imports its own `plan`.
 World: column at (0, 0), +Y north, +X east. z of houses is the PHOTO frame (level street, pavement about 0), because all photos were solved in it; `lift` moves each house as one block to the ramp of the real model.
 Sources: 1016, 1949, 1025, 1029 (cameras.py), cinema 1959, 1961, 1965, 1968 (cache/front.py). Along the street the photos agree with each other within 0.3 m and lie up to 0.9 m south of the map; what you see from the arch follows the photos."""

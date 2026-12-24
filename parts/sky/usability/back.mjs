@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // A returning visitor: the same browser at the same address, first the old package, then the new one. OLD=<site> NEW=<site> OUT=<folder> python3 tools/slot.py --pics node parts/sky/usability/back.mjs   (CHROME: draws on the MacBook)
 // The small server sends the headers of our Caddyfile (glb and /lib/ kept a day, the rest asked again with an ETag). FAIL: the second visit took a file from its cache that is not the new package's file = mixed buildings
 import http from 'http'; import fs from 'fs'; import path from 'path'; import {sleep,until,tell,D} from './lib.mjs'; import {launch} from './s5lib.mjs';

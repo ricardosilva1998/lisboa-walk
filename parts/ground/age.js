@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Old age of a wide floor, on top of lay(): relaid pieces, hollows, puddles, oil, moss, tarred pieces, and the weed line of a quay. How: parts/ground/NOTES.md, "Strips and old age"
 //   age(floor, { only: /^santos_floor_sett$/, relaid: .8, sunk: .6, oil: .6, moss: .4 });      each 0 to 1, what is not named costs nothing. In kit.load's dress, or at once after it
 //   tide: height of the high water line in metres; below it stone is dark with weed. turn: direction of the pieces in degrees (east = 0). No triangles, no draws, one picture of noise for the whole city

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground, tracks, walls, posts, trees of the Largo and the Lavra lane, straight to GLB without Blender (parts/restauradores/glb.py). Houses: fronts.py.
 uv run -q --with numpy --with shapely --with triangle --with pillow --with mapbox_earcut python parts/lavra/build.py -> floor_light.glb, floor.glb, things.glb, trees.glb, walk.json, place.json
 The light floor is smooth and carries the walking; the full floor shows the real steps, at most 9 cm above or below it."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where the trees stand, how high and wide -> data/trees.json [[kind, x, y, height, crown width], ...].   $U parts/cebolas/crowns.py
 Crowns are the tops of the laser scan (surface minus ground); kinds: map (needle or broad), city list (stone pines on the square)."""
 import json

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes only, flat colours, no shadows, no browser (the renderer of parts/terreiro_do_trigo/quick.py on our files).   ../belem_river/run.sh ../belem_palace/quick.py [--far] view view   -> cache/q-<view>.png ; views in views.json"""
 import sys, json
 from shape import HERE, ROOT

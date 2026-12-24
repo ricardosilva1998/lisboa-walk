@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Two drawn pictures (nothing copied from photos). tex/iron_c.webp: balcony rail with crossed arrows and emblem (upper half, 2.2 x 1.0 m), window grille (lower left, 1.46 x 1.58 m), white bars of the small upper windows (lower right, 1.4 x .9 m) with the emblem alone above them. tex/tiles_c.webp: blue and white tiled dado of the yard, 6 x 3 m.
 uv run -q --with pillow --with numpy python parts/museu_militar/pictures.py"""
 import math, pathlib

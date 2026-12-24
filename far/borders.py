@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Walks along the 20 tile borders with the most street near the detailed places, Bairro Alto and Alfama, and compares the triangles with the ground. Run after build.py:
 uv run -q --with numpy --with scipy --with rasterio --with pyproj --with "shapely>=2.1" python far/borders.py [how many borders]
 Every half metre, on both sides of the line: the triangles on the line against those 0.6 m beside it (a ridge or a ledge) and against the measured ground (a long edge over a dip). More than 0.1 m inside a street fails."""

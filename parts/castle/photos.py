@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reference photos of the castle from Wikimedia Commons, for looking only. Numbers are the rows of docs/city/photos/alfama-castle.json (title, date, licence, author); sky-<n> is a row of skyline.json.
 python3 parts/castle/photos.py thumbs|get <n>...      -> parts/castle/cache/photos/<n>[-s].jpg (not in git)"""
 import concurrent.futures as cf, json, pathlib, re, sys, time, urllib.error, urllib.request

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stone pieces of the Museu de Arte Antiga from the kit: the baroque portal of the street front (photo 240) and two covered urns (photo 533). Order: parts/arte_antiga/ORDERS.md.
 Every call returns a Piece in metres: o out of the wall, y to the right seen from the front, z up; the zero point is written at each call.
     import sys; sys.path.insert(0, '<root>/parts/carved'); import arte_antiga as A

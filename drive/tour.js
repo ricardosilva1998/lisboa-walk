@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // A driver who only has keys, for tests: drives from where the car stands to a point, along the streets of menu/map.json. import('/drive/tour.js').then(m => m.tour([x, y], { top: 50 }))
 const far = window.far.far,
   { car } = window.drive,

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // How long the walk stands still while the lift and Carmo arrive: from outside their reach into Rua Augusta, then a look at the lift from its foot. Processor slowed 4 times.
 //   python3 tools/slot.py --web node parts/lift/arrive.mjs [--with parts/lift/near.js=parts/lift/cache/near.before.js]...
 // --places cristo_rei: control, the same jumps with nothing arriving (that place is kilometres away). --slow 1: processor at full speed. --profile: which functions the arrival spends its time in

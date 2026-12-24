@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The city's own houses (with address) and trees (with species) here -> data/plots.json, data/trees.json; heights from the laser.   ../belem_river/run.sh ../belem_palace/city.py"""
 import sys; sys.path.insert(0, 'parts/belem_river')
 import collections, json, shapely

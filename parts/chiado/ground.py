@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Height of Chiado's ground at a point, from data/field.json (floor.py). Camões has its own, higher field."""
 import json, pathlib
 F = json.loads((pathlib.Path(__file__).resolve().parent / 'data/field.json').read_text()); P = F['top']

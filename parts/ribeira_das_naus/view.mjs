@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The place in the walk, with Praça do Comércio and without Cais do Sodré, in one job: pictures into shots/, triangles and draw calls, the border, then the walks of walk.city.js (Chrome: CHROME, set by slot.py). From the project folder:
 // SLOT_LIMIT=600 python3 tools/slot.py --pics node parts/ribeira_das_naus/view.mjs <nn> [name,name | all | none]      names from cams.json; the file is shots/<nn>-<name>.jpg. JOBS=pics,seams,walk: only these
 // SITE=<folder>: a package instead of this folder, with our place on top (site.py). WITHOUT=1: the same walk without our place, for the longest pause (limit: 250 ms more than without)

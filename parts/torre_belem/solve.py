@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Sizes of the tower and the cameras of the photos, solved together (bundle fit).   uv run -q --with numpy --with scipy python parts/torre_belem/solve.py
 Points are picked by eye in the 1920 px photos (photos.py get). Own frame of place.py. Writes cams.json."""
 import json, math, pathlib, re, sys

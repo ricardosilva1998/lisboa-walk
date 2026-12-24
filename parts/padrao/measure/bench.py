@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Workbench for one figure: its text lives in cache/work/<name>/new.py until it is good, neighbours and the project file stay untouched.
 R = uv run -q --python 3.13 --with scipy --with fast-simplification --with pillow python parts/padrao/measure/bench.py
 R start <name>                                  copies the function out of its fig_*.py (new.py; lines like MARKS['x'] = .. or helpers of its own may stand above it)

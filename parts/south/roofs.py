@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Roofs: mansard slopes with real canal tiles as instanced panels, hips, shallow upper roofs with plain ribs, dormers, the eave rail of S1."""
 from openings import *
 def around(s0, s1, d, sides, o=0):

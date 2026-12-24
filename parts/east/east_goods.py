@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What stands in the shops of the east row, as one painted sheet (tex/goods_c.webp): stocked back walls and prints with their lamp light painted in; and the glass in front of them.
 The material 'goods' shows the sheet twice: as colour, darkened by the vertex tint, and as its own glow. So rooms look right without baked light, in Blender and in the browser."""
 import hashlib, inspect, math, sys, numpy as np

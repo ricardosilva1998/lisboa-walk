@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Closes slits where one floor face has a corner in the middle of its neighbour's edge at another height: the corner moves onto that edge (at most `most` metres). v: corners, F: lists of corner numbers. Returns how many moved."""
 import numpy as np
 def weld(v, F, most=.06):

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // São Vicente de Fora for views from far away: the light church, monastery and their ground, one draw call per material. far.glb and floor.glb are made by build.py.
 //   import { addFarSaoVicente } from '/parts/sao_vicente/far.js';  const saoVicente = await addFarSaoVicente(scene);      // stands in its place; the detailed place hides it
 import * as THREE from 'three';

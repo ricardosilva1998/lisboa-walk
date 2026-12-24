@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Posable people from the CC0 Human Base Meshes pack in assets/ (read there, never copied or changed). Runs inside Blender.
 A Body appends one realistic body, finds its joints from the pack's face sets, lets Blender weight the skin to a flat set of
 bones, and hands back the reshaped, posed skin as numpy arrays. Life size, metres, facing -Y, +X is the figure's left, Z up.

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Museu de Arte Antiga, Jardim 9 de Abril, Largo with the fountain, the public stairs down to the avenue. Built by stand.py + site.py.
 import { withThings } from '../arte_antiga/things.js';
 import { fittings } from '../windows/fittings.js';

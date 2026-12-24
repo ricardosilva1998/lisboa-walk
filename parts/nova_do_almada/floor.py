@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground of Rua Nova do Almada -> floor.glb (far, carries the walking), part.glb (near), place.json, data/walk.json, cache/city.json (for check.mjs).
 uv run -q --with numpy --with shapely --with scipy --with pillow python parts/nova_do_almada/floor.py      (data/outline.json: plan.py)
 A few seconds, 0.4 GB, then: node parts/nova_do_almada/check.mjs

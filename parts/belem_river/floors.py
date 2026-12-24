@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground -> cache/floors.npz (T triangles, M material).   ./run.sh floors.py
 Inland the simple city's own triangles, cut at our outline (so the border fits to the millimetre), bent to the neighbours' floors at MAAT, CCB and Padrao and to the crest of the bank.
 Bank of the river and of the dock: profile of parts/maat (its west end is our east end). On top: concrete heads, slipway, platforms, footbridge with stairs and ramp, ferry pier."""

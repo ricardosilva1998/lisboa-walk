@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The trams in the shared walk (parts/sky/NOTES.md, "How a new place plugs in"): lines 12, 15, 25 and 28 run on their rails, buses 728, 736 and 759 on the road (run.js: speed, stops, giving way).
 // near.next.js = near.js with the Cascais train, the ferries and the buses. It takes near.js's place once the trams are online and this has passed the same browser test.
 // The outline in place.json follows the lines and has no area on purpose: this place owns no ground and hides nothing. No full(), so it takes none of the page's two real places.

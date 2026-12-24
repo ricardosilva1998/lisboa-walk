@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/alecrim/near.check.mjs      our near.js with its real files in Node (no browser, no queue): ground under foot on every street, triangles and draws light and near, nothing left after dispose. The stand-ins for the browser come from parts/chiado/near.check.mjs
 // a thing that stands there often counts as one draw, the page joins it (app/rossio.js)
 // --what: which objects cost most

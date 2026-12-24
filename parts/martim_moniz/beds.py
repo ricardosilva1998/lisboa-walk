@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What grows in the paving beds: ragged low ground cover and one or two thin oleanders with long narrow leaves, some in flower (photos 138, 140, 141). bed(shape, mid) -> corners, faces, colours; plain leaves of four corners, no picture. Runs without Blender."""
 import math
 import numpy as np

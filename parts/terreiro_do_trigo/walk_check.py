@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk everywhere? Half-metre grid over our floors, blocked by the walls and posts the page gets (0.3 m clear), steps over 10 cm between neighbours counted, seam with the simple city measured.   ./run.sh walk_check.py"""
 import json, sys
 import numpy as np, shapely

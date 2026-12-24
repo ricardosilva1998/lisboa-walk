@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures for the ground: key-pattern pavement (3.0 m from the kerb to the wall x 2.4 m along the street) and the road (8.6 x 8.6 m: 7 m from kerb to kerb, then a column of repairs). uv run --with numpy --with pillow --with scipy python parts/aurea/paint.py"""
 import sys, pathlib; sys.path.insert(0, 'tools'); import guard
 import numpy as np; from PIL import Image; from scipy.ndimage import gaussian_filter as blur; from scipy.spatial import cKDTree

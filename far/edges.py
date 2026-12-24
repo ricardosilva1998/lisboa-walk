@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """How far the ground along every finished place has moved between two builds, 4 cm outside its outline, every half metre. A place is fitted to one build: more than 15 cm is a step a visitor sees.
 uv run -q --with numpy --with "shapely>=2.1" python far/edges.py <old far folder> <new far folder> [place ...]      --test: checks itself"""
 import gzip, json, pathlib, struct, sys

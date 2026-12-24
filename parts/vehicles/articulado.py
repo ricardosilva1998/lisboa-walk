@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Line 15 tram, long yellow low-floor car (series 501-510, 1995), as in 2022. Shape, paint and inside in three levels, moving parts as own objects.
 Built in the frame of the measurements: middle of the car at y 0, front to -Y, x > 0 is the tram's left, z 0 on top of the rail; doors only on the right (x < 0).
 Both ends have the same shape: one end is built with y outwards and x > 0, then mirrored. finish() gives every face its place in the pictures of tex_articulado.py and turns the car into the frame of the files: nose +Y, x > 0 the right side with the doors, origin on top of the rail under the first bogie. Sizes: section "Line 15 tram" in NOTES.md, solve in cache/articulado/.

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/stairs/lane.check.mjs [name]      a measured lane as stairs: walked up and down in the middle and on both sides, by the walking rule of the page. No browser.
 import assert from 'node:assert'; import { readFileSync } from 'node:fs'; import { flight, lane, walker, written } from './shapes.js'; import { visitor } from './walk.mjs';
 const name = process.argv[2] ?? 'duque', d = JSON.parse(readFileSync(new URL(`data/${name}.json`, import.meta.url))), S = lane(d);

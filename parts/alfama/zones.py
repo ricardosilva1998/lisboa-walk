@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The terraces of Santa Luzia and Portas do Sol, from the map (corners) and the laser (heights). Read by floors.py and view.py; no packages needed."""
 POOL_GARDEN = [(649.9, -481.4), (655.9, -484.0), (657.9, -484.8), (662.9, -487.0), (663.8, -489.2), (662.6, -491.8), (654.9, -509.4), (654.1, -508.9), (651.5, -515.2), (647.2, -525.4), (635.7, -520.6), (638.9, -506.3), (643.3, -493.8), (644.4, -491.2)]
 POOL = [(645.6, -505.1), (649.8, -506.8), (654.9, -494.0), (650.6, -492.4)]

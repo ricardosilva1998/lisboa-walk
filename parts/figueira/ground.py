@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground of Praça da Figueira and everything fixed on it: roads, tracks, pavements, the banded middle, king's terrace, stairs, ramps, rails, poles, wires -> ground.blend, ground.glb, floor.glb (light, for far), ground.json
 python3 tools/slot.py blender -b --factory-startup -P parts/figueira/ground.py        (pictures first: ground_tex.py). Ends with the walk check.
 One triangulation of the whole floor: neighbours share their border points, so there is no crack and no double layer. Metres, x east, y north, true z."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Tone of named boxes in a photo or browser picture, linear light: brightness, red/blue, and brightness against the box called wall.
 uv run --with numpy --with pillow python parts/north/tones.py <picture> name=x0,y0,x1,y1 ...   (boxes as shares of width and height)"""
 import sys, numpy as np

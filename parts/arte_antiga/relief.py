@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Working map: laser ground and top minus ground with map lines and ids.   run.sh ../arte_antiga/relief.py <place> [x0 y0 x1 y1]  -> <place>/cache/relief.png"""
 import sys; from area import *
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

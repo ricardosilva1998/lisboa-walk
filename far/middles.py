@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Which simple houses would the page hide or show against what the places ask for? Compares the middle the page uses (tiles/*.house) with the footprint middle (data/houses.json). Both now come from houses.py.   uv run -q --with numpy python far/middles.py   Nothing listed = good."""
 import gzip,json,struct,glob,numpy as np
 R=str(__import__('pathlib').Path(__file__).resolve().parent.parent)+'/'; HO=json.load(open(R+'far/data/houses.json'))['houses']

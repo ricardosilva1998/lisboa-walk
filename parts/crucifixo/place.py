@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rua do Crucifixo: which ground and houses are ours, and the floor -> place.json, data/outline.json, cache/floors.npz.   $U parts/crucifixo/place.py
 $U = uv run -q --with numpy --with shapely --with scipy --with pillow python.   The floor is the simple city's own surface (streets, kerbs, slopes), so the border has no step; kerb stones, rails, crossings and real stairs lie on it. Tools: parts/alfama/simple.py, lines.py."""
 import json, pathlib, sys

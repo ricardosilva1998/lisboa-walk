@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The two outer men of the south front, on the narrower blocks: ww Viriato, ee Nuno Álvares Pereira. Frame and tools as men.py; the tools below are for cloth whose folds are drawn as seen from the square."""
 from men import *
 from men import A, unit

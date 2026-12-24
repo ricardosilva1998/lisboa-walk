@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The Mégane (drive/) in the shared scene: game.js calls addCar once Rossio and the new places are there. drive/city.js knows the simple city's ground and walls; this adds those of the detailed parts.
 import * as THREE from 'three';
 import { obstacles } from './places.js';

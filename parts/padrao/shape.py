@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Place and measured sizes of the Padrão dos Descobrimentos, shared by the far and the near version. Sources and errors in NOTES.md.
 Own frame: u east, v north along the axis (the prow points to -v, to the river), z of the project (sea level + 10.3 m below). East and west halves mirror each other."""
 import math

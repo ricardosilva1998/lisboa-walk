@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The sculpted pieces of the obelisk as distance fields: Victory (north) and the Genius of Independence (south), bronze; the trophy of arms (east, west) and the corner carving, stone.
 Body, cloth and feathers come from ../king_jose (people, cloth, groups), light mesh and sheets from its sculpt.py. A piece looks towards -y, x to the viewer's right, z above 9.66; OUT = distance of its y = 0 from the axis.
 Poses read from photos 156, 117, 190 and 49 (measured through the solved cameras). Clay picture in seconds: <Blender's python> obelisk_figures.py <piece> <out.jpg> [turn] [tilt] [size x y z]"""

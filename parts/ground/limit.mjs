@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Import first: ends this script when it holds more than MAXGB (default 4). node's --max-old-space-size does not count typed arrays, and ps hides what was swapped out; `external` counts them.
 // shortcut: looks once a second and only while the script waits for something; a long loop without `await` calls check() itself.
 const most = +(process.env.MAXGB ?? 4); export const held = () => { const m = process.memoryUsage(); return (m.rss + m.external) / 1e9; };

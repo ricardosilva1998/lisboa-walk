@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes of one winged victory, sculpted with plain numpy on top of the posed body's distance field (cache/victory_body.npz, made by victory.py -- body).
 Runs inside Blender for the final mesh and outside it for quick looks (victory_view.py), also at a coarser grid.
 Frame of the field = one quarter of the drum with the south figure: x = way along the drum surface from her middle line (her left, east, is positive),

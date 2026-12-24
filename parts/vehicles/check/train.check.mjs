@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/vehicles/check/train.check.mjs : train.js without a browser, with the real part tree of out/train.glb: wheels on the rails, cars keep their distance, doors open to the platform and apart, the right lamps are lit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

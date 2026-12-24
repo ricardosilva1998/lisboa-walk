@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The light far version: the south bank from the laser scan, base and figure, one coloured mesh. No Blender.
 uv run -q --with rasterio --with pyproj --with scipy --with scikit-image --with pillow --with fast-simplification --with "shapely>=2.1" python parts/cristo_rei/far.py
 Writes far.bin: 4 counts (corners, indices, trees, bytes of the picture), corners xyz from the foot of the figure's axis at sea-of-Rossio height 0, colours, indices, trees (place, height, width, kind), the bank's picture as webp. Axes as in three.js."""

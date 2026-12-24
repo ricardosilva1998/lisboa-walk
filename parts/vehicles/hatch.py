@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Small five-door hatchback, 4.05 x 1.73 x 1.47 m, wheelbase 2.51. Own design. Origin under the middle of the wheelbase, front to -Y."""
 import numpy as np
 from surf import *

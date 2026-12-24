@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground and the plan picture -> data/outline.json, shots/01-plan.jpg.   uv run -q --with numpy --with shapely --with pillow python parts/nova_do_almada/plan.py
 The street corridor minus the houses of the map and minus what neighbours already have (their place.json): what a neighbour has built wins."""
 import json, pathlib

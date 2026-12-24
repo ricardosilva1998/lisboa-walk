@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What the shared walk needs of the castle as a place (parts/sky/NOTES.md): place.json, floor.glb (all floors), light.glb (the bare hill, for the far view) and walls.json.
 uv run -q --with numpy --with scipy python parts/castle/place.py      after near.py"""
 import collections, functools, json, math, struct

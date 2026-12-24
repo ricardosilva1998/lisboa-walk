@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Paved cross streets of the Baixa: flat pale stones and a dark band along each side, iron drains in the middle (photo baixa-grid 962), for spread() in strew.js
 import { parallel } from './strew.js';
 export function street(north, south, drains = []) {      // the two house lines, both from west to east; drains: metres from the west end

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Ground floor of the walkway house beside the lift (terrace.py, wall 0): its windows begin at z 12.4, the street lies at 5.8 to 6.5, and a walker saw 6 m of bare wall.
 // parts/carmo_streets ends at the neighbours on both sides (its W3 and W5), so this one is needed with and without it. Reached by near.js; s runs from the house's south corner to the north, o out of the wall.
 import * as THREE from 'three';

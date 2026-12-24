@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cristo Rei, near version. blender -b --factory-startup -P parts/cristo_rei/build.py      (first tex.py and figure.py, see NOTES.md)
 Own frame: origin in the middle of the base at the project's height 0, +Y true north (the front), +X east, metres; near.js puts it in its place.
 Writes part.blend, part.glb (ground, base, doors, figure), saints.glb (the evangelists, for visitors near the doors) and deck.glb (what only visitors on the platform see). Sizes: shape.py, sources: NOTES.md."""

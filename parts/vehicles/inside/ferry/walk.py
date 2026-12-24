@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """uv run --with numpy --with shapely --with trimesh python parts/vehicles/inside/ferry/walk.py    seconds, no page. Is every place of `walk` in inside.json free, on the floor and connected with the others?"""
 import json, pathlib, numpy as np, trimesh, shapely
 from shapely.geometry import box, MultiPoint

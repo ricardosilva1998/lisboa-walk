@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Two bronze men in coats of the 19th century; faces invented, no portraits.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     $PY -W ignore parts/statues/coats.py [look] [names]    (0.7 GB, may run outside the queue)    -> cache/coat_<name>{,_far}.npz (v, f, n, col linear); look: pictures only

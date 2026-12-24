@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Every public outdoor stair of the focus area from the map, with its rise from the laser scan and the place that covers it. Writes data/census.json (all) and prints the biggest.
 python3 tools/slot.py uv run -q --with numpy --with shapely --with rasterio --with pyproj python parts/stairs/census.py"""
 import json, pathlib, sys

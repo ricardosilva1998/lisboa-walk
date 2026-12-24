@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What a visitor sees when the map takes them somewhere: a picture about every second from the click until 15 s after the cover has gone, and what stands in full then. ROOT=site (or URL) OUT=folder node cover.mjs 'Cais do Sodré'
 import {URL0,sleep,D,tell,until,places} from './lib.mjs'; import {launch} from './s5lib.mjs'; import fs from 'fs';
 const n=process.argv[2], out=D+'cover/'; fs.rmSync(out,{recursive:true,force:true}); fs.mkdirSync(out,{recursive:true}); const b=await launch(), p=await (await b.newContext({viewport:{width:1280,height:720}})).newPage(), errs=[]; tell(p,errs); p.on('pageerror',e=>errs.push(e.message.slice(0,200)));

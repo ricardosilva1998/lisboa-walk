@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Floor of Rua do Carmo -> part.blend, floor.glb, floor_light.glb. After ground.py and tex.py:
 python3 tools/slot.py blender -b --factory-startup -P parts/carmo_streets/build.py      (after setts.py and looks.py too)"""
 import json, math, pathlib, sys

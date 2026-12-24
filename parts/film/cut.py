@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cuts the filmed shots on the bars of "Sotaque de Mar" and lays titles and music over them. The song's last chord sounds at 28.4 s, over the title.
 uv run --with pillow python3 parts/film/cut.py <edit.json> <folder with shots> <out.mp4>      edit.json: {"size": [1920, 1080], "shots": [["fly", 3], ...], "titles": [["1", from, to], ...]}"""
 import json, pathlib, subprocess, sys, tempfile

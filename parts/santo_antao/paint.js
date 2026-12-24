@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Two surfaces of this place by formula, no picture: marble of the courtyard's columns (photos 382, 443) and the tiled vault of the passage (photo 292), whose print and band are our own ornament: no face, no word.
 //   paint(model): materials sa_marble and sa_vault; their vertex colours carry only the painted light
 import * as THREE from 'three';

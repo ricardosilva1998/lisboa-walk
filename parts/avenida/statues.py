@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """War memorial and the statues of parts/memorial, parts/writers and parts/writers_south on the avenue: enters them in data/things.json and place.json, takes the stand-ins, plants and the lamp there out, puts posts round the feet. Changes nothing the second time.
 python3 parts/avenida/statues.py [data/things.json place.json]      after place.py (which writes both files anew) and before doubles.py and gaps.py"""
 import json, math, pathlib, sys

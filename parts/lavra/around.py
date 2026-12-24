@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The simple city's ground within 14 m outside our ways out, for near.check.mjs: uv run -q --with numpy python parts/lavra/around.py -> cache/around.json"""
 import json
 import numpy as np

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The water's edge from the Praça do Comércio to Santa Apolónia as lines for everybody -> edge.json: `edge` (top of the wall, from the map) and `border` (3 m inland: up to here the river session builds, behind it the neighbour), each point [x, y, z of the paving, laser].
 uv run -q --with shapely --with rasterio --with pyproj --with numpy python parts/river/quay/edge.py      (map data: far/cache/, not in git)"""
 import glob, json, pathlib, sys

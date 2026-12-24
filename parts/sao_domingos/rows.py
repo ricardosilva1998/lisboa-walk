@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The plain houses of Rua das Portas de Santo Antao as a list for Chiado's house tool (parts/chiado/rows.js), and which houses of the simple city go.
 Ends from OpenStreetMap, eaves from the laser. Colours, balconies: 330, 305, 324, 325, 303; a house without a line in FACTS is dealt out by the tool (no photo).
 uv run -q --with numpy python parts/sao_domingos/rows.py -> data/houses.json, data/gone.json; check: node parts/chiado/rows.check.mjs parts/sao_domingos/data/houses.json"""

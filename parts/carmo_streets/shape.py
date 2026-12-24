@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Small modelling kit of this part: surfaces as grids of points, collected by material. Frame of a front: x to the right seen from the street, y into the house, z up."""
 import math
 import numpy as np

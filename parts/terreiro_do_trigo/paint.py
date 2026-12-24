@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Two wall pictures of our own: tex/rubble_c.webp (red and pale stone mosaic of the little palace, photos 12 28) and tex/tiles_c.webp (tiled houses, photos 12 201). Drawn by rule, no photo in them.   ./run.sh paint.py"""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter

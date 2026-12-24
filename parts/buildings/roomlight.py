@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Light for the shops: the page has none behind glass. Every plain painted face of a room gets its colour times the light of the shop's own lamps (with shadows) as a spot in one picture that shines weakly.
     r = Rooms(); r.shine(whole_mesh, part_mesh) for each shop; r.save('shops_lit_c')   # before build(); the faces then use material 'shops_lit'"""
 import math, numpy as np, tex

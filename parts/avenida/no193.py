@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Avenida da Liberdade 193 (191 on the map), the small cream palace with the corner tower, as in 2022. Measures, sources, guesses: no193.md. Shared tools and options: houses.py, houses2.py, houses3.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/no193.py -- --shot photo,photo2,front,close --ev .6        no193.blend, .glb, _far.glb and pictures
 Frame: o metres out from the house line (u = -42.63 + o), y = s - 587.15 (northwards, to the right seen from the avenue), z up. Every wall is drawn flat and then stood on its plan line (WALLS): t = metres from its left end seen from outside."""

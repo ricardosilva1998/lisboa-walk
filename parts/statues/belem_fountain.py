@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Two robed stone figures on the fountain bay of Belém palace, 1.8 m, seen from the street far below: from the kit `parts/jeronimos/figs`, like estrela.py. Photos: belem-13, 25, 33.
     /Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13 -W ignore parts/statues/belem_fountain.py    -> cache/belem_fountain.npz
 Keys left_v, _f, _n, _col (linear), left_far_v ..., and the same for right. Metres; origin = middle under the feet, front towards +x, z up; left and right as the visitor sees them."""

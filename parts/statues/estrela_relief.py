@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Two reliefs for the front of the Basílica da Estrela: `door`, rays round a heart, clouds and robed angels over the middle door (2.6 x 4.5 m); `star`, rays in an oval with scrolls and garlands in the pediment (5.2 x 2.5 m). Photo estrela-460; seen from 20 m and more, so big forms only.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     $PY -W ignore parts/statues/estrela_relief.py [look] [door|star]    (1 GB, may run outside the queue)    -> cache/estrela_<name>{,_far}.npz (v, f, n, col linear); look: pictures only

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The cut-out picture of the plants, drawn with code (no photo in it): uv run --with numpy --with scipy --with pillow python parts/monument/leaves.py -> cache/plants.webp, 1024 x 512 with alpha.
 Left: two dense ivy sprays (384 px); right: two thin sprigs; bottom: the builder's two worn lines (205), of which only GERMANO and CONSTRU can be read."""
 import sys; sys.path.insert(0, 'tools'); import guard

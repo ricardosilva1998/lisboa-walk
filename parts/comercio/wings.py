@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """All wings of the square, as pieces and their places; plain meshes, no Blender. Frame of a piece as in bay.py; place = (x, y, z, turn in degrees, stretch along the front, mirrored), turn 0 looks to +X.
 Pillars, corners and house lines from OpenStreetMap (every pillar of the arcades is drawn there), fronts and heights from the laser scan and photos 1240, 116, 142, 1144."""
 from bay import *

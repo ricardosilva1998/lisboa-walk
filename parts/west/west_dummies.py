@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shop dummies as rendered cut-out pictures (number 6: three legs in tights): headless figures in real clothes (MPFB, CC0: assets/README.md), once in Blender, then flat cards in west_shops.dummy(). Writes tex/dummies_c.webp, 8 figures side by side, each 1.0 x 2.0 m.
 SLOT_HERE=1 BLENDER_USER_RESOURCES=$PWD/assets/blender-user python3 tools/slot.py blender -b -P parts/west/west_dummies.py [-- --px 256 --samples 24 --only 0,3 --out folder]      needs that profile, so no --factory-startup, and only runs on the Mac that has it"""
 import math, pathlib, sys

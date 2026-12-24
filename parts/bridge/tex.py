@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Surface pictures of the bridge, all calculated, no photos.  python3 tools/slot.py blender -b --factory-startup -P parts/bridge/tex.py [-- name ...]
 Colours are multiplied by the vertex colour 'wear' (paint.py), so painted steel is nearly white here. Row 0 is the bottom; every tile repeats without a seam."""
 import math, pathlib, sys

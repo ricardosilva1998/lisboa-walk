@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Buildings by hand: port sheds and restaurants from one generator, office blocks, the halt with its footbridge.     ./run.sh builds.py checks itself.
 Port sheds of the whole shore are one type (laser): bays 10.4 m, eaves 5.2 m, ridge 7.1 m. ring = footprint, a -> b = line across the gables (first bay starts at a), so it fits any cut-off plan."""
 import functools, math

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The church by plain code, without Blender, in seconds: shape.py's faces, cut, weathered and written as glTF.
 uv run -q --with numpy --with pillow --with mapbox-earcut python parts/panteao/whole.py [--far]        -> part.glb or far.glb. First paint.py."""
 import math, pathlib, sys, types

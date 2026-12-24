@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Teatro São Carlos, its square and the streets round it in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: light ground (carries the walking until the real one is there), light big buildings, plain bodies, the row houses' light version. full(): PARTS, trees and the real row houses
 import * as THREE from 'three';

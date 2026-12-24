@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Armazéns Grandella (E7), the richest front of Rua do Carmo, built in the page: six equal bays, no picture of its own. After photos 0, 147 and 148 (docs/city/carmo-streets.md, E7); heights estimated from them, cornice and roof from the laser.
 // Local metres: X along the front from its lower end (north) uphill, Y height (project z), Z out to the street. Uphill bays 3 to 5 have a gallery of small columns and the carved gable, bays 0 to 2 end lower, with round dormers. Check: node parts/carmo_streets/grandella.check.mjs
 import * as THREE from 'three';

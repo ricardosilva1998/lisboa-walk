@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground along the two cross streets from the laser scan: uv run -q --with rasterio --with pyproj python parts/baixa_cross/heights.py  ->  data/ground.json {street: [[x, z north, z middle, z south], ...]}"""
 import json, pathlib, sys; import numpy as np
 W = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(W.parents[1] / 'tools')); from height import height

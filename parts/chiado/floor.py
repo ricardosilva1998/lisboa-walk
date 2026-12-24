@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground: which surface lies where (map kerbs), how high (laser), and the stone patterns (photos 216 250 251 252 253 816). About 20 s:
 uv run -q --with numpy --with scipy --with shapely --with pillow python parts/chiado/floor.py   -> data/field.json (heights, 1 m grid), data/outline.json, cache/floor.npz (triangles for build.py), shots/02-floor-plan.jpg"""
 import json, math, pathlib, sys

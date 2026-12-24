@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Builds this part. From the project folder:
 python3 tools/slot.py blender -b --factory-startup -P parts/cais_do_sodre/build.py -- --only station      one module on a plain floor: cache/station/part.blend + part.glb, for tools/render.py --parts cais_do_sodre/cache/station
 python3 tools/slot.py blender -b --factory-startup -P parts/cais_do_sodre/build.py                        everything: part.blend, part.glb

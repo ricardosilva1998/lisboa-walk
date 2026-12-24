@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Fronts of the plain houses -> data/houses.json (parts/chiado/rows.js builds them in the page), cache/shell.npz (their backs and roofs) and data/solid.json (walls).   ./run.sh rows.py [--list]
 Pattern: parts/alfama/rows.py. An outline edge becomes a front when paved ground of ours lies before it."""
 import json, math, sys

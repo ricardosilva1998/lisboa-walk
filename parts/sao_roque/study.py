@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plan picture on the laser scan, and ground heights along the streets.
 uv run -q --with rasterio --with pyproj --with pillow python parts/sao_roque/study.py      -> shots/01-plan.jpg, data/ground.json (2 m grid)"""
 import json, pathlib, sys

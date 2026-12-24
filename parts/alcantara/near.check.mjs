@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/alcantara/near.check.mjs      the page code of all three pieces without a browser, with the real files (pictures left out): loads, full, light, dispose; ground without holes or steps on the routes of ways.json
 import assert from 'node:assert/strict'; import { readFileSync, writeFileSync } from 'node:fs'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { floorOf, obstacles } from '../../app/places.js';

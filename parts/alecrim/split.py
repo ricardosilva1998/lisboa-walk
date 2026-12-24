@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Church and fountain into a file of their own, so near.js can leave them out where houses hide them: part.blend -> square.glb, part.glb. Called by build.py; alone:
 python3 tools/slot.py blender -b parts/alecrim/part.blend -P parts/alecrim/split.py"""
 import pathlib

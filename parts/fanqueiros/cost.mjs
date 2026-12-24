@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What the street puts into each view of views.json, no browser, no queue:  node parts/fanqueiros/cost.mjs ['{"street":10.6}' '{"near":14,"street":10.6}' ...]      sets of options for addRows; none: near.js as it is. The page counts more (shadow pictures): compare sets here, then measure once with walkview.mjs --speed. After parts/chiado/near.check.mjs
 import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 globalThis.self ??= globalThis; globalThis.requestAnimationFrame = f => setTimeout(f, 0); globalThis.createImageBitmap = async () => ({ width: 4, height: 4, close() {} });

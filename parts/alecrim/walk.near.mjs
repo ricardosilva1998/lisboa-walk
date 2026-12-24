@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Walks every street of cache/routes.json (routes.py) both ways, without a browser: the real files of our place and its three neighbours, the page's own floor and wall rules (app/places.js) and step (app/around.js, as in parts/bica/walk.check.mjs).
 // node parts/alecrim/walk.near.mjs [part of a route name]
 import { readFileSync, writeFileSync } from 'node:fs';

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Walks routes offline with the page's own rules, our floor AND the simple city's: node parts/bica/pagewalk.mjs [far folder]    (floor counts only inside place.json's outline, as in app/places.js). --flood: where a walker stops on visible street for want of floor
 import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 process.argv[1] = 'x'; const { city } = await import('../ground/borders.mjs'), { floorOf, obstacles } = await import('../../app/places.js'), { walls: fronts } = await import('../chiado/rows.js');

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What 170 years of people did to the paving: walked paths, dirt, dips, repaired patches, stains, weeds, water marks. Everything is a function of the place (x, y), used by corner.py and build.py alike, so nothing shows at their seam.
 finish() works on the finished meshes and adds two: calcada_repairs (stones laid anew) and calcada_joint_blots (dirt, damp and lime in the joints of the waves, never on whole stones). Stains, grit, litter and weeds join the corner's own calcada_blots.
 Heights over the floor: film 2.2 mm, marks 2.4 mm (see-through, they write no depth), repairs 4.4 mm; all of them follow the floor's own triangles, so nothing cuts through.

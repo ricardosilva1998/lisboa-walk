@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What the house rows have no option for: roofs, dormers, balusters. One mesh with vertex colours. It takes no sun shadow, so everything under an eave is painted darker here.
 //   roofs(houses, defines)    the mesh
 //   sashes(houses, rows)      windows of S5's dormers, copies of a piece of dress.js. Once, before rows.full

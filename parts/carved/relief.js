@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Lays the carved plaster of relief.py on walls of a finished model, by material name: ..._carved_stars, _vine, _net, _lozenge, _band. One small picture each, no new triangle, one draw per name.
 //   import { carve, pictures } from '../carved/relief.js';   const load = await pictures(); kit.load('place/inside.glb', { dress: (g) => carve(g, { load, middle: [28, 245], foot: { band: 12.98 } }) })
 // The faces are white (vertex colour = only the painted light), upright and flat, with their own normals.

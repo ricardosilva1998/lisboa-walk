@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """80 cm of road from our edge into Cais do Sodré, 8 mm under theirs (a flat strip was not enough: at a low angle one looked over it): the two grounds are cut differently and a slit showed the void (review 2, P1). After place.py; again when their ground changes.
 uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio python parts/alecrim/apron.py  -> cache/apron.npz"""
 import json, pathlib, sys

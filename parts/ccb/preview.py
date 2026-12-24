@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Quick grey or textured look at this part alone, a second or two on any machine.
 python3 tools/slot.py blender -b --factory-startup -P parts/ccb/preview.py -- <out.jpg> [--far] [--width 1280] [--samples 32] [--ev 0] [--grey] view [view...]      view: x,y,z,lookx,looky,lookz,mm   (several views become one picture, side by side)"""
 import math, pathlib, sys

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/avenida_water/files.check.mjs: the four files open in three.js and stand where avenida expects them
 import fs from 'node:fs'; import assert from 'node:assert'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 globalThis.self = globalThis; const AT = { west: [-237.10, 578.44, 10.15], east: [-197.48, 591.64, 9.21] }, dir = new URL('.', import.meta.url);

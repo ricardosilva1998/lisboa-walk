@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of what build.py just built, in the same Blender run. -- [--far] --shots p,b --out parts/sao_vicente/cache/x.png [--width 1200] [--samples 40]
 Cameras in the building's frame: (angle seen from the middle, distance, height), look height, lens. p stands exactly where photo alfama-castle-1179 was taken (cam.py)."""
 import math, pathlib, sys

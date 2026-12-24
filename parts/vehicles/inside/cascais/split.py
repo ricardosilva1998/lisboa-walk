@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """train.py with its old rooms as nodes of their own, tried on a copy in memory: train.py itself stays as it is. room_<car>_<level> hangs under the car beside body_<car>_<level> and holds the old room and what shuts the passages between the cars (the dark plane in the bellows, the middle of the end wall).
 python3 tools/slot.py blender -b --factory-startup -P parts/vehicles/inside/cascais/split.py ; writes cache/inside/cascais/split.glb (level 0)"""
 import pathlib, sys, types

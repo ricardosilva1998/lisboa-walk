@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trees and other tall round things from the laser: local tops 2.5-16 m high, away from houses, containers, cranes, railway."""
 import sys; sys.path.insert(0,'.')
 import numpy as np, json

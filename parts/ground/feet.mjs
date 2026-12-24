@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // SITE=<site folder> [FAR=<city>] node parts/ground/feet.mjs <place...>      are the feet on the floor one sees? In the page's order: while a place loads, kit.ground gives the whole city; in full() the city inside every live place is hidden, and the floors of all places answer first (T.under). Then the drawn near floor is compared with the floor for walking, every .5 m along the outline.
 // Finds a near version that asks for the city's height too late (Sao Domingos, 23 December). No browser. shortcut: neighbours are there from the start; in the page they may come later, and a place's update() is not run
 import { existsSync, readFileSync } from 'node:fs'; import { registerHooks } from 'node:module'; import { pathToFileURL } from 'node:url';

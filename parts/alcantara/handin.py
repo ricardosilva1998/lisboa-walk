@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Hand-in lists parts/<place>/r34-files.txt of our three places: python3 parts/alcantara/handin.py [package site].  Which files are missing in the package: pack.py says it. Run again after every build."""
 import hashlib, os, pathlib, shutil, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]; os.chdir(ROOT); base = sys.argv[1] if len(sys.argv) > 1 else 'parts/sky/cache/w/r33go/.public/site'

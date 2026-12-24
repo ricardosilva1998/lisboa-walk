@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Download thumbnails (3 at a time) and build numbered contact sheets."""
 import concurrent.futures as cf, json, pathlib, sys, time, urllib.error, urllib.request
 from PIL import Image, ImageDraw

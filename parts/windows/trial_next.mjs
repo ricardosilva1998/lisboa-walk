@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // CHROME: glass.js and leadlight.js in eleven places, one place of the queue. python3 tools/slot.py --pics node parts/windows/trial_next.mjs <folder>
 import { spawnSync } from 'node:child_process'; const run = (cams, place) => spawnSync('node', ['parts/windows/trial_view.mjs', '--out', process.argv[2], '--cams', `parts/windows/cache/${cams}.json`, '--place', place, '--more', 'next'], { stdio: 'inherit' }).status;
 const rows = () => spawnSync('node', ['parts/windows/trial_view.mjs', '--out', process.argv[2], '--cams', 'parts/windows/cache/n_rows.json', '--windows', '--rows', '/parts/windows/cache/next_rows.json'], { stdio: 'inherit' }).status;      // Principe Real, museum, Casa da Severa, lane doors

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Praça do Comércio for views from away, and all of it until the near version stands: wings with open arcades, towers, floor, river steps. Made by light.py.
 //   import { addFarComercio } from '/parts/comercio/far.js';  const square = await addFarComercio(scene);      // in its place in the city; square.visible = false hides it
 // Children: 'houses' and 'floor'. It replaces the simple city inside `outline` of place.json. The arch and the king bring their own (parts/arch/far.js, parts/king_jose/far.js).

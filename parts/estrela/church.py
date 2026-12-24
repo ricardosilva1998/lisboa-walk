@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Basilica, convent, garden buildings, bandstand, gate and railing by plain code, no Blender. Measures: STUDY.md (its photo u is mirrored: here + u is the visitor's left).
 sh: uv run -q --python 3.13 --with shapely --with numpy --with pillow --with scipy --with mapbox-earcut --with rasterio --with pyproj python parts/estrela/church.py [--far]      -> part.glb or far.glb (first ground.py)"""
 import sys, math, json, pathlib, importlib.util as il

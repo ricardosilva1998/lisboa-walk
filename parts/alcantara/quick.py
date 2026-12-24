@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rough picture of the pieces in seconds, without browser or queue: flat colours, sun from the south-west, no pictures on the surfaces. For checking shapes only; colours are judged in the walk (look.mjs).
 ./run.sh quick.py <out folder> [view,view] [--parts rocha,alcantara,junqueira]"""
 import json, pathlib, struct, sys

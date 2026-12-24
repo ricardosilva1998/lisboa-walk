@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One-lantern lamp post of the square (photos 670, 662), lantern on a wall bracket in Rua do Alecrim (geo-098, 389) and the red kiosk (670)."""
 from base import *
 GREEN, RED, GREY = (.018, .040, .032), (.20, .018, .020), (.13, .14, .15)

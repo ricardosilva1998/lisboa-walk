@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/vehicles/check/near.check.mjs [near.next.js] : near.js without a browser, with the real part trees of both files and plain materials: the wheels stay on the rails in every bend, doors and walls follow, nothing throws
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

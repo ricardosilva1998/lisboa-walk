@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground straight to GLB, no Blender: roads, pavements, the Largo, stairs, garden walls, tram rails -> floor.glb (what one sees and walks on), walk.json (walls, posts, open borders), cache/plan.json.
 uv run -q --with numpy --with scipy --with 'shapely>=2.1' --with triangle --with pillow --with mapbox_earcut python parts/sao_carlos/floors.py
 Materials sc_floor_<kind> carry the walking. Stairs: the steps one sees are sc_stair; under them lies the ramp sc_floor_steps, which near.js hides (no step over 10 cm for the walker)."""

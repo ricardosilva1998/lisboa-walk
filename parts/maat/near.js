@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // MAAT, the Tejo power station and the quay between them, as a place of the walk (form: parts/sky/NOTES.md, "How a new place plugs in"; place.json names addMaat).
 // far.glb is the light version; floor.json: walls and trunks, written by walk.py --write. addNearMaat alone, without the walk's loader: the test page view.html.
 import * as THREE from 'three';

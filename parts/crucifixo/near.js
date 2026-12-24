@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Rua do Crucifixo in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   addCrucifixo(scene, kit)   at once: floor.glb (carries the walking, backs and roofs), house rows from far.  full(): part.glb, the rows
 import { addRows } from '../chiado/rows.js';

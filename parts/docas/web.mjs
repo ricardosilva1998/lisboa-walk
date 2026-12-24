@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The far version in the page of the simple city: loads, errors, draw calls, one picture in shots/08-browser.jpg. The browser of process.env.CHROME is used by far/check.mjs, which this starts.
 // python3 tools/slot.py --pics node parts/docas/web.mjs ['{pos:[x,y,z],look:[x,y,z]}']          times count only with --web instead of --pics
 // Before the picture it takes away the simple ground and piers inside basin and quay strip (hide.json): so it will look when far/ leaves them out.

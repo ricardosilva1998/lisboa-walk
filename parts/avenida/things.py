@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Street furniture of the avenue, each a function that returns a bpy mesh (origin on the paving, near or far): lamp, mast, bench, fence, kiosk, booth, panel, stop, sign, litter, bollard, bin_, signal, clump, rocks.
 Shapes after photos 223, 262, 264 (lamp, bench, bin), 11 (mast), 405, 282 (fence, grotto), 12 (green kiosk), 215 (red kiosk, bollards). Colours go into the vertex colour, so all iron shares one material."""
 import functools, math, pathlib, sys

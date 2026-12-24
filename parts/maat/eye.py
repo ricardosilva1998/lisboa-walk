@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Curves of the MAAT's front opening in 3D: each pick in the front photo 028 slides along its ray until it falls on the same curve drawn in the side photos. Adds to curves.json.
 uv run -q --with numpy --with scipy python parts/maat/eye.py"""
 import json, pathlib, sys

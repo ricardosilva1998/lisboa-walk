@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Calcada of the Rossio corner: wave paving, west pavement, kerbs.
 blender -b --factory-startup -P parts/calcada/build.py [-- --px 2048] [--tex]   (--tex remakes the textures; they are made when missing)"""
 import ast, json, math, pathlib, sys

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Praça da Figueira in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   addFigueira(scene, kit)   at once: floor.glb (carries the walking), painted houses, far king. full(): houses of parts/chiado/rows.js, front.glb, ground.glb, king.glb, things.glb
 import * as THREE from 'three';

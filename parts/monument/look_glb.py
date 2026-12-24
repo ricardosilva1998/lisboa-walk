@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of a finished monument glb in the light of tools/render.py, several views in one Blender start (the browser stand-in while the browser is closed).
 python3 parts/monument/one.py blender -b --factory-startup -P parts/monument/look_glb.py -- <file.glb> <folder> name:x,y,z,lookx,looky,lookz,upright angle,width,height[,ev] ...
 Metres as in the glb (paving 0, z up). A .blend works too; floor:x,y,z before the views lays a plain floor."""

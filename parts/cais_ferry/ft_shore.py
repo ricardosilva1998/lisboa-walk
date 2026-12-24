@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Below the terminal: pitched stone slope, green towards the water, loose rock at its foot (photos 49, 150). Heights from the laser scan: 1 in 10 under the building, then about 1 in 3 down into the river."""
 from fframe import *
 EDGE = np.array([(0., 0.), (145., 0.), (165.9, 17.1), (172.8, 23.4)])                                     # river side of the building

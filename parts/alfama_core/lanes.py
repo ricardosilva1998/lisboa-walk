@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Handrails on the stairs and wall lanterns in the lanes. Two steps, same file:
 $U parts/alfama_core/lanes.py                                                              where they stand -> data/lanes.json (after fronts.py and street_fronts.mjs)
 python3 tools/slot.py blender -b --factory-startup -P parts/alfama_core/lanes.py            -> lanes.glb"""

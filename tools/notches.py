@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Do the outlines of the places still fit the houses of the simple city? The page hides a simple house when its middle (far/tiles/*.house) lies in a place's outline or hide shape.
 Lists for every parts/*/place.json:  - notches (small holes cut in the outline to keep a house standing) with no house middle in them: that house vanishes
                                      - hidden houses the part neither names nor has a front beside. '?' = the part has no house list, only a hint

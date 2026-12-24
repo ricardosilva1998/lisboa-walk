@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/carmo_streets/passage.check.mjs : one can walk through passage no. 29, the walls leave it open and the faces leave no hole
 import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { P, passage, gap, sides, local, addPassage } from './passage.js';
 const at = (s, t) => [P.at[0] + P.n[0] * s + P.u[0] * t, P.at[1] + P.n[1] * s + P.u[1] * t]; let z = 11.493;      // the pavement before the opening

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The buildings people know here, by hand from laser heights (cache/prof.py) and photos. Every maker takes (m, fine): fine=False is the light far version, fine=True adds frames, bars, mouldings.
 Heights are true (Rossio's road = 0): the river front lies near -6.7."""
 import math

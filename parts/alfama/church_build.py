@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Builds the two churches: Santo António and Santa Luzia, each near and far, and church.blend with both near ones.
 python3 tools/slot.py blender -b --factory-startup -P parts/alfama/church_build.py     near and far versions, church.blend, church_far.blend
 Pictures in the same run: ... -P parts/alfama/church_build.py -P parts/alfama/church_preview.py -- --out parts/alfama/cache/a.png --photo 1757,1744

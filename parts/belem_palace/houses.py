@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our plain houses -> data/houses.json (street fronts for parts/chiado/rows.js) and data/bodies.json (what stands behind them, and the low houses).   ../belem_river/run.sh ../belem_palace/houses.py ; node parts/chiado/rows.check.mjs parts/belem_palace/data/houses.json
 After floors.py. Lines and heights from data/plots.json (map and laser). A front is a side that looks on ground one can walk on; colours are dealt out by the house's id."""
 import json, math

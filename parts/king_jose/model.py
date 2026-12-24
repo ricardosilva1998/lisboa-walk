@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stone and iron of the King José monument: every body closed, in the monument's own frame (origin = its middle, x east, y north, z of the project).
 Numbers come from measure/ (six photos with solved cameras, map outline): see NOTES.md. bodies(near) -> [(name, material, vertices, faces)]."""
 import numpy as np, sys, pathlib

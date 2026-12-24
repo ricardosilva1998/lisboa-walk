@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What the main thread did in the longest frames of a walk: PROFILE=x.json node parts/aurea_south/walkview.mjs --root <site> --pause, then node parts/aurea_south/stalls.mjs x.json [how many frames]
 import { readFileSync } from 'node:fs';
 const { began, end, F, profile: p } = JSON.parse(readFileSync(process.argv[2])), by = new Map(p.nodes.map((n) => [n.id, n])), up = new Map(); for (const n of p.nodes) for (const c of n.children ?? []) up.set(c, n.id);

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Architecture of the monument as closed meshes in its own frame (shape.py): [(name, corners, triangles)], faces outwards. No Blender. far.py and build.py share it."""
 import sys; sys.path.insert(0, 'tools'); import guard      # ends the run over 2 GB outside the queue
 import sys

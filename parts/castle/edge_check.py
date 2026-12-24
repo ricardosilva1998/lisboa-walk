@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Check of the paving behind the terrace wall: parapet height over it and the biggest jump in 25 cm.   uv run -q --with trimesh --with numpy --with scipy --with pillow python parts/castle/edge_check.py"""
 import sys, numpy as np, trimesh; sys.path.insert(0,'parts/castle')
 import plan

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Mouraria -> near.glb, light.glb, in plain Python, no Blender. First floors.py, floors.py light, floors.py view, fronts.py, roofs.py (uv, about a minute each), then
 uv run -q --with numpy --with "shapely>=2.1" python parts/mouraria/build.py
 The house fronts are not in here: near.js lets parts/chiado/rows.js build them. The old Blender version: cache/build.blender.py."""

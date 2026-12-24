@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Two upright edges on the strip of C.skirt: a low eye looked through the 2 cm between two floors, over the strip and under the next sheet down to the pale base (found by Rua Aurea south, 23 December)."""
 import numpy as np, shapely
 

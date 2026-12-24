@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures without Blender and outside the queue, in seconds: splats every triangle with its texture and a hard shadow; red = seen from behind. Only for checking shapes and colours.
 uv run -q --with numpy --with pillow python parts/cordoaria/dry.py out.png (--photo 17 | --pos=u,v,z --look=u,v,z --f 1.2) [--sun=0.05,-0.65,0.75] [--only west,middle] [--width 1200] [--crop 0,0,.5,.5] [--maps: paint the wall picture too (tex/walls_c.webp)]
 Building frame (NOTES.md). The photo stands beside the picture."""

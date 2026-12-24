@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Roaring lion of the lions' bank (Rua Áurea): head with open mouth, long straight mane, two paws over the sill. One model, six places.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY -W ignore parts/statues/lionhead.py [look]    -> cache/lionhead{,_far}.npz (v, f, n, col linear); look: pictures only

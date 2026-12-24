@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The terrace chair is closed from every side, near and far version, and the far eave tile faces the street, not the roof: uv run -q --with numpy python city/chair.check.py [folder of an older shared/ to compare the other pieces with]"""
 import gzip, json, pathlib, sys, numpy as np
 def read(d):

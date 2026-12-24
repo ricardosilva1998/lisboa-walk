@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Does the inside flicker while driving? uv run -q --with pillow --with numpy python parts/sky/usability/flicker.py <folder> : the burst-<ride>-NN.jpg of ride.mjs. For each ride: mean brightness, and tiles (40 px) that jump up and down from picture to picture by more than 12 of 255 while their middle over time stays the same (outside the window things pass by: these tiles change slowly or for good)"""
 import glob, re, sys, numpy as np
 from PIL import Image

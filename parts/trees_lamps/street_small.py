@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Small street things ordered by the central zones, project coordinates, instanced:
   lanterns_bairro.glb (lantern, washing_0..2), lights_aurea.glb (traffic_light), palms_santo_antao.glb (pot_palm*),
   lamps_sao_bento.glb (cluster_lamp, cluster_lamp_far), santa_catarina.glb (bank_0..3, fern_tree, fern_tree_mid).

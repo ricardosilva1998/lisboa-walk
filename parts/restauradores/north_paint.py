@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Picture map of the office tower's side wall for north.py, painted with numpy; nothing comes from a photo. Row 0 is the bottom."""
 import numpy as np
 import paint, tex

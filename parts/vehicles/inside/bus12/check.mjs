@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/vehicles/inside/bus12/check.mjs [bus18] [list] [bend=20] [shell=path of another outer file]   budget, gaps and faces seen from behind from every eye, free eyes, `hide` names, bounds. Seconds, no page. `list` prints where the faults are, `bend` turns the joint by so many degrees as near.js does
 import { readFileSync, statSync } from 'node:fs'; globalThis.self = globalThis; globalThis.ProgressEvent ??= class { };
 const T = await import('three'), { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js'), { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js');

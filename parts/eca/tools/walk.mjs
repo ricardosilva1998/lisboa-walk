@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Both monuments in the real walk, as their streets load them (CHROME: tools/walkpage.mjs): python3 tools/slot.py --pics node parts/eca/tools/walk.mjs <eca|bandeira> [one view] -> parts/<part>/cache/look/walk/. Views in the monument's own metres (front to -y). Ends with 1 at a page error.
 import { mkdirSync } from 'node:fs'; import { walkPage } from '../../../tools/walkpage.mjs';
 const part = process.argv[2], M = { eca: { at: [-466, -331, 22.64], turn: 66, places: 'alecrim,cais_do_sodre,chiado,bica', views: { front: [[1.2, -9, 1.65], [0, 0, 1.9], 35], near: [[-.6, -4, 1.65], [-.2, 0, 2.7], 35], left: [[-6, -5, 1.65], [0, 0, 1.9], 35], right: [[6, -4, 1.65], [0, 0, 1.9], 35], back: [[-3.5, 6, 1.65], [0, 0, 1.9], 35], street: [[64.5, -19.5, 5.8], [0, 0, 2], 35], street_near: [[64.5, -19.5, 5.8], [0, 0, 2], 200] } },

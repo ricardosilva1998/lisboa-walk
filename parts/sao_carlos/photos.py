@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Free photos of the opera house and its neighbours from Commons' own categories -> data/photos.json (rows as in docs/city/photos.py). Looking only.
 /usr/bin/lockf -k .slotphotos.lock python3 parts/sao_carlos/photos.py            list
 /usr/bin/lockf -k .slotphotos.lock python3 parts/sao_carlos/photos.py 3 17 40    get these (1280 px) into cache/m/

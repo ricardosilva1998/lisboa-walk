@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the concourse, all drawn here, names and adverts invented: shop rooms, shop signs, big adverts, wayfinding. No Blender:
 uv run -q --with numpy --with pillow python parts/cais_platforms/paint_hall.py      -> tex/ph_sheet_c.webp, tex/hall.json (form of tex/signs.json)"""
 import json, math

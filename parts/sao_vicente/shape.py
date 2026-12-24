@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes of São Vicente de Fora, church and monastery. Frame: u along the church (front at -u, choir at +u), v to the north, z = project height; place and turn: PLACE.
 Measured: plan, roofs, terrace and street from the laser scan (study.py), heights and window rhythm off photos (cam.py; the front: front_cam.py; monastery portal: photo sao-vicente-344, 139 pixels a metre); docs/city/sao-vicente.md. Kits: parts/carmo/kit.py, parts/alfama/church.py. --far gives the light version."""
 import math, pathlib, sys

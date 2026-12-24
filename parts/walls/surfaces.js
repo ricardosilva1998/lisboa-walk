@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Lays the walls of formulas.js on finished models, by material name (places.js), with rain, soot and damp foot of wear.js on top. No picture, no new triangle, one more draw per row of places.js:
 //   import { clothe } from '../walls/surfaces.js';   kit.load('lavra/things.glb', { join: true, dress: (g) => clothe(g, 'lavra') })
 import * as THREE from 'three';

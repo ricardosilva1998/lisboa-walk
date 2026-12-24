@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Far forms of the four seated women for the Parliament (from 40 m on): 5,000 triangles each, warm limestone per point, no sheets.
     python3 tools/slot.py $PY -W ignore parts/statues/women_far.py    -> cache/bento_{prudence,justice,fortitude,temperance}_far.npz (v, f, n, col linear), same frame as mon_*.npz"""
 import pathlib, sys; HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))

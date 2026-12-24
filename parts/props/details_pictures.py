@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures, counts and GLB test of details.py. python3 tools/slot.py blender -b --factory-startup --python-exit-code 1 -P parts/props/details_pictures.py -- check,bikes,levels,wall,ground [samples] [percent]
 check: counts, sizes, wall side, one mesh per call, export of every piece at every level to cache/details.glb and back. The others write shots/details-<mode>.jpg."""
 import sys, math, pathlib, traceback; D = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(D)); sys.dont_write_bytecode = True

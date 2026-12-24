@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Back and side walls of the shops as rendered pictures: real small shelves with goods, seen straight on. Writes tex/cards_c.webp, tex/cards2_c.webp and tex/cards3_c.webp (one wall), laid out as west_tex.SHELF says (each wall 4.0 x 2.4 m, 1024 x 512).
 SLOT_HERE=1 python3 tools/slot.py blender -b --factory-startup -P parts/west/west_shelves.py [-- --only books,linen --samples 16 --out folder]      needs assets/blender-user (shoes and clothes, CC0), so it runs on the Mac that has it; build.py only reads the pictures"""
 import math, pathlib, random, sys

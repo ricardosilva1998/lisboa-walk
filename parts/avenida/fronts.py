@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plain house rows for the tool of parts/chiado (rows.js): every outline edge that looks onto our floor, with pavement and eave heights from the laser. Writes data/houses.json.
 uv run -q --with numpy --with shapely python parts/avenida/fronts.py      then: node parts/chiado/rows.check.mjs parts/avenida/data/houses.json"""
 import json, math, pathlib, sys

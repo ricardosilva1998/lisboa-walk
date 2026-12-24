@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Sets the seated women that stand (parts/statues/cache/mon_<name>.npz and tex/mon_<name>*.webp) on their seats, without Blender (seconds): in a copy of part.glb, or in the trial file named, which `cache/pack.sh swap` then publishes. Never in part.glb itself.
   uv run --with numpy --with pillow python parts/monument/women_put.py [justice ...]      -> cache/part_women_trial.glb
   uv run --with numpy --with pillow python parts/monument/women_put.py justice parts/monument/cache/trial/part_king.glb      -> that file, changed in place.   Seats: WOMEN.md"""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Hair: a cap close to the skull that follows our own hairline, plus alpha strand cards (hairline, loose wisps, ponytail).
 All hair uses the right-hand strip of the person's atlas (u 0.8..1): rows v 0.30..1.0 are strands, root at the top,
 thinning into wisps below v 0.55. The strip's pictures are made by texture() with numpy, no baking.

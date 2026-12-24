@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground against the ground Chiado really walks on (its own near.js, loaded in Node, no browser), every half metre along the shared border.
 uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio python parts/alecrim/seam.py
 After a neighbour changed: place.py --raw, seam.py --write (-> data/seam.json, what our side must rise or fall), place.py, seam.py"""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rough pictures and triangle count of build.py's geometry (seconds): uv run -q --with numpy --with pillow python parts/quay/preview.py OUT.png. Back faces are left out, so a part that is inside out shows as a gap."""
 import sys, pathlib
 import numpy as np

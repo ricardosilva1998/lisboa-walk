@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cameras for walkview.mjs: eye 1.65 m over our floor, true heights -> views.json.   uv run -q --with numpy python parts/fanqueiros/views.py"""
 import json, pathlib, sys; import lay
 g = lambda x, y: (lay.road if lay.kw(y) < x < lay.ke(y) else lay.pave)(x, y)

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Photo 295 beside our render: pictures.py photo at 1920x1285 to cache/photo.png, then: uv run -q --with pillow python parts/props/compare.py"""
 import pathlib
 from PIL import Image

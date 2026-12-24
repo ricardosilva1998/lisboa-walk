@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rua Aurea: bridge to the south row's kit (import only), the street's own lines and levels, frames of the two rows. Used by west.py and east.py.
 Frame of a house: o = out of the wall, s = to the right, z up from the pavement. West row: s = y. East row: s = -y."""
 import sys, pathlib, math, random

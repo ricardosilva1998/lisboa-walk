@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Praça do Município in the shared walk. Form: parts/sky/NOTES.md, "How a new place plugs in".
 import * as THREE from 'three';
 import { addRows } from '../chiado/rows.js';

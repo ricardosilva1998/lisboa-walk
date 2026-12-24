@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The great Moreton Bay fig (Ficus macrophylla) of Jardim do Príncipe Real -> glb/fig.glb, glb/fig_far.glb. Origin at the trunk's foot (-691, 549), z 0 = ground there; the roots follow the laser's ground.
 Build, needs no Blender:  uv run -q --with numpy --with pillow python parts/principe_real/fig.py [tex]
 Pictures with Blender:    /usr/bin/lockf -k parts/principe_real/cache/.blender.lock python3 tools/slot.py blender -b --factory-startup -P parts/principe_real/fig.py -- --shot [157 167 168]

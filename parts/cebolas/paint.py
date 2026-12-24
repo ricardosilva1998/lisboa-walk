@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures by rule, no photo pixels -> tex/*.webp.   $U parts/cebolas/paint.py [square lawn tile bicos]"""
 import importlib.util, sys
 import numpy as np

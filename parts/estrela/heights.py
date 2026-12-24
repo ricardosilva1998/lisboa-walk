@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The basilica in its own axes, from map and laser (2 m grid here) -> data/church.json. u = across the front, + towards the tram loop; v = along the axis, 0 = porch front, minus = inwards.
 uv run -q --python 3.13 --with rasterio --with pyproj --with shapely --with numpy python parts/estrela/heights.py"""
 import sys; sys.path[:0] = ['tools']

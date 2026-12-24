@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plan picture: our outline, neighbours, flights, fronts, heights, orders -> shots/00-plan.jpg. After build.py: uv run -q --with numpy --with shapely --with pillow python -W ignore parts/duque/plan.py"""
 import json, math; import numpy as np; from PIL import Image, ImageDraw, ImageFont
 import duque as D

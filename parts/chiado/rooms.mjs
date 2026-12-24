@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Pictures of the shop rooms for the row houses from 16 m on: every room of the shared pieces, drawn straight on from the street, 12 in one sheet. node parts/chiado/rooms.mjs -> data/rooms.webp
 // The rooms shine by themselves (city/look.js, kind 2), so a picture needs no light: colour and depth of each triangle, twice as fine as the sheet
 import fs from 'node:fs'; import sharp from 'sharp'; import { loadPieces } from '../../city/build.js'; import { lamps, ROOMS } from './rows.js';

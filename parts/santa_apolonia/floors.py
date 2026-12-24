@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our ground: the simple city's own triangles inside the outline (so the border fits), star paving before the station cut in -> floor.glb (light, carries the walking), ground.glb (full), cache/floors.npz (T triangles, M material), shots/06-floor.jpg.
 After every new build of the simple city's ground (drawn.py CITY names it) run again.   uv run -q --with numpy --with scipy --with shapely --with pillow python parts/santa_apolonia/floors.py"""
 import json, math, os, pathlib, sys

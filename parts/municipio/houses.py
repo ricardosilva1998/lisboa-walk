@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """data/houses.json: the plain houses round the square and in Rua do Arsenal, for parts/chiado/rows.js. uv run -q --offline --with numpy --with shapely --with mapbox-earcut python parts/municipio/houses.py
 Bays, floors and colours counted in photos 860 and 856 (west and north side), 822 and 827 (long house in the north); Rua do Arsenal and the back streets by rules. Heights: laser."""
 import json, math

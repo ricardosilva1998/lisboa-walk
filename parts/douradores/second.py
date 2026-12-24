@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The second way of second-way.md as a trial copy, for the case that r34 keeps TWO places in full: python3 parts/douradores/second.py -> cache/site34two (clone of cache/site34) and cache/second/ (the files the owners would take). Nobody's folder is touched.
 1. a crossing without houses keeps its finished ground and offers no full(): it takes no seat (West: parts/baixa_cross/cross.js)
 2. the front 96319790_NT goes from Fanqueiros to nicolau_east; its roof stays with Fanqueiros, so bare"""

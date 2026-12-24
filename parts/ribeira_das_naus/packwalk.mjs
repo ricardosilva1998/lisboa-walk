@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Our pictures and all ways in a packed site, from its own start page, with the page's own keys (frame: parts/bica/packwalk.mjs; a package has no /city/ page, so view.mjs cannot open one):
 // ROOT=<site> [CAMS=name,name] [WAYS=none|<regular expression for the names>] [NN=03] [PLACE=ribeira_das_naus] SLOT_LIMIT=600 python3 tools/slot.py --pics node parts/ribeira_das_naus/packwalk.mjs      CHROME comes from slot.py. Ways from walk.city.js, cameras from cams.json
 import { URL0, sleep, tell, until } from '../sky/usability/lib.mjs'; import { launch } from '../sky/usability/s5lib.mjs'; import { mkdirSync, readFileSync } from 'node:fs';

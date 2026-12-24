@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Pictures of what goes online: the page takes part_public.glb (no brand_ objects) in place of part.glb; one look at each spot where a mark sat. SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/cais_ferry/pagepublic.mjs      -> shots/page/public-*.jpg
 import { walkPage } from '../../tools/walkpage.mjs';
 const C = Math.cos(5.26 * Math.PI / 180), S = Math.sin(5.26 * Math.PI / 180), W = (s, t, z) => [-741.8 - C * s + S * t, -782.1 + S * s + C * t, z];

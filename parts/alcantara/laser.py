@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Roof heights of all blocks and the tall things in the yards, one laser call per piece, kept in cache/tall_<piece>.npz (2 m grid of ground and surface)."""
 import sys; sys.path.insert(0,'.'); sys.path.insert(0,'../../tools')
 import numpy as np

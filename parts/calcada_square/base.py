@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The accepted corner's own functions (parts/calcada/build.py), run without building it: same stones, waves, colours and relief, and one source for both."""
 import ast, pathlib, sys
 import bpy, numpy as np

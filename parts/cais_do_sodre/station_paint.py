@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the station: figure reliefs, tile panels, friezes, cast strips. Painted with numpy after photos 15 to 18 and 60 (looked at, nothing copied). Row 0 is the bottom.
 Drawn in plan pixels, y down, turned over when saved. Preview without Blender: cache/station/tp.py"""
 import math, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Church: south front, bell tower, west front with the gate lobby, transept, choir, roofs. Measures from cams.py (013, 359, 171) and the straight-on photo 1542 (1 pixel = 1.74 cm)."""
 import math
 import numpy as np

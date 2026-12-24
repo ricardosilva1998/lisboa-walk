@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can one walk the whole street and out of every side street, no step over 19 cm (stairs 16)?   $U parts/madalena/walk_check.py   -> cache/reach.png.  The test itself: parts/alfama_core/walk_check.py"""
 import pathlib, re
 R = pathlib.Path(__file__).resolve().parents[1]; f = R / 'alfama_core/walk_check.py'; t = f.read_text(); n = t.count

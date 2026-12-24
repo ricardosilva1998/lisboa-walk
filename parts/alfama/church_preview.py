@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test render of the two churches with the light of tools/render.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/alfama/church_preview.py -- --out <x.png> [--photo 1757 --width 960 | --pos=u,v,z --look=u,v,z --mm 35 --frame A] [--ev 1] [--samples 48] [--far] [--quick] [--with part,part]
 --photo: exact camera of a photo (church_cams.json), or several with commas: x-1757.png, x-1744.png. --quick: flat shapes in a second. --with: other parts beside it. --pos and --look take several views with semicolons: x-v0.png, x-v1.png. Positions are in the frame of the church (church_cams.py)."""

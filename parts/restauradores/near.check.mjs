@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // [PUBLIC=1] [PART=rest|chimneys] node parts/restauradores/near.check.mjs [places.js]      (PUBLIC=1: with the packed files visitors get)  the plug-in with its real files, without a browser: loads near and light, walks the floor and the stairs with the page's own ground and obstacle code (44 cm wide, steps up to 25 cm), ends with nothing left loaded. About 20 s
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import assert from 'node:assert';

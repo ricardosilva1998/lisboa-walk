@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the Padrão that repeat, painted with numpy; no photo in them. tex/<name>_c colour, _n bumps, _r (green = roughness, blue = metal).
 uv run -q --with numpy --with pillow python parts/padrao/tiles.py [name ...]
 clad: 4.69 m, six courses of bush-hammered limestone slabs; rough: 2.4 m, the same stone without joints; step: 1.6 m, lower half polished tread, upper half tooled riser; steel, bronze.   Paving: beige red dark (rose), pale and dark setts (waves), asphalt."""

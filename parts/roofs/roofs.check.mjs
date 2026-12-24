@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/roofs/roofs.check.mjs [roofs.json ...]      a roof closes on its walls: odd outlines and all roofs of the lists given. No picture, no browser
 import { existsSync, readFileSync, readdirSync } from 'node:fs'; import { basename, dirname, join } from 'node:path'; import assert from 'node:assert';
 const { shape, build, retile, seat } = await import('./roofs.js'), THREE = await import('three');

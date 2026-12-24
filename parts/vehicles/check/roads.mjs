@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Does anything stand in a bus's way, does a wheel run over a kerb? Without a browser, on the walk's own walls, posts and ground of the places that are online:
 //   python3 tools/slot.py node --max-old-space-size=6000 --import ./parts/vehicles/check/roads.mjs parts/holes/dump.mjs --walk <out.json> --light --places <all of app/places.json without vehicles>
 // parts/holes/dump.mjs starts the places; this file takes the place of its gates.mjs. Not here: Rossio, Rua Augusta, Rua da Prata (city/).

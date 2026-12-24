@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // python3 tools/slot.py --pics node parts/river/shaders.check.mjs [--next] [--keep: houses walked away from keep their material, to test one cause] [--out folder]
 // Which shaders are made while somebody walks? The real start (/menu/, PLAY, landing in Rossio), then six stops down Rua Augusta to the river. Counts programs and the time spent waiting for them; the count does not depend on how busy the computer is.
 // Each new program: type, its own key, and what sets it apart from the most similar one that was there; 'made again' = the same key existed and had been thrown away. Fails if the river makes any on foot.

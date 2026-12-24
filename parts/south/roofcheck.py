@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our roofs from above against the laser scan (tools/height.py), without Blender.
 uv run -q --with rasterio --with pyproj --with numpy --with pillow python parts/south/roofcheck.py
 The real pavement at the row lies at about z -0.47, ours at 0.12: LIFT adds that difference to the scan, so both are heights above the pavement. Scan edges are ragged by 1 to 2 m, judge the middle."""

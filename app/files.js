@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Every file the page asks for goes through here: a lost connection is tried again, and whoever waits for the file simply goes on waiting. Only an answer from the server ("not there") is passed on at once.
 // QUICK tries with a growing pause, then the file counts as lost and is asked for every SLOW ms, at once with again(). A try ends after SILENT ms in which no byte of any file has come: on a slow line files wait for each other.
 import * as THREE from 'three';

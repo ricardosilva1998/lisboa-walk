@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The Cascais trains in the shared walk: rail.js says where they are, this file shows them (TRAIN.md, "For near.js"). near.js calls it and passes its helpers. Not switched on yet: see NOTES.md, State.
 import * as THREE from 'three';
 import { LENGTH, place, rail, timetable } from './rail.js';

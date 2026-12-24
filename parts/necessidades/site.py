@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Palácio das Necessidades with its square: levels, streets, palace, chapel, fountain. Built by parts/arte_antiga/stand.py. Numbers: laser (cache/roofmap, groundmap of parts/arte_antiga/cache/roofmap.py) and map lines (ids in the code), photos in STUDY.md."""
 import json, sys
 import numpy as np, shapely

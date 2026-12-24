@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Simple houses and trees of far/: map outlines + laser heights -> far/tiles/*.house. Run after build.py (needs cache/graded.npz and cache/mesh.npz).
 python3 tools/slot.py uv run -q --with numpy --with scipy --with rasterio --with pyproj --with "shapely>=2.1" python far/houses.py
 1. outlines from OpenStreetMap, gaps filled from the city's survey, only where the laser sees something standing, 2. eave, slope or flat from the laser points inside, 3. convex parts with one roof plane per free side (party walls end in gables), 4. walls that show, 5. trees = tops of the leaf canopy."""

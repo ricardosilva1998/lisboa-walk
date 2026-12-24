@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The simple city as the walk sees it (far/tiles.js): it hides ground by whole triangles and houses as a whole, each by its middle. Read by plan.py, for an outline without gaps."""
 import gzip, json, pathlib, struct
 import numpy as np

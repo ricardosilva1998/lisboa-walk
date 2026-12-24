@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The hair of this monument, one cut for nearly all heads (photo 1, enlarged): a calm smooth crown, short deep notches only near the lower edge of the fringe, the ear quite free, a heavy square lock behind it.
 bob(G, length, fringe, ...) instead of hair() + locks() + ragged()."""
 import numpy as np

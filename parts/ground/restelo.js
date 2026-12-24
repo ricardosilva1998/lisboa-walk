@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // White lines for the climb from the Jerónimos past the stadium (photo 22). Every line looks for the middle or the kerb of the road itself, so it stays right when floor.glb is rebuilt.
 //   node parts/ground/strew.check.mjs parts/restelo/floor.glb '^rs_floor_' parts/ground/restelo.js restelo
 import { dashes } from './strew.js';

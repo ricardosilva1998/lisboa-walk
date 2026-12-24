@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The lion beside the Marquês de Pombal: lion(h) on the grid of top.py (same LO, HI; frame there).
 Order matters: body, mass of the mane, head, then the locks from the back to the face, each cutting a dark gap round itself, last the ears."""
 import pathlib, sys

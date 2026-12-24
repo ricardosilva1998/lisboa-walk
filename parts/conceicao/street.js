@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Rua da Conceição in the shared walk: parts/baixa_cross/cross.js plus wall lanterns. At once: floor.glb (carries the walking, backs, roofs, tram wires) and the house rows from far; full(): part.glb and the rows
 import { addRows } from '../chiado/rows.js';
 import { lay } from '../ground/lay-next.js';

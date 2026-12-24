@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Free photos of the park, for looking only: docs/city/photos.py with our own categories and folder.
 lockf -k .slotphotos.lock python3 parts/parque/photos.py check | list parque [2022] | get parque <n>... --to parts/parque/cache/m"""
 import pathlib, sys

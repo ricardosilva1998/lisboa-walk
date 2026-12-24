@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Makes the finished glb files smaller without a visible change; every build script calls it after its export, and a second run changes nothing.
 uv run -q --with numpy python parts/carmo_streets/slim.py [name ...]      ( without names: all files)
 - pictures that several files hold (SHARED) go out; material.extras.shared says which goes where, near.js hands out one copy of tex/<name>.webp

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // CHROME  node parts/sky/walkrec.mjs --out folder [--url https://...|--root folder] [--cpu 4] [--mbit 30] [--mode profile|cast] [--legs 12] [--res 1280x720] [--now]
 //   Walks Rossio, Rua Augusta, lift, Rua do Carmo, Largo do Carmo and back with a slowed computer and an empty cache. profile: which functions ran in every long frame. cast: the picture itself, all the way (frames named by the milliseconds). --now: PLAY as soon as the button is there
 import { spawn } from 'node:child_process'; import { mkdtempSync, rmSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';

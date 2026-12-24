@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Cristo Rei with the south bank from the laser scan, for views from far away (from about 250 m): two draw calls (land with monument, trees), made by far.py.
 //   import { addFarCristoRei } from '/parts/cristo_rei/far.js';  const cristo = await addFarCristoRei(scene);      // in its place in the city; cristo.visible = false hides it
 // Works with any light, fog and shadow map of three.js. Our metres: x east, y north, z up are x, -z, y here. The outline of the bank is BANK in shape.py: inside it the backdrop of far/ must be hidden.

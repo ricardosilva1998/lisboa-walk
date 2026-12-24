@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """python3 parts/vehicles/check/files.py <package's site>: what the tested copy (cache/pkg, made by pack.sh) has changed in it, for sky: "<first 12 of sha256>  <path in the package> < <source>" """
 import hashlib, os, pathlib, sys
 V = pathlib.Path(__file__).resolve().parent.parent; A, B = pathlib.Path(sys.argv[1]).resolve(), V / 'cache/pkg/site'

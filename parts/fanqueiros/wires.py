@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Tram wires: contact wire 5.80 m over the rail (as in Rua da Prata and Praça da Figueira) on the map's tracks, cross wires from wall to wall with wall plates, insulators and clamps; traffic lights and no-entry signs at the crossings -> wires.glb, data/posts.json
 uv run -q --with numpy --with shapely python parts/fanqueiros/wires.py      after houses.py: the plates sit on the piers between two windows"""
 import json, math, pathlib, struct

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What the page needs before it loads anything here: place.json (outline, houses to hide) and walk.json (walls, posts, open borders).
 uv run -q --with numpy python parts/sao_domingos/plug.py        after a change in place.py or largo.py's positions"""
 import ast, json, random, re

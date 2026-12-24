@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Checks the model's proportions on the photos. Needs no Blender: uv run --with numpy --with pillow python parts/north/overlay.py <photo> <scratch folder> [render.png]
 Draws the main edges from sizes.py through the photo's camera, prints how far each picked point of the photo is from the model, and with a render
 (preview.py --photo <photo>) also lays its outlines over the photo. The pictures hold photo pixels: they are refused inside the project."""

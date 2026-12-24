@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Bronze bust of the newspaper's founder, garden of São Pedro de Alcântara (São Roque): bald crown, side curls, moustache and goatee, coat, waistcoat, bow tie. The face is invented, no portrait. Closed all round.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY parts/statues/bust.py   -> cache/bust_coelho.npz (v, f, n, col): metres, origin = middle of the foot on the pedestal, front towards +x, +y to the viewer's right, z up, 1.10 m high. Colour (linear, 0 to 1) and normal per point, no sheet, one draw. Pictures: cache/bust_look/

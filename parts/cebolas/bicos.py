@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Casa dos Bicos, by hand -> bicos.glb.   $U parts/cebolas/bicos.py
 Front from the map (19.1 m) and laser (street -6.65 to -6.92, eave 9.3, three small gable roofs side by side). Frame: u from the left end seen from the square, y into the wall, z up. Openings: bicos_plan.py, read off the photos."""
 import math

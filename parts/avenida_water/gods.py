@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The two stone river gods of the ponds, sculpted with the kit of the arch's river gods (parts/statues/arch_river.py and arch_out.py, read only). Photos avenida-405 (west) and avenida-257 (east), for looking only: faces are invented.
 Both wear cloth from the waist to below the knees at every stage. Units of the kit, front to -y; UNIT metres each; x and z were read off the photos (x = (px - 760) / 350 in the 4 x crop of 405).
 PY = Blender's python:  PY parts/avenida_water/gods.py west|east [save|saved] <out.png> front|left|right|back|head|rim ...      pictures without Blender; `save` thins them into cache/god_<name>.npz"""

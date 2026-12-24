@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Outline and plan picture: place.json, shots/01-plan.jpg, data/border.json. Small (data/map.json, laser), no queue, about 10 s.
 uv run -q --python 3.13 --with shapely --with pillow --with numpy --with rasterio --with pyproj python parts/estrela/plan.py"""
 import sys; sys.path[:0] = ['tools']

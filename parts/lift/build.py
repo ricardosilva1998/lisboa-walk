@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Elevador de Santa Justa. Tower frame while building: u away from Carmo (about east), v about north, z project height; measures from measure.py (NOTES.md).
 blender -b --factory-startup -P parts/lift/build.py            near version: part.blend, part.glb
 blender -b --factory-startup -P parts/lift/build.py -- --far   far version: far.blend, far.glb (same shapes, coarser, plain colours)"""

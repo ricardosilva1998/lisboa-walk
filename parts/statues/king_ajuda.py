@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """King Carlos I before the Palácio da Ajuda: green bronze, uniform with sash and epaulette, long robe over his left shoulder and round the hips, trailing over the block. The face is invented, no portrait.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY -W ignore parts/statues/king_ajuda.py [look]    -> cache/king_ajuda{,_far}.npz (v, f, n, col linear); look: pictures only

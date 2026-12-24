@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Picture maps of Palácio Foz, painted with numpy; nothing comes from a photo. Row 0 is the bottom.
 foz_carve holds the carved pieces as heights (metres); foz.py bends its meshes with the same numbers."""
 import math

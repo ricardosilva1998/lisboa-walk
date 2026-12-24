@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node menu/laid.mjs     writes the yellow "Detailed" outlines into places.json, from the data of what the release really holds. check.mjs fails when they no longer agree: run this again then.
 // New places of the shared scene (app/places.json): the outline their team gives in parts/<part>/place.json. Rossio: its four rows of house fronts (layout.json). Streets: those publish/build.py packs, between their house fronts (city/data/<street>.json).
 import { readFileSync, writeFileSync } from 'node:fs'; import assert from 'node:assert'; import { fileURLToPath } from 'node:url';

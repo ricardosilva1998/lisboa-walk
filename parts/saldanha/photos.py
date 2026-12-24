@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Free photos of Saldanha from Wikimedia Commons, for looking only: docs/city/photos.py with our own categories, and what was taken along the axis.
 /usr/bin/lockf -k .slotphotos.lock python3 parts/saldanha/photos.py list | get <n>... --to reference/refs/saldanha [--w 1280]      list: docs/city/photos/saldanha.json, about 2 minutes (10 questions a minute are allowed)"""
 import json, pathlib, re, sys

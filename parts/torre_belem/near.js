@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Torre de Belém from close by, to walk to over the footbridge and round on the shore. Loads when you come within 330 m and then takes the place of the far version; beyond 390 m the far one is back.
 //   import { addFarTorreBelem } from '/parts/torre_belem/far.js'; import { addNearTorreBelem } from '/parts/torre_belem/near.js';
 //   const near = addNearTorreBelem(scene, await addFarTorreBelem(scene));   and once per frame:  near.follow(camera.position)

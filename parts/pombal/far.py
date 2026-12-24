@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Light version of the figures for views from over 110 m: far.glb, names as in the near files with _far, colours of the painted sheets on the corners.
 After paint.py: python3 tools/slot.py uv run -q --python 3.13 --with fast-simplification --with pillow python parts/pombal/far.py      (numpy and openvdb come from Blender 5.3)
 Each shape is taken coarse from its own distance field: the near mesh has touching skins that no simplifier gets through."""

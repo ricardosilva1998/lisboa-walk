@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Martim Moniz -> part.blend, part.glb. First ground.py and paint.py (uv, seconds), then
 python3 tools/slot.py blender -b --factory-startup -P parts/martim_moniz/build.py [-- --only mundial,chapel] [--noglb]; -- --light makes light.glb instead"""
 import json, math, pathlib, sys

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Street fronts of the houses nobody had built, as a table for the house-row brief.  uv run -q --with numpy --with shapely python parts/nova_do_almada/fronts.py"""
 import json, pathlib
 import numpy as np

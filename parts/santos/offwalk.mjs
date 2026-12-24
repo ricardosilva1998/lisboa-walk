@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Every way of ways.json, there and back, with the page's own step and all neighbours, without a browser; like tools/waysout.mjs it waits for ground and places, here every 10 m of the way.     [WALK=site PLACES=a,b] node parts/santos/offwalk.mjs [names]
 import { readFileSync } from 'node:fs'; import { Vector3 } from 'three';
 process.env.WALK ??= new URL('cache/nx/', import.meta.url).pathname; globalThis.walk = { covered: true }; globalThis.location = { search: '?places=' + (process.env.PLACES ?? 'santos,rocha,cais_do_sodre,cais_platforms,cais_ferry') };

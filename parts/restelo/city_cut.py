@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The simple city's own ground round here, cut once -> cache/city.npz (T triangles, K kind). Our floor meets it at the border.
 uv run -q --with numpy python parts/restelo/city_cut.py"""
 import json, pathlib

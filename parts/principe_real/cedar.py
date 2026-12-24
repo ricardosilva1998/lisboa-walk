@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The giant cedar (Cupressus lusitanica, 1872) of Jardim do Príncipe Real on its round iron trellis -> glb/cedar.glb, glb/cedar_far.glb. Origin at the trunk's foot (-661.6, 499.1), z 0 = ground there.
 Build, needs no Blender:  uv run -q --with numpy --with pillow python parts/principe_real/cedar.py [tex]      (tex: draw the leaf picture again)
 Pictures with Blender:    /usr/bin/lockf -k parts/principe_real/cache/.blender.lock python3 tools/slot.py blender -b --factory-startup -P parts/principe_real/cedar.py -- --shot [169 176 37 163]

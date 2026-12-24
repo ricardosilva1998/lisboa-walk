@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reference photos of the MAAT and the Tejo power station from Wikimedia Commons, for looking only (author and licence are in photos.json).
 python3 parts/maat/photos.py list | thumbs <n>... | get <n>...    pictures go to reference/refs/maat-<n>.jpg (-s = small; not in git)"""
 import pathlib, sys

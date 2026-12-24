@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Puts the four victories into a monument glb as an object of their own, monument_victories, and takes the stand-ins out of monument_figures, without Blender (seconds). A test of the joining: never writes part.glb.
   uv run --with numpy python parts/monument/victory_put.py [new] [in.glb] [out.glb]      (default: part.glb -> cache/part_victories_test.glb)
 Reads cache/victory_release/ (mesh and three pictures, a frozen copy); `new` first renews that copy from cache/victory_low.npz and tex/victory*.webp.

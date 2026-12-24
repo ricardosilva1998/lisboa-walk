@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shared by all scripts of this part: shapes (parts/carmo/kit.py, parts/buildings/mesh.py), materials, and piece() / save().
 A module (station.py, market.py ...) has  FLOOR = ground height there, FLOOR_AT = outline of the test floor, and  def pieces(b): b.piece('station_front', fn, fn2, cell=2.); b.copies('lamp', fn, [(x, y, z, turn)...])
 Each fn(m) adds shapes to the Mesh m in project metres (x east, y towards the theatre, z up). Draw a front as (o out, y right, z up) in its own Mesh and place it with stand(m, src, a, b): a = its left end seen from outside.

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Edges of our house rows that look onto our ground and have no front in data/houses.json (the street rule of parts/chiado/fronts.py drops an edge more than 11 m from a mapped street).
 uv run -q --with "numpy<2.3" --with shapely --with scipy --with pyproj --with rasterio python -W ignore parts/cais_do_sodre/fronts.check.py"""
 import json, math, sys, pathlib, numpy as np, shapely

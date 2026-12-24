@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Floor pictures of the square, cut stone by stone with the tool of parts/avenida/tex.py (imported, never edited); drawn after photos 117, 878 (looked at only).
 maze = the woven bands of the obelisk's island: narrow light bands in three directions that run close beside each other, bend, hook and cross.
 uv run -q --with numpy --with pillow --with scipy python parts/restauradores/paving.py [maze] [ship] [slab] [ribbon] [--small]      slab: also the wall blocks and the road without gutters"""

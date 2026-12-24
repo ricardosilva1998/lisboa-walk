@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The online version as a visitor sees it: python3 tools/slot.py --pics node parts/cristo_rei/live.mjs --out <folder> [--url http://...] [--res 1536x960]
 // --local: this project's own page instead of the online one; --next: with the working copy (folder name + _next) in place of this one; --only a,b; --lift: rides up and down, walks against railing and table; --wall: only up, the painted wall, down, two evangelists
 // Presses Play, waits for the street, then stands where the menu's Cristo Rei entry lands you, walks round and looks across from Lisbon.

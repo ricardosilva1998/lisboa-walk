@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Rossio station above the doors, first part: string course, piers, main cornice, pinnacles, cresting. Windows: station_top_first.py, clock turret: station_top_turret.py, tools: station_top_cut.py. Put together in station.py.
 Read from photo 412 (straight front, 39.5 px/m) and, for the shapes of the carving, 531; z heights are given as pixel rows of 412."""
 from station_top_cut import *          # noqa: F403

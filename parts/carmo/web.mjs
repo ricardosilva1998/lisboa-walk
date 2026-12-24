@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // python3 tools/slot.py --web node parts/carmo/web.mjs <folder>     the church in the real browser page: errors, speed, three pictures. Needs npm start.
 import { spawn } from 'node:child_process'; import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
 const out = process.argv[2], dir = mkdtempSync(join(tmpdir(), 'carmo-')), sleep = ms => new Promise(r => setTimeout(r, ms)), late = setTimeout(() => { console.error('gave up after 85 s'); chrome.kill(); process.exit(1); }, 85e3);

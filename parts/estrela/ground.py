@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground of square, garden and Calcada da Estrela by plain code: one net of cells over the whole outline, so that no two surfaces can leave a gap; kerbs, steps and pond edges stand where neighbours differ in height.
 uv run -q --python 3.13 --with shapely --with numpy --with pillow --with rasterio --with pyproj --with scipy python parts/estrela/ground.py      -> floor.glb, data/walk.json, cache/floor.npz (about 40 s)"""
 import sys; sys.path[:0] = ['tools']

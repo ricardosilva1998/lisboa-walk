@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stone body of the war memorial (frame and sizes: BRIEF.md, measured in photos 275 and 263 with measure/cam.py).
 body(h): die with letters, volutes, garland, base, plaque plinth and bronze palms as one distance field (baked by sculpt.py). crest(h): one pair of shields with sword and laurel on its low wall, in its own frame (x outwards, z up); it stands four times on the diagonals.
 steps(): slab, curved steps and podiums as a plain mesh in stone tiles."""

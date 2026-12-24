@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """White marble bust of a bearded man with long hair and a cloak on its round pedestal on two square steps, square west of the Museu Militar (photo santa-apolonia-230). Face of nobody, no writing.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     $PY -W ignore parts/statues/apolonia_bust.py [look]    (0.7 GB, may run outside the queue)    -> cache/bust_apolonia{,_far}.npz (v, f, n, col linear); look: pictures only

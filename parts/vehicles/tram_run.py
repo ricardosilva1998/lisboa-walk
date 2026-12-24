@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The tram for running in the browser, made of the pieces of tram.py: parts/vehicles/tram.glb (near) and tram_light.glb (far). How to move it: "Running the tram" in NOTES.md.
 Here the nose looks to +Y (-Z in the browser), x > 0 is the right side with the doors in use; origin on top of the rail, in the middle between the axles.
     blender -b --factory-startup -P parts/vehicles/tram_run.py -- [--light | --near | --walk] [--draft] [--wire 5.8] [--doors 0..1] [--sign 0..3 0..2]

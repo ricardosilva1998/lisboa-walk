@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // (owner)
 // python3 tools/slot.py --web node <this file> [--url https://...] [--visit first|again|wait] [--shot folder]
 //   no --url: the package in .public/site. first (default): empty cache, PLAY as soon as it can be clicked. again: same, on a second visit. wait: empty cache, 20 s in the menu, then PLAY.

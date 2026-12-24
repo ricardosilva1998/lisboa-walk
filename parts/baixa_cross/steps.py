@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Gaps and steps over 4 cm along walking lines over floor.glb of both places: uv run -q --with numpy --with trimesh python parts/baixa_cross/steps.py"""
 import numpy as np, trimesh
 LINES = {'cross_assuncao': [('Crucifixo to Áurea', (-68.5, -258), (-45, -258.3)), ('Áurea E-W', (-48, -258.3), (-28, -258.5)), ('to Augusta', (-28, -258.5), (10.6, -258.8)), ('Áurea N-S', (-38.5, -253.6), (-38.5, -262.5)), ('Sapateiros N-S', (-2.4, -254.2), (-2.4, -263.1))],

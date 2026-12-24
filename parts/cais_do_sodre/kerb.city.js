@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The border with Praça do Comércio (y -818.8, x -91.5 to -66) in the real walk: walks over it at three places both ways (and once on to our strip beside the navy block), then compares the floors as they are DRAWN. CHECK=parts/cais_do_sodre/kerb.city.js zsh parts/cais_do_sodre/city.sh join_road,beach parts/cais_do_sodre/cache/kerb
 (async () => {
   const q = city.square, wait = s => new Promise(r => setTimeout(r, s * 1000)), t0 = performance.now(), late = () => performance.now() - t0 > 90000, d = y => q.town.drop(y);

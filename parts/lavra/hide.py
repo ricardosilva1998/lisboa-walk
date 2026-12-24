@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What of the simple city goes away for this place: hide() -> small areas for place.json.
 The page takes houses, trees, lamps and ground triangles away by their middle. With whole house outlines 550 m2 of ground went too, in yards and streets behind our houses (found by the Coliseu session, 24 December).
 So: one small area on the middle of every house and lamp that stood in our houses, and one on every ground triangle that would lie over our floor. Everything else stays. Run build.py again with a new city; cache/holes.py shows what is missing."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Gives simple houses back that stand inside our outline but that we do not draw: a slit 4 cm wide from the outline to the middle of the house, because the page hides a house by its middle (far/data/houses.json). Run after snap.py --write. `ground` in place.json keeps the outline without slits for ground.py.
 uv run -q --with numpy --with "shapely>=2.1" python parts/martim_moniz/slits.py"""
 import json, pathlib, numpy as np, shapely

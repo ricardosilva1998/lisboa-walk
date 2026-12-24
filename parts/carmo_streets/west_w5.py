@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """W5, the white walkway house -> w5.blend, w5.glb: python3 tools/slot.py blender -b --factory-startup -P parts/carmo_streets/west_w5.py [-- quick]
 Read from lift-105 (heights, against the walkway floor 31.28 and the eave of E5, +-0.3 m) and 148 (two long balconies one floor apart, the upper one right under the attic; hooks, blank stone over the top windows, reliefs, square windows between flat pillars). The painted stand-in in houses.py has the upper balcony one floor too low.
 W4, the same front's last two bays, still comes from parts/carmo/terrace.py (its STREET). Ground floor and lower rows: invented, no photo shows them."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The berths of parts/docas (Doca de Santo Amaro) as a list for addBoats: data/santo_amaro.json. Only reads their build.py. The tour boats (cruiser, 17 m) stay theirs.
 uv run -q --with numpy --with shapely --with scipy --with pillow python parts/boats/santo_amaro.py"""
 import json, math, pathlib, sys

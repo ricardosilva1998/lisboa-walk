@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The part in the real page, with the light and the eye of the browser: picture and speed per view.
 // The test page darkens x -56 to -47 below 4.5 m (rooms of the west row; the real walk leaves this out beyond y -89), so the lift is shown 40 m further west.
 // python3 tools/slot.py --web node parts/lift/web.mjs <folder for pictures> name:x,y,z:x,y,z[:mm] ...      other parts: PARTS=road,lift

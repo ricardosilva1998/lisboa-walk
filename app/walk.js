@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The square at the end of the street: loads the accepted parts of Rossio (walk.json, one word per part) beside the running street page and draws them into the same picture.
 // Rossio stays a scene of its own, with its own sun, shadow map, probes and baked light; the street keeps its own too. city/main.js calls it: see "Rossio" there.
 import * as THREE from 'three';

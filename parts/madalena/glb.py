@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground, backs and roofs -> floor.glb (light, carries the walking) and part.glb (near), without Blender.   $U parts/madalena/glb.py      (place.py and houses.py first; $U: see place.py)
 Pictures: the pavings of parts/figueira/tex_ground, painted by code; wear lies on the vertices."""
 import io, json, struct, sys

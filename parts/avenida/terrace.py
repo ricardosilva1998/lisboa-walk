@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The Marques monument for walking: its terrace and steps as floor triangles, everything a body bumps into as walls. Read from marques.glb, so it follows the model.
 floor(): [[[x, y, z] * 3], ...] in project metres; walls(): polygons in project (x, y)"""
 import json, pathlib, struct

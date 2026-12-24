@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the bronzes, painted with numpy by the tools of the King José; no photo in them: zsh parts/arch_men/tools/py.sh parts/eca/tools/paint.py <part> [pieces] -> parts/<part>/tex/. Special places of a part: colour(P, name, points, normals) in its colours.py."""
 import importlib.util, pathlib, sys
 import numpy as np

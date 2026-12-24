@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Pictures and walks of our place in the real walk page (CHROME: tools/walkpage.mjs).   SLOT_LIMIT=300 python3 tools/slot.py --pics node parts/ajuda/look.mjs [name,name] [--walk]      --walk: all pictures, then these ways; without a name: everything as far as the time reaches
 // Views: views.json, true heights. --walk: follows ways.json (near.check.mjs --ways) in the page's own steps; of legs over 45 m both ends. Says where it stops.
 import { mkdirSync, readFileSync } from 'node:fs';

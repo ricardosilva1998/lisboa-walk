@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Floor of the square and its streets, walls and posts for walking, outline. Writes data/floor.json, data/walk.json, place.json, cache/floor.png.
 uv run -q --offline --with numpy --with pillow --with shapely --with mapbox-earcut python parts/municipio/floor.py
 Everything is one net of triangles that share their corners: the pattern (parts/calcada_square/kit), kerbs and rails are cut out of it, nothing lies on top of anything. Roads lie KERB below the pavements."""

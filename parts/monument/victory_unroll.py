@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 import sys; sys.path.insert(0,'tools'); import guard
 import json, numpy as np
 sys.path[:0]=['parts/monument','parts/monument/measure']; sys.dont_write_bytecode=True

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Santa Apolónia: overhead wires of the three tracks and the river road lamps -> parts/props/station_lines.glb (nodes `wires`, one mesh, and `lamps`, instanced).
   uv run -q --with numpy --with pillow python parts/props/station_lines.py [--draw out.png]
 Reads parts/santa_apolonia/data/{tracks,things}.json and place.json; station frame as floors.py (o out of the front, y along it)."""

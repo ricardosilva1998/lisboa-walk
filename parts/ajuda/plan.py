@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Outline of the place, its borders with heights, and the plan picture -> place.json, data/borders.json, shots/01-plan.jpg.   ../belem_river/run.sh ../ajuda/plan.py"""
 import sys; sys.path[:0] = ['tools', 'far', 'parts/ajuda']; import guard
 import json, pathlib, numpy as np, osm, study as S

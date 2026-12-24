@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the ground and the Adamastor's light version: data/*.webp, data/adamastor_far.glb. Needed again only when a source changes.
 uv run -q --with numpy --with scipy --with pillow --with trimesh python parts/santa_catarina/pictures.py
 Drawn by code or taken over from our own parts (Sao Roque: stones, setts, wall; Principe Real: ground cover; statues: figure)."""

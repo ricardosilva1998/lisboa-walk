@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Brings the project folder up to a release: python3 parts/sky/live.py [--go]      the teams' r33 set folders go live, then the shared lists of the package. Without --go it only says what it would do.
 Files newer in the folder stay (a team is working on them), every replaced file is kept in cache/w/before-r33go/. The teams' own scripts come with their sets, those of far/ do not (City)"""
 import hashlib, pathlib, shutil, sys, time

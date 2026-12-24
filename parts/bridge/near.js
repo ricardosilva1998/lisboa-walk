@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The Ponte 25 de Abril from close by, as a place of the shared walk (form: parts/sky/NOTES.md, "How a new place plugs in").
 // It has no ground of its own: the outline in place.json is only the line of its axis, there and back, so nothing of the simple city is hidden.
 import * as THREE from 'three';

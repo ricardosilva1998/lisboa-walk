@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What the corner houses heritage.py and no69.py share on top of houses.py: a side front that starts at the corner, iron pictures of their own (houses2_tex.py), a thin moulding along any line, zinc roofs with dormers."""
 import houses
 from houses import *

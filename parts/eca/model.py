@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Eça de Queirós and Truth: metres; origin = middle of the slab on the lawn, z up; they look to -y, x is to their left (right in the photos)."""
 import numpy as np
 AT, TURN, Z = (-466., -331.), 66., 22.64      # place in the city: laser scan; square to Rua do Alecrim (Alecrim session), so -y turns to 24 degrees south of east; the lawn falls from 22.71 to 22.39 under the slab

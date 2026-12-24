@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Trial, never released: the theatre with the gable relief and roof figures of parts/statues in place of the stand-ins, plus a check of how they fit.
 python3 tools/slot.py blender -b --factory-startup -P parts/north/trial_figures.py -- --out parts/north/cache/trial [--lift 0] [--noglb]
 Writes cache/trial/theatre.blend (one collection, like part.blend), theatre.glb and four pictures. In the browser: web.mjs --swap north=cache/trial/theatre.glb

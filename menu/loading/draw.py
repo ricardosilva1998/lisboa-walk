@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """python3 menu/loading/draw.py      writes title.svg and the figures *.svg: everything drawn by us, no fonts, no picture from outside."""
 import math, pathlib
 HERE = pathlib.Path(__file__).parent

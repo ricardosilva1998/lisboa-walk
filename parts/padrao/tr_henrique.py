@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Prince Henry at the prow as two traced halves (see relief.py): henrique_w on photo 33 (1608 wide), henrique_e on photo 1 (1801 wide). x to the right, y down.
 Depths are metres from the middle plane of the figure (u0 = 0), plus = towards the viewer. Head, hat, caravel and a clothed body that closes chest, back and shoulders come from the kit (henrique in fig_west_front.py).
 The gown is one carved piece per half (K): its outline in front and behind lies on the middle plane (rim = -U), so both halves meet there without a seam; it runs on behind the neighbours and into the ramp.

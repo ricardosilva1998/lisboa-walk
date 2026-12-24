@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Things on the promenade: tree frames, slatted benches, bollard row, rusty light masts; and where the trees stand -> trees().     Self-check: ./run.sh things.py"""
 import math
 import numpy as np

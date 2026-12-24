@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/trees_lamps/grass.check.mjs : the grass kit's scatter, without a browser
 import { register } from 'node:module'; import assert from 'node:assert';
 register('data:text/javascript,' + encodeURIComponent(`export const resolve = (s, c, next) => s === 'three' ? { url: ${JSON.stringify(new URL('../../node_modules/three/build/three.module.js', import.meta.url).href)}, shortCircuit: true } : next(s, c);`));

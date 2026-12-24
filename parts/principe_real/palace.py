@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Palacete Ribeiro da Cunha (EmbaiXada), Praça do Príncipe Real 26: glb/palace.glb, glb/palace_far.glb. Always one Blender job of this place at a time:
 /usr/bin/lockf -k parts/principe_real/cache/.blender.lock python3 tools/slot.py blender -b --factory-startup -P parts/principe_real/palace.py [-- --noexport | --shot 24,67,win,... [--scale .75] [--samples 64] [--far]]
 Shape: palace_shape.py, pictures: palace_paint.py, tests without Blender: palace_test.py. The kit of parts/north and parts/buildings is imported, never changed.

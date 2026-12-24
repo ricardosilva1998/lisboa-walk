@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The laser scan far beyond the edges of far/ (reference/dgt/ reaches some 8 km further north, east and south) for the backdrop in outside.py: far/cache/around.npz, a 4 m grid in our metres with
 ground (nan: no scan), over (metres above the ground) and kind (0 open, 1 house, 2 trees).
 python3 tools/slot.py uv run -q --with numpy --with scipy --with rasterio --with pyproj --with "shapely>=2.1" python far/around.py"""

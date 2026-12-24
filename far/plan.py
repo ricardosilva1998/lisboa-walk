@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The map of an area as one small file for the other parts: every house, street, wall, water edge and tree with its map number, in our metres.   python3 far/plan.py west north
 Writes far/cache/plan-<area>.json: {"houses": [...], "streets": [...], "areas": [...], "trees": [[x, y], ...]}
 house, area: {"id": "w24341353", "tags": {...}, "outline": [[x, y], ...], "holes": [[...]]}; street (also rails, walls, fences): {"id": 118490306, "tags": {...}, "line": [[x, y], ...]}

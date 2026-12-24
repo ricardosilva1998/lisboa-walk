@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Poses the pool figures in Blender and freezes their skin for quick.py (cache/skin<sex>.npz), so that a change of pose, grip or face shaping can be seen in the clay
 preview before a build. No mesh, no bake, no pictures; writes no game file. From the project root:
 python3 parts/statues/q.py first && python3 tools/slot.py blender -b --factory-startup -P parts/statues/pose.py -- triton[,mermaid]"""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """uv run --with numpy --with trimesh --with rtree --with scipy --with pillow python parts/vehicles/check/headroom.py : who walks about inside (`walk`, `floors` in ride.js): how close does the eye come to a wall, a pole or the roof? Under .14 m the camera cuts them open (near plane .1)."""
 import json, pathlib, subprocess, numpy as np, trimesh
 H = pathlib.Path(__file__).resolve().parent.parent; bad = 0

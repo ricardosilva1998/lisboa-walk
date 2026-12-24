@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Eduardo Coelho with the newsboy, garden of São Pedro de Alcântara: metres; origin = middle of the monument on the garden ground, z up; front to -y, x is to the right in the front photos.
 Measured twice from five photos solved together (cache/solve.py and the stone helper), top 5.0 as in the study of São Roque (parts/sao_roque/STUDY.md)."""
 AT, TURN, Z = (-365., 244.), 0., None      # place: São Roque session (parts/sao_roque/garden.js); ground height still to come

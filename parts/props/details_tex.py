@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One shared sheet for details.py, drawn here, nothing from photos: tex/props_detail.webp (colour + cut-out alpha), props_detail_n.webp (relief), details.json (cells as u0, v0, u1, v1).
 uv run -q --with numpy --with pillow python parts/props/details_tex.py"""
 import json, math, pathlib

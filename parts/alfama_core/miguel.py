@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Shapes of the church São Miguel. Frame: u along the front from its west corner to the east, v inwards (north), z as everywhere; origin and turn in FRAME.
 Measured with photo 14 (camera CAM14, about 5 cm on the front, 20 cm on the towers), photos 12, 26 and 33 (long side, tower tops), the laser (ridge, eaves, tower heights) and OSM (plan).
 Not seen in any photo: east side and its low annex. A wall is drawn as (o out, y to the right seen from outside, z), as in parts/alfama/church.py, whose helpers it uses."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Our houses on Rua dos Sapateiros south of Santa Justa, every street front of each, by the rules of city/baixa.py -> data/list.json   (facts from photos: data/hand.json)
 uv run -q --with numpy --with rasterio --with pyproj python parts/sapateiros_south/houses.py
 Corner houses at Santa Justa and Vitória are west's, those at São Nicolau and Conceição conceicao's; the bank 689733366 stands in parts/aurea_south with its front here."""

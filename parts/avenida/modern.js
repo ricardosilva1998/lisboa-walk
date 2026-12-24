@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Office and hotel fronts of 1930 to 2010 (docs/city/avenida.md, 4 b and c), built in the page from the same list as parts/chiado/rows.js: { id, a, b, z, top, base, upper, plaster, style, panel }.
 // panel: colour of the field under each window (styles piers and glass); bay: metres from window to window.
 // style: grid (windows in stone frames), piers (stone from bottom to top between tall windows), band (long rows of windows), glass (thin mullions, dark strips). One mesh for all, two materials.

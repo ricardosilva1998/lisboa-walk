@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Fountain mask of the Palácio das Necessidades: angry man's face blowing water, ivy wreath, shell hood reaching over the forehead with a crest above, a fish head on each side, scrolls under the chin, ribbed cushions on a moulded foot; one kind, four places round the obelisk. Photos: necessidades-107 (front), 179 (side), 192.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY -W ignore parts/statues/mask_necessidades.py [look]    -> cache/mask_necessidades{,_far}.npz (v, f, n, col linear); look: pictures only

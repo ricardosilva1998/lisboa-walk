@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/avenida/modern.check.mjs      every face of the modern fronts looks the way its corners turn, no broken numbers, size
 import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import assert from 'node:assert'; import { modern } from './modern.js';
 const list = JSON.parse(readFileSync(new URL('./data/houses.json', import.meta.url))).filter((f) => f.style), M = modern(list, new THREE.Material(), new THREE.Material()), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3(); let wrong = 0, all = 0;

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Can you walk everywhere? Floor (cache/floor.npz) and data/solid.json on a 0.3 m grid; from the middle of the square on foot to every way out. No Blender, no browser.
 uv run -q --with numpy --with scipy --with "shapely>=2.1" python parts/martim_moniz/check.py [picture]"""
 import json, math, pathlib, sys

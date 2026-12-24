@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Makes a numbered set of the arch's figures for parts/arch: the accepted cache/arch_<name>[_far]_new.npz under their plain names, each a little lighter so that it stands in the tone of the stone round it.
 python3.13 parts/statues/arch_set.py 2   -> parts/statues/cache/arch_set_2/ ; never write into a set that was handed over: take the next number. Then: cache/arch_check.py <folder>"""
 import pathlib, sys

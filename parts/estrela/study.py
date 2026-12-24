@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Measures the Basílica da Estrela, its square and the garden in the laser scan and the map.
 uv run -q --python 3.13 --with rasterio --with pyproj --with shapely --with pillow --with numpy --with scipy python parts/estrela/study.py [x0 x1 y0 y1 step out.png]   -> relief picture with map lines, list of what the map knows"""
 import sys; sys.path[:0] = ['tools', 'far', 'parts/sao_vicente']

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/vehicles/check/views.next.mjs : writes views.next.json, the views of train, ferry and buses for view.mjs --next, from their own lines
 import { readFileSync, writeFileSync } from 'node:fs'; import { timetable, rail } from '../rail.js'; import { track } from '../run.js';
 const read = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url))), p = timetable(read('rail.json')), D = read('traffic.json').lines, V = {};

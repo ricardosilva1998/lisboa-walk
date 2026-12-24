@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What age() costs in milliseconds a frame, on and off in turns in one page (CHROME: tools/walkpage.mjs). Alone on the machine:   python3 tools/slot.py --web node parts/ground/cost.mjs
 import { walkPage } from '../../tools/walkpage.mjs';
 const VIEWS = [[[-1180, -560, -4.6], [-1150, -565, -6.8]], [[-1180, -560, -4.6], [-1176, -561, -7]]];      // Santos: across the square, and down at the stones, the worst case

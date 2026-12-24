@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // tools/zonecheck.mjs on another copy of the walk: ROOT=parts/santa_apolonia/cache/root (root.py). STEPS=seams,ways runs only these steps. Started by zone.py. (CHROME: slot.py sends it to the MacBook.)
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'; import { resolve } from 'node:path';
 const root = resolve(process.env.ROOT ?? '.'); if (!existsSync(root + '/far/tiles')) throw new Error('no copy of the walk: ' + root);

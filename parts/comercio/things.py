@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What stands on the floor and is only drawn near the eye: tram rails, stone drums and pillars, corner posts of the river terrace, masts, lamps. floor.py calls it and writes cache/things.npz.
 Places: OpenStreetMap, and photo 618 with its camera solved (3.5 px). Heights from the same photo. The five-lantern lamps are plain stand-ins until parts/props has the real one (LAMPS = False then)."""
 import json, math, numpy as np, shapely

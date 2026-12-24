@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Helpers and materials of the near version (near.py). Everything is drawn in the row frame of build.py: o = out of the front to the water, y = along the row to the east, z = project height; near.py puts the objects in their place."""
 import math, pathlib, random, sys
 import bpy, numpy as np

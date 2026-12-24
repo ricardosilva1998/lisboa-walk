@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Avenida da Liberdade 65 and 67, the yellow house with the pointed windows, as in 2022. Measures, sources, guesses: no65.md. Shared tools and options: houses.py.
 python3 tools/slot.py blender -b --factory-startup -P parts/avenida/no65.py -- --shot photo,front,avenue        no65.blend, .glb, _far.glb and pictures
 Frame: o metres out from the house line (u = -40 + o), y = s - 33.7 (northwards, to the right seen from the avenue), z up."""

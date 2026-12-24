@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Santa Apolónia in the real walk: parts/maat/walkview.mjs (its usage) with our views.json and routes.
 // python3 tools/slot.py --pics node parts/santa_apolonia/walkview.mjs --out parts/santa_apolonia/cache/walk [--only hall,gate]      pictures        ... --walk      doors, platform edges, columns, gate
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

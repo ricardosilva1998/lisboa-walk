@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Reference photos for Largo Trindade Coelho and São Pedro de Alcântara from Wikimedia Commons, for looking only.
 /usr/bin/lockf -k .slotphotos.lock python3 parts/sao_roque/photos.py list [category...] | thumbs <n>... | get <n>...    (at most 30 per turn)
 All candidates: cache/candidates.json. Pictures: reference/refs/sao_roque/saoroque-<n>.jpg (-s = small; not in git)."""

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground and viewpoints -> part.blend, part.glb, data/solid.json.   python3 tools/slot.py blender -b --factory-startup -P parts/alfama/build.py [-- --floor]   (floors.py and paint.py first)"""
 import json, math, pathlib, sys, time
 import bpy, numpy as np

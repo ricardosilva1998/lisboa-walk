@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The light far version: python3 with numpy, no Blender.  uv run -q --with numpy python parts/bridge/far.py
 Runs the building functions of build.py, but every slim bar, cable and rail becomes one line (from, to, width) that far.js draws as a strip facing the camera.
 Writes far.bin: 5 counts (corners, indices, lines, how many of these at the end are thin wires, how many indices at the end throw no shadow), corners xyz, colours, indices, lines (ax ay az bx by bz width), line colours. Axes as in three.js."""

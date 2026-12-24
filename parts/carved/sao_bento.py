@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stone set of the Palácio de São Bento from the kit, measured on photos 245 (70 px per metre in the wing, five times enlarged), 283 and 294. Order: parts/sao_bento/ORDERS.md.
 Every call returns a Piece in metres: o out of the wall, y to the right seen from the front, z up; the zero point is written at each call.
     import sys; sys.path.insert(0, '<root>/parts/carved'); import sao_bento as B

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/sky/recread.mjs folder [least ms]: reads what walkrec.mjs wrote: every long frame after landing with its leg, what changed, the functions that ran (inclusive, own code) and the graphics calls
 import { readFileSync, existsSync } from 'node:fs';
 const [dir, least = 50] = process.argv.slice(2), { mark, legs, rec, files, info } = JSON.parse(readFileSync(dir + '/rec.json')), P = existsSync(dir + '/profile.json') ? JSON.parse(readFileSync(dir + '/profile.json')) : null, t0 = legs[0][1];

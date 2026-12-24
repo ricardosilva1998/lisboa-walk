@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Tree crowns from the laser: outside every house of the map, 4 m or more above the ground -> data/trees.json [x, y, ground, top, m2]. Trunks are guessed at the highest point (+-2 m).
 uv run -q --with numpy --with scipy --with 'shapely>=2.1' python parts/sao_carlos/trees.py"""
 import json

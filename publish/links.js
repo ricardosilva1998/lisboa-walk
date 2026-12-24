@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Only in the online preview: one walk without page changes. The detailed walk (/city/: Rossio and Rua Augusta) loads in a frame behind the menu; it fades in where it is built
 // and the simple city takes over where it ends. The page underneath keeps the keys, the mouse and the menu and passes them on.
 // shortcut: two pictures on one page, goes away when menu, simple city and detail share one scene (app/walk.js)

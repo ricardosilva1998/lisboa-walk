@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground: map surfaces with heights from the laser, stairs step by step, walls to bump into -> data/floor.json, cache/ground.png
 uv run -q --python 3.13 --with numpy --with scipy --with "shapely>=2.1" --with triangle --with pillow python parts/sao_bento/ground.py       (after scan.py, export.py, outline.py; no Blender)
 After the model of parts/santa_catarina/ground.py: every region has its own height; where two neighbours differ, the edge between them becomes an upright face by itself. A height is a plane fitted to the laser cells one can see from the point: a cell behind a retaining wall never counts. At an open border the ground runs into the neighbour's height (Estrela: the agreed points, else the simple city)."""

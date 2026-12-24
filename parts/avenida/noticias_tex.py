@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the Diário de Notícias building, painted with numpy and pillow (nothing taken from photos).
 uv run -q --with numpy --with pillow python parts/avenida/noticias_tex.py        writes into tex/
   noticias_tile_c, _n.webp    blue-black glazed tiles, 12 x 6 of them on .66 x .66 m, repeats

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node drive/route.mjs [folder]: the first public drive (drive/route.md), checked in Node with the real tiles, the finished parts, the places that are switched on and the real physics. folder: a copy of the walk to check instead of app/, from the project's folder, such as parts/sky/cache/w/walk9. Ends with an error when a big spot exists. A second word, aurea,figueira, switches on more places.
 import { registerHooks } from 'node:module';
 import { readFileSync, existsSync, mkdirSync } from 'node:fs';

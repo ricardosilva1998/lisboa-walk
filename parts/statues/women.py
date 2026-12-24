@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The four seated stone women on the pedestal of the Dom Pedro IV monument (parts/monument/WOMEN.md): mon_justice first.
 A posed CC0 base body (body.py) in a distance field (sdf.py, figures.Sculpt), dressed in the field: seat, dress, mantle and folds are solid forms, as carved stone is.
 Frame: she faces -Y, +X is her left, z 0 = top of the seat block, back at the pier (y 0). Numbers written with F(...) are metres at her real size, 1.85 times life.

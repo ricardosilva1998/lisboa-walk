@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures of the river terminal, all drawn here; adverts, shops and timetable invented. No Blender, about 1 min:
 uv run -q --with numpy --with pillow python parts/cais_ferry/paint.py [name...]      -> tex/cf_*.webp, tex/signs.json {name: [u0, v0, u1, v1, width / height]}"""
 import importlib.util, json, math, pathlib, sys

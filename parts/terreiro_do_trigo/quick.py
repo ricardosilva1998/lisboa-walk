@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Quick look without Blender or browser: flat colours, sun, no shadows. For finding shape mistakes only, never for judging the look.   ./run.sh quick.py [camera ...] [--light]   -> cache/q-<camera>.png"""
 import json, struct, sys
 import numpy as np

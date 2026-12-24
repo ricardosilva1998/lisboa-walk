@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Parque Eduardo VII in simple form, seen from the Marques roundabout (photo 816): lawns, walks, hedges, pillars, lamp posts as one vertex-coloured mesh, and its trees. Terrain: far/cache/graded.npz; plan: far/cache/plan-north.json and the city's tree list.
 uv run -q --with numpy --with shapely --with scipy --with triangle --with pillow python parts/avenida/park.py      writes park.glb and data/park.json (outline in project metres); place.py takes trees() from here
 shortcut: a view, not a finished place: no buildings, no greenhouse, no lake; when somebody builds the park, or far/ its simple streets, take park.glb out of near.js"""

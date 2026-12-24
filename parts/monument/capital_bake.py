@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Test bake of the capital's normals alone, without touching cache/low.blend or the sheets: light mesh, UVs and bake settings as in sheets.py -> cache/capital_bake.blend, which grey.py --capblend shows.
 python3 tools/slot.py blender -b --factory-startup -P parts/monument/capital_bake.py -- [name, default cap] [pixels, default 2048]"""
 import fcntl, pathlib, sys

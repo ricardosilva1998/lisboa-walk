@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """python3 parts/ground/strew.py     The models strew.js fills with strips: pale square basalt worn asphalt kerb paint rail (.glb), each one small triangle with one material. No Blender."""
 import json, pathlib, struct, sys
 HERE = pathlib.Path(__file__).resolve().parent; P = HERE.parent

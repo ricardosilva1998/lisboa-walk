@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The kit seen at eye height, flat light, no relief: a quick look without Blender.   ... python parts/calcada_square/kit/eye.py marques|municipio out.png x y z yaw pitch focal(in picture widths) [width height]"""
 import math, sys, json
 import numpy as np

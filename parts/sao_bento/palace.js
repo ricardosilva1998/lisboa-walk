@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The parliament itself, plain: walls with real openings, cornices, hoods, balustrade, portico with loggia and gable, roofs behind; and the new building of 1999. Measures: STUDY.md 3, heights read off photo 244 at the width of the front.
 // Axes: u along the front to the north-east, v into the building, z height. Returns shapes in the page's world: near: { stone, panes, copies: [{ kind, at }], solids }, far: { stone }.
 // Near by, window stone, columns, balustrades and cornices are the carved pieces of parts/carved (stone.py, data/carved.glb); kit: name -> shape.

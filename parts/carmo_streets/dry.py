@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Preview of arcade.py without Blender, 3 s: uv run -q --with numpy --with shapely --with pillow python parts/carmo_streets/dry.py [w3] [--back] -> cache/d1..d4.png. --back paints faces that look away in magenta"""
 import pathlib; H = pathlib.Path(__file__).resolve().parent
 import sys,types,math

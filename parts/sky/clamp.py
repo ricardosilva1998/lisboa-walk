@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """python3 parts/sky/clamp.py <package>/.public/site [--check]     mirrors that may give "no number": pow(1. - cosine, n), where rounding makes the cosine a little more than 1.
 Sets the limit in every .js of the package; --check only looks. Fails when a pow(1. - ...) is left that it cannot tell to be safe. The teams' own files get the same change later, then there is nothing left to do here."""
 import pathlib, re, sys

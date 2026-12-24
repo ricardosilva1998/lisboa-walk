@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cafe terraces before the yellow house, its neighbours and the pale tiled house (a1358 a1360 a1354) -> data/terraces.json: copies of the shared parasol, tables and chairs for near.js.   $U parts/cebolas/terraces.py      (after floors.py, rows.py, place_trees.py, build.py)"""
 import json, math
 import numpy as np, shapely

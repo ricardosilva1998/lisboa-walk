@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The rings of our Graphify graph (drawn by tools/main/graph/rings.py): point at a dot to see its links, click it to turn it to the right side, drag to turn the wheel.
 const fig = document.querySelector('.graph'), svg = fig.querySelector('.rings'), wheel = svg.querySelector('.wheel'), bar = fig.querySelector('.turns'), about = fig.querySelector('.about'), find = fig.querySelector('.find'), list = find.querySelector('select');
 const small = matchMedia('(max-width: 760px)').matches; if (small) svg.setAttribute('viewBox', '-920 -560 1840 1120');      // the names of single places are hidden there, so the areas move in

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/windows/closed.mjs <zone> …      which windows of parts/<zone>/data/houses.json are closed by the side wall of another front of the same list (frames and balconies stand there, but no panes). Cure, same house at its own street corner: `corner`, parts/chiado/houses.py:74-78, or a smaller `deep` on the front that is named. Another house: look at the floor plans first; on a party wall the windows are wrong, not the wall: end the front there. No browser; seconds, the Bairro Alto about a minute
 // shortcut: looks at the data only; what a near.js hides or replaces is not known here
 import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { house, prepare } from '../chiado/rows.js'; import { loadPieces } from '../../city/build.js';

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Self-check: where can one walk? Floods from the bridge over all floors of the near castle (same rules as far/main.js: up 1.1 m, down 1.2 m, 45 cm free round the body) and prints what is reached.
 uv run -q --with numpy --with scipy python parts/castle/walk.py [picture.png]      after near.py"""
 import collections, functools, json, math, sys

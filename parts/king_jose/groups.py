@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The marble groups: Fame with the elephant (east), Triumph with the rearing horse (west), each with a fallen man, trophies and rock."""
 import numpy as np
 import figures

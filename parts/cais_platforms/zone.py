@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where the platforms lie in the town: which ground of the simple city goes, and what of it we draw again round our own.
 The page hides ground by whole triangles, by their middles. So: every simple triangle that touches our zone (outside the main place) goes, and the parts of it outside the zone come back as our strip.
 uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio python parts/cais_platforms/zone.py   -> data/zone.json {outline, strip: [[kind, 9 numbers]...]}, place.json"""

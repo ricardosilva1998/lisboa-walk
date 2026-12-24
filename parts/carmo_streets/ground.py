@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Floor of Rua do Carmo: heights, surfaces, patterns -> cache/floor.npz (triangles for build.py), data/walk.json, cache/plan.jpg.
 python3 tools/slot.py is not needed (0.5 GB, 20 s): uv run -q --with numpy --with shapely --with pillow --with scipy python parts/carmo_streets/ground.py
 Other scripts here use: sp(xy) -> s uphill, off (+ = east); at(s, off) -> xy; pave(xy), sett(xy) -> height."""

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // python3 tools/slot.py --web node parts/comercio/check.mjs [--views shore,above] [--shot folder] [--old] [--bench] [--lost] [--sleep] [--zoom x,y,w,h] [--js code] [--pre code, before the pictures]
 // Opens the test page in its own Chrome, takes the views, fails on any page error. --bench: milliseconds per picture without and with the square, its draw calls and triangles. --lost: graphics card reset. --sleep: ten seconds asleep.
 import { spawn } from 'node:child_process';

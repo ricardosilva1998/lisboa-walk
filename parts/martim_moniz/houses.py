@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plain house fronts of the place, map + laser -> data/houses.json, the list parts/chiado/rows.js builds.
 uv run -q --with numpy --with "shapely>=2.1" python parts/martim_moniz/houses.py [picture]; check: node parts/chiado/rows.check.mjs parts/martim_moniz/data/houses.json
 Heights come from far/data/houses.json, which moved up to 0.8 m for 7 houses on 23 Dec 04:10, after the last build: a full run needs cache/chain6.sh after it. Only lived() was applied to the built heights."""

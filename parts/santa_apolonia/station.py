@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Santa Apolónia station, head front on the Largo dos Caminhos de Ferro, as in April 2022: dark red plaster, pale stone. First sample: this front and 6 m of both long sides. Measures and sources: docs/city/santa-apolonia.md, section 8.
 python3 tools/slot.py blender -b --factory-startup -P parts/santa_apolonia/station.py -- --shot front,corner,wide        station.blend, .glb, _far.glb and shots/station-*.jpg (pieces and export: parts/avenida/houses.py to houses3.py)
 Frame: o metres out of the front towards the square, y from its north corner to the river corner (left to right seen from the square), z true height; G is the pavement."""

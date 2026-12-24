@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pictures shared by the houses lambertini.py, no65.py and no102.py, painted with numpy and pillow (nothing taken from photos): tex/houses_plain_c, houses_stone_c and _n, houses_rough_c and _n (all neutral, 2 x 2 m, repeat), houses_rail_c (cast iron, alpha = iron), houses_mosaic_c (Lambertini).
 uv run -q --with numpy --with pillow python parts/avenida/houses_tex.py"""
 import math, pathlib

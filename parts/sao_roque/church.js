@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Igreja de São Roque: body, roof and bell tower from the laser scan (eaves 71.4, ridge 77.4, platform 52.8, its steps are in ground.py), front measured in photos (STUDY.md).
 import * as THREE from 'three';
 import { Front } from './front.js';

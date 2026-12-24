@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Builds Sul e Sueste. From the project folder:
 python3 tools/slot.py blender -b --factory-startup -P parts/sul_sueste/build.py -- [--far] [--only station,wings] [--look view,view|all]
 Without --only: part.blend, part.glb (--far: far.glb, floor.glb). --only writes to cache/try/. --look also takes pictures (cams.json) into cache/look/."""

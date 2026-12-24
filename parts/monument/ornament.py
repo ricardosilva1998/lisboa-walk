@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Carved ornament in the round, sculpted as distance fields (sdf.py): capital, ... Heights are metres above the foot of the marble base, as in model.py.
 Each function returns an sdf.Field (and how to unfold it); build.py meshes it into cache/, view.py shows it without Blender. What is read from which photo: NOTES.md."""
 import numpy as np

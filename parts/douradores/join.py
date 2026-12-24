@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One place of the three pieces: uv run -q --with shapely python parts/douradores/join.py (build.py calls it at the end)
 Why one: the page shows only the 2 nearest places in full, and every crossing is a place of its own. As three, the first houses past a crossing stayed raw for 25 m (review, 23 December)."""
 import json, pathlib, shutil

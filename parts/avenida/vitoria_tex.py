@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Stone and window pictures of the former Hotel Vitória, painted with noise (nothing taken from photos): tex/vitoria_pink_c.webp (cream-pink marble, 4 x 4 m), vitoria_grey_c.webp (grey-blue marble, 2 x 2 m), vitoria_print_c.webp (roller shutter left, vertical blinds right).
 uv run -q --with numpy --with pillow python parts/avenida/vitoria_tex.py"""
 import pathlib

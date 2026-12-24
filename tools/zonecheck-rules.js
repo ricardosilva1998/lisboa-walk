@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Pure part of tools/zonecheck.js, so node can test it: where streets cross a zone's outline.   node tools/zonecheck.mjs --test
 export const inside = (poly, x, y) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) c = !c; } return c; };
 // ways: far/cache/ways.json, [id, kind, name, bridge, [a point per metre]]. -> one path per crossing, from about 7 m outside to about 7 m inside

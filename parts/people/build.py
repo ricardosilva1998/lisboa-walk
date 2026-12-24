@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """People, one step per call (each cached as cache/<person>_<step>.blend):
 blender -b --factory-startup --disable-autoexec -P parts/people/build.py -- --person woman --step body
 Steps in order: body, dress, sim, detail, bake, export. Fixed seed per person (cast.py)."""

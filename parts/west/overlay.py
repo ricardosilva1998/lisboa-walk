@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Checks the row on the photos. No Blender: uv run --with numpy --with pillow python parts/west/overlay.py <photo> <scratch folder> [render.png]
 Draws the table's main lines through the photo's camera, prints how far each picked point is off, and with a render (preview.py --photo <photo>)
 lays its outlines over the photo. The pictures hold photo pixels: refused inside the project."""

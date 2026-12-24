@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Padrão dos Descobrimentos in Belém with its square, compass rose, quay and pier, for views from away (from about 60 m): made by far.py and art.py. One mesh, two draw calls.
 //   import { addFarPadrao, PADRAO } from '/parts/padrao/far.js';  const padrao = await addFarPadrao(scene);      // in its place in the city; padrao.visible = false hides it
 // It brings its own ground: hide the simple city's ground, trees and houses inside PADRAO.outline.

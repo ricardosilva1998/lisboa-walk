@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground of the place: outlines painted over each other, each with its own height field, cut into triangles -> cache/ground.npz (V, F, M, UV, T) and cache/walls.json.
 uv run -q --with numpy --with scipy --with "shapely>=2.1" python parts/martim_moniz/ground.py [picture]
 Street layout: the simple city's (far/cache/mesh.npz). Heights: the laser (study.py), smoothed inside each kind of ground only, so walls stay sharp; the last 6 m before the

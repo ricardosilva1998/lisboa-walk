@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Every name a module of a trial copy imports exists there: python3 parts/baixa_cross/imports.check.py <site>      For copies mixed from a package and the folder. exit 1 if one is missing"""
 import pathlib, re, sys
 T = pathlib.Path(sys.argv[1]).resolve(); bad = n = 0

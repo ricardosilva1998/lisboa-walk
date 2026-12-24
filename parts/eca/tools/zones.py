@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Thinning with places that keep more triangles (hands, heads): thin(object, triangles, [((x, y, z), radius, triangles it keeps), ...]). Self-check: python3 tools/slot.py blender -b --factory-startup -P parts/eca/tools/zones.py"""
 import bpy, numpy as np
 def count(o): return sum(len(p.vertices) - 2 for p in o.data.polygons)

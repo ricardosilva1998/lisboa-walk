@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The station's doors in a finished package, with our two near.js on top of it (Assembly, 23 December 21:48): platforms held back, then near and far, page errors after every picture.
 // SITE=<package>/.public/site SLOT_LIMIT=200 python3 tools/slot.py --pics node parts/cais_do_sodre/final.mjs   (CHROME: set by slot.py)
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

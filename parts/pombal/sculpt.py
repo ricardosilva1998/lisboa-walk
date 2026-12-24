@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """One piece from its fine shape to a light mesh with a picture sheet, by the tool of the King José: python3 tools/slot.py blender -b --factory-startup -P parts/pombal/sculpt.py -- marques -> cache/marques.npz"""
 import importlib, importlib.util, pathlib, sys
 import numpy as np

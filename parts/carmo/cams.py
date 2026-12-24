@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Cameras of the photos, solved together with the points seen in them. Church frame: u from the front eastwards along the axis, v to the north, z as in the whole project.
 uv run -q --with numpy --with scipy python parts/carmo/cams.py    prints the errors and writes cams.json
 Anchors: laser scan (roofs, walls, arches) and the map outline, each with its own trust in metres; pixels count 4 px."""

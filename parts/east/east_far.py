@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """What shows behind the row: the São Domingos front with its roof, the cream house left of it, the castle on its hill. World coordinates.
 Places: layout.json "surroundings"; shapes: photos 1455, 1009, 300. Cheap on purpose, at most 5,000 triangles: the church is never nearer than 25 m, the castle 380 m."""
 import json, math, random, numpy as np

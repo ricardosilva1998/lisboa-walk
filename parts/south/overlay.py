@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Check the model against a photo in seconds, without Blender: the build code runs with a stand-in for bpy, a small z-buffer finds the edges and draws them over the photo.
 uv run --with numpy --with pillow python parts/south/overlay.py <photo> <out folder> [--units A,S2] [--crop x0,y0,x1,y1] [--wide 1800]   -> <photo>-edges.jpg and <photo>-model.png. Pictures go to a scratch folder, never into the project."""
 import argparse, contextlib, io, math, pathlib, sys, types

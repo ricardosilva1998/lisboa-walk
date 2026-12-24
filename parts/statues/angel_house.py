@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Pale winged figure for the Moorish walk of Casa do Alentejo (Santo Antão): the robed Michael of `parts/jeronimos/figs`, with raised wings and a rock foot. The real one wears nothing; ours is a clothed adult on purpose.
     PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
     python3 tools/slot.py $PY -W ignore parts/statues/angel_house.py    -> cache/angel_house.npz (v, f, n, col linear)

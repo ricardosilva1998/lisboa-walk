@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The place from 100 m up and more -> above.glb (far/NOTES.md: at most 1 MB, 25,000 triangles). Put together from the light files; rows get roofs over the whole house and windows as dark fields.   ./run.sh above.py, last"""
 import json, math, struct
 import numpy as np, shapely

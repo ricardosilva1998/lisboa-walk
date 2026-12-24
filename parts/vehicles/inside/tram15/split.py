@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """articulado.py with its old inside as nodes of their own, tried on a copy in memory: articulado.py itself stays as it is.
 python3 tools/slot.py blender -b --factory-startup -P parts/vehicles/inside/tram15/split.py ; writes cache/inside/tram15/split.glb (level 0) with articulado_inside_front_0, _middle_0, _rear_0 below the bodies"""
 import pathlib, sys, types

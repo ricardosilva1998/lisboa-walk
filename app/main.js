@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { rossio, get, B, SUN, SUN_COLOR, SHADOW_M, SHADOW_NEAR, SHADOW_FAR, R, westWall } from './rossio.js';

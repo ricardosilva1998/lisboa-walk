@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """silh.py photo seedx y0 y1 [thr]: left/right edge of the object against blue sky per row, sub-pixel. Saves silh_<photo>.npy (v, uL, uR) and prints a thinned table."""
 import sys; sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'tools')); import guard      # ends the script over 2 GB outside the queue
 import sys, numpy as np

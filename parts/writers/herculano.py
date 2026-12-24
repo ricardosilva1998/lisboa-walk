@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Herculano in marble: long bell-shaped coat, short wide cape with a heavy turned-over collar. herculano(h) -> Field, h = cell in metres. Frame and cameras: model.py; read by eye from photos 401 and 201; sides and back invented, the face too.
 Alone, for looking in cells of .010 to .014: herculano_head(h), herculano_hands(h)."""
 import pathlib, sys

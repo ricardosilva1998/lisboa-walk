@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The square for the start screen, seen from 500 m up and more: above.glb, two materials, one picture each. python3 tools/slot.py blender -b --factory-startup -P parts/comercio/above.py
 Flat fronts that wear small copies of the light version's pictures (light.py first), the same roofs and tower tops, and the floor as one picture painted here from floor.npz and wear.webp."""
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))

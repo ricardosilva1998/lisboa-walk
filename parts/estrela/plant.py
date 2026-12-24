@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Garden and street trees on free ground: data/trees.json -> data/trees_placed.json (x, y, z of our floor, height, crown, species), from which parts/trees_lamps/zone_trees.py makes trees_estrela.glb; and data/posts_ok.json, where posts may stand. After ground.py."""
 import json, sys, pathlib; HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); sys.dont_write_bytecode = True
 import ground as G, shapely

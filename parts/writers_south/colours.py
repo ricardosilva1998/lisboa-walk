@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Bronze of the four southern statues: Bolívar and the garland nearly black, the woman dark with pale rain marks (photo 274), O'Higgins brown with grey-green on the embroidery (203), Chopin polished black (251)."""
 import json, pathlib
 import numpy as np

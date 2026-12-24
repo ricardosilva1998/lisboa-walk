@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // CHROME: a new parts/windows/glass.js against the one online (glass.r31.js) on the real page /city/, from the same spots. The two files are exchanged on their way to the browser, nothing on disk changes.
 // SLOT_FIRST=1 python3 tools/slot.py --pics node parts/windows/swap.mjs --out <folder> [--only a,b] [--rounds old,new,old]      pictures, and how much flickers in 40 steps of 23 mm; then: uv run --with pillow --with numpy python parts/windows/swap.py <folder>
 // --patch parts/windows/avenida.json: instead, a row patch: old = the files on disk, new = the same files patched; --spots <file.json>: other places, same form as SPOTS

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Where the figures stand: frame of the pieces (x east, y north of the column's axis; z from the piece's own zero) to project metres. The avenue's frame is parts/avenida/map.py, the axis of the column marques.md."""
 import importlib.util, math, pathlib
 import numpy as np

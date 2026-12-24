@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/loading/street.mjs      a stretch of Rua da Prata as plain triangles for Blender: the same houses, kerbs, rails and wires as in the walk (city/build.js, read only) -> cache/street.bin + street.json
 import { readFile, writeFile } from 'node:fs/promises'; import * as THREE from 'three';
 const nothing = new Proxy({}, { get: (_, k) => k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(4 * w * h) }) : () => nothing, set: () => true });      // the painted dirt is left out: at dusk and out of focus nobody sees it

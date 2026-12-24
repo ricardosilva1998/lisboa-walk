@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // CHROME: bad pixels of the glass, counted by the graphics card: python3 tools/slot.py --pics node parts/windows/nan.mjs [another glass.js]
 import { spawn } from 'node:child_process'; import { launch } from '../sky/usability/s5lib.mjs';
 const port = 41000 + process.pid % 8000, server = spawn('python3', ['tools/serve.py', port, process.cwd()], { stdio: 'ignore' }), all = [...process.argv.slice(2), '/parts/windows/glass.js']; process.on('exit', () => server.kill()); await new Promise(r => setTimeout(r, 1500)); const b = await launch(); let bad = 0;

@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """data/walk.json: walls and posts for the feet, trees. The free side of a wall lies on the left from a to b. python3 parts/sul_sueste/walk.py (no Blender)"""
 import json, math, pathlib
 HERE = pathlib.Path(__file__).resolve().parent; D = json.loads((HERE / 'place_data.json').read_text()); B = D['bodies']; G0 = -6.97

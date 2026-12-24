@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Which streets and stairs of the map can one walk to? A flood over our own floor from Rua da Rosa, with the page's floor, wall and post rules (app/places.js), no browser. Lists every stretch that is not reached.
 // node parts/bairro_alto/walk.check.mjs [x,y]      the start; exit code 1 if a stretch over 3 m is missing
 import { readFileSync } from 'node:fs'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';

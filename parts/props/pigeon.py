@@ -1,3 +1,4 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The pigeon boss of the loading page: builds parts/props/pigeon.blend (collection `pigeon_boss`), all textures made here and packed.
 
     ... blender -b --factory-startup -P parts/props/pigeon.py -- [--shot NAME] [--res 1100] [--samples 96] [--crop x0 y0 x1 y1]

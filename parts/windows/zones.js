@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Window calls of single places, one line each for their near.js. g: the loaded model (Object3D) with the panes; defines: kit.defines. Usage: import { ajuda } from '../windows/zones.js'
 import { glaze } from './glass.js'; import { fittings } from './fittings.js';
 /** Santos: ground floors of the plain blocks are the only openings 2.1 m wide and 2.6 or 3.1 m high */

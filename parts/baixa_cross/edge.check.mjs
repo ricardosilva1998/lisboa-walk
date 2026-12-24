@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Our whole border in the page's own floors: every 25 cm the floor 5 cm inside and 5 cm outside, against the simple city and the places of WALK. Only where a visitor can stand 45 cm away on both sides. No browser.
 // WALK=<site folder> node parts/baixa_cross/edge.check.mjs [place ...]      steps over 5 cm and points without floor; exit 1 over 10 cm or without floor
 const mine = process.argv.length > 2 ? process.argv.slice(2) : ['cross_justa', 'cross_vitoria', 'cross_assuncao', 'cross_assuncao_east', 'duque'];

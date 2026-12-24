@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The docks in the real walk (/city/?places=docas): the page to judge colours in, CONTRACT.md. From parts/maat/walkview.mjs. Its river is still a flat stand-in; the real water: view.mjs --page city.html
 // python3 tools/slot.py --pics node parts/docas/walkview.mjs --out <folder> [--only a,b]      pictures of views.json, or photo<number>
 // python3 tools/slot.py --web  node parts/docas/walkview.mjs --eval <file.js>      asks the running page (the file's last expression). --root <folder>: another copy of the walk, e.g. the sky session's

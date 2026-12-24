@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Doca de Santo Amaro from close by. Loads when you come within 250 m of the docks; within 40 m it takes the place of the far version (row, terraces, quay, pontoons, canopy). Boats and chairs change one by one: rich ones near you, light ones beyond.
 //   import { addFarDocas } from '/parts/docas/far.js'; import { addNearDocas } from '/parts/docas/near.js';
 //   const near = addNearDocas(scene, await addFarDocas(scene));   and once per frame:  near.follow(camera.position)

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // node parts/stairs/stairs.check.mjs      closed shapes, right way round, walked up and down on both edges, nobody falls off or gets stuck
 import assert from 'node:assert'; import * as THREE from 'three';
 import { along, flight, terrace, railing, join, walker, written } from './shapes.js'; import { clear, over, copies, materials } from './stairs.js'; import { PATTERNS, inked, solid } from './patterns.js'; import { visitor } from './walk.mjs';
