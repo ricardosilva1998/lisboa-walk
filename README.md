@@ -50,7 +50,7 @@ The scripts don't run from this repository alone either. Most of them read map d
 
 ## Follow
 
-[X](https://x.com/R1C4RD098) · [Instagram](https://www.instagram.com/r1card0s98/) · [GitHub](https://github.com/ricardosilva1998)
+[X](https://x.com/R1C4RD098) · [Instagram](https://www.instagram.com/r1card0s98/) · [Reddit](https://www.reddit.com/user/R1C4RD0R6/submitted/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7541817948861091840/) · [GitHub](https://github.com/ricardosilva1998)
 
 ## Licence
 
