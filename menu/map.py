@@ -114,13 +114,13 @@ out['net'] = d(pieces, False)
 # ---------- relief: light from the north-west on the smoothed ground, as see-through shadow only. height: metres on a 64 m grid, rows from south to north, so that names stand on the hills
 z = np.load(FAR / 'cache/graded.npz')['z']; assert z.shape == (Y1 - Y0 + 1, X1 - X0 + 1), 'far/cache is of another area than far/ground.py'; out['height'] = {'x': X0, 'y': Y0, 'step': 64, 'n': len(range(0, z.shape[1], 64)), 'z': np.round(nd.gaussian_filter(z, 8)[::64, ::64]).astype(int).ravel().tolist()}; z = nd.gaussian_filter(z, 5)[::5, ::5]; gy, gx = np.gradient(z, 5.0); a = math.radians(315 - 341.9); lx, ly = math.sin(a), math.cos(a); dark = np.clip((gx * lx + gy * ly) * 170, 0, 90).astype(np.uint8)[::-1]
 shade = io.BytesIO(); Image.fromarray(np.dstack([np.full_like(dark, 40), np.full_like(dark, 48), np.full_like(dark, 60), dark]), 'RGBA').save(shade, 'webp', quality=70, method=6); out['relief'] = [X0, Y0, X1, Y1]
-# ---------- stops where the key E lets you on, all lines of the vehicles team's list: [line numbers, x, y]. Free spots beside the doors within 30 m, also across the street, are one stop
+# ---------- stops where the key E lets you on, all lines of the vehicles team's list: [line numbers, x, y]. Free spots beside the doors within 30 m, also across the street, are one stop. Then its name, and the free spot nearest to the middle: who goes to the stop is put there, on the pavement
 groups = []
 for s in json.loads((HERE.parent / 'parts/vehicles/ride_stops.json').read_text()):
     near = min((g for g in groups if math.dist(np.mean(g[1], 0), s['stand']) < 30), key=lambda g: math.dist(np.mean(g[1], 0), s['stand']), default=None)
-    if not near: groups.append(near := (set(), []))
-    near[0].add(s['line']); near[1].append(s['stand'])
-out['stops'] = [['\u2002'.join(sorted(g[0], key=int)), *(round(float(v)) for v in np.mean(g[1], 0))] for g in groups]
+    if not near: groups.append(near := (set(), [], []))
+    near[0].add(s['line']); near[1].append(s['stand']); near[2].append(s['stop'])
+out['stops'] = [['\u2002'.join(sorted(g[0], key=int)), *(round(float(v)) for v in np.mean(g[1], 0)), *min(zip(g[2], g[1]), key=lambda q: math.dist(q[1], np.mean(g[1], 0)))] for g in groups]
 lanes = [n[0] for n in out['names'] + out['spots'] if n[0].startswith(LANES)]; assert not lanes, lanes
 print(round(sum(g.area for g in land) / 1e6, 2), 'km2 of land,', len(out['names']), 'names'); assert 5e6 < sum(g.area for g in land) < 24e6 and len(out['names']) > 800 and any(n[0] == 'Rua Augusta' for n in out['names'])
 south = json.loads((FAR / 'data/map-south.json').read_text())      # the far bank round Cristo Rei (far/south.py): to look at only, so no net. Its small streets are the only ones drawn as lines

@@ -1,3 +1,4 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // First visit and walk from Rossio to the river, measured in a real window. Only what Node has built in; Windows or Mac:  node walk.mjs [name] [address]
 // Opens a Chrome of its own (CHROME=path) with an empty profile in this folder, closes only that one, writes <name>.json and pictures into results/
 // SWAP=folder: the online page with the .js files in that folder instead of its own; R.swapped names them. PROFILE=1: with TRACE, the record also says which functions worked

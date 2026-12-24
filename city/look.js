@@ -130,7 +130,7 @@ vec3 streetIn(vec3 R) {      // parasols and tables stand between the picture's 
   c = mix(c, textureLod(envMap, envMapRotation * R, roughnessToMip(.36)).rgb, lowHit);
 #endif
   return c; }`, '#include <aomap_fragment>', /* glsl */`{      // mirror the street in full sharpness, each pane a little out of true
-      vec3 V = normalize(vW - cameraPosition), N = normalize((vec4(normal, 0.) * viewMatrix).xyz); N = normalize(N + .0035 * vec3(sin(vW.z * 2.1 + vW.y * 1.3), sin(vW.y * 2.7 + vW.z * .9 + vW.x), sin(vW.x * 2.3 + vW.y * 1.1))); vec3 R = reflect(V, N); R = around(vW, R); reflectedLight.indirectSpecular = (.08 + .92 * pow(1. - abs(dot(V, N)), 5.)) * streetIn(R); vec2 g = vec2(vW.x + vW.z, vW.y); float dust = smoothstep(.46, .66, texture(detail, vec3(g * vec2(.9, .28), 1.)).b) * (.35 + .65 * smoothstep(1.5, .3, vW.y)) + .25 * smoothstep(.5, .7, texture(detail, vec3(g * 2.3, 0.)).b); reflectedLight.indirectSpecular += dust * .035 * volume(vW, N); }`), {}, 'citypane')      // dust: wiped, rained on, touched;
+      vec3 V = normalize(vW - cameraPosition), N = normalize((vec4(normal, 0.) * viewMatrix).xyz); N = normalize(N + .0035 * vec3(sin(vW.z * 2.1 + vW.y * 1.3), sin(vW.y * 2.7 + vW.z * .9 + vW.x), sin(vW.x * 2.3 + vW.y * 1.1))); vec3 R = reflect(V, N); R = around(vW, R); reflectedLight.indirectSpecular = (.08 + .92 * pow(1. - min(abs(dot(V, N)), 1.), 5.)) * streetIn(R); vec2 g = vec2(vW.x + vW.z, vW.y); float dust = smoothstep(.46, .66, texture(detail, vec3(g * vec2(.9, .28), 1.)).b) * (.35 + .65 * smoothstep(1.5, .3, vW.y)) + .25 * smoothstep(.5, .7, texture(detail, vec3(g * 2.3, 0.)).b); reflectedLight.indirectSpecular += dust * .035 * volume(vW, N); }`), {}, 'citypane')      // dust: wiped, rained on, touched;
 }
 
 // ---------- paving

@@ -17,7 +17,7 @@ const REFLECT = (seat, lit = 1.7) => `
   vec3 house = texture2D(opposite, vec2(px / 2048., 1. - py / 1280.)).rgb; float sun = toSun.x * (west * 2. - 1.) < 0. ? smoothstep(-1., 1., hit.y - 19.5 + 12.8 * toSun.y / max(abs(toSun.x), .05)) : 0.; house *= mix(.42, ${lit.toFixed(2)}, sun);
   vec3 sky = mix(vec3(.74, .84, .98), vec3(.36, .55, .86), clamp(r.y, 0., 1.)); house = mix(house, sky, smoothstep(17.6, 20.2, hit.y));
   house = mix(vec3(.055, .052, .048), house, smoothstep(-1.2, -.6, hit.y)); if (abs(n0.x) < .5) house = r.y > .75 ? sky : vec3(.09, .083, .07); house = mix(house, vec3(.30, .29, .27), smoothstep(45., 110., way) * step(r.y, .15));
-  float edge = pow(1. - abs(dot(pn, inEye)), 5.), film = .5 + .5 * sin(vAt.y * 3.1 + 2. * sin(vAt.z * 2.3)), mirror = clamp(${seat} + .85 * edge, 0., .92);`;          // old glass: a little wavy
+  float edge = pow(1. - min(abs(dot(pn, inEye)), 1.), 5.), film = .5 + .5 * sin(vAt.y * 3.1 + 2. * sin(vAt.z * 2.3)), mirror = clamp(${seat} + .85 * edge, 0., .92);`;          // old glass: a little wavy
 function panes(root, picture, toSun) {
   const uniforms = { opposite: { get value() { return picture.map; } }, toSun: { value: toSun } }, seen = new Map();
   const add = (s) => {

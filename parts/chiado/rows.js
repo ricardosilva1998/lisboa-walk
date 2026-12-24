@@ -234,7 +234,7 @@ vec3 opposite(vec3 H, float u, float h, float e, float sunny, vec3 sun) {      /
   vec3 c = mix(wall, vec3(.05, .055, .06), open * .9); c = mix(c, vec3(.12), up * bar(floor_ * 3.3, .0, .42, e) * .45);
   return c * (vec3(.40, .43, .48) + sun * sunny);
 }`, '#include <opaque_fragment>', `
-  { vec3 V = normalize(vW - cameraPosition), N = normalize((vec4(normal, 0.) * viewMatrix).xyz); if (dot(N, V) > 0.) N = -N; float cosV = abs(dot(N, V)), F = .10 + .90 * pow(1. - cosV, 5.);
+  { vec3 V = normalize(vW - cameraPosition), N = normalize((vec4(normal, 0.) * viewMatrix).xyz); if (dot(N, V) > 0.) N = -N; float cosV = min(abs(dot(N, V)), 1.), F = .10 + .90 * pow(1. - cosV, 5.);
     vec3 T = normalize(cross(vec3(0., 1., 0.), N)); N = normalize(N + T * (vLook.w - .5) * .02 + .003 * vec3(sin(vW.z * 2.1 + vW.y * 1.3), sin(vW.y * 2.7 + vW.x), sin(vW.x * 2.3 + vW.y * 1.1)));
     vec3 R = reflect(V, N); float far = street / max(dot(R, N), .05), base = clamp(cameraPosition.y - 1.6, vW.y - 3.4, vW.y); vec3 H = vW + R * far; float h = H.y - base, u = dot(H, T), e = .16 + .02 * far;
     vec3 sun = vec3(0.); float shade = 0.;

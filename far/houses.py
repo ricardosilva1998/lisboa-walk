@@ -95,10 +95,24 @@ busy = shapely.STRtree(
     [L[i] for i, t in T.items() if t.get("highway") in ("primary", "secondary", "tertiary") or t.get("highway") == "pedestrian" and t.get("name")]
 )
 say(len(rows), "houses in the map,", len(extra), "more in the city survey")
-free = unary_union([Polygon(p) for p in HIDE.get("keep_free", [])] + [shapely.from_wkb(str(np.load(HERE / "cache/open.npz")["wkb"][0]))])
-passages = shapely.STRtree(
-    [g.buffer(2.5, cap_style="flat") for i, g in L.items() if T.get(i, {}).get("highway") and (T[i].get("tunnel") == "building_passage" or T[i].get("covered") == "yes" and T[i]["highway"] in CAR)]
-)
+_houses = shapely.STRtree([g for *_, g in rows])
+
+
+def longer(g):  # a way that ends just inside the front runs on to the open air, any other 40 cm past its end: the front may stand a little outside it
+    c = shapely.get_coordinates(g)
+    for at, to in ((0, 1), (-1, -2)):
+        p, d = Point(c[at]), c[at] - c[to]
+        inside_ = any(0.3 < shapely.boundary(_houses.geometries[j]).distance(p) < 2.5 for j in _houses.query(p, "within"))
+        c[at] = c[at] + d / max(np.hypot(*d), 0.01) * (2.5 if inside_ else 0.4)
+    return LineString(c)
+
+
+archways = [g for i, g in L.items() if T.get(i, {}).get("highway") and (T[i].get("tunnel") == "building_passage" or T[i].get("covered") == "yes" and T[i]["highway"] in CAR)]
+passages = shapely.STRtree([longer(g).buffer(2.5, cap_style="flat") for g in archways])
+# where an archway begins, the round end of the alley outside is not cut out of the front: it would stand there as a round wall across the way (Largo do Carmo)
+ends = [shapely.intersection(p, shapely.boundary(g).buffer(3)) for p, g in zip(passages.geometries, archways)]
+alleys = shapely.from_wkb(str(np.load(HERE / "cache/open.npz")["wkb"][0]))
+free = unary_union([Polygon(p) for p in HIDE.get("keep_free", [])] + [shapely.difference(alleys, unary_union(ends))])
 rows = sorted(rows, key=lambda r: r[2].area) + extra
 tree = shapely.STRtree([g for *_, g in rows])
 geo = list(tree.geometries)
@@ -521,6 +535,7 @@ for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerat
     l = np.hypot(*e.T)
     lines = shapely.linestrings(np.stack([c, c + e], 1))
     roofed = 0.0
+    roofs = [g]
     shed = bool(t.get("shed"))
     if planes:
         for q, n, o in planes:
@@ -547,7 +562,9 @@ for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerat
                 if cut_ and not g.buffer(0.01).covers(face):
                     face = shapely.intersection(face, g)  # courtyards stay open to the sky
                 roofed += face.area
+                roofs.append(face)
                 if face.geom_type == "Polygon" and not face.interiors and face.area > 0.97 * face.convex_hull.area:
+                    roofs.append(face.convex_hull)  # a fan also covers small notches in the outline
                     f = ring(face)
                     z = eave + slope * np.clip(f @ n[k] - o[k], 0, 13)
                     add(np.column_stack([f, z]), fan(len(f)), "tiles", tint, floors, v=eave - z)
@@ -605,16 +622,15 @@ for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerat
                 gz = float(sample(ground, x, y)) - 0.3
                 for a, b in zip(sq, np.roll(sq, -1, 0)):
                     add(np.array([[*a, gz], [*b, gz], [*b, eave], [*a, eave]]), [(0, 1, 2), (0, 2, 3)], "wall", 8, 0)
-    hole = (
-        shapely.intersection(g, unary_union([passages.geometries[j] for j in passages.query(g, "intersects")]))
-        if len(passages.query(g, "intersects"))
-        else None
-    )
-    hole = None if hole is None or hole.area < 2 else hole
+    way_ = unary_union([passages.geometries[j] for j in passages.query(g, "intersects")])
+    hole = shapely.intersection(g, way_)
+    hole = None if hole.area < 2 else hole
     if hole is not None:  # an arched way through the house: open below, side walls and a ceiling
         gz = float(sample(ground, *shapely.get_coordinates(shapely.segmentize(hole, 2)).T).max())
-        lid = min(max(gz + 2.6, min(gz + 4.2, eave - 0.4)), eave - 0.05)  # high enough at its highest step
-        f3 = flat_tris(shapely.make_valid(hole))
+        lid = max(min(max(gz + 2.6, min(gz + 4.2, eave - 0.4)), eave - 0.05), gz + 2.0)  # high enough at its highest step, even where the roof is lower
+        # the end of an alley outside is cut round out of the front, and the roof runs on over it: without a ceiling there nobody gets in (Largo do Carmo, way 1225126329)
+        over = shapely.intersection(unary_union(roofs), way_)
+        f3 = flat_tris(shapely.make_valid(unary_union([q for q in shapely.get_parts(over) if q.geom_type == "Polygon"])))
         add(np.column_stack([f3, np.full(len(f3), lid)])[::-1], np.arange(len(f3)).reshape(-1, 3), "plain", colour, 0)
         stats["with a passage"] += 1
         for q in shapely.get_parts(hole):
@@ -660,7 +676,7 @@ for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerat
         line = mid[0] + (mid[-1] - mid[0]) * np.linspace(0, 1, 5)
         bottom = np.maximum(mid[[0, -1]] - HIDE.get("feet", {}).get(key, 0.3) - max((line - mid).max(), 0), under)
         spans = [(0.0, 1.0, None)]
-        if hole is not None and (x := shapely.intersection(lines[s], hole)).length > 0.5:
+        if hole is not None and (x := shapely.intersection(lines[s], way_)).length > min(0.5, 0.6 * l[s]):  # not with hole: its edge lies on this wall only up to rounding
             r = [float((np.array(v) - a) @ e[s] / l[s] ** 2) for y in shapely.get_parts(x) for v in y.coords]
             r0, r1 = max(min(r), 0), min(max(r), 1)
             if (r1 - r0) * l[s] > 8:  # an arcade along the street: whole windows beside it, a pillar every 5 m

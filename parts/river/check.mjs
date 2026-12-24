@@ -107,7 +107,7 @@ try {
     // --move: eight pictures in a row, standing (s) and walking (w); every frame is asked whether the mirror is on and how far the water's clock went. view:key says which way to walk (f, b, l, r)
     if (o.move) {
       const go = async (pos, look, fov, wait = 3000) => {
-          await run(`(() => { const d = (p) => [p[0], p[1], (p[2] ?? (city.town.spots?.ground(p[0], p[1], 200)?.z ?? 0) + 1.62) - city.town.drop(p[1])]; city.lens(${fov}); city.jump({ pos: d(${JSON.stringify(pos)}), look: d(${JSON.stringify(look)}) }); })()`);
+          await run(`(() => { const d = (p) => [p[0], p[1], (p[2] ?? (city.town.under(p[0], p[1], 200)?.z ?? 0) + 1.62) - city.town.drop(p[1])]; city.lens(${fov}); city.jump({ pos: d(${JSON.stringify(pos)}), look: d(${JSON.stringify(look)}) }); })()`);
           await sleep(wait);
         },
         ready = async () => (await until('city.town.ready && !city.town.missing'), await until('!!city.town.spots'), await sleep(1500), await until('!city.town.busy'));
@@ -179,7 +179,7 @@ try {
       for (const from of ['cais', 's_arch', 's_square']) {
       const [pos, look, fov] = VIEWS[from];
       await go(pos, [pos[0], pos[1] + 60, pos[2]], fov), await ready(), await run(sum);
-      await run(`(() => { const d = (p) => [p[0], p[1], (p[2] ?? (city.town.spots?.ground(p[0], p[1], 200)?.z ?? 0) + 1.62) - city.town.drop(p[1])]; city.jump({ pos: d(${JSON.stringify(pos)}), look: d(${JSON.stringify(look)}) }); window.turned = log.length; })()`);
+      await run(`(() => { const d = (p) => [p[0], p[1], (p[2] ?? (city.town.under(p[0], p[1], 200)?.z ?? 0) + 1.62) - city.town.drop(p[1])]; city.jump({ pos: d(${JSON.stringify(pos)}), look: d(${JSON.stringify(look)}) }); window.turned = log.length; })()`);
       for (let i = 0; i < 4; i++) await picture(`move-turn-${from}-${i}`);
       console.log(from, 'quick turn: mirror per frame after it', JSON.stringify(await run('log.slice(turned, turned + 12).map((l) => l[1])')));
       await go(pos, [pos[0], pos[1] + 60, pos[2]], fov, 2500);
@@ -191,22 +191,26 @@ try {
     }
     for (const v of views) {
       const [pos, look, fov] = VIEWS[v];
-      const jump = () => run(`(() => { const d = (p) => [p[0], p[1], (p[2] ?? (city.town.spots?.ground(p[0], p[1], 200)?.z ?? 0) + 1.62) - city.town.drop(p[1])]; city.lens(${fov}); city.jump({ pos: d(${JSON.stringify(pos)}), look: d(${JSON.stringify(look)}) }); return city.town.spots?.ground(${pos[0]}, ${pos[1]}, 200)?.z ?? null; })()`);
+      const jump = () => run(`(() => { const d = (p) => [p[0], p[1], (p[2] ?? (city.town.under(p[0], p[1], 200)?.z ?? 0) + 1.62) - city.town.drop(p[1])]; city.lens(${fov}); city.jump({ pos: d(${JSON.stringify(pos)}), look: d(${JSON.stringify(look)}) }); return city.town.under(${pos[0]}, ${pos[1]}, 200)?.z ?? null; })()`);
       await jump();
       await sleep(3000);
       await until('city.town.ready && !city.town.missing');
       if (o.places || process.env.SITE) await until('!!city.town.spots'), await sleep(1500), await until('!city.town.busy');
       if (pos[2] === null) { // the ground there is known only now
         let z = await jump();
-        for (let i = 0; z === null && i < 40; i++) (await sleep(500), (z = await jump()));
+        for (let i = 0; z === null && i < 120; i++) (await run('city.bench(2)'), await sleep(500), (z = await jump())); // it loads while it draws
         console.log(v, 'ground', z);
-        if (z === null) throw new Error(`no ground under ${v}`);
+        if (z === null) throw new Error(`no ground under ${v}: ${await run('JSON.stringify({ ready: city.town.ready, missing: city.town.missing, busy: city.town.busy, paused: window.walk?.paused, screen: window.menu?.screen, held: city.town.spots.held, coming: city.town.spots.coming(' + pos[0] + ', ' + pos[1] + '), near: city.town.spots.all.slice().sort((a, b) => a.d - b.d).slice(0, 6).map((p) => [p.folder, Math.round(p.d), !!p.up, !!p.turning, p.tries ?? 0]), pos: city.camera?.position })')}`);
       }
       for (let i = 0; i < 8; i++) (await run('city.bench(6)'), await sleep(300)); // it stops drawing when nothing moves
       await picture(`walk-${v}`);
       if (process.env.SITE) console.log(' '.repeat(8), 'mirror pictures so far', JSON.stringify(await run('MIR')));
       if (o.still) (await sleep(5000), await picture(`walk-${v}-still1`), await sleep(700), await picture(`walk-${v}-still2`)); // nobody asks for a picture: the water must move by itself
       console.log(v.padEnd(8), JSON.stringify(await run(`(async () => (city.bench(2), await new Promise(r => setTimeout(r, 1500)), await city.bench(1), await new Promise(r => setTimeout(r, 1500)), { river: city.town.river?.inView ?? null, mirror: city.town.river?.material.uniforms.mirrorOn.value, millions: +(city.stats().triangles / 1e6).toFixed(2), calls: city.stats().calls, six: await (async () => { const c = []; for (let i = 0; i < 6; i++) (await city.bench(1), c.push(city.stats().calls)); return c; })(), ms: await (async () => { const t = []; for (let i = 0; i < 5; i++) t.push((await city.bench(20)).msPerFrame); return +t.sort((a, b) => a - b)[2].toFixed(2); })() }))()`)));
+      if (process.env.LIST) { // with cache/light2-debug.js as NEXT: what the mirror still draws
+        await run('window.WANTLIST = 1'), await run('city.bench(8)');
+        writeFileSync(join(o.shot, `kept-${v}.json`), JSON.stringify(await run('window.KEPT ?? []')));
+      }
       if (o.bench) {
         const t = await run(`(async () => { const t = { on: [], off: [] }, r = city.town.river, w = r.update; for (let i = 0; i < 7; i++) for (const k of ['on', 'off']) { r.visible = k === 'on'; r.update = k === 'on' ? w : () => {}; await city.bench(6); t[k].push((await city.bench(14)).msPerFrame); } r.visible = true; r.update = w; return [t.on, t.off].map((v) => v.sort((a, b) => a - b)[2]); })()`);
         console.log(v.padEnd(8), `in the realistic walk: ${t[1].toFixed(2)} ms without water, ${t[0].toFixed(2)} with it`);

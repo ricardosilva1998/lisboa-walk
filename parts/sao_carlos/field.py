@@ -28,6 +28,7 @@ street = only(kinds('asphalt', 'sett', 'tram', 'tram_up', 'lane', 'pavement', 's
 inner = Polygon([*line(426369209).coords, (-355, -506), (-355, -448)])      # the hospital's own car yard lies behind a wall
 street = only(street.difference(inner).buffer(-.3).buffer(.3)); street = max(polys(street), key=lambda g: g.area)
 near = open_.difference(street); street = only(street.union(union_all([g for g in polys(near) if g.area < 25 and g.intersection(street.buffer(.05)).area > 0 or g.buffer(-.7).is_empty]))).intersection(open_); street = max(polys(street.buffer(.02).buffer(-.02)), key=lambda g: g.area)      # slivers between map and houses belong to the street
+street = only(street.union(only(Polygon([(-380.65, -299.91), (-378.61, -294.75), (-377.6, -294.6), (-379.6, -300.6)]).intersection(open_)))); street = max(polys(street.buffer(.02).buffer(-.02)), key=lambda g: g.area)      # Rua Antonio Maria Cardoso: the yard wall between two houses stands in line with their fronts, not .65 m before them (main, 24 December, 11.1)
 YARD = only(open_.difference(street.buffer(.01))); shapely.prepare(street)
 CUT = union_all([*HIGH, only(street).boundary.difference(houses.buffer(.3)).difference(OUT.exterior.buffer(.3))])      # and every garden or yard wall
 # ---------- the field: data plus smoothing on a .5 m grid; neighbours on two sides of a wall do not know each other

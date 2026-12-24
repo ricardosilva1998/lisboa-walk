@@ -18,7 +18,7 @@ export function mirrorLook(picture, kind = 'pane') {
       float way = dot(over, start - vAt.xz) / max(dot(over, r.xz), .04); vec3 hit = vAt + r * way; float s = dot(hit.xz - start, uphill), high = (hit.y - .2 - .088 * max(s - 8., 0.)) / 24.;
       vec2 at = vec2(s / 24., clamp(high, .004, .996)); vec3 house = texture2D(opposite, at).rgb; if (high > .996) house = vec3(.62, .74, .92); if (high < 0.) house = vec3(.16, .15, .14);
       house = mix(house, vec3(.30, .29, .28), smoothstep(35., 90., way));      // looking along the street everything runs together
-      float edge = pow(1. - abs(dot(n, ray)), 5.), q = sin(vAt.y * 31. + 2. * sin(vAt.x * 43.)) * sin(vAt.x * 37. + vAt.y * 11. + 1.7 * sin(vAt.y * 53.)), blind = smoothstep(.55, .75, q * (1.1 - .5 * smoothstep(-.35, .1, sin(vAt.y * 5.3 + 1.))));      // silver gone in spots
+      float edge = pow(1. - min(abs(dot(n, ray)), 1.), 5.), q = sin(vAt.y * 31. + 2. * sin(vAt.x * 43.)) * sin(vAt.x * 37. + vAt.y * 11. + 1.7 * sin(vAt.y * 53.)), blind = smoothstep(.55, .75, q * (1.1 - .5 * smoothstep(-.35, .1, sin(vAt.y * 5.3 + 1.))));      // silver gone in spots
       diffuseColor = vec4(house * ${kind === 'mirror' ? 'vec3(.86, .95, 1.06) * (1. - .75 * blind) + vec3(.02, .035, .055) * (1. - blind)' : '1.05'}, ${kind === 'mirror' ? '.97' : 'clamp(.105 + .80 * edge, 0., .92)'});`);
   };
   m.customProgramCacheKey = () => `carmo-${kind}`; return m;

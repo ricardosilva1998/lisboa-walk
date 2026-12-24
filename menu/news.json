@@ -1,5 +1,19 @@
 [
  {
+  "version": 11.1,
+  "date": "2026-12-24",
+  "when": "24 December, night",
+  "title": "Shorter stops while you walk",
+  "picture": "news-111.webp",
+  "lines": [
+   "The long stop in Rua Garrett is gone.",
+   "From Rossio to the river, the longest stops are much shorter.",
+   "On a fast Windows PC, less than half as many short stops on that walk.",
+   "Largo de São Roque now appears in small steps while you walk.",
+   "A little less to download at Praça do Comércio."
+  ]
+ },
+ {
   "version": 11,
   "date": "2026-12-24",
   "when": "24 December, evening",
@@ -13,7 +27,7 @@
    "Bairro Alto, Largo de São Roque and Largo de São Carlos.",
    "Rua dos Douradores, Rua Nova do Almada and the cross streets of the Baixa.",
    "West along the river: Santos and Rocha.",
-   "The river costs your graphics card less, so walking is smoother."
+   "The river costs your graphics card less."
   ]
  },
  {

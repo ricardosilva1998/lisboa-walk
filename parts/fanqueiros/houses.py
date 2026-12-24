@@ -1,6 +1,6 @@
 # Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """House list of the street: the rule of city/baixa.py (docs/city/baixa-grid.md, 13), our own pavement heights, the church block and the south fronts the list lacks, and on top what photos show (LOOK) -> data/houses.json
-uv run -q --with numpy --with rasterio --with pyproj python parts/fanqueiros/houses.py      (12 s)   then: node parts/chiado/rows.check.mjs parts/fanqueiros/data/houses.json"""
+uv run -q --with numpy --with rasterio --with pyproj python parts/fanqueiros/houses.py      (12 s; --all: with the front that stands in parts/nicolau_east, only for the roofs)   then: node parts/chiado/rows.check.mjs parts/fanqueiros/data/houses.json"""
 import json, math, pathlib, random, subprocess, sys, zlib
 H = pathlib.Path(__file__).resolve().parent; R = H.parents[1]; sys.path[:0] = [str(H), str(R / 'city')]; sys.dont_write_bytecode = True
 import baixa, lay
@@ -68,5 +68,8 @@ for n, (i, k) in enumerate(flat):      # near corners there is no room behind th
 for s, new in zip(by['96313080_FE']['shops'], (['souvenir', 'UTILIDADES', 'board'], ['souvenird'], ['house'], ['gold', 'OURIVESARIA', 'board'], ['goldd'], ['shutter'])): s[3:] = new      # the last bay is shut: the shop of w96313080_0 round the corner (parts/madalena) reaches behind it
 by['96315906_ME'].update(base=by['96315906_FE']['base'], eave=by['96315906_FE']['eave']); by['96315906_AN']['corner'] = [True, True]; by['96315906_ME']['corner'] = [True, False]
 for i in ('nicolau1_FW', 'nicolau2_FW', 'nicolau3_VS'): by[i]['eave'] = round(19.89 - by[i]['base'], 2)      # one block under one roof (data/roofs.json): one level eave, that of nicolau0_FW; else the roof floats up to 1.6 m over the walls
+if '--all' not in sys.argv:      # 96319790_NT stands in parts/nicolau_east since version 11, in full there with two places. Out only here, after every draw and check; its roof is ours, so parts/roofs/make.py still needs it (--all, see build.sh)
+    assert (q := by['96319790_NS']['shops'][-1])[:2] == [16.13, 2.08], q; q[1] = 1.7623946924232838      # the width rows.js gives this shop while the front round the corner is in the list; wider, its room reaches behind the shutter there
+    F = [f for f in F if f['id'] != '96319790_NT']
 (H / 'data').mkdir(exist_ok=True); (H / 'data/houses.json').write_text('[\n' + ',\n'.join(json.dumps({k: v for k, v in f.items() if k not in ('house', 'st', 'side', 'k', 'span', 'ridge', 'name', 'lift') and v not in ([False, False], []) or k == 'shops'}, ensure_ascii=False) for f in F) + '\n]\n')
 print(len(F), 'fronts,', round(sum(math.dist(f['a'], f['b']) for f in F)), 'm; tiled', sum('tiles' in f for f in F), '; without balconies', sum(not any(len(q) > 2 and q[2] for q in f['floors']) for f in F))

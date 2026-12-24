@@ -76,7 +76,7 @@ const { T } = await import(pathToFileURL(ROOT + 'drive/route.mjs').href), THREE 
 const MAIN = text('city/main.js'), WALK = text('app/walk.js'), ROSSIO = text('app/rossio.js'), L = json('layout.json'), drawn = { n: 0, y: 0, all: null },
   town = Object.create(T, { busy: { value: false }, river: { value: null }, spots: { get: () => T.spots && Object.create(T.spots, { mover: { value: null } }) } }), // no tram drives past: it would keep the picture awake
   camera = new THREE.PerspectiveCamera(50, 16 / 9, 0.1, 700),
-  renderer = new Proxy({ autoClear: true, shadowMap: {}, xr: {}, domElement: canvas, info: { render: {}, reset() {} }, coordinateSystem: THREE.WebGLCoordinateSystem, getRenderTarget: () => null, setAnimationLoop: (f) => (loop = f), getContext: () => context }, { get: (t, k) => (k in t ? t[k] : () => {}) }),
+  renderer = new Proxy({ autoClear: true, shadowMap: {}, xr: {}, domElement: canvas, info: { render: {}, programs: [], reset() {} }, coordinateSystem: THREE.WebGLCoordinateSystem, getRenderTarget: () => null, setAnimationLoop: (f) => (loop = f), getContext: () => context }, { get: (t, k) => (k in t ? t[k] : () => {}) }),
   scene = new THREE.Scene(),
   square = new Function('THREE', 'L', 'solid', 'R', `const loaded = new Set(['monument', 'street', 'north']);
     ${between(ROSSIO, 'const CELL = .1, solid', '\n').replace(/solid = new Set\(\),?/, '')}\n ${between(ROSSIO, 'const [basinX', 'const SHADE_EDGE')}
@@ -84,8 +84,9 @@ const MAIN = text('city/main.js'), WALK = text('app/walk.js'), ROSSIO = text('ap
 T.squareIn = () => false; // app/walk.js brings it: is Rossio in the mirror?
 scene.add(new THREE.Mesh(T.dome.geometry, T.dome.material));
 globalThis.openCity = () => new Function('THREE', 'S', 'R', 'road', 'town0', 'square0', 'camera', 'canvas', 'renderer', 'scene', 'drawn', `
-  const { inside, works } = road, both = [S, R], line = ({ axis: [[a, b], [c, d]] }) => y => a + (c - a) * (y - b) / (d - b), cx = line(S), cx2 = line(R), mid = [cx, cx2], OVER = cx2(-300) - cx(-300), home = (x, y) => +(x - cx(y) > OVER / 2), B = (x, y, z) => new THREE.Vector3(x, z, -y), $ = () => ({}), query = new URLSearchParams(''), help = {}, began = 0, loaded = new Map(), spent = 0, copies = 0;
-  ${between(MAIN, 'let square = null, town = null', '\nfunction resize')} W = 1280; H = 720; town = town0; square = square0;
+  const { inside, works } = road, both = [S, R], middle = ({ axis: [[a, b], [c, d]] }) => y => a + (c - a) * (y - b) / (d - b), cx = middle(S), cx2 = middle(R), speedLine = () => new Proxy({}, { get: () => () => {} }), mid = [cx, cx2], OVER = cx2(-300) - cx(-300), home = (x, y) => +(x - cx(y) > OVER / 2), B = (x, y, z) => new THREE.Vector3(x, z, -y), $ = () => ({}), query = new URLSearchParams(''), help = {}, began = 0, loaded = new Map(), spent = 0, copies = 0;
+  ${between(MAIN, 'let square = null, town = null', '\nfunction resize')}
+  W = 1280; H = 720; town = town0; square = square0;
   ${between(MAIN, 'const wallAt =', 'const solids =')}\n ${between(MAIN, 'const solids =', '\n')}\n for (const [x, y] of works(R, cx2).posts) solids.push([x - cx(y), y, .32, .32]);
   const follow = () => {}, rehearse = 0, beneath = 0, claim = 0, bench = 0, eyeStops = 0, refill = 0, afterJump = 0; let more = false; const todo = [], plan = [], from = 0;
   function renderFrame(force) { camera.updateMatrixWorld(); VP.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); ${between(MAIN, 'const own = window.walk?.car', '\n')}\n ${between(MAIN, 'const same = history', ' const j = frame')} drawn.n++; drawn.y = camera.position.y; drawn.all?.push(drawn.y); lastVP.copy(VP); history = true; }

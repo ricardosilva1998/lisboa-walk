@@ -15,6 +15,9 @@ AWAY = {'689733369_SW', '689733358_SE'}; LIST, FULL = R / 'parts/nicolau_west/da
 def take_out(file, full):      # last step of all: without it both fronts stand there twice
     L = json.loads(file.read_text()); full.parent.mkdir(parents=True, exist_ok=True); full.write_text(file.read_text()); file.write_text('[\n' + ',\n'.join(json.dumps(f, ensure_ascii=False) for f in L if f['id'] not in AWAY) + '\n]\n')
 
+def put_in(file):      # 96319790_NT of Rua dos Fanqueiros faces our street (online since version 11); its roof stays there. Their list has it no more
+    L, more = json.loads(file.read_text()), json.loads((R / 'parts/conceicao/data/from_fanqueiros.json').read_text()); ids = {f['id'] for f in more}; file.write_text(json.dumps([f for f in L if f['id'] not in ids] + more, ensure_ascii=False, separators=(',', ':')))
+
 def cut(r, way, x):
     n = len(r['ring']); ring, sides, old = [], '', {}      # old: side before -> (side now, metres cut off at its start)
     for i, (p, q) in enumerate(zip(r['ring'], r['ring'][1:] + r['ring'][:1])):
@@ -43,3 +46,4 @@ if __name__ == '__main__':
     lists['juliao_middle'] = [dict(id=owner[i][0], fronts=F, by=owner[i][1]) for i, F in far.items()]
     for q, L in lists.items(): (TO / 'parts' / q / 'data/roofs.json').write_text(json.dumps(L, ensure_ascii=False, separators=(',', ':'))); print(q, len(L), 'without a roof:', sorted({f['id'] for f in houses(q)} - {i for r in L for i in r['fronts']}))
     take_out(LIST, FULL); print('nicolau_west without', AWAY, '- did they change? then Baixa renews side.json')
+    put_in(R / 'parts/nicolau_east/data/houses.json')

@@ -31,7 +31,7 @@ const WAVES = /* glsl */`
     vec2 c = sv - vec2(146.5, 2.6); float t = (7.9 - P.y) / R.y; c += d * t; float a = atan(c.y, c.x); if (length(c) < 4.6 + 2.6 * cos(a * 8.)) seen = vec3(.05, .045, .035) * sky; }
   all += min(seen, vec3(4.)); }
   vec3 body = channel ? vec3(.018, .030, .024) : mix(vec3(.046, .098, .080), vec3(.036, .080, .068), .5 + .5 * sin(P.x * .7 + sin(P.z * .9))); body *= sky + .6 * sun;
-  float up = max(dot(-V, N), 0.), F = channel ? .03 + .90 * pow(1. - up, 4.) : .03 + .46 * pow(1. - up, 3.5); vec3 glint = vec3(0.);
+  float up = clamp(dot(-V, N), 0., 1.), F = channel ? .03 + .90 * pow(1. - up, 4.) : .03 + .46 * pow(1. - up, 3.5); vec3 glint = vec3(0.);
   #if NUM_DIR_LIGHTS > 0
   { vec3 L = (vec4(directionalLights[0].direction, 0.) * viewMatrix).xyz, H = normalize(L - V); float c = max(dot(N, H), 0.), s2 = .0011 + 1.5 * lost, D = exp(-(1. - c * c) / (c * c * 2. * s2)) * min(1., .0022 / s2); glint = (channel ? 2.2 : .5) * D * sun; }      // the sun lies on the waves in soft connected streaks
   #endif

@@ -111,8 +111,10 @@ reflectedLight.directSpecular *= .1;
 { vec3 own = max(diffuseColor.rgb, .001), light = reflectedLight.indirectDiffuse / own;
   reflectedLight.indirectDiffuse = own * mix(vec3(dot(light, vec3(.2126, .7152, .0722))), light, .35); }`,
     ));
+  // bare plastic (under the windscreen, sills, grille) is grained; as smooth as the file has it the low sun turns it white
+  const grained = (s) => (s.fragmentShader = s.fragmentShader.replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nif (metalnessFactor < .1 && roughnessFactor > .5) roughnessFactor = max(roughnessFactor, .82);'));
   for (const m of paint) {
-    if (!m.transparent) m.onBeforeCompile = /inside_/.test(m.name) ? (s) => (moves(s), greyer(s), roofed(s)) : moves;
+    if (!m.transparent) m.onBeforeCompile = /inside_/.test(m.name) ? (s) => (moves(s), greyer(s), roofed(s)) : /parts/.test(m.name) ? (s) => (moves(s), grained(s)) : moves;
     else if (/glass/.test(m.name) && m.name !== 'glass_inside') Object.assign(m, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, ior: 1.5, onBeforeCompile: greyer }); // three.js would fade what the pane mirrors together with the pane; the file's higher ior made up for that
     if (!('envMap' in m)) continue;
     // a lit screen shows its own light only, or its black turns into a grey card; the pane over it does the mirroring

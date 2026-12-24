@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { addRows } from '../chiado/rows.js';
 import { bodies } from '../sao_domingos/near.js';
 import { meet } from '../comercio/near.js';
-import { addThings } from './things.js';
+import { addThings, rest } from './things.js';
 
 const KIND = { calcada: 'calcada', garden: 'calcada', path: 'calcada', kerb: 'calcada', sett: 'sett', grass: 'grass', ramp: 'steps' };
 // colour, picture, size of the picture in metres
@@ -45,14 +45,14 @@ export async function addSaoRoque(scene, kit) {
   const material = (o) => { const m = new THREE.MeshStandardMaterial({ roughness: .9, ...o }); Object.assign(m.defines, kit.defines); own.push(m); return m; };
   for (const [name, part] of Object.entries(data.mesh)) { const [rgb, pic, w, h = w] = LOOK[name], m = material({ name: 'sr_' + name, map: maps[pic]?.[0] ?? null, normalMap: maps[pic]?.[1] ?? null, color: new THREE.Color(...rgb), ...(name === 'rail' ? { roughness: .75 } : {}) }); floor.add(mesh(name, part, data.at, m, [w ?? 1, h ?? 1])); }
   const rails = floor.children.find((o) => o.name === 'sr_rail'); rails.visible = false;      // too thin to see from afar
-  meet(floor, data.open, kit.ground);
+  await rest(); meet(floor, data.open, kit.ground); await rest();
   // for the feet: the same floor, stairs as slopes
   const feet = new THREE.Group(); for (const o of floor.children) if (KIND[o.name.slice(3)]) feet.add(new THREE.Mesh(o.geometry, new THREE.MeshStandardMaterial({ name: o.name.slice(3) })));
   feet.add(new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(data.ramps.flat().flatMap(([x, y, z]) => [x, z, -y]), 3)), new THREE.MeshStandardMaterial({ name: 'ramp' })));
   const ground = kit.floor(feet, /./, KIND);
   const rows = addRows(scene, houses), backs = bodies(behind.filter((b) => !b.own), kit), far = new THREE.Mesh(clumps(data.trees), material({ name: 'sr_far_trees', vertexColors: true, roughness: .95 })); far.castShadow = far.receiveShadow = true;
   [floor.name, backs.name, far.name] = ['sr floor', 'sr backs', 'sr far trees'];
-  const things = addThings({ data, material, pictures: { render, clean, lioz, clay, lawn, stones }, ground }); scene.add(floor, backs, far, things.light);
+  await rest(); const things = await addThings({ data, material, pictures: { render, clean, lioz, clay, lawn, stones }, ground }); scene.add(floor, backs, far, things.light);
   let near = null, job = 0;
   function plant(wood) { // hackberries of the garden: Restauradores' shapes, simple ones; the fuller ones within 30 m
     const m = new THREE.Matrix4(), up = new THREE.Vector3(0, 1, 0), list = []; wood.updateMatrixWorld(true); wood.traverse((o) => o.isMesh && list.push(o));

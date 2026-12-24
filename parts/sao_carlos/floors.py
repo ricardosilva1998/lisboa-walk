@@ -112,6 +112,11 @@ def walls(pile):
     stop = []; low = V.HIGH[2]
     for l in shapely.get_parts(shapely.line_merge(V.CUT.difference(union_all(V.HIGH).buffer(.4)))):
         if l.length < .8: continue
+        q = np.array(l.simplify(.03).coords)      # CUT ends .3 m before a house: the wall runs on into it
+        for e in (0, -1):
+            h = union_all(list(V.HOUSE.values())); p = Point(q[e])
+            if .01 < h.distance(p) < .5: t = np.array(shapely.shortest_line(p, h).coords); t = t[1] + (t[1] - t[0])/np.hypot(*(t[1] - t[0]))*.06; q = np.vstack([t, q]) if e == 0 else np.vstack([q, t])
+        l = LineString(q)
         h = 1.15 if l.distance(Point(-229.5, -508)) < 8 else 3. ; c = np.array(shapely.segmentize(l, 3.).coords); g = np.nanmax([Z(c + o) for o in ((.6, 0), (-.6, 0), (0, .6), (0, -.6))], 0); f = np.nanmin([Z(c + o) for o in ((.6, 0), (-.6, 0), (0, .6), (0, -.6))], 0)
         for i in range(len(c) - 1): pile.box(c[i], c[i + 1], -.16, .16, (f[i] - .4, g[i] + h), (f[i + 1] - .4, g[i + 1] + h), 'sc_plaster', CREAM); pile.box(c[i], c[i + 1], -.21, .21, (g[i] + h, g[i] + h + .1), (g[i + 1] + h, g[i + 1] + h + .1), 'sc_cope'); stop.append([c[i], c[i + 1], f[i:i + 2].min() - 1, g[i:i + 2].max() + h])
     for k, l in enumerate(V.HIGH):
@@ -140,7 +145,8 @@ def tracks(pile, P):
     return total
 def stops(extra):
     """What stops the walker: the street's edge except the open borders, walls with two sides. Free side on the left from a to b."""
-    out = []; clear = OPENING.buffer(.25); inside = shapely.orient_polygons(only(street.buffer(.01)))
+    out = []; clear = OPENING.buffer(.25).union(Point(-378.2, -294.82).buffer(.5));      # the pavement between the open border and Chiado's house front, where the yard wall stood until 11.1
+    inside = shapely.orient_polygons(only(street.buffer(.01)))
     for ring in [r for g in polys(inside) for r in (g.exterior, *g.interiors)]:
         c = np.array(ring.simplify(.02).coords)
         for a, b in zip(c, c[1:]):
