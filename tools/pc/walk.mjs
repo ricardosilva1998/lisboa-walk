@@ -1,7 +1,8 @@
 // First visit and walk from Rossio to the river, measured in a real window. Only what Node has built in; Windows or Mac:  node walk.mjs [name] [address]
 // Opens a Chrome of its own (CHROME=path) with an empty profile in this folder, closes only that one, writes <name>.json and pictures into results/
+// SETUPS=1: also logs every drawing setup the card meets for the first time (setups.js beside this file); slower, so its times do not count
 import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url)), NAME = (process.argv[2] ?? 'run1').replace(/[^\w-]/g, ''), URL0 = process.argv[3] ?? 'https://lisboa-walk-production.up.railway.app/menu/', OUT = join(HERE, 'results');
@@ -23,6 +24,7 @@ try {
   const until = async (e, s) => { const t = Date.now(); while (Date.now() - t < s * 1000) { if (await run(e).catch(() => false)) return (Date.now() - t) / 1000; await sleep(100); } throw new Error('waited in vain for ' + e); };
   for (const d of ['Runtime', 'Page']) await cmd(d + '.enable');
   await cmd('Page.addScriptToEvaluateOnNewDocument', { source: `performance.setResourceTimingBufferSize(9000); window.__d = []; window.__p = []; { let l = performance.now(); const t = n => { const g = n - l; __d.push(g); if (g > 50) { let w = null; try { w = walk.where(); } catch {} __p.push([Math.round(l), Math.round(g), w && Math.round(w.x), w && Math.round(w.y)]); } l = n; requestAnimationFrame(t); }; requestAnimationFrame(t); }` });
+  if (process.env.SETUPS) await cmd('Page.addScriptToEvaluateOnNewDocument', { source: readFileSync(join(HERE, 'setups.js'), 'utf8') });
   await cmd('Page.navigate', { url: URL0 }); const R = { name: NAME, url: URL0, when: new Date().toISOString(), node: process.version };
   R.menu_s = await until(`!!(window.menu?.open && menu.screen == 'start' && window.walk && !document.querySelector('.loading'))`, 180); await shot('1-menu');
   await run(`document.querySelector('#lisboa-menu').shadowRoot.querySelector('[data-do=play]').focus()`); await key('keyDown', 'Enter', 'Enter', 13); await key('keyUp', 'Enter', 'Enter', 13);
@@ -37,5 +39,6 @@ try {
     const a = Math.atan2(x - w[0], y - w[1]) - Math.atan2(w[2], w[3]), r = Math.atan2(Math.sin(a), Math.cos(a)); await run(`city.renderer.domElement.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, buttons: 1, movementX: ${Math.round(Math.max(-.25, Math.min(.25, r)) / .0018)} })), 0`);
     if (Math.abs(r) < .7 !== held) { held = !held; await key(held ? 'rawKeyDown' : 'keyUp', 'W', 'KeyW', 87, 8); } if (!half && w[1] < -400) { half = true; R.first_half = await run(stats); await shot('3-augusta'); } await sleep(60); } if (R.stuck) break; }
   if (held) await key('keyUp', 'W', 'KeyW', 87, 8); await key('keyUp', 'Shift', 'ShiftLeft', 16); R.walk_s = Math.round((Date.now() - t0) / 1000); R.walk = await run(stats); R.end = await run('(() => { const w = walk.where(); return [Math.round(w.x), Math.round(w.y)]; })()'); await shot('4-river'); R.errors = [...new Set(errors)].slice(0, 8);
+  if (process.env.SETUPS) writeFileSync(join(OUT, NAME + '-setups.json'), JSON.stringify(await run('SETUPS')));
   writeFileSync(join(OUT, NAME + '.json'), JSON.stringify(R, null, 1)); delete R.first_half?.pauses; delete R.standing.pauses; R.walk.pauses = R.walk.pauses.filter(p => p[1] > 80); console.log(JSON.stringify(R)); sock.onclose = null; await end(R.stuck ? 2 : 0);
 } catch (e) { console.log('STOPPED:', String(e?.message ?? e).slice(0, 400)); await end(1); }

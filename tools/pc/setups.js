@@ -1,0 +1,17 @@
+// Every new drawing setup (shader + picture format + vertex layout + blending) is one the graphics card has to build at that draw. Logged from the page's start; window.SETUPS
+{ const G=WebGL2RenderingContext.prototype, S=new WeakMap(), names=new WeakMap(), fmt=new WeakMap(), att=new WeakMap(), lay=new WeakMap(), src=new WeakMap(), ids=new WeakMap(); let next=1;
+  window.SETUPS=[]; const st=gl=>{ let s=S.get(gl); if(!s) S.set(gl,s={fb:null,rb:null,tex:{},unit:0,vao:{},blend:false,bf:'',be:'',mask:'1111',seen:new Set(),progs:new Set(),main:!0}); return s };
+  const wrap=(k,f)=>{ const was=G[k]; G[k]=function(...a){ f(st(this),a,this); return was.apply(this,a) } };
+  wrap('shaderSource',(s,[h,t])=>src.set(h,(t.match(/#define SHADER_NAME (.*)/)??[])[1]??'?')); wrap('attachShader',(s,[p,h])=>names.set(p,src.get(h)));
+  wrap('useProgram',(s,[p])=>{ s.p=p }); wrap('activeTexture',(s,[u])=>{ s.unit=u }); wrap('bindTexture',(s,[t,x])=>{ s.tex[s.unit+'/'+t]=x });
+  const home=t=>t>=34069&&t<=34074?34067:t; wrap('texStorage2D',(s,[t,l,f])=>{ const x=s.tex[s.unit+'/'+t]; x&&fmt.set(x,f) }); wrap('texImage2D',(s,a)=>{ const x=s.tex[s.unit+'/'+home(a[0])]; x&&fmt.set(x,a[2]) });
+  wrap('bindRenderbuffer',(s,[,r])=>{ s.rb=r }); wrap('renderbufferStorage',(s,[,f])=>fmt.set(s.rb,f)); wrap('renderbufferStorageMultisample',(s,[,n,f])=>fmt.set(s.rb,f+'x'+n));
+  wrap('bindFramebuffer',(s,[t,f])=>{ if(t!==36008) s.fb=f }); const at=(s,a,x)=>{ if(!s.fb) return; const q=att.get(s.fb)??att.set(s.fb,{}).get(s.fb); q[a]=x };
+  wrap('framebufferTexture2D',(s,[t,a,,x])=>at(s,a,x)); wrap('framebufferTextureLayer',(s,[t,a,x])=>at(s,a,x)); wrap('framebufferRenderbuffer',(s,[t,a,,r])=>at(s,a,r));
+  wrap('bindVertexArray',(s,[v])=>{ s.vao=v??s }); const L=s=>lay.get(s.vao)??lay.set(s.vao,{}).get(s.vao);
+  wrap('vertexAttribPointer',(s,[i,n,t,m,r])=>{ (L(s)[i]??={on:0,d:0}).f=n+'.'+t+(m?'n':'')+'.'+r }); wrap('vertexAttribIPointer',(s,[i,n,t,r])=>{ (L(s)[i]??={on:0,d:0}).f=n+'.'+t+'i.'+r });
+  wrap('enableVertexAttribArray',(s,[i])=>{ (L(s)[i]??={d:0}).on=1 }); wrap('disableVertexAttribArray',(s,[i])=>{ (L(s)[i]??={d:0}).on=0 }); wrap('vertexAttribDivisor',(s,[i,d])=>{ (L(s)[i]??={on:0}).d=d });
+  wrap('enable',(s,[c])=>{ if(c===3042) s.blend=true }); wrap('disable',(s,[c])=>{ if(c===3042) s.blend=false }); wrap('blendFunc',(s,a)=>{ s.bf=a.join() }); wrap('blendFuncSeparate',(s,a)=>{ s.bf=a.join() }); wrap('blendEquation',(s,a)=>{ s.be=a.join() }); wrap('blendEquationSeparate',(s,a)=>{ s.be=a.join() }); wrap('colorMask',(s,a)=>{ s.mask=a.map(Number).join('') });
+  const id=x=>ids.get(x)??ids.set(x,next++).get(x), draw=s=>{ if(!s.p) return; const q=s.fb&&att.get(s.fb), f=q?Object.entries(q).map(([a,x])=>(a==36064?'c':a==36096?'d':a)+(x?fmt.get(x)??'?':'-')).sort().join(' '):'screen', l=Object.entries(lay.get(s.vao)??{}).filter(x=>x[1].on).map(([i,x])=>i+':'+x.f+(x.d?'/'+x.d:'')).join(' '), b=s.blend?s.bf+';'+s.be:'-', p=id(s.p), k=[p,f,l,b,s.mask].join('|'); if(s.seen.has(k)) return; s.seen.add(k);
+    const why=!s.progs.has(p)?'shader':!s.progs.has(p+f)?'format':!s.progs.has(p+f+l)?'layout':'blend'; s.progs.add(p).add(p+f).add(p+f+l); SETUPS.push([Math.round(performance.now()),names.get(s.p),p,why,f,l,b+' '+s.mask,window.walk?(walk.covered?'covered':'walking'):'start',window.NOW?NOW():'']) };
+  for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced','drawRangeElements']) wrap(k,draw); }
