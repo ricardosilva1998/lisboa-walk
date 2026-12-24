@@ -1,6 +1,6 @@
 // First visit and walk from Rossio to the river, measured in a real window. Only what Node has built in; Windows or Mac:  node walk.mjs [name] [address]
 // Opens a Chrome of its own (CHROME=path) with an empty profile in this folder, closes only that one, writes <name>.json and pictures into results/
-// SETUPS=1: also logs every drawing setup the card meets for the first time (setups.js beside this file); slower, so its times do not count
+// SETUPS=1: also logs every drawing setup the card meets for the first time (setups.js beside this file), and in <name>-waits.json every shader the page had to wait for; slower, so its times do not count
 // TRACE=y-80:-102,t116:122: Chrome's own record between two y, or two seconds after the page's start, one after the other; and eight pictures of the menu one second apart; its times do not count either
 // ARGS=--one --two: more arguments for Chrome; --no-delay-for-dx12-vulkan-info-collection moves Chrome's own look at DirectX on Windows from second 120 to its start
 import { spawn } from 'node:child_process';
@@ -49,5 +49,6 @@ try {
     if (Math.abs(r) < .7 !== held) { held = !held; await key(held ? 'rawKeyDown' : 'keyUp', 'W', 'KeyW', 87, 8); } if (!half && w[1] < -400) { half = true; R.first_half = await run(stats); await shot('3-augusta'); } await sleep(60); } if (R.stuck) break; }
   if (held) await key('keyUp', 'W', 'KeyW', 87, 8); await key('keyUp', 'Shift', 'ShiftLeft', 16); R.walk_s = Math.round((Date.now() - t0) / 1000); R.walk = await run(stats); R.end = await run('(() => { const w = walk.where(); return [Math.round(w.x), Math.round(w.y)]; })()'); await shot('4-river'); R.errors = [...new Set(errors)].slice(0, 8);
   if (process.env.SETUPS) writeFileSync(join(OUT, NAME + '-setups.json'), JSON.stringify(await run('SETUPS')));
+  if (process.env.SETUPS) writeFileSync(join(OUT, NAME + '-waits.json'), JSON.stringify(await run('WAITS')));
   writeFileSync(join(OUT, NAME + '.json'), JSON.stringify(R, null, 1)); delete R.first_half?.pauses; delete R.standing.pauses; R.walk.pauses = R.walk.pauses.filter(p => p[1] > 80); console.log(JSON.stringify(R)); sock.onclose = null; await end(R.stuck ? 2 : 0);
 } catch (e) { console.log('STOPPED:', String(e?.message ?? e).slice(0, 400)); await end(1); }
