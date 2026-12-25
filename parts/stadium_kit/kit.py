@@ -8,7 +8,7 @@ from shapely.geometry import LineString, Point, Polygon
 ROOT = pathlib.Path(__file__).resolve().parents[2]; KIT = pathlib.Path(__file__).resolve().parent; sys.path[:0] = [str(ROOT/'parts/bica')]; sys.dont_write_bytecode = True
 import glb
 glb.OWN = KIT/'tex'          # tex.py
-MAT = dict(floor_asphalt=(.95, 'asphalt', 3.), floor_concrete=(.9, 'concrete', 3.), floor_plaza=(.85, 'calcada', 3.), floor_lawn=(1., 'lawn', 4.), floor_stone=(.8, 'stone', 3.), mirror=(.05, None, 1), concrete=(.9, 'concrete', 3.), paint=(.6, None, 1), metal=(.45, None, 1), fine=(.45, None, 1), roof=(.5, None, 1), glass=(.08, None, 1), pane=(.32, None, 1), dark=(.9, None, 1), net=(.6, None, 1), clear=(.06, None, 1), lamp=(.3, None, 1), mosaic=(.35, 'mosaic', 7.2), lattice=(.5, 'lattice', 4.), seat_far=(.5, 'seat', 1.))
+MAT = dict(floor_asphalt=(.95, 'asphalt', 3.), floor_concrete=(.9, 'concrete', 3.), floor_plaza=(.85, 'calcada', 3.), floor_lawn=(1., 'lawn', 4.), floor_stone=(.8, 'stone', 3.), mirror=(.05, None, 1), concrete=(.9, 'concrete', 3.), paint=(.6, None, 1), metal=(.45, None, 1), fine=(.45, None, 1), roof=(.5, None, 1), glass=(.08, None, 1), pane=(.32, None, 1), dark=(.9, None, 1), net=(.6, None, 1), clear=(.06, None, 1), lamp=(.3, None, 1), mosaic=(.35, 'mosaic', 14.4), mosaic2=(.35, 'mosaic2', 19.2), print=(.55, 'print', 11.), lattice=(.5, 'lattice', 4.), seat_far=(.5, 'seat', 1.))
 MEAN = json.loads((KIT/'data/mean.json').read_text()) if (KIT/'data/mean.json').exists() else {}
 CONC, WHITE, GREY, DARK = (.36, .35, .33), (.80, .80, .77), (.40, .41, .42), (.012, .013, .015)
 bag = collections.defaultdict(lambda: ([], [])); W, posts, seats = [], [], []

@@ -9,7 +9,12 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[1] / "far"), str(HERE.parents[1] / "city")]
 from osm import kind, xy
 
-E = json.loads((HERE / "cache/roads.json").read_text())["elements"]
+E = {}  # the boxes of fetch.py overlap: every thing once, with its tags
+for f in sorted(HERE.glob("cache/roads*.json")):
+    for e in json.loads(f.read_text())["elements"]:
+        if (k := (e["type"], e["id"])) not in E or "tags" in e:
+            E[k] = e
+E = list(E.values())
 P = {e["id"]: tuple(float(v) for v in xy(e["lat"], e["lon"])) for e in E if e["type"] == "node"}
 W = {}
 for e in E:

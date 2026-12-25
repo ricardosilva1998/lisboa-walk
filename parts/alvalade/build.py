@@ -14,7 +14,7 @@ LOW = [(.8*i, .8*(i + 1), .8 + .33*i) for i in range(28)]; Z0 = LOW[-1][2]; LOW.
 top = lambda s: UP0 + (rim(s) - 20.4)/.8*RISE
 low = Tier(R, 'low', LOW, 0); low.free = {28, 9}; up = Tier(R, 'upper', UP, UP0 - 1.3, rim); up.free = {4}
 G = [14.5, 16.5, 19.5, 21.5]; ins, outs = [], []; aisles = list(range(N))
-for s in G: a, b = gate(R, low, up, s, 4, front, zg, Z0, 28.3, 17.); ins.append(a); outs.append(b)
+for s in G: a, b = gate(R, low, up, s, 4, front, zg, Z0, 28.3, 17., tidy=True); ins.append(a); outs.append(b)
 for s in np.arange(N) + .5:
     if min(abs((s - g + half) % N - half) for g in G) > .1: vomitory(up, s, 4)
 outs.append(tunnel(R, low, half, front, zg, GREEN))
@@ -41,13 +41,13 @@ def front_line():
         add(l, 'mosaic' if l == 'n' else 'paint', R.sweep(g, [(o + .5, h), (o, h - 4.6)]), (1, 1, 1) if l == 'n' else TILES); add(l, 'concrete', R.sweep(g, [(f, h), (o + .5, h)]), (.4, .4, .38)); add(l, 'concrete', R.sweep(g, [(o, h - 4.6), (f - .2, h - 4.6)]), (.35, .35, .33)); add(l, 'dark', R.sweep(g, [(f - .2, h - 4.6), (f - .2, m + 1.)]), (.05, .075, .065)); add(l, 'paint', R.sweep(g, [(o, m + 1.), (o, m), (f, m)]) if l == 'f' else R.sweep(g, [(f - .2, m + 1.), (o, m + 1.), (o, m), (f, m)][1:]), LIME); add(l, 'concrete', R.sweep(g, [(f - .2, m + 1.), (o, m + 1.)]), GREY)
         if l == 'f': add(l, 'paint', R.sweep(g, [(f, m), (f, z + 5.4)]), (.66, .68, .65))
         add(l, 'paint', R.sweep(g, [(f + .5, z + 5.4), (f + .5, z + 4.6), (f, z + 4.6)]), (.45, .46, .44)); add(l, 'concrete', R.sweep(g, [(f, z + 5.4), (f + .5, z + 5.4)]), GREY); add(l, 'paint', R.sweep(g, [(f, z + 4.6 if l == 'f' else z + 3.4), (f, z - 1)], ~k), TILE)
-        if l == 'n': add(l, 'paint', R.sweep(g, [(f, z + 4.6), (f, z + 3.4)]), TILE)
+        if l == 'n': add(l, 'paint', R.sweep(g, [(f, z + 4.6), (f, z + 3.4)]), TILE); add(l, 'paint', R.sweep(g, [(f, z + 3.4), (f, z + 2.9)], R.inside(g, outs[-1:])), TILE)          # closed down to the lintel of the players' way
     g = wide; k = R.inside(g, outs); q, z = R.pt(g, front(g), 0), zg(g); [wall(q[i], q[i + 1], z[i] - 1.5, z[i] + 8) for i in np.flatnonzero(~k)]
     g = R.grid(4); f, h = front(g), hi(g) - 8.4; b = zg(g) + 5.4; two = lambda c: np.tile(c, (2, 1))
     for i in range(6):          # one storey: white panels 3.1 m, parapet of green glass in yellow frames 1.3 m, above it 1 m open into the shade of a walkway, a concrete beam (photos 47, 62)
         a = b + i*STOREY; full = a + STOREY < h - .4; k = full[:-1] & full[1:]; some = (a[:-1] < h[:-1] - .1) | (a[1:] < h[1:] - .1)
         if not some.any(): break
-        tone = lambda q: two(np.array((.66, .68, .65))*rng.uniform(.93, 1.04, (q.sum(), 1))); line = lambda v, q: add('n', 'fine', R.sweep(g, [(f + .012, v + .025), (f + .012, v - .025)], q), (.40, .41, .40)); hi_ = np.maximum(h, a)
+        tone = lambda q: two(np.array((.66, .68, .65))*rng.uniform(.93, 1.04, (q.sum(), 1))); line = lambda v, q: add('n', 'fine', R.sweep(g, [(f + .012, v + .025), (f + .012, v - .025)], q), (.40, .41, .40)); hi_ = np.maximum(h + .3, a)          # up behind the green band: its edge and this one bend at different places
         for q, t_ in ((k, a + 3.1), (some & ~k, hi_)):
             if not q.any(): continue
             add('n', 'paint', R.sweep(g, [(f, t_ - .22), (f, np.minimum(a + .2, t_ - .22))], q), tone(q)); add('n', 'paint', R.sweep(g, [(f, t_), (f, t_ - .22)], q), (.52, .54, .51)); add('n', 'paint', R.sweep(g, [(f, np.minimum(a + .2, t_ - .22)), (f, a)], q), (.55, .565, .53)); line(np.minimum(a + 1.42, t_), q)
@@ -72,7 +72,7 @@ def front_line():
         p, q = (R.pt(v, front(v), 0)[:2] for v in (s - .25, s + .25)); l = float(np.hypot(*(q - p))); t = (q - p)/l; u = np.array([t[1], -t[0]]); c = np.r_[R.pt(s, front(s), 0)[:2]] + u*.05; z = float(zg(s))          # c lies on the bulge of the wall
         if far_(s - .25) > .04 and far_(s) > .25: add('n', 'paint', box(p + u*.12, t, 1.1, .34, z - 1, z + 4.6), (.016, .075, .052)); add('n', 'concrete', box(p + u*.14, t, 1.2, .4, z - 1, z + .35), (.24, .24, .23))
         if far_(s) < .22: continue
-        k = i % 6; w = l - 1.5
+        k = i % 6; w = l - 1.5; k = 0 if k in (2, 5) and far_(s) < .40 else k          # shutters and doors only clear of a gate
         if k in (0, 1, 3, 4): bars(c, t, w, z + .55, z + 4.2, (.022, .085, .055)); add('n', 'concrete', box(c + u*.1, t, w + .3, .3, z - 1, z + .5), (.26, .26, .25))
         elif k == 2: slats(c - t*1.9, t, w/2 - .3, z + .1, z + 3.4, (.10, .30, .16)); bars(c + t*2., t, w/2 - .3, z + .1, z + 4.2, (.022, .085, .055))
         else:
@@ -120,19 +120,16 @@ def arcade(e, base, on, z):          # ground floor of the shops: tiled pillars,
         t = d/l; u = np.array([t[1], -t[0]]); zb = float(min(z[i], z[i + 1])); hi_ = float(max(z[i], z[i + 1])); c = (p + q)/2; top_ = float(min(base[i], base[i + 1])) - .05; w = l - .8; room = min(top_ - hi_ - .1, 3.35)
         add('n', 'paint', box(p + u*.25, t, .8, .8, zb - 1, top_), TILE if j % 3 else (.03, .16, .09)); add('n', 'concrete', box(p + u*.25, t, .9, .9, zb - 1, hi_ + .25), (.22, .22, .21)); posts.append([*(p + u*.25).tolist(), .5, zb - 1, zb + 5]); j += 1
         if l < 3 or room < 2.6: continue
-        k = (0, 5, 5, 4, 1, 2, 5, 5, 0, 2)[j % 10]; z0 = hi_ + .05; add('n', 'concrete', box(c + u*.12, t, w, .3, z0 + room - .05, top_), (.05, .055, .05)); add('n', 'concrete', box(c + u*.06, t, w, .2, zb - 1, z0 + .02), (.28, .28, .27))
+        k = (0, 5, 4, 5, 1, 2, 5, 0, 3, 2)[j % 10]; z0 = hi_ + .05; add('n', 'concrete', box(c + u*.12, t, w, .3, z0 + room - .05, top_), (.05, .055, .05)); add('n', 'concrete', box(c + u*.06, t, w, .2, zb - 1, z0 + .02), (.28, .28, .27))
         if k == 0:          # folding doors of green sheet
             n = max(2, int(w/1.1)); add('n', 'metal', np.concatenate([box(c + u*.08 + t*(x + .5 - n/2)*w/n, t, w/n - .05, .1, z0, z0 + room - .1)[:8] for x in range(n)] + [box(c + u*.15, t, w, .04, z0 + v, z0 + v + .06) for v in (1.05, 2.2)]), (.014, .12, .060))
         elif k == 1: slats(c, t, w, z0 + 1.05, z0 + room - .15, (.055, .06, .06), gap=.16); add('n', 'paint', box(c + u*.16, t, w, .3, z0 - .1, z0 + 1.0), (.012, .20, .085))
         elif k == 2:          # glazed way in
             add('n', 'pane', box(c + u*.05, t, w, .06, z0, z0 + room - .1), (.07, .085, .08)); add('n', 'metal', np.concatenate([box(c + u*.12 + t*x, t, .08, .1, z0, z0 + room - .1)[:8] for x in np.linspace(-w/2, w/2, 5)] + [box(c + u*.12, t, w, .1, z0 + v, z0 + v + .08) for v in (0, 2.3, room - .18)]), LIME)
         elif k == 3: bars(c, t, w, z0, z0 + room - .1, (.03, .10, .065))
-        elif k == 5:          # shop window: goods as plain coloured boxes on shelves behind glass, no word
+        elif k == 5:          # shop window closed with printed sheets, a pale strip above, no word (photos 63, 66)
             r = np.random.default_rng(int(j)); z2 = z0 + room - .15; add('n', 'paint', box(c + u*.08, t, w, .1, z0 + .5, z2), (.55, .52, .44)); add('n', 'paint', box(c + u*.32, t, w, .6, z0 - .1, z0 + .5), LIME); add('n', 'lamp', box(c + u*.35, t, w - .3, .2, z2 - .1, z2 - .04), (1., .95, .82)); wall(np.r_[c - t*w/2 + u*.62], np.r_[c + t*w/2 + u*.62], zb - 1, z2)
-            for v in np.linspace(z0 + .5, z2 - .95, 3):
-                add('n', 'paint', box(c + u*.3, t, w - .1, .4, v, v + .04), (.62, .60, .54)); x = -w/2 + .2; Q, C_ = [], []
-                while x < w/2 - .5: b_ = r.uniform(.18, .5); h = r.uniform(.2, .55); T = box(c + t*(x + b_/2) + u*.3, t, b_, .26, v + .04, v + .04 + h); Q.append(T); C_.append(np.tile([(.50, .07, .04), (.60, .40, .06), (.10, .30, .10), (.60, .57, .50), (.10, .18, .34), (.42, .24, .10)][r.integers(6)], (len(T), 1))); x += b_ + r.uniform(.03, .2)
-                add('n', 'paint', np.concatenate(Q), np.concatenate(C_))
+            add('n', 'print', box(c + u*.5, t, w, .06, z0 + .5, z2 - .55), np.array((1, 1, 1))*r.uniform(.75, 1.)); add('n', 'paint', box(c + u*.52, t, w, .06, z2 - .55, z2), (.60, .59, .54))
             add('n', 'clear', quad(*[np.r_[c + t*g*w/2 + u*.6, h] for g, h in ((-1, z0 + .5), (1, z0 + .5), (1, z2), (-1, z2))]), (.12, .15, .14)); add('n', 'metal', np.concatenate([box(c + u*.6 + t*x, t, .08, .08, z0 + .5, z2)[:8] for x in np.linspace(-w/2, w/2, 4)] + [box(c + u*.6, t, w, .1, z2, z2 + .1)]), LIME)
         else: add('n', 'paint', box(c + u*.08, t, w, .12, z0 + 1.15, z0 + room), (.60, .60, .56)); add('n', 'paint', box(c + u*.10, t, w, .14, z0 - .1, z0 + 1.15), (.012, .14, .065))
         add('n', 'lamp', box(c + u*.9, t, 1.4, .3, top_ - .02, top_ + .03), (1., .95, .85))
@@ -146,7 +143,7 @@ def block(g, style=0, z1=None):          # neighbours that touch the stadium: he
         P_ = lambda T, c, m='paint', l='fn': add(l, m, T, c); base = z + 5.; L_ = np.where(np.hypot(*e.T) > 118, 1.7, .5)[:, None]; two = lambda T: np.concatenate([T, T[:, ::-1]]); n = len(e) - 1; r = np.random.default_rng(2)
         P_(f(z - 1, base), (.03, .05, .045)); P_(f(base, base + 1.2, L_), (.40, .39, .36), 'concrete'); arcade(e, base, outerside, z); lid = lambda h, a, b: quad(*[np.c_[p, h_] for p, h_ in ((E_(a)[:-1], h[:-1]), (E_(b)[:-1], h[:-1]), (E_(b)[1:], h[1:]), (E_(a)[1:], h[1:]))]); P_(two(lid(base, L_, 0)), (.30, .29, .27), 'concrete'); P_(two(lid(base + 1.2, 0, L_)), (.40, .39, .36), 'concrete')
         j = np.cumsum(outerside) % 12; mo = outerside & (j < 3); shop = outerside & (j > 4); glass = outerside & ~mo; plain = ~outerside; at = lambda T, q: T[np.tile(q, len(T)//n)]; b0 = base + 1.2; zt = z1 - 2.9; hz = H(zt)          # tiles, glass, and under some of the glass a row of shop windows: the green band climbs in steps (photos 27, 63, 66)
-        whole = f(b0, hz); P_(at(whole, plain), (.045, .068, .064), 'pane'); add('f', 'pane', at(whole, glass), (.05, .075, .07)); add('n', 'mosaic', at(whole, mo), (1, 1, 1)); add('f', 'paint', at(whole, mo), TILES)
+        whole = f(b0, hz); P_(at(whole, plain), (.045, .068, .064), 'pane'); add('f', 'pane', at(whole, glass), (.05, .075, .07)); add('n', 'mosaic', at(f(b0, b0 + 3.6), mo), (1, 1, 1)); add('n', 'mosaic2', at(f(b0 + 3.6, hz), mo), (1, 1, 1)); add('n', 'fine', at(f(b0 + 3.5, b0 + 3.7, .04), mo), LIME); add('f', 'paint', at(whole, mo), TILES)
         for q, lo in ((glass & ~shop, b0 + .3), (shop, b0 + 3.1)):
             T = at(f(lo + .5, hz), q); add('n', 'mirror', T, (.27, .37, .42)); P_(at(f(lo, lo + .5, .14), q), LIME, l='n'); P_(two(at(lid(lo + .5, 0, .14), q)), LIME, l='n'); P_(two(at(lid(lo, 0, .14), q)), LIME, l='n')
         P_(at(f(b0, b0 + .3, .05), glass), (.40, .39, .36), 'concrete', 'n'); for_ = [i for i in range(n) if glass[i] and glass[(i + 1) % n] and shop[i] != shop[(i + 1) % n]]
@@ -170,8 +167,8 @@ def block(g, style=0, z1=None):          # neighbours that touch the stadium: he
                 for x in (-l/3, 0, l/3):
                     m_ = c + u*x; zb = float(b0[i]) + .3
                     s_ = r.random(); w_ = l/3 - .16; add('n', 'paint', box(m_ + o*.04, u, w_, .06, zb + 2.15, zb + 2.7), (.04, .34, .07))
-                    if s_ < .4:          # a closed sheet in two greens with a pale mark, no word, no sign of anybody
-                        add('n', 'paint', np.concatenate([box(m_ + o*.03, u, w_, .05, zb, zb + .9)[:10]]), (.015, .16, .055)); add('n', 'paint', box(m_ + o*.03, u, w_, .05, zb + .9, zb + 2.15), (.03, .28, .08)); add('n', 'paint', box(m_ + o*.07 - u*w_*.2, u, w_*.22, .03, zb + 1.0, zb + 1.7), (.66, .70, .62)); add('n', 'paint', box(m_ + o*.07 + u*w_*.12, u, w_*.3, .03, zb + 1.25, zb + 1.42), (.66, .70, .62))
+                    if s_ < .4:          # a printed sheet, no word, no sign of anybody
+                        add('n', 'print', box(m_ + o*.03, u, w_, .05, zb, zb + 2.15), (1, 1, 1))
                     else: add('n', 'clear', quad(*[np.r_[m_ + u*g_*(l/6 - .08), h] for g_, h in ((-1, zb), (1, zb), (1, zb + 2.15), (-1, zb + 2.15))]), (.10, .13, .12)); add('n', 'paint', box(m_ - o*1.5, u, l/3, .08, zb, zb + 2.6), [(.62, .52, .36), (.50, .50, .44), (.30, .42, .28)][r.integers(3)]); add('n', 'lamp', box(m_ - o*.8, u, w_*.8, .3, zb + 2.5, zb + 2.56), (1., .93, .76)); add('n', 'paint', box(m_ - o*1.1 + u*r.uniform(-.3, .3), u, w_*.5, .5, zb, zb + 1.05), [(.42, .24, .10), (.10, .22, .12), (.55, .50, .42)][r.integers(3)])
                     F.append(box(m_ + u*(l/6) + o*.05, u, .1, .16, zb, zb + 2.8)[:8])
         add('n', 'concrete', np.concatenate(G_), (.17, .17, .16)); add('n', 'dark', np.concatenate(D_), (.02, .025, .025)); add('n', 'lamp', np.concatenate(L2), (1., .96, .86)); add('n', 'fine', np.concatenate(F), LIME)
@@ -200,6 +197,7 @@ def block(g, style=0, z1=None):          # neighbours that touch the stadium: he
     else: add('fn', 'concrete', f(z - 1, H(z1)), (.42, .42, .39)); T = f(z + 4.2, np.maximum(H(z1 - 1.2), z + 4.3), .06); i = np.arange(len(T)) % (len(e) - 1); add('fn', 'glass', T[i % 2 == 0], (.05, .065, .07))
     add('fn', 'roof', flat(g, z1), (.10, .10, .10) if style == 1 else (.30, .36, .30))
 bowl(); roof(); front_line()
+HU = np.array([.9359, .3523]); HV = np.array([HU[1], -HU[0]]); HO = np.array([-63.9, 119.4]) + 1.3*HV; hp = lambda a, d, z: np.r_[HO + HU*a + HV*d, z]; HALL = Polygon([HO + HU*a + HV*d for a, d in ((1.5, 0), (44, 0), (44, 22), (14, 22), (14, 16), (1.5, 16))])          # the brown hall, see brown_hall()
 NEXT = [plot(i) for i in (180926491, 174189905, 1182534528, 1182534527, 1182534523, 1182534524, 1182534525) if i in OSM]
 lawn = Polygon(oval(38.6, 56.2, 8, 160)); field(103.5, 68, lawn, Polygon(oval(44.05, 61.05, 5.5, 288)), ((.030, .112, .005), (.043, .146, .007)), True, .45, .3)
 boards(37.6, 55.6, LIME)
@@ -217,9 +215,9 @@ E = ground_ring(R, L, lambda s: front(s) - .2, lambda s: R._(s, reach[:, None])[
 TABLE = np.array([R.spot(s, d) for s in np.arange(0, N, .125) for d in np.linspace(0, 60, 31) if d <= float(R._(s, reach[:, None])[..., 0] - R.edge(s))])
 def paved(p): i = np.hypot(*(TABLE[:, :2] - p).T); k = np.argsort(i)[:4]; return float(np.average(TABLE[k, 2], weights=1/(i[k] + .05)))
 for g, k in zip(NEXT, (1, 2, 2, 2, 2, 2, 2)): block(g, k)
-(P/'data/shells.json').write_text(json.dumps([np.round(L.world(np.array(g.buffer(-.7).exterior.coords)), 2).tolist() for g in NEXT if g.area > 40 and g.buffer(-.7).geom_type == 'Polygon']))          # for check.mjs: empty inside, nobody may get in
+(P/'data/shells.json').write_text(json.dumps([np.round(L.world(np.array(g.buffer(-.7).exterior.coords)), 2).tolist() for g in [*NEXT, HALL] if g.area > 40 and g.buffer(-.7).geom_type == 'Polygon']))          # for check.mjs: empty inside, nobody may get in
 from shapely.ops import unary_union
-full_ = unary_union([g.buffer(1.5) for g in NEXT])
+full_ = unary_union([g.buffer(1.5) for g in [*NEXT, HALL]])
 for s in np.arange(.5, N, 1.5):
     p = R.spot(s, 7.); p = R.spot(s, float(R._(s, reach[:, None])[..., 0] - R.edge(s)) - 1.6) if full_.contains(Point(p[:2])) else p
     if not full_.contains(Point(p[:2])) and all(np.hypot(p[0] - q[0], p[1] - q[1]) > 3 for q in posts): lamp_post(p, R.out(s))
@@ -230,6 +228,26 @@ for s in (half - .8, half + .8): [bollard(R.spot(s + e, 1.5)) for e in (-.12, -.
 parking(P, R, L, lambda s: float(R._(s, reach[:, None])[..., 0] - R.edge(s)), full_, [(9.5, 34)], __name__ == '__main__')
 # the broad white steps down to the square in the south east (photos 14, 27; the map's 722411356): the only corner where our ground reaches further out. a along them, b down them, from the middle of the top step
 ST, SO, SW, S0, SN = np.array([140.5, -70.]), np.array([.917, -.399])/np.hypot(.917, .399), 19.5, 3.3, 28; SA = np.array([-SO[1], SO[0]]); STREAD, SFOOT = 12.5/SN, -1.5; sp = lambda a, b, z: np.r_[ST + SA*a + SO*b, z]
+# the second sports hall beside the white one: brown barrel roof, coloured tiles to the street, a flat part with dark sails at the mast (photos 43, 44; heights by laser). It stands inside our border and changes nothing on the outline
+def brown_hall():
+    zb, zf, brown = 3., 20.3, (.080, .050, .040); arc = [(0, 17.5), (1.5, 19.6), (4, 22.2), (7, 24.8), (10, 25.7), (13, 25.9), (16, 25.6), (19, 24.1), (22, 22.4)]; Q = lambda *p: quad(*[hp(*q) for q in p]); out = lambda T, w: face(T, np.r_[w, 0]); two = lambda T: np.concatenate([T, T[:, ::-1]])
+    for l in 'fn':
+        n = l == 'n'; tl = lambda a, b, d, z0, z1, w, m='mosaic': add(l, m if n else 'paint', out(Q((a, d, z0), (b, d, z0), (b, d, z1), (a, d, z1)), w), (1, 1, 1) if n else TILES)
+        tl(14, 44, 0, 8.6, 17.5, -HV); add(l, 'concrete', out(Q((14, 0, zb), (44, 0, zb), (44, 0, 8.6), (14, 0, 8.6)), -HV), (.30, .30, .28)); add(l, 'concrete', out(Q((14, 22, zb), (44, 22, zb), (44, 22, 22.4), (14, 22, 22.4)), HV), (.30, .30, .28))
+        for (d0, z0), (d1, z1) in zip(arc[:-1], arc[1:]):
+            add(l, 'paint', face(Q((13.7, d0, z0), (44, d0, z0), (44, d1, z1), (13.7, d1, z1)), (0, 0, 1)), brown)
+            for a, w in ((14, -HU), (44, HU)): add(l, 'pane' if n else 'paint', out(Q((a, d0, zb), (a, d1, zb), (a, d1, z1), (a, d0, z0)), w), (.05, .065, .07))
+        pale = (.27, .40, .27)
+        for p, q, w in (((1.5, 0), (14, 0), -HV), ((1.5, 0), (1.5, 16), -HU), ((1.5, 16), (14, 16), HV)):
+            add(l, 'paint', out(Q((*p, zb), (*q, zb), (*q, zf), (*p, zf)), w), pale); add(l, 'paint', out(np.array(Q((*p, zf - .1), (*q, zf - .1), (*q, zf + .7), (*p, zf + .7))) + np.r_[w*.06, 0], w), (.62, .40, .02)); add(l, 'paint', out(Q((*p, zf - .1), (*q, zf - .1), (*q, zf + .7), (*p, zf + .7)), -w), (.62, .40, .02))
+        add(l, 'dark', face(Q((1.5, 0, zf), (14, 0, zf), (14, 16, zf), (1.5, 16, zf)), (0, 0, 1)), (.03, .03, .035))
+    F = [beam(hp(a, 0, 3.4), hp(a, 0, 17.4), .1) for a in np.arange(14, 44.1, 5)] + [beam(hp(1.5, d, zb), hp(1.5, d, zf), .08) for d in np.arange(2, 16, 2.8)] + [beam(hp(a, -.02, v), hp(b, -.02, v), .1) for v in (8.6, 13.) for a, b in ((14, 44), (1.5, 14))]
+    add('n', 'fine', np.concatenate(F), (.16, .19, .16)); add('n', 'pane', out(Q((3, -.05, 9.6), (12.6, -.05, 9.6), (12.6, -.05, 12.4), (3, -.05, 12.4)), -HV), (.05, .065, .07)); add('n', 'pane', out(Q((1.44, 2, 9.), (1.44, 14, 9.), (1.44, 14, 17.5), (1.44, 2, 17.5)), -HU), (.05, .065, .07))
+    add('n', 'fine', np.concatenate([beam(hp(13.7, d0, z0 + .05), hp(13.7, d1, z1 + .05), .35) for (d0, z0), (d1, z1) in zip(arc[:-1], arc[1:])]), (.62, .40, .02)); add('n', 'paint', face(Q((13.8, 9.6, 25.66), (44, 9.6, 25.66), (44, 10.5, 25.82), (13.8, 10.5, 25.82)), (0, 0, 1)), (.62, .22, .08))
+    for a in (4.6, 10.6):
+        for d in (4.4, 11.4): c = hp(a, d, zf + 3.4); e = [hp(a + i*2.7, d + k*3.1, zf + 2.6) for i, k in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; T = np.array([(e[i], e[(i + 1) % 4], c) for i in range(4)]); add('n', 'paint', two(T), (.07, .08, .11)); add('n', 'fine', np.concatenate([beam(np.r_[q[:2], zf], q, .09) for q in e]), (.5, .5, .5))
+    for r_ in ([(14, 0), (44, 0), (44, 22), (14, 22), (14, 0)], [(1.5, 0), (14, 0), (14, 16), (1.5, 16), (1.5, 0)]): walls(np.array([hp(*q, 0)[:2] for q in r_]), zb - 1, 26.)
+brown_hall()
 def cut_at(q, a):          # where the border q crosses the side a of the steps
     q = np.vstack([q, q[:1]]); w = np.c_[(q[:, :2] - ST) @ SA, (q[:, :2] - ST) @ SO]
     i = next(i for i in range(len(q) - 1) if (w[i, 0] - a)*(w[i + 1, 0] - a) < 0 and max(w[i, 1], w[i + 1, 1]) > -40); f = (a - w[i, 0])/(w[i + 1, 0] - w[i, 0]); return i, q[i]*(1 - f) + q[i + 1]*f

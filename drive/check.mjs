@@ -220,6 +220,7 @@ const tests = {
     // somebody drives in front of a coming tram or bus at the last moment and brakes on its line: it stops or hits the car, never one inside the other. VEHICLES: another folder with run.js and near.js
     const at = new URL(process.env.VEHICLES ? `file://${process.env.VEHICLES}/` : '../parts/vehicles/', import.meta.url),
       { traffic } = await import(new URL('run.js', at)),
+      told = console.log('trams and buses from', at.pathname, process.env.VEHICLES ? '' : '(the repo; a package has its own: VEHICLES=<package>/parts/vehicles)'),
       near = readFileSync(new URL('near.js', at), 'utf8'),
       from = near.indexOf('export function walls('),
       walls = new Function(`return (${near.slice(from + 7, near.indexOf('\n}', from) + 2)})`)(),

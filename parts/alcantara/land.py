@@ -117,7 +117,7 @@ def H(x, y):
     d = shapely.distance(MAIN, shapely.points(x, y)); n = d < 9
     if n.any(): h = h.copy(); h[n] += (track.bed(x[n], y[n]) - h[n])*np.clip((9 - d[n])/5.5, 0, 1)          # beside both running tracks: the one height all river places share
     t = theirs()
-    if t is not None: d, i = t[0].query(np.c_[x, y], k=6); w = np.where((shapely.contains_xy(CORNER.buffer(3), x, y) & (x > -4500))[:, None], 1/(d*d + .02), 1.); z = (t[1][i]*w).sum(1)/w.sum(1); h = h + (z - h)*np.clip(1 - (d[:, 0] - 1)/12, 0, 1)          # last: at a border the neighbour's height counts, at the tracks too; at the corner, where the city's ground goes up and down by 1.3 m, the nearest one most
+    if t is not None: d, i = t[0].query(np.c_[x, y], k=6); w = np.where((shapely.contains_xy(CORNER.buffer(3), x, y) & (x > -4500))[:, None], 1/(d*d + .02), 1.); z = (t[1][i]*w).sum(1)/w.sum(1); wall = (x > -4495) & (x < -4480) & (y > -386) & (y < -341); h = h + (z - h)*np.where(wall, np.clip((x + 4481.3)/.55, 0, 1), np.clip(1 - (d[:, 0] - 1)/12, 0, 1))          # last: at a border the neighbour's height counts, at the tracks too; at the corner, where the city's ground goes up and down by 1.3 m, the nearest one most, and only behind the white wall, so that the plot stays level
     return h
 _t = 0
 def theirs():

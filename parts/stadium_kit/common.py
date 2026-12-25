@@ -3,29 +3,40 @@
 from kit import *
 WAYS = []          # every way in as a line of points (own frame) -> data/ways.json; check.mjs walks each one
 HEADS, PITS = [], []          # where the way up breaks through the rows, and where its two flights lie: nothing of the stand may run through
-def gate(ring, low, up, s, first, front, ground, z0, lobby=23.5, hull=16.9, c=(.44, .43, .41)):
+def gate(ring, low, up, s, first, front, ground, z0, lobby=23.5, hull=16.9, c=(.44, .43, .41), tidy=False):          # tidy: side walls end under the ceiling, frame set on the curved front, no lamp under the sloping ceiling
     """One way in: door in the front -> steps -> walkway behind the lower tier (z0); beside it two flights to the mouth in the upper tier. front(s): depth of the front, ground(s): level outside. returns the two openings (s ranges) of walkway wall and front."""
     d2 = up.rows[first][1]; f, d1, z1 = vomitory(up, s, first, light=True, open_=True); mid = (z0 + z1)/2; run = np.ceil((z1 - z0)/2/.17)*.29; a = d1 + .9; b = a + run; A0, A1, B0, B1, C0, C1 = -8.6, -5.2, -5., -1.75, -1.5, 1.5; H = 2.7; door = ring_s(f, (A0 + A1)/2, 32)          # the door stands 7 m beside s: its own depth and its own ground
     df, zc = float(front(door)), float(ground(door)); w = np.ceil(abs(z0 - zc)/.165)*.3; m = max(lobby + 3.4, df - 2.5 - w); inner = low.rows[-1][1]
     # A: from outside to the walkway
     st = steps(m, z0, m + w, zc, .165); path = [(inner - .45, z0 - .01), *st, (df + .3, zc)]; f.floor('fn', A0, A1, path, c); ln = [(inner, z0), (m, z0), (m + w, zc), (df, zc)]; hi = [(d, z + H) for d, z in ln]
-    f.roof('n', A0, A1, [(inner, z0 + 2.4), (m, z0 + 2.4), (m + w, max(zc, z0 - 2) + H), (df, zc + H + .3)], c); f.side('n', A0, 1, ln, [(d, z + H + 3.6) for d, z in ln], c)
-    cut = [(d, z) for d, z in ln if d > lobby + 2.7]; f.side('n', A1, -1, [(inner, z0), (lobby, z0)], [(inner, z0 + H), (lobby, z0 + H)], c); f.side('n', A1, -1, [(lobby + 2.6, z0), *cut], [(lobby + 2.6, z0 + H + 3.6), *[(d, z + H + 3.6) for d, z in cut]], c)
+    over = [(d, z + H + 3.6) for d, z in ln]
+    if tidy: sleeve(f, (A0, A1), [float(front(ring_s(f, t, 32))) for t in (A0, A1)], ln, [(inner, z0 + 2.4), (m, z0 + 2.4), (m + w, zc + H), (df, zc + H + .3)], lobby + 2.6, c)
+    else: f.roof('n', A0, A1, [(inner, z0 + 2.4), (m, z0 + 2.4), (m + w, max(zc, z0 - 2) + H), (df, zc + H + .3)], c); f.side('n', A0, 1, ln, over, c)
+    cut = [(d, z) for d, z in ln if d > lobby + 2.7]; f.side('n', A1, -1, [(inner, z0), (lobby, z0)], [(inner, z0 + H), (lobby, z0 + H)], c)
+    if not tidy: f.side('n', A1, -1, [(lobby + 2.6, z0), *cut], [(lobby + 2.6, z0 + H + 3.6), *[(d, z + H + 3.6) for d, z in cut]], c)
     # lobby, flight out, landing, flight in
     a = max(a, lobby + 2.6); b = a + run; f.floor('fn', A1 - .05, B1, [(lobby, z0), (a, z0)], c); f.roof('n', A1, B1, [(lobby, z0 + H), (a + 1.5, z0 + H)], c); f.cross('n', lobby, 1, A1, B1, z0, z0 + H, c)
     f.floor('fn', B0, B1, steps(a, z0, b, mid), c); f.floor('fn', B0, C1, [(b, mid), (b + 2.8, mid)], c); f.floor('fn', C0, C1, steps(b, mid, a, z1)[0:], c); f.floor('fn', C0, C1, [(d1 - .05, z1), (a, z1)], c)
     f.side('n', B0, 1, [(a, z0), (b, mid), (b + 2.8, mid)], [(a, z0 + H), (b, mid + H), (b + 2.8, mid + H)], c); f.side('n', B1, -1, [(lobby, z0), (a, z0), (b, mid)], [(lobby, z0 + H), (a, z0 + H), (b, mid + H)], c)
     f.side('n', C0, 1, [(d1, z1), (a, z1), (b, mid)], [(d1, z1 + H), (a, z1 + H), (b, mid + H)], c); f.side('n', C1, -1, [(d1, z1), (a, z1), (b, mid), (b + 2.8, mid)], [(d1, z1 + H), (a, z1 + H), (b, mid + H), (b + 2.8, mid + H)], c)
     f.cross('n', b + 2.8, -1, B0, C1, mid, mid + H, c); f.roof('n', B0, B1, [(a + 1.5, z0 + H + .4), (b, mid + H)], c); f.roof('n', B0, C1, [(b, mid + H), (b + 2.8, mid + H)], c); f.roof('n', C0, C1, [(d1, z1 + H), (a, z1 + H), (b, mid + H)], c)
-    for d, t, z in ((lobby + 1.6, -3.4, z0 + H), (b + 1.4, 0, mid + H), (inner + 4, -6.9, z0 + 2.4), (m + w + 1, -6.9, zc + H + .2)): add('n', 'lamp', box(f.pt(t, d, 0), f.t, 1.4, .25, z - .08, z - .02), (1, 1, .95))
+    for d, t, z in ((lobby + 1.6, -3.4, z0 + H), (b + 1.4, 0, mid + H), (inner + 4, -6.9, z0 + 2.4), *([] if tidy else [(m + w + 1, -6.9, zc + H + .2)])): add('n', 'lamp', box(f.pt(t, d, 0), f.t, 1.4, .25, z - .08, z - .02), (1, 1, .95))
     e = [f.pt(t_, d_, 0) for t_, d_ in ((B0 - .2, d1 + 3.7), (B0 - .2, b + 3), (C1 + .2, b + 3), (C1 + .2, d1 + 3.7))]; hz = z1 + 1.9; add('fn', 'concrete', np.concatenate([face(quad(*[np.r_[p[:2], h] for p, h in ((q0, hull), (q1, hull), (q1, hz), (q0, hz))]), np.r_[w_, 0]) for q0, q1, w_ in ((e[0], e[1], -f.t), (e[1], e[2], f.n), (e[2], e[3], f.t))] + [face(quad(*[np.r_[p[:2], hz] for p in e]), (0, 0, 1))]), np.array(c)*.42)          # the grey box over the flights
     assert b + 2.8 < df - .3, f'stairs at {s} reach through the front: {b + 2.8:.1f} > {df:.1f}'
-    jambs(f, -1.2, 1.2, d1, z1 - .1, z1 + 2.3, c, .4, .5); jambs(f, A0, A1, df, zc - .3, zc + H + .3, c); jambs(f, A0, A1, inner, z0 - .1, z0 + 2.4, c)
+    jambs(f, -1.2, 1.2, d1, z1 - .1, z1 + 2.3, c, .4, .5); jambs(f, A0, A1, df, zc - .3, zc + H + .3, c) if not tidy else frame_on(ring, f, A0, A1, df, front, zc - .3, zc + H + .3, c); jambs(f, A0, A1, inner, z0 - .1, z0 + 2.4, c)
     A, B, C = (A0 + A1)/2, (B0 + B1)/2, 0.; HEADS.append(f.span(C0 - .1, C1 + .1, d1 + 1.5)); PITS.append(f.span(B0 - .1, C1 + .1, d1 + 3)); WAYS.append([[*f.pt(t, d, z).round(3).tolist()] for t, d, z in ((A, df + 2.5, zc), (A, df, zc), (A, m + w, zc), (A, m, z0), (A, lobby + 1.3, z0), (A, inner - 1., z0))]); WAYS.append([[*f.pt(t, d, z).round(3).tolist()] for t, d, z in ((A, lobby + 1.3, z0), (B, lobby + 1.3, z0), (B, a, z0), (B, b, mid), (B, b + 1.4, mid), (C, b + 1.4, mid), (C, b, mid), (C, a, z1), (C, d1, z1), (C, up.rows[first][0] + .2, z1))])
     return f.span(A0, A1, inner), f.span(A0, A1, df)
+def sleeve(f, ts, ends, ln, top, open_, c):          # side walls and ceiling of a passage that end on the curved front (its depth at both sides: ends); the right wall begins at open_
+    at = lambda line, d: float(np.interp(d, *np.array(line).T)); near = min(ends); cut = lambda line, a, b: [(a, at(line, a)), *[q for q in line if a < q[0] < b], (b, at(line, b))]
+    for t, e, a, g in zip(ts, ends, (ln[0][0], open_), (1, -1)): d = sorted({q[0] for q in cut(ln, a, e) + cut(top, a, e)}); f.side('n', t, g, [(v, at(ln, v)) for v in d], [(v, at(top, v) + .1) for v in d], c)
+    f.roof('n', *ts, cut(top, top[0][0], near), c); add('n', 'concrete', face(quad(*[f.pt(t, d, at(top, d)) for t, d in ((ts[0], near), (ts[1], near), (ts[1], ends[1]), (ts[0], ends[0]))]), (0, 0, -1)), c)
 def jambs(f, a, b, d, z0, z1, c, w=.6, deep=.9):          # frame of a door: hides the slit where the straight passage meets the curved wall
     for t in (a - w/2, b + w/2): add('n', 'concrete', box(f.pt(t, d, 0), f.t, w, deep, z0, z1), c)
     add('n', 'concrete', box(f.pt((a + b)/2, d, 0), f.t, b - a + 2*w, deep, z1 - .02, z1 + .45), c)
+def frame_on(ring, f, a, b, d, front, z0, z1, c, w=.6, deep=.9):          # the same, but each post stands on the front where the front really is
+    q = [ring.pt(v, float(front(v)), 0)[:2] for v in (ring_s(f, t, d) for t in (a - w/2, b + w/2))]; t = q[1] - q[0]; l = float(np.hypot(*t)); t = t/l
+    for p in q: add('n', 'concrete', box(p, t, w, deep, z0, z1), c)
+    add('n', 'concrete', box((q[0] + q[1])/2, t, l + w, deep, z1 - .02, z1 + .45), c)
 def boards(x, y, tint, back=(.012, .013, .015)):          # low boards on three sides of the pitch, switched off, no word on them; the side of the benches stays open
     for a, b in ([((x, q), (x, q + 14.6)) for q in np.arange(-46.5, 40, 15.7)] + [((q, g*y), (q + 12.6, g*y)) for g in (-1, 1) for q in (-28., -14., 1.4, 15.4)]):
         a, b = np.array(a), np.array(b); u = (b - a)/np.hypot(*(b - a)); add('n', 'dark', box((a + b)/2, u, np.hypot(*(b - a)), .14, .04, .92), back); add('n', 'paint', box((a + b)/2, u, np.hypot(*(b - a)) + .04, .2, .92, .98), tint); wall(a, b, -.5, 1.2)

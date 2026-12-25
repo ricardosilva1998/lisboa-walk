@@ -9,8 +9,8 @@ import numpy as np, shapely
 from plan import CARS, CLASS, E, HERE, P, PIECES, W, number, over, under, width
 from shapely import LineString, Point, Polygon
 
-SOLID, DASH, STOP, BUS, BAY, AHEAD, LEFT, RIGHT, AHEAD_LEFT, AHEAD_RIGHT, WORD = range(11)  # as in paint.js
-WIDE = {SOLID: 0.12, DASH: 0.12, STOP: 0.4, BUS: 0.25, BAY: 2.0, WORD: 1.7} | dict.fromkeys((AHEAD, LEFT, RIGHT, AHEAD_LEFT, AHEAD_RIGHT), 0.9)
+SOLID, DASH, STOP, BUS, BAY, AHEAD, LEFT, RIGHT, AHEAD_LEFT, AHEAD_RIGHT, WORD, LAMP = range(12)  # as in paint.js
+WIDE = {SOLID: 0.12, DASH: 0.12, STOP: 0.4, BUS: 0.25, BAY: 2.0, WORD: 1.7, LAMP: 0.25} | dict.fromkeys((AHEAD, LEFT, RIGHT, AHEAD_LEFT, AHEAD_RIGHT), 0.9)
 ARROW = {"through": AHEAD, "left": LEFT, "slight_left": LEFT, "right": RIGHT, "slight_right": RIGHT, "through;right": AHEAD_RIGHT, "through;left": AHEAD_LEFT, "left;through": AHEAD_LEFT, "right;through": AHEAD_RIGHT}
 
 
@@ -88,7 +88,8 @@ def paint(name, mesh):
         s = np.unique(np.r_[np.arange(0, line.length, 1.0), line.length])
         p = shapely.get_coordinates(shapely.line_interpolate_point(line, s))
         z = G(p, deep[np.hypot(*(p[:, None, :2] - deep[None, :, :2]).transpose(2, 0, 1)).argmin(1), 2] if deep is not None else None)
-        for a, b in runs(np.isfinite(z)):
+        wall = np.flatnonzero(np.abs(np.diff(z)) > 0.4) + 1  # the road above a tunnel or the one inside: a line does not climb from one to the other
+        for a, b in ((a, b) for x, y in runs(np.isfinite(z)) for c in [wall[(wall > x) & (wall <= y)]] for a, b in zip([x, *c], [*(c - 1), y])):
             while a < b:
                 e = min(b, a + 60)
                 q = np.column_stack([p[a : e + 1], z[a : e + 1]])
@@ -204,7 +205,31 @@ def paint(name, mesh):
                 for r in shapely.get_parts(c):
                     if r.geom_type == "LineString" and r.length > 6:
                         lay(BAY, r if q else r.reverse())
-    return first_only(strips), count
+    lamps = [[LAMP, WIDE[LAMP], 0.0, q] for q in ceiling(mesh, plan)]
+    count["lamps"] = len(lamps)
+    return first_only(strips) + lamps, count
+
+
+def ceiling(mesh, plan):  # a lamp of 1.2 m every 8 m under the ceiling of every road tunnel, 4 cm below it
+    d = np.load(mesh, allow_pickle=True)
+    if "tube" not in d.files:
+        return []
+    t = d["tube"].astype(float)
+    n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+    m = n[:, 2] < -0.5 * np.linalg.norm(n, axis=1).clip(1e-9)
+    t, n = t[m], n[m]
+    tree, out = shapely.STRtree(shapely.polygons(t[:, :, :2])), []
+    for e in plan["ways"].values():
+        if "z" in e:
+            g, z = LineString([v[:2] for v in e["z"]]), np.array([v[2] for v in e["z"]])
+            for s in np.arange(4, g.length - 1, 8):
+                p = shapely.get_coordinates(shapely.line_interpolate_point(g, [s - 0.6, s + 0.6]))
+                i, j = tree.query(shapely.points(p), "intersects")
+                h = t[j, 0, 2] - ((p[i] - t[j, 0, :2]) * n[j, :2]).sum(1) / n[j, 2]
+                above = [h[(i == k) & (h > z[min(int(s / 2), len(z) - 1)] + 2)] for k in (0, 1)]
+                if all(len(a) for a in above):
+                    out.append(np.column_stack([p, [a.min() - 0.04 for a in above]]))
+    return out
 
 
 def first_only(strips):  # light and crossing are both in the map a few metres apart: only the stop line one reaches first stays, with its arrows
@@ -253,5 +278,5 @@ if __name__ == "__main__":
     total, n = write(strips, index, out)
     names = "solid dash stop bus bay ahead left right ahead-left ahead-right BUS".split()
     km2 = Polygon(PIECES[name]).area / 1e6
-    print(f"{len(strips)} strips, {sum(len(q) for *_, q in strips)} points, {n} tiles, {total / 1e3:.1f} KB = {total / 1e6 / km2:.3f} MB a km2;", {names[k]: round(v) for k, v in sorted(count.items())})
+    print(f"{len(strips)} strips, {sum(len(q) for *_, q in strips)} points, {n} tiles, {total / 1e3:.1f} KB = {total / 1e6 / km2:.3f} MB a km2;", {names[k] if k in range(11) else k: round(v) for k, v in sorted(count.items(), key=str)})
     assert strips and total / 1e6 / km2 < 0.06  # a single avenue is denser than a whole district

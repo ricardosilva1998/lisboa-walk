@@ -36,7 +36,7 @@ const ROOT = new URL('..', import.meta.url).pathname,
 // ---------- the page's modules without a page: addresses from the root, no pictures, and drive.js (model, cameras) replaced by a stub that hands over ground and walls
 registerHooks({
   resolve(s, c, next) {
-    if (s === './drive.js') return { url: 'data:text/javascript,export const addDrive = async (o) => (globalThis.joined = o, { car: { p: [0, 0, 0] }, place: () => true, each() {}, veil() {}, async reflect() {}, inside: false, sound: { start() {} }, shadow: new o.scene.stub() })', shortCircuit: true };
+    if (s === './drive.js') return { url: 'data:text/javascript,export const addDrive = async (o) => (globalThis.joined = o, { car: { p: [0, 0, 0] }, place: () => true, each() {}, veil() {}, async reflect() {}, get line() { return null; }, inside: false, sound: { start() {} }, shadow: new o.scene.stub() })', shortCircuit: true };
     if (s === 'three') return next(pathToFileURL(ROOT + 'node_modules/three/build/three.module.js').href, c);
     if (s.startsWith('three/addons/')) return next(pathToFileURL(ROOT + 'node_modules/three/examples/jsm/' + s.slice(13)).href, c);
     if (s.startsWith('/') && !s.startsWith(ROOT)) return { url: pathToFileURL(file(s.slice(1).split('?')[0])).href, shortCircuit: true, format: 'module' };

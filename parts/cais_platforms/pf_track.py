@@ -114,16 +114,19 @@ def wells(m):
                     h = lambda x: z(max(x, 0)); c = shade(max(x0, 0))
                     for o, a0, a1, mt, col in ((.16, -.10, .12, 'pf_steel', (.33, .335, .34)), (.012, .12, .80, 'pf_steel', (.17, .19, .20)), (.045, .80, .90, 'pf_dark', (.02, .02, .02))):
                         V = [(s(x), t + e * o, h(x) + q) for x in (x0, x1) for e, q in ((-1, a0), (1, a0), (1, a1), (-1, a1))]; f = [[0, 1, 2, 3], [5, 4, 7, 6], [3, 2, 6, 7], [1, 5, 6, 2], [4, 0, 3, 7]]; m.add(V, f if d < 0 else [g[::-1] for g in f], mt, tint=tuple(q * c for q in col))
+RUNS = [(NORTH, 1, -9.9, END, FLOOR), (SOUTH, -1, -9.9, END, FLOOR), (NORTH, 1, END, 249.6, -7.05), (line((END, -26.05), (249.6, -13.95)), -1, END, 249.6, -7.05)]      # fences: line, street side, from, to, level
 def fences(m):
-    """Dark green mesh fence between the outer platforms and the streets (photo 454)."""
+    """Dark green steel fence between the outer platforms and the streets, on a low wall (photo 454): panels of 2.6 m between twin posts, a mesh of thin rods, 2 m high. Both sides, from the gate line to the platforms' end, then lower, at the street's level, along the yard to the end of our ground (the map's goes on). The map has the south one 4 to 16 m further out (OSM 636698075), on ground that belongs to parts/santos: ours stands on the platform's edge. The base is .16 (south .21) deep to the street: the paving there starts at .15 (.20); at .12 one saw through."""
     G = (.030, .050, .040)
-    for f, side, z0 in ((NORTH, 1, FLOOR), (SOUTH, -1, FLOOR)):
-        ss = steps_(-9.6 if side > 0 else -2, END, 2.6); wall(m, ss, lambda s: f(s) + side * .12, -8.2, FLOOR + .16, 'concrete', CONC, side, .6, 40 + side); wall(m, ss, lambda s: f(s) - side * .08, FLOOR, FLOOR + .16, 'concrete', CONC, -side, .8, 41); band(m, ss, *((lambda s: f(s) - .08, lambda s: f(s) + .12) if side > 0 else (lambda s: f(s) - .12, lambda s: f(s) + .08)), FLOOR + .16, 'concrete', CONC)
-        if FAR: continue
-        for s in ss: bx(m, s - .03, s + .03, f(s) - .01, f(s) + .05, FLOOR + .16, FLOOR + 1.95, 'paint', G); 
+    for f, side, a0, a1, FLOOR in RUNS:
+        ss = steps_(a0, a1, 2.6); wall(m, ss, lambda s: f(s) + (.16 if side > 0 else -.21), -8.2, FLOOR + .16, 'concrete', CONC, side, .6, 40 + side); wall(m, ss, lambda s: f(s) - side * .08, FLOOR, FLOOR + .16, 'concrete', CONC, -side, .8, 41); band(m, ss, *((lambda s: f(s) - .08, lambda s: f(s) + .16) if side > 0 else (lambda s: f(s) - .21, lambda s: f(s) + .08)), FLOOR + .16, 'concrete', CONC)
+        both = lambda x, t, w, z0, z1: m.add([(x - w, t, FLOOR + z0), (x + w, t, FLOOR + z0), (x + w, t, FLOOR + z1), (x - w, t, FLOOR + z1)], [[0, 1, 2, 3], [3, 2, 1, 0]], 'paint', tint=G)
+        for s in ss: [bx(m, s + d - .025, s + d + .025, f(s) - .02, f(s) + .06, FLOOR + .16, FLOOR + 2.08, 'paint', G) for d in ((0,) if FAR else (-.05, .05))]
         for a, b in zip(ss, ss[1:]):
-            for z in (.24, .62, 1.0, 1.38, 1.76): bar(m, (a, f(a) + .02, FLOOR + z), (b, f(b) + .02, FLOOR + z), .006, G)
-            for x in np.linspace(a, b, 21)[1:-1]: t = f(x) + .02; m.add([(x - .004, t, FLOOR + .18), (x + .004, t, FLOOR + .18), (x + .004, t, FLOOR + 1.84), (x - .004, t, FLOOR + 1.84)], [[0, 1, 2, 3], [3, 2, 1, 0]], 'paint', tint=G)
+            for z in (.24, 1.98): bx_ = [(a, f(a) + .02, FLOOR + z), (b, f(b) + .02, FLOOR + z)]; bar(m, *bx_, .022, G)
+            if FAR: [both(x, f(x) + .02, .03, .2, 1.98) for x in np.linspace(a, b, 6)[1:-1]]; continue
+            for z in (.60, .97, 1.34, 1.71): bar(m, (a, f(a) + .02, FLOOR + z), (b, f(b) + .02, FLOOR + z), .008, G)
+            for x in np.linspace(a, b, 19)[1:-1]: t = f(x) + .02; bar(m, (x, t, FLOOR + .2), (x, t, FLOOR + 1.98), .009, G)
 def bar(m, a, b, r, tint, mat='paint'):
     a, b = np.array(a, float), np.array(b, float); d = b - a; d /= np.linalg.norm(d); u = np.cross(d, (0, 0, 1)) if abs(d[2]) < .9 else np.cross(d, (1, 0, 0)); u /= np.linalg.norm(u); v = np.cross(d, u); m.add([tuple(p + r * (math.cos(w) * u + math.sin(w) * v)) for p in (a, b) for w in (0, math.tau / 3, 2 * math.tau / 3)], [[0, 1, 4, 3], [1, 2, 5, 4], [2, 0, 3, 5]], mat, tint=tint)
 def striped(m):
@@ -138,7 +141,7 @@ def _barrier():
     for name, lo, hi in TRENCHES:
         both((-.42, lo(0) - .12), (-.42, hi(0) + .12), FLOOR - 2, FLOOR + 1.1); v = [0, 60, 120, 150, 170, 185, 197, END]
         for f in (lo, hi): [both((a, f(a)), (b, f(b)), BED - 1, FLOOR + 1.2) for a, b in zip(v, v[1:])]
-    for f, a0 in ((NORTH, -9.8), (SOUTH, -2)): v = [a0, 60, 130, 146, 171, END]; [both((a, f(a)), (b, f(b)), -9, FLOOR + 1.9) for a, b in zip(v, v[1:])]
+    for f, _, a0, a1, z in RUNS: v = [a0, *[q for q in (60, 130, 146, 171) if a0 < q < a1], a1]; [both((a, f(a)), (b, f(b)), -9, z + 1.9) for a, b in zip(v, v[1:])]
     for name, lo, hi in PLATFORMS: both((END, lo(END)), (END, hi(END)), -9, FLOOR + 1.2)                   # nobody walks off the end
     for name, top, foot, t0, t1, esc in WELLS: a, b = min(top, foot) - .16, max(top, foot) + .16; q = [(a, t0 - .16), (b, t0 - .16), (b, t1 + .16), (a, t1 + .16)]; [both(x, y, FLOOR - 4, FLOOR + 1.) for x, y in zip(q, q[1:] + q[:1])]
     return r

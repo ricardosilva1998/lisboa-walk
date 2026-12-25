@@ -42,8 +42,10 @@ def big(p):  # the land as the page draws it
     z[q] = T[t, 0, 2] - ((p[q] - T[t, 0, :2]) * m[:, :2]).sum(1) / m[:, 2]
     out = ~np.isfinite(z)
     if PIECE:  # its land ends some metres before the big city's own ground
-        assert shapely.dwithin(CITY, shapely.points(p[out]), 80).all(), "the belt reaches beyond the land of the big city"
         z[out] = at(p[out])
+        river = z < -8.4  # no land of the big city there but water: the belt goes on under it
+        assert (river | ~out | shapely.dwithin(CITY, shapely.points(p), 80)).all(), "the belt reaches beyond the land of the big city"
+        z[out & river] = -12
     assert np.isfinite(z).all(), "the ring reaches beyond the land of the big city"
     return z
 

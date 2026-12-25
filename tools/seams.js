@@ -34,7 +34,8 @@ function look(scene, cx, cy, top, high, lift) {      // -> { z, rgb } at a point
 }
 
 function only({ T, P }, own, draw) {      // town.scene with nothing but the place, or with everything but the place
-  const off = T.scene.children.filter(o => o.visible && !o.isLight && (o === T.dome || P.mine.has(o) !== own)); for (const o of off) o.visible = false; try { return draw(); } finally { for (const o of off) o.visible = true; } }
+  const stands = o => !own && o.isInstancedMesh && !T.spots.all.some(p => p.mine?.has(o));      // the simple city's trees, lanterns and cars: a trunk at the kerb is no floor (its ground is plain meshes)
+  const off = T.scene.children.filter(o => o.visible && !o.isLight && (o === T.dome || P.mine.has(o) !== own || stands(o))); for (const o of off) o.visible = false; try { return draw(); } finally { for (const o of off) o.visible = true; } }
 
 function walkable({ P }) {      // the place's own streets: squares of half a metre one can reach, without closed rooms and yards
   const xs = P.outline.map(q => q[0]), ys = P.outline.map(q => q[1]), C = .5, x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.ceil((Math.max(...xs) - x0) / C), h = Math.ceil((Math.max(...ys) - y0) / C), z = new Float32Array(w * h).fill(NaN), of = new Int32Array(w * h).fill(-1), sizes = [];

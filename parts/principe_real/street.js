@@ -126,7 +126,10 @@ export function street({ plan, ground, material }) {
   const paint = material({ name: 'pr_street', vertexColors: true, roughness: .6, metalness: .2 });
   const green = material({ name: 'pr_hedge', color: new THREE.Color(.05, .08, .03), roughness: .95 });
   const SHAPES = { lamp: lampShape, bench: benchShape, mast: mastShape, post: postShape, bin: binShape, stop: stopShape, crossing: crossingShape, cabinet: cabinetShape, signpost: () => mergeGeometries([tube(.06, .06, 3.3, -.03, 6, DARK), box(1.34, .86, .1, 0, 2.85, 0, DARK)]), hedge: hedgeShape, bush: bushShape };
-  for (const [name, list] of made) { const geo = SHAPES[name](), o = new THREE.InstancedMesh(geo, /hedge|bush/.test(name) ? green : paint, list.length); list.forEach((m, i) => o.setMatrixAt(i, m)); o.name = 'pr st ' + name; o.castShadow = o.receiveShadow = true; geometries.push(geo); group.add(o); }
+  const rest = [], one = [];      // hedge and bush stay instances: near.js takes their places from them; all else is one mesh, one draw
+  for (const [name, list] of made) if (!/hedge|bush/.test(name)) { const geo = SHAPES[name](); for (const m of list) one.push(geo.clone().applyMatrix4(m)); geo.dispose(); } else rest.push([name, list]);
+  if (one.length) { const geo = mergeGeometries(one), o = new THREE.Mesh(geo, paint); one.forEach((g) => g.dispose()); o.name = 'pr st furniture'; o.castShadow = o.receiveShadow = true; geometries.push(geo); group.add(o); }
+  for (const [name, list] of rest) { const geo = SHAPES[name](), o = new THREE.InstancedMesh(geo, /hedge|bush/.test(name) ? green : paint, list.length); list.forEach((m, i) => o.setMatrixAt(i, m)); o.name = 'pr st ' + name; o.castShadow = o.receiveShadow = true; geometries.push(geo); group.add(o); }
   const signs = new THREE.Mesh(boards, material({ name: 'pr_signs', map, roughness: .5 })); signs.name = 'pr st sign names';
   const wireMaterial = new THREE.LineBasicMaterial({ color: 0x1c1d20 }), wires = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(wire), wireMaterial); wires.name = 'pr st wires'; group.add(signs, wires); geometries.push(boards, wires.geometry);
   textures.push(wireMaterial);

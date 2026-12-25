@@ -1,5 +1,19 @@
 [
  {
+  "version": 11.4,
+  "date": "2026-12-25",
+  "when": "25 December, late evening",
+  "title": "The metro at Rossio, and a car to drive",
+  "picture": "news-114.webp",
+  "lines": [
+   "Go down to the metro at Rossio: the stair, the hall, the platform, and a train you can ride. Only this station is open, so the train brings you back.",
+   "A black car waits by the square. Press E to get in and drive from Rossio down to the river. Mind the trams and buses.",
+   "The metro and the car are both marked on the map.",
+   "Less work for your graphics card while you stand still.",
+   "Next: Alcântara, Estrela, São Bento and Alfama, new viewpoints, and the sounds of the city."
+  ]
+ },
+ {
   "version": 11.3,
   "date": "2026-12-25",
   "when": "25 December, afternoon",

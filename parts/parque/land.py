@@ -22,6 +22,7 @@ GLASS = dict(roof='r13136475', dry='r13136746', warm='r13136747'); ESTUFA = unar
 # ---- border heights
 def border():
     ring = np.array(P['outline'] + P['outline'][:1], float); line = LineString(ring); X, *_ = tiles.read(Polygon(ring).buffer(30).bounds); c = X.mean(1); own = Polygon(ring); shapely.prepare(own); V = X[~shapely.contains_xy(own, *c.T[:2])].reshape(-1, 3); tree = cKDTree(V[:, :2]); A = np.array(json.loads((HERE / 'data/border_avenida.json').read_text()))
+    r = np.hypot(*(A[:, :2] - [-569.9, 1551.8]).T); A[:, 2] -= .085 * np.clip(1 - (r / 2.6) ** 2, 0, 1)      # avenida's floor drops 10 cm right behind the line there
     G = np.load(HERE / 'data/laser.npz')['g']; near = cKDTree(A[:, :2]).query(ring[:-1])[0] < 1.5; at = [(line.project(Point(p)), z) for *p, z in A]; miss = 0
     for p, a in zip(ring[:-1], near):
         if a: continue
@@ -65,6 +66,8 @@ def zones():
         f = t.get('surface') or ''; k = 'asphalt' if f == 'asphalt' or not f and t['highway'] in ('service', 'residential', 'living_street') else 'stone' if f in STONE else 'gravel'; way[k].append(g.buffer(WIDE[t['highway']] / 2, cap_style='round', quad_segs=2))
     Z['asphalt'] = unary_union([area('w1194682711', 'w1194682712', 'w1194682713', 'w1194682714', 'w663926782', 'w729975154'), *way['asphalt']]).difference(F['area']['r9226142'][1].difference(box(1740, -300, 1900, 300))).union(area('w1194682711', 'w1194682712', 'w1194682713', 'w1194682714'))
     Z['walk'] = area('r9226142', 'w1194682708'); Z['yard'] = area('r17467320', 'w168872961', 'w236039401', 'r13136454'); Z['stone'] = unary_union(way['stone'] + [area('w223522482')]); Z['gravel'] = unary_union(way['gravel'])
+    mouth = box(1120, -95, 1150, -60); wedge = unary_union([Z['asphalt'], Z['stone']]).intersection(mouth); Z['asphalt'] = Z['asphalt'].difference(mouth); Z['stone'] = Z['stone'].union(wedge.buffer(.6).intersection(OUT).intersection(mouth))      # way in from the Marques: 10 m2 of asphalt lay there between kerbs and led nowhere (First look, 25 December); cobbles up to the line, no kerb across
+    beside = box(1120, -185, 1195, -60); Z['asphalt'] = Z['asphalt'].difference(beside).union(Z['asphalt'].intersection(beside).intersection(OUT).buffer(-.2, join_style='mitre').buffer(.2, join_style='mitre'))      # the same path runs just outside the line there: slivers of 7 cm tipped over
     Z['tennis'] = F['play']['w168883701'][1]; Z['sand'] = unary_union([F['play'][i][1] for i in ('w977393145', 'w1412179656')])
     Z['lawn'] = unary_union([F['green'][i][1] for i in ('w1194682715', 'w1194682716', 'w1194682717', 'w1194682718', 'r16158578')]).union(box(1205, -33, 1734.2, 25).difference(unary_union([Z['walk'], Z['asphalt']]))); used = unary_union([v.buffer(.8) for k, v in Z.items()]).union(unary_union([EDGE.buffer(1.5)]))
     gs, gu = np.gradient(GRID); steep = nd.binary_opening(np.hypot(gs, gu) > .8, iterations=1); i = np.argwhere(steep); rock = unary_union(shapely.box(i[:, 0] + S0 - .5, i[:, 1] + U0 - .5, i[:, 0] + S0 + .5, i[:, 1] + U0 + .5)).buffer(1.2).buffer(-.9).simplify(.7).difference(used).buffer(-.2).buffer(.2); Z['rock'] = unary_union([q for q in shapely.get_parts(rock) if q.area > 12])
@@ -99,6 +102,8 @@ def net(fine=.6, small=8, large=32):
     def z(k, s, u):
         h = np.array(level(k, s, u), float); on = shapely.dwithin(EDGE, shapely.points(s, u), .03)
         if on.any(): h[on] = edge_z(s[on], u[on])
+        near = shapely.dwithin(EDGE, shapely.points(s, u), 1.) & ~on if k not in ('lake', 'pond', 'fountain', 'basin', 'steps') else on & False
+        if near.any(): e, t = edge_z(s[near], u[near]), shapely.distance(EDGE, shapely.points(s[near], u[near])); t = t * t * (3 - 2 * t); h[near] = np.where(np.abs(e - h[near]) < .6, e * (1 - t) + h[near] * t, h[near])      # the last metre runs into the edge: a corner 4 cm inside it lay 32 cm too low
         return h
     res = {}
     for k, v in out.items():

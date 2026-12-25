@@ -51,9 +51,18 @@ for (hi, lo), q in up:                             # a fall one would not climb,
 ring(Z['rock'].buffer(-.2), 40., 100.)
 # an apron of earth under the edge, half a metre out and 35 cm down: closes the hairlines and slits against the simple city's coarse triangles
 q = np.array([land.LINE.interpolate(d).coords[0] for d in sorted({*land.BD, *[land.LINE.project(Point(p)) for p in P['outline']]})]); q = np.r_[q, q[:1]]; ez = land.edge_z(*su(*q.T)); ccw = 1 if Polygon(q).exterior.is_ccw else -1
+OUTWARD = [np.array([b[1] - a[1], a[0] - b[0]]) / max(np.hypot(*(b - a)), 1e-9) * ccw * .5 for a, b in zip(q, q[1:])]
+for c, zc, o, w in zip(q[1:], ez[1:], OUTWARD, OUTWARD[1:] + OUTWARD[:1]):      # at corners that point outwards the strips leave a wedge open, the pale backdrop shone through (-354.5,1684.7)
+    if (o[0] * w[1] - o[1] * w[0]) * ccw > .002: N('apron').add(turned(np.array([[[*c, zc - .002], [*(c + o), zc - .36], [*(c + w), zc - .36]], [[*(c + o), zc - .36], [*(c + w), zc - .36], [*(c + w * 2.4), zc - .55]], [[*(c + o), zc - .36], [*(c + w * 2.4), zc - .55], [*(c + o * 2.4), zc - .55]]])), lin('#7d7355'))
+# where the simple city lies higher than our edge (its kerb's open end at that corner, 14 cm) an upright strip up to its ground, else one looks under its lawn
+own = Polygon(q); at = np.arange(.05, land.LINE.length - .06, .1); m, e0, e1 = (np.array([land.LINE.interpolate(d).coords[0] for d in at + v]) for v in (0, -.05, .05)); t = (e1 - e0) / np.maximum(np.hypot(*(e1 - e0).T), 1e-9)[:, None]; n = np.c_[t[:, 1], -t[:, 0]] * ccw * .01
+X = land.tiles.read(own.buffer(30).bounds)[0]; X = X[~shapely.contains_xy(own, *X.mean(1).T[:2])]; X = X[shapely.dwithin(land.LINE, shapely.polygons(X[..., :2]), 1)]; top = land.tiles.heights(X, m + n * 2); foot = land.edge_z(*su(*m.T)); high = np.isfinite(top) & (top - foot > .02) & (top - foot < .4)
+for a, b, z in zip((e0 + n)[high], (e1 + n)[high], top[high]):
+    za, zb = (float(v) for v in land.edge_z(*su(*np.array([a, b]).T))); T = np.array([[[*a, za - .03], [*b, zb - .03], [*b, z]], [[*a, za - .03], [*b, z], [*a, z]]]); N('apron').add(T if ccw < 0 else T[:, ::-1], lin('#7d7355'))
+print('upright strips at the border', int(high.sum()))
 for a, b, za, zb in zip(q, q[1:], ez, ez[1:]):
     l = np.hypot(*(b - a))
-    if l > .02: o = np.array([b[1] - a[1], a[0] - b[0]]) / l * ccw * .5; T = turned(np.array([[[*a, za - .01], [*b, zb - .01], [*(b + o), zb - .36]], [[*a, za - .01], [*(b + o), zb - .36], [*(a + o), za - .36]]])); N('apron').add(T, lin('#7d7355'))
+    if l > .02: o = np.array([b[1] - a[1], a[0] - b[0]]) / l * ccw * .5; T = turned(np.array([[[*a, za - .002], [*b, zb - .002], [*(b + o), zb - .36]], [[*a, za - .002], [*(b + o), zb - .36], [*(a + o), za - .36]]])); N('apron').add(T, lin('#7d7355')); T = turned(np.array([[[*(a + o), za - .36], [*(b + o), zb - .36], [*(b + o * 2.4), zb - .55]], [[*(a + o), za - .36], [*(b + o * 2.4), zb - .55], [*(a + o * 2.4), za - .55]]])); N('apron').add(T, lin('#7d7355'))
 # ---- hedges
 EVEN = nd.gaussian_filter(land.GRID, (4, 3)); even = lambda c: nd.map_coordinates(EVEN, (c - [land.S0, land.U0]).T, order=1, mode='nearest')      # clipped along a string: the tops do not follow every hollow
 def picture(k, a, b, z0, z1, out):                 # one of the drawn doors, windows or tile pictures (draw.py) upright on a wall from a to b (s, u); out: (s, u) direction it is seen from
@@ -77,8 +86,9 @@ def hedges(M, step, near):                         # near: bevelled, with leaves
     for g, h, w in [*L, *SCREEN]:
         for q in shapely.get_parts((g if near else g.simplify(.3)).buffer(w, cap_style='flat', join_style='mitre').intersection(OUT)):
             if q.area < .2: continue
-            c = np.array(shapely.geometry.polygon.orient(q.segmentize(step)).exterior.coords)[:-1]; n = len(c); d = np.roll(c, -1, 0) - c; d /= np.linalg.norm(d, axis=1)[:, None]; o = np.c_[d[:, 1], -d[:, 0]]; o = o + np.roll(o, 1, 0); o /= np.maximum((o * o).sum(1), .5)[:, None] / 2 * 1.; wild = h > 1.5; z0, z1 = H(*c.T) - .15, np.clip(even(c), H(*c.T) - .06, H(*c.T) + .10) + h; run = np.r_[0, np.cumsum(np.linalg.norm(np.roll(c, -1, 0) - c, axis=1))]; z1 = z1 + near * (not wild) * (.030 * np.sin(run[:-1] * 1.9) + r.normal(0, .022, len(c))) + wild * (.09 * np.sin(run[:-1] * .5) + .05 * np.sin(run[:-1] * 1.7 + 1) + r.normal(0, .03, len(c)))
-            e = r.normal(0, .09 if wild else .040, (n, 2)) if near else np.zeros((n, 2)); rows = [np.c_[c - o * .03, z0], np.c_[c + e, z1 - .07], np.c_[c - o * .06 + e, z1]] if near else [np.c_[c, z0], np.c_[c, z1]]; V = [0, h + .08, h + .17]
+            c = np.array(shapely.geometry.polygon.orient(q.segmentize(.6 if near and h > 1.5 else step)).exterior.coords)[:-1]; n = len(c); d = np.roll(c, -1, 0) - c; d /= np.linalg.norm(d, axis=1)[:, None]; o = np.c_[d[:, 1], -d[:, 0]]; o = o + np.roll(o, 1, 0); o /= np.maximum((o * o).sum(1), .5)[:, None] / 2 * 1.; wild = h > 1.5; z0, z1 = H(*c.T) - .15, np.clip(even(c), H(*c.T) - .06, H(*c.T) + .10) + h; run = np.r_[0, np.cumsum(np.linalg.norm(np.roll(c, -1, 0) - c, axis=1))]; z1 = z1 + near * (not wild) * (.030 * np.sin(run[:-1] * 1.9) + r.normal(0, .022, len(c))) + wild * (.09 * np.sin(run[:-1] * .5) + .05 * np.sin(run[:-1] * 1.7 + 1))
+            e = np.zeros((n, 2)) if not near else o * (.06 * np.sin(run[:-1] * .8) + .03 * np.sin(run[:-1] * 2.1 + 2))[:, None] if wild else r.normal(0, .040, (n, 2));      # high: a slow wave; by chance each, the short pieces at a bend leaned over and one face shone alone (First look, 25 December)
+            rows = [np.c_[c - o * .03, z0], np.c_[c + e, z1 - .07], np.c_[c - o * .06 + e, z1]] if near else [np.c_[c, z0], np.c_[c, z1]]; V = [0, h + .08, h + .17]
             for k in range(len(rows) - 1):
                 a, b = rows[k], rows[k + 1]; A, B = np.roll(a, -1, 0), np.roll(b, -1, 0); T = np.concatenate([np.stack([a, A, B], 1), np.stack([a, B, b], 1)]); x, X = run[:-1], run[1:]; v, v_ = np.full(n, V[k]), np.full(n, V[k + 1]); U = np.concatenate([np.stack([np.c_[x, v], np.c_[X, v], np.c_[X, v_]], 1), np.stack([np.c_[x, v], np.c_[X, v_], np.c_[x, v_]], 1)])
                 tone = np.where(T[..., 2:] < np.r_[z0, z0][:, None, None] + .3, .62, 1.) if k == 0 else 1.; tone = tone * (1 + .16 * wild * np.sin(T[..., :1] * 1.1 + T[..., 1:2] * 1.7)); M.add(turn_out(world(T)), np.broadcast_to(np.array(LEAF if near else C['bush']) * tone, T.shape), U[:, ::-1] * (1.35 if wild else 1.))
@@ -89,7 +99,12 @@ def turn_out(T): return T[:, ::-1]                 # (s, u) is mirrored: an anti
 EDGE_ = OUT.exterior; ALLWAYS = unary_union([g for t, g in F['way'].values()] + [g for t, g in F['steps'].values()])
 for a, b in (((-619., 2211.), (-479.4, 2165.3)), ((-657.5, 2223.3), (-625., 2213.))):      # north-east edge: the simple city ends there and its bare backdrop shows
     d0, d1 = sorted(EDGE_.project(Point(*map(float, su(*q)))) for q in (a, b)); g = shapely.ops.substring(EDGE_, d0, d1).simplify(1.); g = shapely.intersection(OUT.buffer(-1.9).exterior, g.buffer(4.)).difference(ALLWAYS.buffer(1.5)); SCREEN += [(shapely.simplify(q, .3), 2.1, .5) for q in shapely.get_parts(shapely.line_merge(g)) if q.length > 3]
-print('high hedges at the edge', [round(g.length) for g, *_ in SCREEN]); hedges(S('light_hedge'), 45., False); hedges(N('hedge'), .55, True)
+
+for a, b in (((-619., 2211.), (-479.4, 2165.3)), ((-658.6, 2223.3), (-625., 2213.))):      # behind them the map ends: nobody gets onto the strip, nor off the lawn beside their ends
+    d0, d1 = sorted(EDGE_.project(Point(*map(float, su(*q)))) for q in (a, b)); shut_ = shapely.ops.substring(EDGE_, d0, d1).buffer(2.3, cap_style='flat').intersection(OUT.buffer(.05)).difference(ALLWAYS.buffer(.25)).difference(ALLWAYS.buffer(2.2).intersection(Point(1769, 54).buffer(9)))
+    for q in shapely.get_parts(shut_):
+        if q.area > .5: ring(q, 40., 130.)
+print('high hedges at the edge', [round(g.length) for g, *_ in SCREEN]); hedges(S('light_hedge'), 45., False); hedges(N('hedge'), .85, True)
 # ---- terrace: balustrade along the front and both sides, basin, memorial
 def balustrade(a, b, z, inn):                      # photo 327: rail 26 cm high of blocks 1.5 m long, wide block every 5 m, a pier between, pairs of round columns with a square post behind; inn: +-1, on which side of a -> b the terrace lies
     a = np.array(a, float); L = np.hypot(*(b - a)); d = (b - a) / L; e = ALONG * d[0] + SIDE * d[1]; v = np.array([-d[1], d[0]]) * inn; k = round(L / 5); P_ = L / k; at = lambda i, o=0.: pt(*(a + d * i + v * o), z)
@@ -111,7 +126,7 @@ for i in range(17):                                # broken blocks heaped up to 
     a, b = r.uniform(0, 6.28), r.normal(0, .3); T = T @ np.array([[np.cos(b), 0, -np.sin(b)], [0, 1, 0], [np.sin(b), 0, np.cos(b)]]) @ np.array([[np.cos(a), np.sin(a), 0], [-np.sin(a), np.cos(a), 0], [0, 0, 1]]); T += pt(np.clip(s, 1742, 1748), np.clip(u, -14, 2), T_Z - .2 + (.9 if i % 3 == 0 else 0)); S('stone').add(T, np.array(C['stone']) * r.uniform(.8, 1.05), T[..., [0, 2]] / 4)
 # ---- edges: a low kerb of pale stone between grass and paving, rough stones round lake and pond
 def kerb(line, w, up_, c, step, seed, rough=0.):   # stones of about step metres along a line in s, u, standing up_ over the ground
-    r = np.random.default_rng(seed); M = N('stone'); L = line.length; d = [0.]
+    r = np.random.default_rng(seed); M = N('kerb'); L = line.length; d = [0.]
     while d[-1] < L: d.append(d[-1] + step * r.uniform(1 - .3 * bool(rough), 1 + .3 * bool(rough)))
     d = sorted({round(min(v, L), 3) for v in d} | {round(float(line.project(Point(c))), 3) for c in line.coords[:-1]} | {round(L, 3)})      # every corner of the line is a joint
     P_ = np.array([line.interpolate(v).coords[0] for v in d]); z = H(*P_.T)
@@ -119,11 +134,11 @@ def kerb(line, w, up_, c, step, seed, rough=0.):   # stones of about step metres
         v = b - a; l = np.hypot(*v)
         if l < .05: continue
         n = np.array([-v[1], v[0]]) / l * w / 2; h = up_ + r.uniform(-1, 1) * rough * .5 * up_; k = 1 + r.uniform(-1, 1) * rough; a, b = a + v / l * .004, b - v / l * .004; q = [pt(*(p + o * n * k), zz + (h if t_ else -.25)) for t_ in (0, 1) for p, o, zz in ((a, -1, za), (b, -1, zb), (b, 1, zb), (a, 1, za))]; q[4:] = [p + (np.array([*(e := (np.mean(q[4:], 0) - p)[:2]) / max(np.hypot(*e), 1e-6), 0]) * (.008 if rough else .0)) for p in q[4:]]; col = np.array(c) * r.uniform(.82, 1.08)
-        for f in ((4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (3, 0, 4, 7)): Q = np.array([q[i] for i in f]); x = np.cross(Q[1] - Q[0], Q[2] - Q[0]); Q = Q if x @ (Q.mean(0) - np.mean(q, 0)) > 0 else Q[::-1]; M.quad(*Q, col, [(0, 0), (l / 2, 0), (l / 2, .1), (0, .1)])
+        for f in ((4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6)): Q = np.array([q[i] for i in f]); x = np.cross(Q[1] - Q[0], Q[2] - Q[0]); Q = Q if x @ (Q.mean(0) - np.mean(q, 0)) > 0 else Q[::-1]; M.quad(*Q, col, [(0, 0), (l / 2, 0), (l / 2, .1), (0, .1)])
 # 'rough' lies under everything
 GRASS = unary_union([Z['lawn'], Z['rough'].difference(unary_union([v for k, v in Z.items() if k not in ('rough', 'lawn')]))]); HARD = unary_union([Z[k] for k in ('walk', 'yard', 'stone', 'asphalt')]).buffer(.04)
 edges_ = [q.simplify(.06) for q in kit.lines(shapely.line_merge(GRASS.boundary.intersection(HARD))) if q.length > 1.2]; print('kerb', round(sum(q.length for q in edges_)), 'm')
-for i, q in enumerate(edges_): kerb(q, .13, .045, lin('#c6c0b0'), 2.4, i)
+for i, q in enumerate(edges_): kerb(q, .13, .045, lin('#c6c0b0'), 3.2, i)
 big = max(shapely.get_parts(Z['lake']), key=lambda q: q.area); FORE = max(kit.lines(shapely.line_merge(big.exterior.intersection(HARD.buffer(.6)))), key=lambda q: q.length); r = np.random.default_rng(77)
 for k in ('lake', 'pond'):                         # a thin low edge, closed joints, grass and weeds hanging over it (photo 101); none where the forecourt's parapet stands
     for q in shapely.get_parts(Z[k]):
@@ -135,7 +150,7 @@ for k in ('lake', 'pond'):                         # a thin low edge, closed joi
                 for d in np.arange(.1, l.length, .13):
                     if np.sin(d * .9 + i) + np.sin(d * .37) < r.uniform(-.9, .9): continue
                     a, b = (np.array(l.interpolate(v).coords[0]) for v in (d, min(d + .05, l.length))); v = (b - a) / max(np.hypot(*(b - a)), 1e-6); n = np.array([-v[1], v[0]]); n = n if not big.contains(Point(a + n * .5)) else -n; f = a + n * r.uniform(.06, .16); z = float(H(*(a + n * .3))); c = np.array(lin('#5f7a2c')) * r.uniform(.6, 1.15)
-                    for _ in range(3): w = v * r.uniform(.012, .022); o = v * r.uniform(-.10, .10) - n * r.uniform(.02, .20); p = f + v * r.uniform(-.06, .06); T = np.array([[pt(*(p - w), z - .02), pt(*(p + w), z - .02), pt(*(p + o), z + r.uniform(.06, .15))]]); N('plain').add(T, c); N('plain').add(T[:, ::-1], c)
+                    for _ in range(3): w = v * r.uniform(.012, .022); o = v * r.uniform(-.10, .10) - n * r.uniform(.02, .20); p = f + v * r.uniform(-.06, .06); T = np.array([[pt(*(p - w), z - .02), pt(*(p + w), z - .02), pt(*(p + o), z + r.uniform(.06, .15))]]); N('litter').add(T, c); N('litter').add(T[:, ::-1], c)
 # ---- parapet of the forecourt over the lake (photo 101): plinth, short square posts with slots between, heavy rail
 line = LineString(FORE.simplify(.08).coords[2:-1]); PZ = 74.15; assert shapely.intersection(big.exterior, line.buffer(2, cap_style='flat')).hausdorff_distance(line) < .5; print('parapet', round(line.length), 'm')      # without the short hooks at both ends; one level all along
 into = 1 if big.contains(Point(np.array(line.interpolate(10).coords[0]) + (lambda v: np.array([-v[1], v[0]]) / np.hypot(*v) * .5)(np.subtract(line.interpolate(10.1).coords[0], line.interpolate(10).coords[0])))) else -1
@@ -278,7 +293,7 @@ def pavilion(S, N):
     T = np.array([pt(r0, 144.9, zr), pt(r1, 144.9, zr), pt(m, 144.9, zt)]); w.add([T], y); w.add([T[::-1]], y)
     M = N('white'); D = N('dark'); mirror = lambda q: np.concatenate([q, (np.array(q) * [-1, 1])[::-1]]); out_ = -SIDE
     def urn(s, u, z, k=1.): q = pt(s, u, b + z); K.rod(q, q + [0, 0, .35 * k], .22 * k, W, 14, .2 * k); K.rod(q + [0, 0, .35 * k], q + [0, 0, .95 * k], .2 * k, W, 14, .46 * k); K.rod(q + [0, 0, .95 * k], q + [0, 0, .98 * k], .46 * k, W, 14, .5 * k); K.rod(q + [0, 0, .98 * k], q + [0, 0, 1.12 * k], .5 * k, W, 14, .5 * k); K.rod(q + [0, 0, 1.12 * k], q + [0, 0, 1.15 * k], .5 * k, W, 14, .34 * k); K.rod(q + [0, 0, 1.15 * k], q + [0, 0, 1.6 * k], .34 * k, W, 14, .05 * k)
-    front = lambda strokes, x, u, z, depth=1., cell=.06, back=.16: orn.carve(K, strokes, pt(m + x, u, b + z), ALONG, out_, W, depth, cell, back)
+    front = lambda strokes, x, u, z, depth=1., cell=.085, back=.16: orn.carve(K, strokes, pt(m + x, u, b + z), ALONG, out_, W, depth, cell, back)
     # ---- the front, photos 30 and 10: a tall middle 14.8 m wide between giant pilasters, a bay of 4 m with a tile picture on each side
     B(w, m - 7.3, m + 7.3, 94.9, 98.6, -.6, 15.6, c=y); B(S('stone'), m - 7.45, m + 7.45, 94.72, 95., -.6, 1.1)
     half = [(-6.1, 14.8), (-6.1, 16.1), *round_off([(-6.1, 16.1), (-5.1, 16.3), (-4.6, 17.), (-4.75, 17.7), (-5.45, 18.1)], 2)[1:], (-5.5, 18.75), *round_off([(-5.5, 18.75), (-4.5, 18.85), (-3.6, 19.3), (-2.9, 20.1), (-2., 20.75), (-1.45, 20.85)], 2)[1:], (-1.45, 21.3)]
@@ -345,7 +360,7 @@ def pavilion(S, N):
             on = lambda x, d=0.: ((s0 + x, u0 - d if face == 'w' else u1 + d) if not k else (s0 - d if face == 's' else s1 + d, u0 + x)); out = (o @ ALONG, o @ SIDE)
             def flat(x0, x1, z0, z1, d, c=W, M=M): p, q = on(x0), on(x1, d); B(M, min(p[0], q[0]), max(p[0], q[0]), min(p[1], q[1]), max(p[1], q[1]), z0, z1, c=c)
             for x in (.7 * f, 4. * f, L - 4. * f, L - .7 * f):                                                 # pilasters with leafy capitals
-                flat(x - .48, x + .48, 1.5, 10.2, .24); orn.carve(K, orn.capital(1.35, 1.25), pt(*on(x, .24), b + 8.75), e, o, W, 1., .07); flat(x - .7, x + .7, 9.95, 10.25, .5)
+                flat(x - .48, x + .48, 1.5, 10.2, .24); orn.carve(K, orn.capital(1.35, 1.25), pt(*on(x, .24), b + 8.75), e, o, W, 1., .095); flat(x - .7, x + .7, 9.95, 10.25, .5)
             x0, x1 = 4. * f + .5, L - 4. * f - .5; flat(x0, x1, 7.7, 8.1, .2); n = 3
             for i in range(n): a = x0 + .2 + (x1 - x0 - .2) * i / n; flat(a, a + (x1 - x0 - .2) / n - .2, 8.4, 9.5, .05, C['louvre'], D)
             if not k: picture('azulejo', on(x0 + .05, .07), on(x1 - .05, .07), b + 1.6, b + 7.7, out)
@@ -354,7 +369,7 @@ def pavilion(S, N):
                 for a_, b_, z0, z1 in ((c - 1.5, c + 1.5, 2., 2.14), (c - 1.5, c + 1.5, 3.1, 3.24), (c - 1.5, c - 1.36, 2., 3.2), (c + 1.36, c + 1.5, 2., 3.2)): flat(a_, b_, z0, z1, .09)
             for x0, x1 in ((.7 * f + .8, 4. * f - .8), (L - 4. * f + .8, L - .7 * f - .8)):                     # narrow fields: moulded frame with a head on top
                 for q in ((x0, x1, 2., 2.16), (x0, x1, 6.7, 6.86), (x0, x0 + .16, 2., 6.8), (x1 - .16, x1, 2., 6.8)): flat(*q, .1)
-                orn.carve(K, orn.head(0, .55, .95) + orn.mirror(orn.volute(-.5, 0., .24, 1., 1.3, 1)), pt(*on((x0 + x1) / 2, .02), b + 6.75), e, o, W, 1., .06); flat(x0 + .05, x1 - .05, 8.4, 9.5, .05, C['louvre'], D)
+                orn.carve(K, orn.head(0, .55, .95) + orn.mirror(orn.volute(-.5, 0., .24, 1., 1.3, 1)), pt(*on((x0 + x1) / 2, .02), b + 6.75), e, o, W, 1., .08); flat(x0 + .05, x1 - .05, 8.4, 9.5, .05, C['louvre'], D)
             c = ((s0 + s1) / 2, (u0 + u1) / 2); q = (c[0] - 3, c[0] + 3, *((u0 - .1, u0 + .5) if face == 'w' else (u1 - .5, u1 + .1))) if not k else (*((s0 - .1, s0 + .5) if face == 's' else (s1 - .5, s1 + .1)), c[1] - 3, c[1] + 3); e, o = ((ALONG, SIDE * (1 if face == 'e' else -1)) if not k else (SIDE, ALONG * (1 if face == 'n' else -1))); v = pt((q[0] + q[1]) / 2, (q[2] + q[3]) / 2, b + 11.8); cutout(M, mirror(round_off([(-3.3, 0), (-3.4, .7), (-2.7, .8), (-2.2, 1.3), (-1.9, 2.2), (-1.1, 2.4), (-.6, 3.), (0, 3.2)])), v - o * .3, e, o, .6, W); orn.carve(K, orn.mirror(orn.volute(-2.75, .45, .42, 0., 1.5, 1) + orn.volute(-1.5, 1.75, .36, .5, 1.4, 1) + orn.leaf(-.3, .3, 2.3, 1.7, .45)) + orn.leaf(0, .4, np.pi / 2, 2., .5), v + o * .3, e, o, W, 1., .08); [urn((s0 + .3, s1 - .3)[a], (u0 + .3, u1 - .3)[c_], 11.8, .9) for a in (0, 1) for c_ in (0, 1)]
     for s0, s1 in ((1452, 1466.6), (1489.4, 1504)):                                                             # low colonnades with glass behind
         [picture('glazed', (s0 + .3 + i * 2, 97.3), (s0 + 2.3 + i * 2, 97.3), b + 1.1, b + 6.4, (0, -1)) for i in range(7)]
@@ -428,16 +443,16 @@ r = np.random.default_rng(31); pits = []; LEAVES = [lin(v) for v in ('#a8843a', 
 for x, y, *_ in trees['klime'] + trees['nettle']:
     s, u = map(float, su(x, y))
     if not Z['walk'].contains(box(s - .8, u - .8, s + .8, u + .8)): continue
-    pits.append((s, u)); q = np.array([(s - .62, u - .62), (s + .62, u - .62), (s + .62, u + .62), (s - .62, u + .62)]); q = np.c_[q, H(*q.T) + .025]; T = turned(world(np.array([[q[0], q[1], q[2]], [q[0], q[2], q[3]]]))); N('stone').add(T, lin('#6a5a46'), T[..., :2] / 1.1); z = float(q[:, 2].mean())
-    for a in ((s - .74, s + .74, u - .74, u - .62), (s - .74, s + .74, u + .62, u + .74), (s - .74, s - .62, u - .62, u + .62), (s + .62, s + .74, u - .62, u + .62)): block(N('stone'), *a, z - .3, z + .022, np.array(lin('#b9b3a4')) * r.uniform(.9, 1.05))
+    pits.append((s, u)); q = np.array([(s - .62, u - .62), (s + .62, u - .62), (s + .62, u + .62), (s - .62, u + .62)]); q = np.c_[q, H(*q.T) + .025]; T = turned(world(np.array([[q[0], q[1], q[2]], [q[0], q[2], q[3]]]))); N('kerb').add(T, lin('#6a5a46'), T[..., :2] / 1.1); z = float(q[:, 2].mean())
+    for a in ((s - .74, s + .74, u - .74, u - .62), (s - .74, s + .74, u + .62, u + .74), (s - .74, s - .62, u - .62, u + .62), (s + .62, s + .74, u - .62, u + .62)): block(N('kerb'), *a, z - .3, z + .022, np.array(lin('#b9b3a4')) * r.uniform(.9, 1.05))
     for _ in range(16):                            # leaves lie thickest in and round the pit
-        d, a = abs(r.normal(0, 1.5)) + .25, r.uniform(0, 6.28); c = np.array([s + d * np.cos(a), u + d * np.sin(a)]); k, b = r.uniform(.035, .06), r.uniform(0, 6.28); zc = float(H(*c)) + .034; v = np.array([(np.cos(b), np.sin(b)), (-np.sin(b), np.cos(b))]) * k; Q = np.array([[*(c + v[0] * 1.5), zc], [*(c + v[1]), zc + .012], [*(c - v[0] * 1.5), zc], [*(c - v[1]), zc + .004]]); N('plain').add(turned(world(np.array([[Q[0], Q[1], Q[2]], [Q[0], Q[2], Q[3]]]))), LEAVES[r.integers(5)])
+        d, a = abs(r.normal(0, 1.5)) + .25, r.uniform(0, 6.28); c = np.array([s + d * np.cos(a), u + d * np.sin(a)]); k, b = r.uniform(.035, .06), r.uniform(0, 6.28); zc = float(H(*c)) + .034; v = np.array([(np.cos(b), np.sin(b)), (-np.sin(b), np.cos(b))]) * k; Q = np.array([[*(c + v[0] * 1.5), zc], [*(c + v[1]), zc + .012], [*(c - v[0] * 1.5), zc], [*(c - v[1]), zc + .004]]); N('litter').add(turned(world(np.array([[Q[0], Q[1], Q[2]], [Q[0], Q[2], Q[3]]]))), LEAVES[r.integers(5)])
 seat = Soup(); wood, iron = lin('#5a4230'), lin('#2a2c2a')      # double bench, back to back, on curved iron legs (photo 332); length along x
 for o in (-1, 1):
     for k in range(4): seat.box((0, o * (.20 + .115 * k), .42 - .012 * k), (1, 0), (1.72, .10, .03), np.array(wood) * (1 + .1 * (k % 2)))
     for k in range(2): seat.box((0, o * .055 * (1 - k * .35), .62 + .13 * k), (1, 0), (1.72, .026, .11), np.array(wood) * (1.05 - .1 * k))
     for x in (-.68, .68):
-        q = [np.array(v) for v in ((x, o * .67, -.08), (x, o * .56, .14), (x, o * .60, .28), (x, o * .54, .41), (x, o * .16, .41), (x, o * .09, .56), (x, o * .03, .84))]; [seat.rod(a - (b - a) / np.linalg.norm(b - a) * .012, b + (b - a) / np.linalg.norm(b - a) * .012, .022, iron, 6) for a, b in zip(q, q[1:])]; q = [np.array(v) for v in ((x, o * .16, .41), (x, o * .24, .22), (x, o * .11, -.08))]; [seat.rod(a - (b - a) / np.linalg.norm(b - a) * .012, b + (b - a) / np.linalg.norm(b - a) * .012, .020, iron, 6) for a, b in zip(q, q[1:])]
+        q = [np.array(v) for v in ((x, o * .67, -.08), (x, o * .56, .14), (x, o * .60, .28), (x, o * .54, .41), (x, o * .16, .41), (x, o * .09, .56), (x, o * .03, .84))]; [seat.rod(a - (b - a) / np.linalg.norm(b - a) * .012, b + (b - a) / np.linalg.norm(b - a) * .012, .022, iron, 4) for a, b in zip(q, q[1:])]; q = [np.array(v) for v in ((x, o * .16, .41), (x, o * .24, .22), (x, o * .11, -.08))]; [seat.rod(a - (b - a) / np.linalg.norm(b - a) * .012, b + (b - a) / np.linalg.norm(b - a) * .012, .020, iron, 4) for a, b in zip(q, q[1:])]
 bin_ = Soup(); a = np.arange(14) * 2 * np.pi / 14; bin_.rod((0, 0, .04), (0, 0, .72), .155, np.array(iron) * .6, 10, .205)
 for x in a: d = np.array([np.cos(x), np.sin(x), 0]); bin_.rod(d * .17 + [0, 0, .02], d * .225 + [0, 0, .76], .026, wood, 4)
 bin_.rod((0, 0, .70), (0, 0, .77), .235, iron, 14, .235)
@@ -452,14 +467,16 @@ for n, q in enumerate(rows.values()):              # in the row, midway between 
         if len(seats) % 2: bins.append([*xy(s + 1.65, u), float(H(s + 1.65, u)), 0.]); posts.append([*bins[-1][:2], .25, bins[-1][2] - 1, bins[-1][2] + 1.5])
 print('a bench at s u', [round(float(v), 1) for v in su(*seats[len(seats) // 2][:2])]); print('pits', len(pits), 'benches', len(seats), 'bins', len(bins))
 FIG = {}; ISLANDS_ = [((1638.7, -129.1), -SIDE - ALONG), ((1586., -130.3), SIDE)]
-def figure(name, s, u, z, look, k_=1., kind='standing_'):                   # look: direction in x, y it faces; a post keeps walkers off
+def figure(name, s, u, z, look, k_=1., kind='standing_', place='figures_portal', coarse=0.):                   # look: direction in x, y it faces; a post keeps walkers off
     d = np.load(ROOT / f'parts/statues/cache/{kind}{name}.npz'); a = np.arctan2(look[1], look[0]); M = np.array([[np.cos(a), np.sin(a), 0], [-np.sin(a), np.cos(a), 0], [0, 0, 1]]); V = d['v'] * k_ @ M + pt(s, u, z)
     k = np.sort(np.unique(d['v'].round(3), axis=0, return_inverse=True)[1].reshape(-1)[d['f']], 1); _, i, n = np.unique(k, axis=0, return_inverse=True, return_counts=True); f = d['f'][n[i.ravel()] == 1]      # without faces that lie on each other back to back: no direction
-    FIG.setdefault('T', []).append(V[f]); FIG.setdefault('c', []).append(np.clip((d['col'] if 'col' in d else np.broadcast_to([.62, .58, .50], d['v'].shape))[f], 0, 1))
-figure('fruit', 1478 + 5.6, 91.95, 80.3, -SIDE); figure('sheaf', 1478 - 5.6, 91.95, 80.3, -SIDE); figure('sheaf', 1478 + 1.45, 94.3, 78.8 + 13.75, -SIDE, .85); figure('fruit', 1478 - 1.45, 94.3, 78.8 + 13.75, -SIDE, .85)      # on the pedestals beside the portal
-for i, ((s, u), v) in enumerate(ISLANDS_): z = float(H(s, u)); block(N('stone'), s - .45, s + .45, u - .45, u + .45, z - .4, z + .45, C['pale']); figure(*(('nymph', s, u, z + .45, v, 1.35, '') if i else ('jug', s, u, z + .45, v))); posts.append([*xy(s, u), .6, z - 1, z + 3])      # the one on the small island sits (photo 101)
+    col = np.clip(d['col'] if 'col' in d else np.broadcast_to([.62, .58, .50], d['v'].shape), 0, 1)
+    if coarse: q, i = np.unique(np.floor(V / coarse), axis=0, return_inverse=True); i = i.ravel(); n = np.bincount(i)[:, None]; mean_ = lambda a: np.stack([np.bincount(i, a[:, k]) for k in range(3)], 1) / n; V, col = mean_(V), mean_(col); f = i[f]; f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 2] != f[:, 0])]
+    FIG.setdefault(place, []).append((V[f], col[f])); print('figure', name, len(f))
+figure('fruit', 1478 + 5.6, 91.95, 80.3, -SIDE); figure('sheaf', 1478 - 5.6, 91.95, 80.3, -SIDE); figure('sheaf', 1478 + 1.45, 94.3, 78.8 + 13.75, -SIDE, .85, place='figures_crest', coarse=.03); figure('fruit', 1478 - 1.45, 94.3, 78.8 + 13.75, -SIDE, .85, place='figures_crest', coarse=.03)      # on the pedestals beside the portal
+for i, ((s, u), v) in enumerate(ISLANDS_): z = float(H(s, u)); block(N('stone'), s - .45, s + .45, u - .45, u + .45, z - .4, z + .45, C['pale']); figure(*(('nymph', s, u, z + .45, v, 1.35, '') if i else ('jug', s, u, z + .45, v)), place=f'figures_lake{i}'); posts.append([*xy(s, u), .6, z - 1, z + 3])      # the one on the small island sits (photo 101)
 # ---- write
-ROUGH = dict(water=.10, glass=.12, dark=.5, bronze=.5, panes=.25, tile=.3); PIC = dict(floor_water='water', front='front', hedge='hedge', floor_asphalt='asphalt', floor_paving='paving', floor_slabs='slabs', floor_terrace='terrace', ashlar='ashlar', floor_gravel='gravel', floor_grass='lawn', floor_bank='bank', floor_steps='concrete', stone='concrete', plaster='concrete', bank='bank', slats='ribs', panes='ribs', rooftile='ribs', net='fence')
+ROUGH = dict(water=.10, glass=.12, dark=.5, bronze=.5, panes=.25, tile=.3); PIC = dict(floor_water='water', front='front', hedge='hedge', floor_asphalt='asphalt', floor_paving='paving', floor_slabs='slabs', floor_terrace='terrace', ashlar='ashlar', floor_gravel='gravel', floor_grass='lawn', floor_bank='bank', floor_steps='concrete', stone='concrete', kerb='concrete', plaster='concrete', bank='bank', slats='ribs', panes='ribs', rooftile='ribs', net='fence')
 OWN = {'water', 'front', 'hedge', 'flag', 'ashlar', 'terrace', 'lawn'}; tex = lambda k: HERE / 'tex' if k in OWN else TEX
 def stones(name, w, h, nx, ny, joint, seed):       # slabs of pale limestone, each with its own tone, clouds and pores, thin dark joints
     from PIL import Image
@@ -491,11 +508,15 @@ def write(parts, f):
         if M.n: m.setdefault(ONE.get(k, k), Soup()).add(*M.get())
     parts = m; print(f, {k: M.n for k, M in parts.items()})
     for k, M in parts.items():
-        if M.n: T, c, uv = M.get(); glb.TEX = tex(PIC.get(k)); G.mesh(k, T, c, G.material('parque_' + k, ROUGH.get(k.replace('floor_', ''), .9), PIC.get(k), mask=k == 'net'), uv if k in PIC else None, smooth=k in SMOOTH); glb.TEX = TEX
+        if not M.n: continue
+        T, c, uv = M.get(); glb.TEX = tex(PIC.get(k)); mat = G.material('parque_' + k, ROUGH.get(k.replace('floor_', ''), .9), PIC.get(k), mask=k == 'net'); at_s = np.asarray(su(*T.mean(1)[:, :2].T)[0]); piece = np.digitize(at_s, [1330, 1450, 1580, 1690]) if f == 'part.glb' and k in ('kerb', 'hedge', 'litter', 'ashlar') else np.zeros(len(T), int)
+        for i in np.unique(piece): t_ = piece == i; G.mesh(k if not i else f'{k}_{i}', T[t_], c[t_], mat, uv[t_] if k in PIC else None, smooth=k in SMOOTH)
+        glb.TEX = TEX
         if k == 'floor_water': G.J['materials'][G.mats['parque_floor_water']]['extensions'] = {'KHR_materials_specular': {'specularFactor': .7}}; G.J['extensionsUsed'].append('KHR_materials_specular')      # the page mirrors only the sky, no trees: milky without this
     if f == 'floor.glb': T, c, uv = mast.get(); G.mesh('masts', T, c, G.material('parque_light_mast', .6), at=masts); T, c, uv = cloth.get(); flag(); glb.TEX = HERE / 'tex'; G.mesh('flag', T, c, G.material('parque_flag', .85, 'flag', double=True), uv, smooth=True); glb.TEX = TEX
-    if f == 'part.glb': T, c, uv = mast_near.get(); G.mesh('lamps', T, c, G.material('parque_lamp', .55), at=masts); T, c, uv = seat.get(); G.mesh('benches', T, c, G.material('parque_seat', .8), at=seats); T, c, uv = bin_.get(); G.mesh('bins', T, c, G.mats['parque_seat'], at=bins)
-    if f == 'part.glb': o = pt(1478, 0, 0); G.mesh('figures', (np.concatenate(FIG['T']) - o) * 10, np.concatenate(FIG['c']), G.material('parque_figure', .8), smooth=True, at=[[*o, 0, .1]])      # ten times as large, shown at a tenth: glb.py joins corners within 1 cm, too coarse for folds and faces
+    if f == 'part.glb': T, c, uv = mast_near.get(); G.mesh('lamps', T, c, G.material('parque_lamp', .55), at=masts); T, c, uv = seat.get(); G.material('parque_seat', .8); part_ = np.digitize([float(su(*q[:2])[0]) for q in seats], [1330, 1450, 1580]); [G.mesh(f'benches_{i}', T, c, G.mats['parque_seat'], at=[q for q, k in zip(seats, part_) if k == i]) for i in np.unique(part_)]; T, c, uv = bin_.get(); G.mesh('bins', T, c, G.mats['parque_seat'], at=bins)
+    if f == 'part.glb':      # ten times as large, shown at a tenth: glb.py joins corners within 1 cm, too coarse for folds and faces
+        for k, l in FIG.items(): o = l[0][0][0, 0]; G.mesh(k, (np.concatenate([t for t, _ in l]) - o) * 10, np.concatenate([c for _, c in l]), G.material('parque_figure', .8) if 'parque_figure' not in G.mats else G.mats['parque_figure'], smooth=True, at=[[*o, 0, .1]])
     G.save(HERE / f)
 from PIL import Image
 GAIN = 1.35                                        # the lawn's picture is darker than the city's lawns: near.js, the same number

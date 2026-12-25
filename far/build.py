@@ -44,6 +44,7 @@ t0 = time.time()
 say = lambda *a: print(f"{time.time() - t0:5.0f} s", *a, flush=True)
 HIDE = json.loads((HERE / "data/hide.json").read_text())
 AREA = Polygon(CORNERS)
+LAWN = ("w933324134",)  # building sites of the map that are lawn by now: before the steps of the Alvalade stadium (Main, 25 December)
 SMALL = (HERE / "data/area.json").exists()  # a small city of its own (small.py): no live one before it, whose heights would have to stay
 PLACES = places(fresh=True)
 shapely.prepare(AREA)
@@ -604,11 +605,25 @@ for a in (0, 1):
 faces_ = [shapely.simplify(shapely.geometry.shape(g), 0.9).buffer(0.3, join_style="mitre") for g, v in shapes((face & ~way).astype(np.uint8), mask=face & ~way, transform=Affine(1, 0, X0 - 0.5, 0, 1, Y0 - 0.5))]
 faces_ = [g for g in faces_ if g.area > 12]
 EDGE = []  # retaining walls with measured ground above and below: [strip beside the wall, its high side, line, metres along it, above, below]. G reads them exactly, the 1 m squares would crumple the edge
-for f in HIDE.get("edges", []):
-    for q in json.loads((HERE.parent / "parts" / f).read_text()):
+walls_ = [q for f in HIDE.get("edges", []) for q in json.loads((HERE.parent / "parts" / f).read_text())]
+if SMALL:  # the retaining walls of the map, where the scan shows a drop of 1 m or more: its ground 2 to 4 m to each side
+    for i, g in L.items():
+        if T.get(i, {}).get("barrier") != "retaining_wall" or g.is_ring or g.length < 6 or not AREA.buffer(-8).contains(g):
+            continue
+        g = shapely.segmentize(g.simplify(0.3), 2)
+        p = shapely.get_coordinates(g)
+        d = np.gradient(p, axis=0)
+        d = np.column_stack([-d[:, 1], d[:, 0]]) / np.maximum(np.hypot(*d.T), 1e-6)[:, None]
+        l_, r_ = (nd.median_filter(np.median([sample(ground, *(p + d * s * o).T) for o in (2, 3, 4)], 0), 5, mode="nearest") for s in (1, -1))
+        if abs(np.median(l_ - r_)) > 1:
+            left = np.median(l_ - r_) > 0
+            hi_, lo_ = (l_, r_) if left else (r_, l_)
+            walls_.append({"line": p.tolist(), "top": np.maximum(hi_, lo_).tolist(), "foot": np.minimum(hi_, lo_).tolist(), "high": "l" if left else "r"})
+if walls_:
+    for q in walls_:
         p, top_, foot_ = (np.array(q[k], float) for k in ("line", "top", "foot"))
         line = LineString(p)
-        high, s_ = line.buffer(8 if q["high"] == "l" else -8, single_sided=True), shapely.line_locate_point(line, shapely.points(p))
+        high, s_ = shapely.make_valid(line.buffer(8 if q["high"] == "l" else -8, single_sided=True)), shapely.line_locate_point(line, shapely.points(p))
         x0, y0, x1, y1 = (np.array(line.bounds) - (X0 + 9, Y0 + 9, X0 - 10, Y0 - 10)).astype(int)
         yy, xx = np.mgrid[y0:y1, x0:x1]
         at_ = shapely.points(xx + X0, yy + Y0)
@@ -809,7 +824,7 @@ LAYERS = [
     ("ballast", cover(JOIN(rails).buffer(4).buffer(-3.2))),
     ("passage", cover(passages)),
     ("house", list(houses)),
-    ("foot", [g.difference(g.buffer(-2.5)) for k in HIDE["houses"] if k in A for g in (A[k][1],)]),  # a detailed house rarely stands exactly on the map's outline
+    ("foot", [g.difference(g.buffer(-2.5)) for k in [*HIDE["houses"], *HIDE.get("houses_low", [])] if k in A for g in (A[k][1],)]),  # a detailed house rarely stands exactly on the map's outline
     ("open", through),
     ("cliff", cliffs),
     ("stairs", stairs),
@@ -831,7 +846,8 @@ LAYERS = [
                 or t.get("landuse") in ("grass", "flowerbed")
                 or t.get("natural") in ("scrub", "shrubbery", "grassland")
             )
-        ),
+        )
+        + [A[k][1] for k in LAWN if k in A],
     ),
     ("street", plan["walk"]),
     ("gravel", areas(lambda t: t.get("highway") == "pedestrian" and t.get("surface") in ("fine_gravel", "gravel", "compacted"))),
@@ -1048,14 +1064,54 @@ for n, e in NODES.items():
     g = shapely.intersection(Polygon([p + u * l + d * 1.75, p + u * l - d * 1.75, p - u * r - d * 1.75, p - u * r + d * 1.75]), drive)
     ZEBRA += [(q, p, u) for q in shapely.get_parts(g) if q.geom_type == "Polygon" and q.area > 3 and max(l, r) < 15 and AREA.contains(q)]
 say(len(ZEBRA), "pieces of zebra crossings")
+free_ = []  # for the same reader: the lanes with their half widths and the footways of these car parks, to be kept free
+BAYS = []  # rows of parking bays on both sides of the lanes in a car park, 2.5 x 4.8 m each: outline, its first corner, direction of the row
+for i, (t, lot) in A.items() if SMALL else ():
+    if t.get("amenity") != "parking" or t.get("parking") not in (None, "surface") or lot.area < 300 or not AREA.contains(lot):
+        continue
+    lanes = sorted((j for j, k in street.items() if k == "car" and j in half and not BRIDGE(T[j]) and L[j].intersects(lot)), key=lambda j: (-L[j].length, j))
+    open_ = lot.intersection(drive).buffer(-0.1).difference(
+        unary_union([strip(L[j], *half[j], "flat") for j in lanes] + [L[j].buffer(0.6) for j, k in street.items() if k != "car" and L[j].intersects(lot)] + [q for q, _, _ in ZEBRA])
+    )
+    sides = [(q[k], q[k + 1], s, w) for j in lanes if T[j].get("junction") != "roundabout" for q in [np.array(L[j].simplify(0.7).coords)] for k in range(len(q) - 1) for s, w in zip((1, -1), half[j])]
+    free_ += [{"lane" if k == "car" else "walk": np.round(L[j].coords, 2).tolist(), "half": [round(float(w), 2) for w in half[j]] if k == "car" else [0.6, 0.6]} for j, k in street.items() if L[j].intersects(lot) and (k != "car" or j in lanes)]
+    for a, b, side, w in sorted(sides, key=lambda q: -np.hypot(*(q[1] - q[0]))):  # the long rows first
+        long = np.hypot(*(b - a))
+        u = (b - a) / long
+        v = side * np.array([-u[1], u[0]])
+        row = lambda m, n: Polygon([a + u * 2.5 * m + v * (w + 0.1), a + u * 2.5 * n + v * (w + 0.1), a + u * 2.5 * n + v * (w + 4.9), a + u * 2.5 * m + v * (w + 4.9)])
+        fits = [open_.buffer(0.02).contains(row(n, n + 1)) for n in range(int(long / 2.5))]
+        n = 0
+        while n < len(fits):  # neighbours form one row, of 5 to 24 bays: shorter ones lay across corners and islands, the mark holds no more
+            end = next((k for k in range(n, min(n + 24, len(fits))) if not fits[k]), min(n + 24, len(fits)))
+            if end - n > 4:
+                BAYS += [(row(n, end), a + u * 2.5 * n, u)]
+                open_ = open_.difference(BAYS[-1][0])
+            n = max(end, n + 1)
+say(sum(round(q.area / 12) for q, _, _ in BAYS), "parking bays in", len(BAYS), "rows")
+# for whoever parks cars there (parts/kerb/kerb.js, cars: 'across'): the closed end of each row, the bays on its left
+left = lambda a, b, p: (b[0] - a[0]) * (p.y - a[1]) - (b[1] - a[1]) * (p.x - a[0]) > 0
+ends_ = [(g, *np.array(g.exterior.coords)[2:4].round(2).tolist()) for g, _, _ in BAYS]
+(HERE / "cache/bays.json").write_text(json.dumps([{"line": [a, b] if left(a, b, g.centroid) else [b, a], "bays": round(g.area / 12)} for g, a, b in ends_] + free_))
 grid = (
     [LineString([(x, Y0), (x, Y1)]) for x in range(X0, X1 + 1, TILE)]
     + [LineString([(X0, y), (X1, y)]) for y in range(Y0, Y1 + 1, TILE)]
     + [c.exterior for c in CUTS]
-    + [q.exterior for q, _, _ in ZEBRA]
+    + [q.exterior for q, _, _ in ZEBRA + BAYS]
     + [g.boundary for g in drops]
     + [MOUTH.boundary]
 )  # tile lines, the outlines of the hide list, zebra crossings and drops: no triangle crosses them
+if "edge" in HIDE["seams"]:  # a corner of ours wherever the neighbour's edge bends up or down: 0.4 m of line that starts there
+    q = np.array(json.loads((HERE.parent / "parts/edge/seam.json").read_text()))
+    along = np.r_[0, np.cumsum(np.hypot(*np.diff(q[:, :2], axis=0).T))]
+    bend = np.abs(q[1:-1, 2] - (q[:-2, 2] + (q[2:, 2] - q[:-2, 2]) * (along[1:-1] - along[:-2]) / np.maximum(along[2:] - along[:-2], 1e-6)))
+    q = q[1:-1][bend > 0.03, :2]
+    q = q[shapely.dwithin(AREA.boundary, shapely.points(q), 0.15)]
+    q = shapely.get_coordinates(shapely.line_interpolate_point(AREA.exterior, shapely.line_locate_point(AREA.exterior, shapely.points(q))))
+    n = [shapely.get_coordinates(shapely.line_interpolate_point(AREA.exterior, shapely.line_locate_point(AREA.exterior, shapely.points(q)) + d)) for d in (-0.2, 0.2)]
+    n = (n[1] - n[0]) / np.maximum(np.hypot(*(n[1] - n[0]).T), 1e-6)[:, None]
+    n = np.column_stack([-n[:, 1], n[:, 0]]) * (1 if AREA.exterior.is_ccw else -1)
+    grid += [LineString([a, b]) for a, b in zip(q, q + 0.4 * n)]
 lines = shapely.intersection(unary_union([g.boundary for g in whole.values()] + grid, grid_size=1 / 64), AREA.buffer(0.3))
 TR = [(i, L[i]) for i in rail if not BRIDGE(T[i])]
 near_t = shapely.STRtree([g for _, g in TR])
@@ -1271,6 +1327,34 @@ if SMALL:  # exactly the heights the place gives along its outline, pavement and
         on_ = np.flatnonzero(shapely.dwithin(line, shapely.points(V), 0.12 if k == "edge" else 0.03))
         if k == "edge":  # the big city's corners stand up to 5 cm beside the straight line
             V[on_] = shapely.get_coordinates(shapely.line_interpolate_point(line, shapely.line_locate_point(line, shapely.points(V[on_]))))
+        if k == "edge":  # where the neighbour's edge bends up or down (a wall that crosses it) stands a corner of ours too: the nearest one moves there along the line
+            along, high = np.r_[0, np.cumsum(np.hypot(*np.diff(q[:, :2], axis=0).T))], q[:, 2]
+            bend = np.abs(high[1:-1] - (high[:-2] + (high[2:] - high[:-2]) * (along[1:-1] - along[:-2]) / np.maximum(along[2:] - along[:-2], 1e-6)))
+            row = np.intersect1d(on_, F)
+            row = row[np.argsort(shapely.line_locate_point(line, shapely.points(V[row])))]
+            at_ = shapely.line_locate_point(line, shapely.points(V[row]))
+            of_ = {}
+            for f_ in np.flatnonzero(np.isin(F, on_).any(1)):
+                for v_ in F[f_]:
+                    of_.setdefault(int(v_), []).append(f_)
+            turn_ = lambda f_: (V[F[f_, 1], 0] - V[F[f_, 0], 0]) * (V[F[f_, 2], 1] - V[F[f_, 0], 1]) - (V[F[f_, 1], 1] - V[F[f_, 0], 1]) * (V[F[f_, 2], 0] - V[F[f_, 0], 0])
+            fixed_, missed_ = np.zeros(len(row), bool), 0
+            for c_ in np.argsort(-bend):
+                if bend[c_] < 0.03:
+                    break
+                for r_ in np.argsort(np.abs(at_ - along[c_ + 1]))[:4]:
+                    if fixed_[r_] or abs(at_[r_] - along[c_ + 1]) > 1.2 or (r_ and at_[r_ - 1] > along[c_ + 1] - 0.02) or (r_ + 1 < len(row) and at_[r_ + 1] < along[c_ + 1] + 0.02):
+                        continue
+                    f_, was = np.array(of_[int(row[r_])]), V[row[r_]].copy()
+                    before_ = turn_(f_)
+                    V[row[r_]] = q[c_ + 1, :2]
+                    if (turn_(f_) * np.sign(before_) > 0.002).all():
+                        at_[r_], fixed_[r_] = along[c_ + 1], True
+                        break
+                    V[row[r_]] = was
+                else:
+                    missed_ += 1
+            say(f"bends of the edge that have a corner of ours: {fixed_.sum()}, without: {missed_}")
         out_ = ~shapely.contains_xy(own_, *V[F].mean(1).T)
         low_ = np.full(len(V), KERB)
         np.minimum.at(low_, F[out_].ravel(), np.repeat(lift[KI[out_]], 3))
@@ -1281,6 +1365,8 @@ if SMALL:  # exactly the heights the place gives along its outline, pavement and
         zv[on_] = h_
         if k != "edge":  # and from the outline an even bank to the ground of the scan, 1 to 6 m wide, three times as wide as it is high: no drop beside it
             near_ = np.setdiff1d(np.flatnonzero(shapely.dwithin(line, shapely.points(V), 6)), on_)
+            if EDGE:  # not beyond a retaining wall
+                near_ = near_[~shapely.intersects(unary_union([q[2] for q in EDGE]), shapely.shortest_line(shapely.points(V[near_]), line))]
             h_ = np.interp(shapely.line_locate_point(line, shapely.points(V[near_])), np.r_[0, np.cumsum(np.hypot(*np.diff(q[:, :2], axis=0).T))], q[:, 2]) - low_[near_]
             e_ = zv[near_] - h_
             t_ = np.clip(shapely.distance(line, shapely.points(V[near_])) / np.clip(3 * np.abs(e_), 1, 6), 0, 1)
@@ -1484,7 +1570,7 @@ if TUBE:
     down_ = np.cross(TUBE["X"][:, 1] - TUBE["X"][:, 0], TUBE["X"][:, 2] - TUBE["X"][:, 0])[:, 2] < -1e-3
     sheet(TUBE["X"], np.array([K[k] for k in TUBE["kind"]]), -1, np.where(down_, -99.0, 0.0)[:, None, None] * np.ones((1, 3, 2)))
 X, KK, OO, NN = map(np.concatenate, (X, KK, OO, NN))
-MARK = np.zeros((len(X), 3))  # what the page draws on a surface without tracks: 1 to 4 zebra, metres across the road / 32 * 3 + 2.5; -2.3 to -1.7 a gully, metres along it - 2; 1 on a pool: river water
+MARK = np.zeros((len(X), 3))  # what the page draws on a surface without tracks: 1 to 4 zebra, metres across the road / 32 * 3 + 2.5; -3.6 to -0.6 parking bays, -0.6 - number of bays / 8; -2.3 to -1.7 a gully, metres along it - 2; 1 on a pool: river water
 MARK[GULLY : GULLY + 2 * GULLIES] = np.repeat([[-2.3, -1.7, -1.7], [-2.3, -1.7, -2.3]], GULLIES, 0)
 m = np.flatnonzero(KK[: len(F)] == K["pool"])
 MARK[m[shapely.intersects(shapely.union_all(DOCKS), shapely.points(X[m][:, :, :2].mean(1)))]] = 1
@@ -1493,6 +1579,18 @@ if ZEBRA:
     z_, t = shapely.STRtree(shapely.points(X[m][:, :, :2].mean(1))).query(np.array([q for q, _, _ in ZEBRA], object), "contains")
     p, u = (np.array([q[n] for q in ZEBRA])[z_][:, None] for n in (1, 2))
     MARK[m[t]] = ((X[m[t]][:, :, :2] - p) * u).sum(2) * 3 / 32 + 2.5
+if TUBE:  # 0.25: inside a tunnel, no sun; -0.25: the walls of its ramps. The page paints both as concrete
+    t, z_ = X[GROUND:], np.cross(X[GROUND:, 1] - X[GROUND:, 0], X[GROUND:, 2] - X[GROUND:, 0])[:, 2]
+    roof, c = t[z_ < -1e-3], t.mean(1)
+    q, r = shapely.STRtree(shapely.polygons(roof[:, :, :2])).query(shapely.points(c[:, :2]), "dwithin", 0.3)
+    inside = np.zeros(len(t), bool)
+    inside[q[roof[r][:, :, 2].mean(1) > c[q, 2] - 0.05]] = True
+    MARK[GROUND:] = np.where(inside, 0.25, -0.25)[:, None]
+if BAYS:
+    m = np.flatnonzero(KK[: len(F)] == K["asphalt"])
+    z_, t = shapely.STRtree(shapely.points(X[m][:, :, :2].mean(1))).query(np.array([q for q, _, _ in BAYS], object), "contains")
+    p, u = (np.array([q[n] for q in BAYS])[z_][:, None] for n in (1, 2))
+    MARK[m[t]] = -0.6 - ((X[m[t]][:, :, :2] - p) * u).sum(2) / 20
 say(len(X), "triangles in all")
 
 # ---------- write the tiles: per corner x, y, z, across (2 bytes each), slope x, slope y, kind, spare (1 byte each); triangles in runs of one owner and kind

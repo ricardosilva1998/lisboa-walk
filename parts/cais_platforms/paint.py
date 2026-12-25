@@ -89,6 +89,16 @@ def signs():
         im, d = plate(270, 400, a); [d.ellipse((135 - q, 150 - q, 135 + q, 150 + q), outline=b, width=5) for q in range(20, 120, 18)] if n == 'poster1' else [d.polygon([(0, 210 + 24 * k), *[(x, 210 + 24 * k + 12 * math.sin(x / 26 + k)) for x in range(0, 271, 10)], (270, 400), (0, 400)], tuple(int(p + (q - p) * (.15 + .2 * k)) for p, q in zip(a, b))) for k in range(4)] if n == 'poster2' else [d.ellipse((135 - 70 + 8 * k, 110 + 30 * k, 135 + 70 - 8 * k, 150 + 30 * k), tuple(int(p + (q - p) * (.3 + .14 * k)) for p, q in zip(a, b))) for k in range(5)]
         text(d, (24, 292), t[0], 42, (250, 248, 240), 'lm', 'Georgia Bold.ttf'); text(d, (24, 336), t[1], 42, (250, 248, 240), 'lm', 'Georgia Bold.ttf'); text(d, (24, 374), t[2], 14, (250, 248, 240), 'lm', 'Arial.ttf'); S.put(n, im)
     im, d = plate(360, 90, white); d.rounded_rectangle((10, 10, 80, 80), 6, blue); d.polygon([(18, 52), (72, 52), (62, 68), (28, 68)], (255, 255, 255)); d.rectangle((34, 34, 58, 50), (255, 255, 255)); text(d, (96, 32), 'Terminal Fluvial', 30, ink, 'lm'); text(d, (96, 64), 'Ship Terminal', 22, ink, 'lm', 'Arial.ttf'); S.put('fluvial', worn(im, .03, 31))
+    # the two side ways out (pf_exits.py; words from photos 28 and 38). Lines, their small second line, arrow
+    def way(n, w, *q):
+        im, d = plate(w, 100, white)
+        for x, big, small, a in q:
+            if a is not None: arrow(d, x if a else w - 44, 50, 28, a, blue); x += 46 * (a > 0)      # 0: to the right, at the right end
+            text(d, (x, 34), big, 36, ink, 'lm'); text(d, (x, 74), small, 24, ink, 'lm', 'Arial.ttf')
+        S.put(n, worn(im, .03, 40 + len(n)))
+    way('ways', 1360, (44, 'Saída  Av. 24 de Julho', 'Exit  Avenue, market', 180), (560, 'Praça, Metro', 'Square, Underground', 90), (880, 'Saída  Terminal Fluvial', 'Exit  Ferry terminal', 0)); way('out_n', 560, (44, 'Saída  Av. 24 de Julho', 'Exit  Avenue, market', 90)); way('out_s', 560, (44, 'Saída  Terminal Fluvial', 'Exit  Ferry terminal', 90))
+    way('in_n', 960, (44, 'Terminal Fluvial', 'Ferry terminal', 90), (440, 'Bilheteiras', 'Tickets', None), (680, 'Comboios', 'Trains', 0)); way('in_s', 960, (44, 'Comboios', 'Trains', 180), (330, 'Bilheteiras', 'Tickets', None), (580, 'Av. 24 de Julho', 'Avenue, market', 90))
+    im, d = plate(220, 96, (16, 128, 72)); text(d, (110, 50), 'SAÍDA', 56, (244, 250, 244)); S.put('exitbox', im)
     a = np.asarray(S.im, float)[::-1] / 255; save(a, 'pf_signs_c', 90); (TEX / 'signs.json').write_text(json.dumps(S.at)); S.im.resize((1024, 1024)).save(TEX.parent / 'cache/signs.jpg')
 def tags():
     """Four invented tags with an alpha channel, for the trench walls."""

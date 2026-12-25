@@ -2,7 +2,7 @@
 """The road plan of one piece, for city's scripts: parts/roads_plan/<piece>.json (format: FORMAT.md). What is not in it, far/build.py takes from the map as always.
 uv run -q --with numpy --with "shapely>=2.1" --with rasterio --with pyproj python parts/roads_plan/plan.py saldanha"""
 
-import collections, functools, json, sys
+import collections, functools, json, math, sys
 import numpy as np, shapely
 from shapely import LineString, Point, Polygon
 from spots import AREA, CARS, E, FOOT, HERE, P, W, over, under, xy
@@ -12,8 +12,25 @@ import height as laser
 from map import back
 from osm import number, width
 
-PIECES = {"saldanha": [(-1110.1, 2371.5), (541.1, 1831.8), (1162.5, 3732.8), (-488.7, 4272.5)], "campo_grande": [(-488.7, 4272.5), (1162.5, 3732.8), (1500, 5480), (-600, 6130)], "luz": [(-488.7, 4272.5), (-555.5, 5387.0), (-1950, 5880), (-2870, 5880), (-2870, 5050.9)], "fontes": [(-420, 1700), (-120, 1560), (110, 1960), (-190, 2100)]}  # from city; the first side is the edge to what stands already. The two with the stadiums: proposed by the road team, 25 December; they take the place of the small round cities. "fontes": a stretch of today's city, only to try things
+# from city: saldanha. The others: cut by the road team, 25 December 2026, on the slanted grid of today's edge (sides 2 km or less, convex, turning left). The order is the order of building: a piece joins today's city and all pieces before it
+PIECES = {
+    "saldanha": [(-1110.1, 2371.5), (541.1, 1831.8), (1162.5, 3732.8), (-488.7, 4272.5)],
+    "campo_grande": [(-488.7, 4272.5), (1162.5, 3732.8), (1500, 5480), (-600, 6130)],
+    "luz": [(-488.7, 4272.5), (-555.5, 5387.0), (-1950, 5880), (-2870, 5880), (-2870, 5050.9)],
+    "arroios": [(317.0, 1146.1), (1555.4, 741.3), (2400.8, 3328.0), (1162.5, 3732.8)],
+    "sete_rios": [(-2767.7, 2154.3), (-1334.2, 1685.8), (-488.7, 4272.5), (-1922.2, 4741.0)],
+    "roma": [(1162.5, 3732.8), (2400.8, 3328.0), (2949.4, 5006.2), (1500.0, 5479.9)],
+    "beato": [(1400.2, 266.7), (2473.7, -84.2), (3727.0, 780.7), (3851.3, 1160.9), (1900.9, 1798.4)],
+    "marvila": [(1900.9, 1798.4), (3851.3, 1160.9), (4921.5, 2504.1), (2400.8, 3328.0)],
+    "olivais": [(2400.8, 3328.0), (3780.9, 2876.9), (4329.4, 4555.1), (2949.4, 5006.2)],
+    "oriente": [(3780.9, 2876.9), (4921.5, 2504.1), (5783.7, 4079.8), (4329.4, 4555.1)],
+    "olivais_norte": [(2949.4, 5006.2), (4329.4, 4555.1), (4927.5, 6385.1), (3547.5, 6836.2)],
+    "nacoes": [(4329.4, 4555.1), (5783.7, 4079.8), (6476.9, 5878.7), (4927.5, 6385.1)],
+    "trancao": [(5355.3, 6245.3), (6476.9, 5878.7), (7056.0, 7425.3), (5867.9, 7813.6)],
+}
+PIECES["fontes"] = [(-420, 1700), (-120, 1560), (110, 1960), (-190, 2100)]  # a stretch of today's city, only to try things
 HIGH, COVER = 4.8, 5.6  # clear height of a tunnel; floor to street above, at least
+NOT_YET = {46278119: "loops down below the open ramps of the tunnel it leaves (Areeiro); not in the first version, one drives round over the square"}
 STEEP = 0.09  # steepest ramp inside a tunnel
 CLASS = lambda i: W[i][0]["highway"].removesuffix("_link")
 
@@ -96,7 +113,7 @@ def widths(ids, kerbs, blocks, everywhere):  # way -> (left, right, pavement lef
 
 
 def tubes(piece):  # roads below ground: chains of map tunnels -> floor from the laser's open ramps at both ends. Where the ground is no higher than the road, only something crosses above it
-    dig = [i for i in CARS if under(W[i][0]) and W[i][2].intersects(piece) and W[i][0]["highway"] != "service" and W[i][0].get("covered") != "colonnade"]  # a colonnade: the street below the stadium's upper floor, open at its side
+    dig = [i for i in sorted(CARS) if i not in NOT_YET and under(W[i][0]) and W[i][2].intersects(piece) and W[i][0]["highway"] != "service" and W[i][0].get("covered") != "colonnade"]  # a colonnade: the street below the stadium's upper floor, open at its side
     starts = collections.defaultdict(list)
     for i in dig:
         starts[W[i][1][0]].append(i)
@@ -104,7 +121,7 @@ def tubes(piece):  # roads below ground: chains of map tunnels -> floor from the
     out, flat, bad = {}, [], []
     first_ = [i for i in dig if i not in after.values()]
     rest = [i for i in dig if i in after.values()]
-    for i in first_ + rest:  # rest: what no chain took, behind a fork; by then its neighbours have their heights
+    for i in (first_ + rest) * 3:  # three times: a fork waits until its neighbours are known. rest: what no chain took, behind a fork; by then its neighbours have their heights
         if i in out or i in flat:
             continue
         c = [i]
@@ -116,16 +133,18 @@ def tubes(piece):  # roads below ground: chains of map tunnels -> floor from the
         roof = height(*q.T)[0]  # the ground above
         mouth = []
         for n in (W[c[0]][1][0], W[c[-1]][1][-1]):  # the road outside, 5 to 15 m before the mouth: its height carried on to the mouth
-            known = [out[j][0 if W[j][1][0] == n else -1][2] for j in out if n in (W[j][1][0], W[j][1][-1])]
+            known = [min(out[j], key=lambda v: math.dist(v[:2], P[n]))[2] for j in out if n in W[j][1]]  # also in the middle of a tunnel
             if known:
                 mouth.append(known[0])
                 continue
-            nx = [j for j in CARS if j not in c and not under(W[j][0]) and n in (W[j][1][0], W[j][1][-1])]
+            nx = [j for j in sorted(CARS) if j not in c and not under(W[j][0]) and n in W[j][1]]
             nx.sort(key=lambda j: W[j][0].get("name") != W[c[0]][0].get("name"))
             if not nx:  # in the middle of a crossing below a bridge: the ground itself
                 mouth.append(float(roof[0 if n == W[c[0]][1][0] else -1]) if any(n in W[j][1] for j in flat) else None)
                 continue
-            l = W[nx[0]][2] if W[nx[0]][1][0] == n else W[nx[0]][2].reverse()
+            r = W[nx[0]][1]
+            r = r[r.index(n) :] if r.index(n) < len(r) / 2 else r[: r.index(n) + 1][::-1]
+            l = LineString([P[m] for m in r if m in P])
             u = np.arange(4, min(16, max(l.length, 6)), 1.0)
             z = height(*shapely.get_coordinates(shapely.line_interpolate_point(l, u)).T)[0]
             f = np.polyfit(u, z, 1)
@@ -138,8 +157,9 @@ def tubes(piece):  # roads below ground: chains of map tunnels -> floor from the
             flat += c
             continue
         z = np.minimum(line, np.where((s > 12) & (s < g.length - 12), roof - COVER, np.inf))
-        z = (z + STEEP * np.abs(s[:, None] - s)).min(1)  # as high as it may be, but never steeper than STEEP
-        z = np.maximum(np.maximum(z, mouth[0] - STEEP * s), mouth[1] - STEEP * (g.length - s))
+        steep = max(STEEP, abs(mouth[1] - mouth[0]) / g.length)  # a short link climbs as it must
+        z = (z + steep * np.abs(s[:, None] - s)).min(1)  # as high as it may be, but never steeper than STEEP
+        z = np.maximum(np.maximum(z, mouth[0] - steep * s), mouth[1] - steep * (g.length - s))
         for _ in range(3):  # no kinks
             z[1:-1] = (z[:-2] + 2 * z[1:-1] + z[2:]) / 4
         thin = roof - z < COVER - 0.4
@@ -149,6 +169,7 @@ def tubes(piece):  # roads below ground: chains of map tunnels -> floor from the
             out[j] = [[round(float(v), 2) for v in (*a, b)] for a, b in zip(q[m], z[m])]
             o += W[j][2].length
         print("tunnel", c, W[c[0]][0].get("name", "-"), f"{g.length:.0f} m, mouths {mouth[0]:.1f} {mouth[1]:.1f}, lowest {z.min():.1f}, cover {np.min((roof - z)[8:-8], initial=99):.1f} to {np.max(roof - z):.1f}, thin at {[round(float(v)) for v in s[thin]][:12]}, steepest {np.abs(np.diff(z) / 2).max():.0%}")
+    bad = [c for k, c in enumerate(bad) if c not in bad[:k] and not any(j in out or j in flat for j in c)]
     return out, flat, bad
 
 
@@ -175,8 +196,12 @@ def lanes(i):  # what is painted: direction of every lane from left to right, bu
 if __name__ == "__main__":
     name = sys.argv[1]
     piece = Polygon(PIECES[name])
-    seam = LineString(PIECES[name][:2])
-    mine = [i for i in CARS | FOOT if W[i][2].intersects(piece)]
+    before = list(PIECES)[: list(PIECES).index(name)]
+    seam = shapely.intersection(piece.exterior, shapely.union_all([AREA.buffer(1), *(Polygon(PIECES[k]).buffer(1) for k in before)]))  # every side on which something stands already
+    stands = {}  # the ways of the pieces before: over the edge they keep their width
+    for k in before:
+        stands = json.loads((HERE / f"{k}.json").read_text())["ways"] | stands
+    mine = [i for i in sorted(CARS | FOOT) if W[i][2].intersects(piece)]
     blocks = [LineString(np.column_stack(xy(np.array(r)[:, 1], np.array(r)[:, 0]))) for b in HERE.glob(f"cache/blocks-{name}.json") for f in json.loads(b.read_text()) for r in f["geometry"]["rings"]]
     kerbs = [g for t, _, g in W.values() if t.get("barrier") == "kerb"]
     joint = [i for i in mine if W[i][2].intersects(seam)]
@@ -184,12 +209,21 @@ if __name__ == "__main__":
     wide = widths(roads, kerbs, blocks, CARS)
     z, flat, bad = tubes(piece)
     ways, closed = {}, []
+    for i in [i for i in z if W[i][2].length < 12]:  # a link of a few metres from the street into the middle of a deep tunnel: no car gets down there
+        if abs(z[i][0][2] - z[i][-1][2]) > 0.2 * W[i][2].length:
+            del z[i]
+            closed.append({"way": str(i), "at": [round(v, 1) for v in W[i][2].interpolate(0.5, normalized=True).coords[0]], "why": "leads into the middle of a tunnel that lies metres lower"})
+    closed += [{"way": str(i), "at": [round(v, 1) for v in W[i][2].interpolate(0.5, normalized=True).coords[0]], "why": w} for i, w in NOT_YET.items() if W[i][2].intersects(piece)]
+    others = [Polygon(PIECES[k]) for k in (before if sys.argv[2:] != ["open"] else [k for k in PIECES if k not in (name, "fontes")])]  # "open": also towards the pieces that come later
+    through = [[*(round(v, 3) for v in q.coords[0]), round(float(np.interp(W[i][2].project(q), [W[i][2].project(Point(v[:2])) for v in z[i]], [v[2] for v in z[i]])), 3)] for i in z for q in shapely.get_parts(shapely.intersection(W[i][2], piece.exterior)) if q.geom_type == "Point" and any(g.dwithin(q, 0.5) for g in others)]
     for i in mine:
         t, _, g = W[i]
         e = {}
         if i in wide:
             l, r, a, b = wide[i]
             e |= {"width": round(l + r, 2), "off": round((l - r) / 2, 2)} | {k: round(min(v, 9), 2) for k, v in (("left", a), ("right", b)) if v is not None}
+        if i in joint:
+            e |= {k: v for k, v in stands.get(str(i), {}).items() if k in ("width", "off", "left", "right") and "z" not in stands[str(i)]}
         if i in CARS and (v := lanes(i)):
             e |= v
         if i in z:
@@ -203,7 +237,7 @@ if __name__ == "__main__":
             ways[str(i)] = e
     for i in z:
         for q in shapely.get_parts(shapely.intersection(W[i][2], piece.exterior)):
-            if q.geom_type == "Point":
+            if q.geom_type == "Point" and not any(math.dist(v[:2], q.coords[0]) < 1 for v in through):
                 closed.append({"way": str(i), "at": [round(q.x, 1), round(q.y, 1)], "why": "tunnel goes on in the next piece"})
     for i in mine:
         if (i in FOOT or W[i][0]["highway"] == "service") and under(W[i][0]) and W[i][2].length > 12:
@@ -235,7 +269,7 @@ if __name__ == "__main__":
                 continue
             a, b = (P[m] for m in (W[i][1][:2][::-1] if k == 0 else W[i][1][-2:]))
             d, line = np.subtract(b, a), [P[n]]
-            while LineString(line).length < 80 if len(line) > 1 else True:
+            while LineString(line).length < 160 if len(line) > 1 else True:
                 best = None
                 for j in at_node.get(n, []):
                     if j == last or j in deep:
@@ -250,17 +284,20 @@ if __name__ == "__main__":
                 _, last, r = best
                 line += [P[m] for m in r[1:]]
                 n, d = r[-1], np.subtract(P[r[-1]], P[r[-2]])
-                if to := next((j for j in at_node[n] if j in deep), None):
+                if any(j in deep for j in at_node[n]):
+                    to = next(j for j in at_node[n] if j in deep) if LineString(line).length < 110 else None  # farther apart: up to the street and down again
                     break
             if len(line) > 1 and not any(q.get("to") == i and q["way"] == to for q in ramps):  # one between two tunnels comes once
                 ramps.append({"way": i, "line": [[round(v, 2) for v in c] for c in line], **({"to": to} if to else {})})
     out = {
         "edge": PIECES[name],
+        "seams": [[[round(v, 2) for v in c] for c in g.coords] for g in shapely.get_parts(shapely.line_merge(seam)) if g.length > 5],
         "ways": ways,
         "islands": [[[round(v, 2) for v in c] for c in g.exterior.coords[:-1]] for g in islands],
         "joints": sorted(joints, key=lambda j: j["at"]),
         "closed": closed,
         "ramps": ramps,
+        **({"through": through} if through else {}),
     }
     f = HERE / f"{name}.json"
     f.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))

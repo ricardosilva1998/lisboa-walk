@@ -7,10 +7,10 @@ from shapely.geometry import Point, Polygon
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.path[:0] = [str(HERE), str(ROOT / 'far'), str(ROOT / 'parts/chiado')]
 import plan, fronts
 G = np.load(HERE / 'cache/ground.npz'); T = G['T0']; T = T[np.abs(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])[:, 2]) > 1e-3]; TREE = shapely.STRtree(shapely.polygons(T[:, :, :2]))
-OUTSIDE = set('w96358435 w96358477 w96358489 w96358494 w96356478 w96356477 w96356482 w96356476'.split())      # keep their simple house: no street of ours in front, or a public building
+OUTSIDE = set('w96358435 w96358477 w96358494 w96356478 w96356477 w96356482 w96356476'.split())      # no row: no street of ours in front, or a public building
 # Facts from photos c244, c336 (square), c563, c538 (Pink Street), c478; what no photo shows is dealt out by rows.js
 H = {
-    'w96358446': dict(plaster='e6b9b4', upper=4, dorm=[0, 2, 4], joinery='green', quoin=1), 'w96322595': dict(plaster='bcd3df', upper=5, dorm=[0, 2, 4], joinery='white', age='fresh', quoin=1),
+    'w96358489': dict(plaster='dfb0a6', upper=4, joinery='white', wear=.3), 'w96358446': dict(plaster='e6b9b4', upper=4, dorm=[0, 2, 4], joinery='green', quoin=1), 'w96322595': dict(plaster='bcd3df', upper=5, dorm=[0, 2, 4], joinery='white', age='fresh', quoin=1),
     'w96322611': dict(plaster='e3bfb6', upper=4, joinery='white'), 'w96322589': dict(plaster='e4ddcb', upper=4), 'w96322627': dict(plaster='ddcdb4', upper=4), 'w96319741': dict(plaster='ebe8e0', upper=5, joinery='white', dorm=[0, 1, 2]), 'w96319695': dict(plaster='ebe8e0', upper=5, joinery='white'), 'w96319761': dict(plaster='e9e5da', upper=5, joinery='white'),
     'w310182764': dict(plaster='7ea9c4', upper=5, joinery='white', age='fresh', quoin=1), 'w96321672': dict(plaster='d99a92', upper=4, joinery='white'), 'w96358442': dict(plaster='cfcabf', upper=5), 'w96358465': dict(plaster='d9cba0', upper=5, age='streaks', wear=.6), 'w96358448': dict(plaster='b9bcb6', upper=5), 'w96358452': dict(plaster='e6dcc4', upper=5), 'w96358443': dict(plaster='e2d6bb', upper=5), 'tri': dict(plaster='d8bf86', upper=4),
 }
@@ -48,10 +48,12 @@ def main():
     fronts.OWN = [list(p) for p in out.buffer(1).exterior.coords[:-1]]; rows = [f for f in fronts.main() if f['house'] in own]; res = []
     for f in rows:      # its middle is more than 11 m from a mapped street (the square lies before it), so fronts.py left out 16 m of it; fronts.check.py looks for more
         if f['id'] == 'w96358485_0': a, b = np.array((-677.62, -598.78)), np.array(f['b']); d = (b - a) / math.dist(a, b); f.update(a=tuple(a.tolist()), z=[round(ground(*(a + (b - a) * t / 8 + .3 * np.array((d[1], -d[0])))), 2) for t in range(9)])
+    was = {f['id']: f['z'] for f in json.loads((HERE / 'data/houses.json').read_text())}
     for f in rows:
         k = f['house']
         if k == 'w96322595' and math.dist(f['a'], f['b']) < 4: continue      # a light well
         if f['id'] in ON_RAMP: f['z'] = [round(float(plan.ramp_z([[a + (b - a) * t / 8 for a, b in zip(f['a'], f['b'])]])[0]) + .12, 2) for t in range(9)]
+        if any(v != v for v in f['z']) and f['id'] in was: f['z'] = was[f['id']]      # its pavement belongs to a neighbouring place now: the heights of before
         z = [v for v in f['z'] if v == v]
         if len(z) < 9: print('no ground', f['id'], f['a'], f['b'], len(z)); continue
         res.append(dict(id=f['id'], a=f['a'], b=f['b'], z=f['z'], top=round((far[k][3] if k in far else 12.9) + .2, 2), **H.get(k, {})))
@@ -66,11 +68,13 @@ def main():
         z = base[f['id'].rsplit('_', 1)[0]]
         if max(z) - min(z) < 2.4: f['base'] = round(max((max(z) + min(z)) / 2, max(z) - 1.22), 2)
     for f in res: dress(f)
-    # w96321717 stays the simple house, whose foot ends at the old ground 2 m over the lowered lane: a front of ours 30 cm before it, down to the street
-    a, b = np.array((-545.5, -559.8)), np.array((-528.5, -574.4)); d = (b - a) / math.dist(a, b); n = np.array((d[1], -d[0])); a, b = a + n * .3, b + n * .3
-    z = [round(ground(*(a + (b - a) * t / 8 + n * .1)), 2) for t in range(9)]; assert all(v == v for v in z), z
-    res.append(dict(id='w96321717_skin', a=a.round(2).tolist(), b=b.round(2).tolist(), z=z, top=round(far['w96321717'][3] + .2, 2), base=round((max(z) + min(z)) / 2, 2), deep=.6, plaster='d9c08a',
-        shops=[[round((i + .5) * math.dist(a, b) / 7, 2), 1.3, 3.0, 'house'] for i in range(7)]))      # doors only: a shop window is deeper than 30 cm and showed the wall behind
+    # w96321717, between the viaduct and the lane (photos c702, c709: pale lilac, stone piers with shops on the lane, two floors of doors with single iron balconies, arched windows, plain ones; c738). Its ground floor on the viaduct is the second floor on the lane.
+    C = [(-545.5, -559.8), (-528.5, -574.4), (-516.2, -559.8), (-537.4, -542.0)]; up, top = 2.95, round(far['w96321717'][3] + .2, 2); step = (top - up - 4.87) / 4; H4 = [round(4.12 + .45 + i * step, 2) for i in range(4)]
+    look = dict(top=top, plaster='dcd8e2', joinery='white', age='fresh', wear=.2, head='cut'); high = [[H4[0], 'sg', None, 'lace'], [H4[1], 'sg', None, 'lace'], [H4[2], 're', None, 'lace'], [H4[3], 're', None, 'lace']]; lane = -6.22
+    n = 7; w = math.dist(C[0], C[1]) / n; res += [
+        dict(look, id='w96321717_0', a=C[0], b=C[1], z=[-6.29, -6.23, -6.22, -6.21, -6.2, -6.17, -6.12, -6.09, -6.1], base=lane, corner=[True, False], floors=[[4.4, 'fr', 'e', 'lace'], [round(up - lane + .1, 2), 'fr', 'e', 'lace'], *[[round(h + up - lane, 2), *q] for h, *q in high]],
+             shops=[[round((i + .5) * w, 2), 1.4 if i == 3 else 2.2, 3.2, ('display', 'cafe', 'shutter', 'house', 'cakes', 'display', 'clothesd')[i]] for i in range(n)]),
+        dict(look, id='w96321717_2', a=C[2], b=C[3], z=[2.01, 2.1, 2.19, 2.28, 2.37, 2.46, 2.55, 2.64, 2.82], base=up, corner=[False, True], floors=high), dict(look, id='w96321717_3', a=C[3], b=C[0], z=[3.07, 3.06, 3.03, 2.95, 2.9, 2.9, 2.9, 2.9, 2.9], base=up, corner=[True, True], floors=high)]
     (HERE / 'data/houses.json').write_text(json.dumps(res, separators=(',', ':'))); (HERE / 'data/fronts.json').unlink(missing_ok=True); json.dump(sorted(own - {'tri'}), open(HERE / 'cache/rows.json', 'w')); return res
 if __name__ == '__main__':
     o = main(); print(len(o), 'fronts of', len({f['id'].rsplit('_', 1)[0] for f in o}), 'houses')

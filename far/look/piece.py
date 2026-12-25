@@ -1,11 +1,11 @@
 # Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """far/cache/look/small-tiles.js + pieces of the rest of Lisbon (small.py PIECES: they join the big city and are drawn beside it) + modern fronts -> far/cache/look/piece-tiles.js.   python3 far/look/piece.py
 A piece differs from a small city: it has straight sides, its own copy of every material with its own baked light, its own coarse sheet, and its tiles come and go one by one like the big city's."""
-import pathlib, sys
+import pathlib, re, sys
 
 L = pathlib.Path(__file__).resolve().parent.parent / "cache/look"
 sys.path.insert(0, str(L.parent.parent))
-from small import PIECES
+from small import HERE, INSIDE, PIECES, seams
 
 s = (L / "small-tiles.js").read_text()
 
@@ -18,7 +18,7 @@ def put(a, b, n=1):
 
 n = len(PIECES)
 # ---------- where they are
-put("  RING = 1000,\n", "  // pieces of the rest of Lisbon: folder and corners, turning left; convex\n  PIECES = [\n" + "".join(f"    ['/far-{k}/', {[list(q) for q in v]}],\n" for k, v in PIECES.items()) + "  ],\n  BELT = 600, // metres of land of its own round a piece (ring.py)\n  RING = 1000,\n")
+put("  RING = 1000,\n", "  // pieces of the rest of Lisbon: folder and corners, turning left; convex, at most five; the sides towards today's city\n  PIECES = [\n" + "".join(f"    ['/far-{k}/', {[list(q) for q in v]}, {[i for i, q in enumerate(seams(k)) if HERE in q]}],\n" for k, v in PIECES.items() if (L.parent / f"next/far-{k}").is_dir()) + "  ],\n  BELT = 600, // metres of land of its own round a piece (ring.py)\n  RING = 1000,\n")
 # ---------- light: whoever compiles a shader says whose
 put("function addLight(s, lift", """// a piece's own copy of a material: the same shader, with the piece's baked light. walking: for what stands round the walker, whose light changes with him
 let whose = LIGHT;
@@ -43,31 +43,38 @@ s = s[:j] + "    whose = walking;\n    addLight(s, '1.');\n    whose = LIGHT;" +
 j = s.index("        addLight(s, '1.');", i)
 s = s[:j] + "        whose = walking;\n        addLight(s, '1.');\n        whose = LIGHT;" + s[j + len("        addLight(s, '1.');"):]
 # ---------- the land beyond the map is left out under a piece and its belt
-put("uniform vec3 holes[${SMALL.length}];", "uniform vec3 holes[${SMALL.length}]; uniform vec4 sides[${4 * PIECES.length || 1}]; uniform float cut[${PIECES.length || 1}];")
+put("uniform vec3 holes[${SMALL.length}];", "uniform vec3 holes[${SMALL.length}]; uniform vec4 sides[${5 * PIECES.length || 1}]; uniform float cut[${PIECES.length || 1}];")
 put("if (distance(at.xz, holes[i].xy) < holes[i].z) discard;\n", """if (distance(at.xz, holes[i].xy) < holes[i].z) discard;
-          for (int i = 0; i < ${PIECES.length}; i++) { float d = -1e9; for (int k = 0; k < 4; k++) d = max(d, dot(at.xz - sides[4 * i + k].xy, sides[4 * i + k].zw)); if (d < cut[i]) discard; }
+          for (int i = 0; i < ${PIECES.length}; i++) { float d = -1e9; for (int k = 0; k < 5; k++) d = max(d, dot(at.xz - sides[5 * i + k].xy, sides[5 * i + k].zw)); if (d < cut[i]) discard; }
 """)
-put("      s.uniforms.holes = { value: holes };\n", "      s.uniforms.holes = { value: holes };\n      s.uniforms.sides = { value: sides };\n      s.uniforms.cut = { value: holes === noHoles ? cut.map(() => -1e9) : cut };\n      if (!PIECES.length) (s.uniforms.sides.value = [new THREE.Vector4()]), (s.uniforms.cut.value = [-1e9]);\n")
+put("      s.uniforms.holes = { value: holes };\n", "      s.uniforms.holes = { value: holes };\n      s.uniforms.sides = { value: sides };\n      s.uniforms.cut = { value: holes.cut ?? cut };\n      if (!PIECES.length) (s.uniforms.sides.value = [new THREE.Vector4()]), (s.uniforms.cut.value = [-1e9]);\n")
 put("landOf(q, triangles, SMALL.map(() => new THREE.Vector3()))", "landOf(q, triangles, noHoles)")
 put("  let ringOf = null;\n", """  const noHoles = SMALL.map(() => new THREE.Vector3()),
     cut = PIECES.map(() => -1e9), // metres from the piece's sides within which the big land is not drawn
+    beltCut = PIECES.map(() => cut.map(() => -1e9)), // the same for the belt of every piece: not on another's ground, and not where an earlier one has its belt
+    cutFor = (i, on) => {
+      cut[i] = on ? BELT - 2 : -1e9;
+      beltCut.forEach((q, j) => (q[i] = on && i !== j ? (i < j ? BELT - 2 : 0) : -1e9));
+    },
     sides = PIECES.flatMap(([, p]) =>
-      p.map(([x, y], i) => {
-        const [X, Y] = p[(i + 1) % 4],
+      [...p, p[0]].slice(0, 5).map(([x, y], i) => {
+        const [X, Y] = p[(i + 1) % p.length],
           l = Math.hypot(X - x, Y - y);
         return new THREE.Vector4(x, -y, (Y - y) / l, (X - x) / l);
       }),
     ),
-    outOf = (i, x, z) => Math.max(...sides.slice(4 * i, 4 * i + 4).map((q) => (x - q.x) * q.z + (z - q.y) * q.w)); // how far outside piece i
+    outOf = (i, x, z) => Math.max(...sides.slice(5 * i, 5 * i + 5).map((q) => (x - q.x) * q.z + (z - q.y) * q.w)); // how far outside piece i
   let ringOf = null;
 """)
 # ---------- the big city's plain blocks for the land beyond its edge give way as well: they stood in the streets in front of the real houses
-put("scene.add((blocks = blocksOf(raw, box)));", "scene.add((blocks = blocksOf(raw, box, PIECES.length > 0)));")
+put("scene.add((blocks = blocksOf(raw, box)));", "scene.add((blocks = blocksOf(raw, box, PIECES.length > 0 && cut)));")
+put("c.group.add(ringOf(land_.points, land_.triangles), blocksOf(raw, box));", "c.group.add(ringOf(land_.points, land_.triangles, c.poly && beltCut[c.i]), blocksOf(raw, box, c.poly && beltCut[c.i]));")
+put("ringOf = (q, triangles) => landOf(q, triangles, noHoles);", "ringOf = (q, triangles, cut) => landOf(q, triangles, Object.assign([...noHoles], { cut: cut || PIECES.map(() => -1e9) }));")
 put("  function blocksOf(raw, box) {", "  function blocksOf(raw, box, giveWay = false) {")
 put("attribute float part; varying float roof, up, along; varying vec3 at;')", "attribute float part; varying float roof, up, along; varying vec3 at; flat varying vec2 mid;')")
 put("'#include <begin_vertex>\\nroof = min(part, 1.);", "'#include <begin_vertex>\\nmid = (modelMatrix * instanceMatrix * vec4(0., 0., 0., 1.)).xz; roof = min(part, 1.);")
-put("varying float roof, up, along; varying vec3 at;')\n          .replace('#include <color_fragment>', `#include <color_fragment>", "varying float roof, up, along; varying vec3 at; flat varying vec2 mid;' + (giveWay ? ` uniform vec4 sides[${4 * PIECES.length}]; uniform float cut[${PIECES.length}];` : ''))\n          .replace('#include <color_fragment>', `#include <color_fragment>\\n${giveWay ? ` for (int i = 0; i < ${PIECES.length}; i++) { float d = -1e9; for (int k = 0; k < 4; k++) d = max(d, dot(mid - sides[4 * i + k].xy, sides[4 * i + k].zw)); if (d < cut[i]) discard; }` : ''}")
-put("      m.onBeforeCompile = (s) => {\n        s.vertexShader = s.vertexShader\n          .replace('#include <common>', '#include <common>\\nattribute float part;", "      m.customProgramCacheKey = () => 'plain blocks' + giveWay;\n      m.onBeforeCompile = (s) => {\n        if (giveWay) (s.uniforms.sides = { value: sides }), (s.uniforms.cut = { value: cut });\n        s.vertexShader = s.vertexShader\n          .replace('#include <common>', '#include <common>\\nattribute float part;")
+put("varying float roof, up, along; varying vec3 at;')\n          .replace('#include <color_fragment>', `#include <color_fragment>", "varying float roof, up, along; varying vec3 at; flat varying vec2 mid;' + (giveWay ? ` uniform vec4 sides[${5 * PIECES.length}]; uniform float cut[${PIECES.length}];` : ''))\n          .replace('#include <color_fragment>', `#include <color_fragment>\\n${giveWay ? ` for (int i = 0; i < ${PIECES.length}; i++) { float d = -1e9; for (int k = 0; k < 5; k++) d = max(d, dot(mid - sides[5 * i + k].xy, sides[5 * i + k].zw)); if (d < cut[i]) discard; }` : ''}")
+put("      m.onBeforeCompile = (s) => {\n        s.vertexShader = s.vertexShader\n          .replace('#include <common>', '#include <common>\\nattribute float part;", "      m.customProgramCacheKey = () => 'plain blocks' + !!giveWay;\n      m.onBeforeCompile = (s) => {\n        if (giveWay) (s.uniforms.sides = { value: sides }), (s.uniforms.cut = { value: giveWay });\n        s.vertexShader = s.vertexShader\n          .replace('#include <common>', '#include <common>\\nattribute float part;")
 # ---------- opening one
 put("  const small = SMALL.map(([folder, x, y, r], i) => ({ folder, x, y, r, i, state: around ? 'away' : 'left out', tries: 0 }));\n", """  const small = SMALL.map(([folder, x, y, r], i) => ({ folder, x, y, r, i, state: around ? 'away' : 'left out', tries: 0 }));
   small.push(...PIECES.map(([folder, poly], i) => ({ folder, poly, i, state: around ? 'away' : 'left out', tries: 0 })));
@@ -104,7 +111,7 @@ put("      const d = Math.min(Math.hypot(eye.x - c.x, eye.z + c.y), goal", """  
         const reach = c.tiles.filter((t) => away(t, eye.x, -eye.z) < radius(eye.y)),
           stands = reach.length > 0 && (c.group.visible || reach.every((t) => t.state === 'here'));
         c.group.visible = stands;
-        cut[c.i] = stands ? BELT - 2 : -1e9;
+        cutFor(c.i, stands);
         if (c.ends) c.group.add(fences(c.ends)), (c.ends = null);
         if (wood.card && !c.wood.card) Object.assign(c.wood, { soft: wood.soft, card: lit(wood.card, c.own) });
         if (c.light && outOf(c.i, eye.x, eye.z) < 0) walker = c.light;
@@ -116,7 +123,7 @@ put("    if (own && LIGHT.shadowTop.value !== own.shadowTop) useLight(own);\n", 
 # ---------- far away it lets go of its pictures: there may be 60 of them one day
 put("  let away_ = false, // one stands in a small city\n", """  function closePiece(c) {
     c.group.visible = false;
-    cut[c.i] = -1e9;
+    cutFor(c.i, false);
     scene.remove(c.group);
     c.group.traverse((o) => {
       if (o.isInstancedMesh) o.dispose();
@@ -175,19 +182,45 @@ put("        c[q] = rail ? 6 * 32 : 3 * 32 + 10;\n", """        c[q] = rail ? 6 
         if (paint >= 0 && (solid || !rail)) (c[q] = 30), (f[q] = (paint & 3) * 32), (p[4 * q + 3] = (1 + 64 * (paint >> 2)) * 256), (v[q] = 8 * 1024);
 """)
 # ---------- roads of the pieces: neutral dark asphalt with a fine grain. Along the side that touches today's city its older, warmer road goes over into it within 40 m
-put("  softHere: { value: 0 },", "  ours: { value: new THREE.Vector4() }, // a point on the side towards today's city and the direction out of the piece; zero: this is that city\n  softHere: { value: 0 },")
-put("        Object.assign(c, { ground: lit(material, own)", "        own.ours = { value: sides[4 * c.i] };\n        Object.assign(c, { ground: lit(material, own)")
-put("uniform float softHere;", "uniform float softHere; uniform vec4 ours;")
-put("        if (k < 2 && vAcross > .5) { float m", """        if (k == 0) { vec2 g = at.xz; float fresh = smoothstep(0., 40., -dot(g - ours.xy, ours.zw));
-          if (fresh > 0.) { float mid = n2(g * .6), stone_ = 1. - smoothstep(.004, .03, px), grain = 1. - smoothstep(.015, .10, px), age = smoothstep(.40, .70, n2(g * .045 + 7.) * .75 + .25 * n2(g * .31)); vec3 a = mix(vec3(.112, .115, .120), vec3(.155, .157, .160), age) * (.88 + .24 * mid);
+put("  softHere: { value: 0 },", "  ours: { value: [0, 0, 0].map(() => new THREE.Vector4()) }, // up to three sides towards today's city: a point on each and the direction out of the piece; zero: this is that city\n  softHere: { value: 0 },")
+put("        Object.assign(c, { ground: lit(material, own)", "        own.ours = { value: [0, 1, 2].map((k) => sides[5 * c.i + PIECES[c.i][2][k]] ?? new THREE.Vector4(1e6, 0, 1, 0)) };\n        Object.assign(c, { ground: lit(material, own)")
+put("uniform float softHere;", "uniform float softHere; uniform vec4 ours[3];")
+put("        if (k < 2 && vAcross > .5) { float m", """        if (k == 0) { vec2 g = at.xz; float fresh = 1.; for (int i = 0; i < 3; i++) fresh = min(fresh, smoothstep(0., 40., -dot(g - ours[i].xy, ours[i].zw)));
+          fresh = max(fresh, marques);
+          if (fresh > 0.) { float mid = n2(g * .6), stone_ = 1. - smoothstep(.004, .03, px), grain = 1. - smoothstep(.015, .10, px), age = smoothstep(.40, .70, n2(g * .045 + 7.) * .75 + .25 * n2(g * .31)); vec3 a = mix(vec3(.120, .118, .116), vec3(.164, .160, .155), age) * (.88 + .24 * mid);
             a *= 1. + stone_ * .75 * (n2(g * 130.) - .5) + grain * .40 * (n2(g * 41.) - .5) + .10 * (n2(g * 5.3) - .5); a += stone_ * .11 * step(.86, h2(floor(g * 95.)));
             float vein = abs(n2(g * .33 + 3.) + .35 * n2(g * 1.3) + .06 * n2(g * 7.) - .70); a *= 1. - .50 * grain * (1. - smoothstep(.003, .010, vein)) * smoothstep(.50, .62, n2(g * .055 + 30.));      // cracks, sealed
             vec2 r = floor(g / vec2(11.3, 7.7)), h = fract(g / vec2(11.3, 7.7)); a *= 1. - .20 * step(.86, h2(r)) * step(.1, h.x) * step(h.x, .3 + .5 * h2(r + 3.)) * step(.2, h.y) * step(h.y, .6);
             c = mix(c, a, fresh); } }
+        if (k == 15 && abs(abs(vAcross) - .25) < .1) c = vec3(.300, .298, .290) * (.84 + .16 * n2(at.xz * .4 + at.y) + .16 * n2(at.xz * 2.3 + at.y * 3.)) * (1. - .12 * (1. - smoothstep(.02, .10, px)) * n2(at.xz * 31. + at.y * 17.));      // tunnels and their ramps: concrete
+        if (k == 0 && vAcross < -.5) { float m = (-.6 - vAcross) * 20., w = fwidth(m) + 1e-4, e = abs(fract(m / 2.5 + .5) - .5) * 2.5; c = mix(c, vec3(.70, .69, .65) * (.9 + .1 * n2(at.xz * 6.)), (1. - smoothstep(.05, .05 + w * 1.5, e)) * min(1., .10 / w) * (.55 + .40 * n2(at.xz * 2.7))); }      // parking bays, worn white lines (build.py, BAYS)
         if (k < 2 && vAcross > .5) { float m""")
+# ---------- today's city round the Marques and the park (metres to a line along both; 1 within 330 m, 0 from 480 m on): the new asphalt too, for Avenida and Parque end in grey, and the footpaths are small limestone like theirs, no orange earth
+put("        if (k > 6 && k < 13) { vec2 g = at.xz;", """        vec2 mq = at.xz - vec2(-450., -1250.), ml = vec2(-250., -700.); float marques = 1. - smoothstep(330., 480., length(mq - ml * clamp(dot(mq, ml) / dot(ml, ml), 0., 1.))); if (k == 10 && marques > .5) { k = 9; c = mix(look[9], look[1], .35); }
+        if (k > 6 && k < 13) { vec2 g = at.xz;""")
+# a stadium's small city shares the big city's ground material: its asphalt is the new one too, all of it
+put("    softHere: soft ? 1 : 0,", "    softHere: soft ? 1 : 0,\n    ours: [0, 0, 0].map(() => new THREE.Vector4()),")
+put("        c.light = await readLight(light_);", "        c.light = await readLight(light_);\n        c.light.ours = [0, 0, 0].map(() => new THREE.Vector4(1e6, 0, 1, 0));")
+# ---------- inside a tunnel: no sun, no sky, an even light of its lamps, a little darker than a street in the shade
+put("    addLight(s, '.15', false, GROUND_SHADE);", """    addLight(s, '.15', false, GROUND_SHADE);
+    s.fragmentShader = s.fragmentShader.replace('reflectedLight.directDiffuse *= mix(1., inSun, own);', 'if (abs(vAcross - .25) < .1 && (vKind < .5 || vKind > 14.5)) { reflectedLight.directDiffuse = vec3(0.); reflectedLight.indirectDiffuse = diffuseColor.rgb * vec3(.98, .92, .80) * .24; } else { reflectedLight.directDiffuse *= mix(1., inSun, own);').replace('vec3(1.), open); } }', 'vec3(1.), open); } } }');""")
+# ---------- a grass bank is no wall of stone unless it is steeper than 60 degrees, and the long blocks belong to Belém alone, not to Benfica
+put("abs(face.y)) * smoothstep(.36, .46, vSteep));", "abs(face.y)) * smoothstep(.36, .46, vSteep)); if (softHere > .5 && (k == 11 || k == 12)) wall = smoothstep(.55, .45, abs(face.y));")
+put("at.x > -3500. && at.x < -2300.", "at.x > -3500. && at.x < -2300. && at.z > -2000.")
 # ---------- between the houses: where the layer says paved (light.py) lie old concrete slabs, not earth
-put("          c = mix(mix(c, bare, earth), lawn, green); }", """          if (k == 12 && softHere > .5) { vec2 t = g / 1.0 + .5 * vec2(step(.5, fract(g.y * .5)), 0.), tw = fwidth(g) + 1e-4, te = .5 - abs(fract(t) - .5); vec3 slab = vec3(.33, .315, .285) * (.80 + .22 * broad + .14 * mid) * (.93 + .12 * h2(floor(t)) * (1. - smoothstep(.2, .7, px))); slab *= 1. - .35 * (1. - smoothstep(.2, .6, px)) * max(1. - smoothstep(.006, .012 + tw.x, te.x), 1. - smoothstep(.006, .012 + tw.y, te.y)); slab *= 1. + (1. - smoothstep(.01, .06, px)) * .25 * (n2(g * 47.) - .5); bare = mix(slab, bare, smoothstep(.20, .30, v + .10 * (mid - .5))); }
+put("          c = mix(mix(c, bare, earth), lawn, green); }", """          if (k > 10 && softHere > .5) { vec2 t = g / 1.0 + .5 * vec2(step(.5, fract(g.y * .5)), 0.), tw = fwidth(g) + 1e-4, te = .5 - abs(fract(t) - .5); vec3 slab = vec3(.33, .315, .285) * (.80 + .22 * broad + .14 * mid) * (.93 + .12 * h2(floor(t)) * (1. - smoothstep(.2, .7, px))); slab *= 1. - .35 * (1. - smoothstep(.2, .6, px)) * max(1. - smoothstep(.006, .012 + tw.x, te.x), 1. - smoothstep(.006, .012 + tw.y, te.y)); slab *= 1. + (1. - smoothstep(.01, .06, px)) * .25 * (n2(g * 47.) - .5); bare = mix(slab, bare, smoothstep(.20, .30, v + .10 * (mid - .5))); }
           c = mix(mix(c, bare, earth), lawn, green); }""")
-(L / "piece-tiles.js").write_text(s)
+whole = s
+for k, v in INSIDE.items():  # a stadium's small city goes when the piece round the stadium stands; out of reach, for the shader wants at least one
+    for q in v:
+        if (L.parent / f"next/far-{k}").is_dir():
+            whole, m = re.subn(rf"\['/far-{q}/', [^\]]*\]", f"['/far-{q}/', 1e7, 1e7, 0]", whole)
+            assert m == 1
+(L / "piece-tiles.js").write_text(whole)
 i, j = s.index("  PIECES = [\n"), s.index("  BELT = 600")
-(L / "small2-tiles.js").write_text(s[:i] + "  PIECES = [],\n" + s[j:])  # the same without pieces: for a package that has only the stadium cities
+(L / "small3-tiles.js").write_text(s[:i] + "  PIECES = [],\n" + s[j:])  # the same without pieces: for a package that has only the stadium cities. small2-tiles.js is the handed-in one (9bd317f83d43) and stays
+low = (L / "small3-tiles.js").read_text()  # and with engine's change for the houses that are only cut away when low (hide.json, houses_low)
+for a, b in (("      if (hiding && (isGone(id) ||", "      if (hiding && ((!drawn && low.has(id)) || isGone(id) ||"), ("    gone = new Set([...list.streets, ...list.houses].map(String)),\n", "    gone = new Set([...list.streets, ...list.houses].map(String)),\n    low = new Set(list.houses_low), // drawn, and the page cuts them away when low (town.js), but never in anybody's way: the detailed ones are\n")):
+    assert low.count(a) == 1
+    low = low.replace(a, b)
+(L / "small3-low-tiles.js").write_text(low)

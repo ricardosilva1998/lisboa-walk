@@ -9,7 +9,7 @@ LEVEL = .3      # metres above the sea level of the map: z -10, as the river
 STEP = .5; X0, X1, Y0, Y1 = -22500., -21250., 5450., 6150.
 if __name__ == '__main__':
     x, y = np.meshgrid(np.arange(X0, X1, STEP), np.arange(Y0, Y1, STEP)); p = np.c_[x.ravel(), y.ravel()]; q = p - (X0, Y0); shape = x.shape
-    near = shapely.contains_xy(land.SHORE.union(land.beach).buffer(3), *p.T); bed = np.full(len(p), -9.); bed[near] = land.sand(*p[near].T); dry = (near & (bed > LEVEL) | shapely.contains_xy(land.SHORE.difference(land.beach), *p.T)).reshape(shape)
+    near = shapely.contains_xy(land.beach.buffer(3), *p.T); bed = np.full(len(p), -9.); bed[near] = land.sand(*p[near].T); dry = (near & (bed > LEVEL) | shapely.contains_xy(land.SHORE.difference(land.beach), *p.T)).reshape(shape)
     stone = shapely.contains_xy(shapely.union_all([land.bare, land.ZONES['riprap'], land.mole]), *p.T).reshape(shape); d = edt(~(dry | stone)) * STEP; ds = edt(~stone) * STEP; db = edt(~dry) * STEP
     n = lambda s, seed, k=3: rock.noise(q, s, seed, k).reshape(shape); long, fine, lace = n(60, 1), n(4, 2, 4), n(1.3, 3, 3)
     z = np.zeros(shape); foam = np.zeros(shape); open_ = np.clip(n(150, 7) * 1.4 + .75, 0, 1)      # surf is not equally strong everywhere
@@ -25,7 +25,7 @@ if __name__ == '__main__':
 
     # the same for the test page in the browser: cache/sea.glb (parts/river/water.js ends at x -17200 and takes over later)
     import sys; sys.path.append(str(land.ROOT / 'parts/alcantara')); import glb; glb.TEX = HERE / 'cache'; Image.open(HERE / 'cache/sea.png').convert('RGB').resize((1250, 700)).save(HERE / 'cache/sea_b.webp', quality=86)
-    j = 6; X, Y, Z = (a[::j, ::j] for a in (x, y, blur(z, .8) - 10)); V = np.stack([X, Y, Z], -1); W = np.stack([(X - X0) / (X1 - X0), 1 - (Y - Y0) / (Y1 - Y0)], -1); f = lambda q: np.concatenate([np.stack([q[:-1, :-1], q[:-1, 1:], q[1:, 1:]], 2).reshape(-1, 3, q.shape[-1]), np.stack([q[:-1, :-1], q[1:, 1:], q[1:, :-1]], 2).reshape(-1, 3, q.shape[-1])]); T, U = f(V), f(W)
+    j = 9; X, Y, Z = (a[::j, ::j] for a in (x, y, blur(z, .8) - 10)); V = np.stack([X, Y, Z], -1); W = np.stack([(X - X0) / (X1 - X0), 1 - (Y - Y0) / (Y1 - Y0)], -1); f = lambda q: np.concatenate([np.stack([q[:-1, :-1], q[:-1, 1:], q[1:, 1:]], 2).reshape(-1, 3, q.shape[-1]), np.stack([q[:-1, :-1], q[1:, 1:], q[1:, :-1]], 2).reshape(-1, 3, q.shape[-1])]); T, U = f(V), f(W)
     wet = ~shapely.contains_xy(land.SHORE.difference(land.beach).buffer(-6), *T.mean(1)[:, :2].T); G = glb.Glb(); G.mesh('sea', T[wet], np.ones_like(T[wet]), G.material('coast_sea', .16, 'sea'), U[wet], smooth=.9)
     # open sea out to 38 km south of the coast, its rim stands up to the horizon as in parts/river/water-rim.js: without it the underside of the sky shows there as a grey band
     c = np.array([-21850., 5850]); t = np.radians(np.linspace(178, 362, 47)); rim = c + 38000 * np.c_[np.cos(t), np.sin(t)]; q = lambda C: np.array([[[*C[i], -10.05] for i in t_] for t_ in ((0, 1, 2), (0, 2, 3))]); inner = c + np.array([[-6000., -390], [6000, -390]]); arc = np.vstack([inner[0], rim, inner[1]])

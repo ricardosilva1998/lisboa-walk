@@ -27,15 +27,16 @@ class Ground:
         if not len(X): return np.nan
         a, b, c = X[:, 0], X[:, 1], X[:, 2]; d = (b[:, 0] - a[:, 0])*(c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1])*(c[:, 0] - a[:, 0]); u = ((q[0] - a[:, 0])*(c[:, 1] - a[:, 1]) - (q[1] - a[:, 1])*(c[:, 0] - a[:, 0]))/d; v = ((b[:, 0] - a[:, 0])*(q[1] - a[:, 1]) - (b[:, 1] - a[:, 1])*(q[0] - a[:, 0]))/d
         s = np.hypot(*(b - a)[:, :2].T) + np.hypot(*(c - a)[:, :2].T); k = s*.004/np.abs(d)*s; k = np.minimum(k, .05); on = (u >= -k) & (v >= -k) & (u + v <= 1 + k); z = a[:, 2] + np.clip(u, 0, 1)*(b[:, 2] - a[:, 2]) + np.clip(v, 0, 1)*(c[:, 2] - a[:, 2]); return z[on].max() if on.any() else np.nan
-O = np.array(json.loads((ROOT/f'parts/{p}/place.json').read_text())['outline']); area = Polygon(O); near = lambda T: T[shapely.distance(shapely.points(T.mean(1)[:, :2]), area.exterior) < 30]
-A, B = Ground(near(ours())), Ground(near(city())); n = holes = 0; jump, drop, bad = [], [], []
-for a, b in zip(O, np.roll(O, -1, 0)):
-    l = np.hypot(*(b - a)); u = (b - a)/l; o = np.array([u[1], -u[0]]); o = -o if area.contains(Point((a + b)/2 + o*.1)) else o
-    for s in np.arange(.125, l, .25):
-        q = a + u*s; n += 1; z0 = A.at(q - o*.02); Z = np.array([B.at(q + o*t) for t in np.arange(.02, 1.001, .02)]); h = int(np.isnan(Z).sum()) + int(np.isnan(z0)); holes += h > 0; d = np.nanmax(np.abs(np.diff(Z))) if np.isfinite(Z).sum() > 1 else np.nan; jump.append(Z[0] - z0); drop.append(d)
-        k = 'hole' if h else 'step' if abs(Z[0] - z0) > .05 else 'drop' if d > .25 else ''; v = h*2 if h else (Z[0] - z0)*100 if k == 'step' else d*100
-        if k and bad and bad[-1][0] == k and bad[-1][4] == n - 1: bad[-1][2:] = [q, max(bad[-1][3], v, key=abs), n]
-        elif k: bad.append([k, q, q, v, n])
-jump, drop = np.abs(np.array(jump)), np.array(drop); print(f'{p}, {D.parent.name}: {n} places, every 25 cm. At the border our ground and city\'s differ by {np.nanmedian(jump)*100:.1f} cm in the middle, {np.nanmax(jump)*100:.0f} cm at most; holes at {holes} places')
-for k, a, b, v, _ in bad: print(f'  {k} {v:+.0f} cm, {np.hypot(*(b - a)) + .25:.1f} m long, {a.round(1).tolist()} to {b.round(1).tolist()}')
-print('OK' if not bad else f'{len(bad)} stretches to look at')
+if __name__ == '__main__':
+    O = np.array(json.loads((ROOT/f'parts/{p}/place.json').read_text())['outline']); area = Polygon(O); near = lambda T: T[shapely.distance(shapely.points(T.mean(1)[:, :2]), area.exterior) < 30]
+    A, B = Ground(near(ours())), Ground(near(city())); n = holes = 0; jump, drop, bad = [], [], []
+    for a, b in zip(O, np.roll(O, -1, 0)):
+        l = np.hypot(*(b - a)); u = (b - a)/l; o = np.array([u[1], -u[0]]); o = -o if area.contains(Point((a + b)/2 + o*.1)) else o
+        for s in np.arange(.125, l, .25):
+            q = a + u*s; n += 1; z0 = A.at(q - o*.02); Z = np.array([B.at(q + o*t) for t in np.arange(.02, 1.001, .02)]); h = int(np.isnan(Z).sum()) + int(np.isnan(z0)); holes += h > 0; d = np.nanmax(np.abs(np.diff(Z))) if np.isfinite(Z).sum() > 1 else np.nan; jump.append(Z[0] - z0); drop.append(d)
+            k = 'hole' if h else 'step' if abs(Z[0] - z0) > .05 else 'drop' if d > .25 else ''; v = h*2 if h else (Z[0] - z0)*100 if k == 'step' else d*100
+            if k and bad and bad[-1][0] == k and bad[-1][4] == n - 1: bad[-1][2:] = [q, max(bad[-1][3], v, key=abs), n]
+            elif k: bad.append([k, q, q, v, n])
+    jump, drop = np.abs(np.array(jump)), np.array(drop); print(f'{p}, {D.parent.name}: {n} places, every 25 cm. At the border our ground and city\'s differ by {np.nanmedian(jump)*100:.1f} cm in the middle, {np.nanmax(jump)*100:.0f} cm at most; holes at {holes} places')
+    for k, a, b, v, _ in bad: print(f'  {k} {v:+.0f} cm, {np.hypot(*(b - a)) + .25:.1f} m long, {a.round(1).tolist()} to {b.round(1).tolist()}')
+    print('OK' if not bad else f'{len(bad)} stretches to look at')

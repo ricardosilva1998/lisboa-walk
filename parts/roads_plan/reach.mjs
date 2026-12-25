@@ -2,29 +2,29 @@
 // Proof that every street can be reached from Rossio, on the finished tiles, without a browser:   node parts/roads_plan/reach.mjs <piece> [foot|car] [old]
 // Spreads from Rossio over squares of 60 cm: on foot with the rules of far/ways.mjs (up 1.1 m, down 1.2 m), by car with drive/city.js (step 0.27 m, bank 0.5, 95 cm from every wall).
 // TILES=<folder> with index.json and *.tile, *.house (default: far/cache/uncut, the simple city before it is cut along the detailed places); DATA=<folder>/data (default far/data).
-// NEW=<folder with data/ and tiles/>: the new piece, stands beside today's city (city's far/cache/next/far-<piece>).
+// NEW=<folder with data/ and tiles/>: the new piece, stands beside today's city (city's far/cache/next/far-<piece>). Several pieces at once: reach.mjs saldanha,arroios car with NEW=<folder>,<folder>
 // "old": only as far as the joints of today's city. Lists what is not reached: way, name, metres, where; full list in parts/roads_plan/cache/<piece>-<mode>.json
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-const ROOT = new URL('../..', import.meta.url).pathname, HERE = ROOT + 'parts/roads_plan/', [piece, mode = 'foot', part] = process.argv.slice(2), TILES = process.env.TILES ?? ROOT + 'far/cache/uncut', DATA = process.env.DATA ?? ROOT + 'far/data', CAR = mode === 'car';
+const NEW = process.env.NEW?.split(',') ?? [], ROOT = new URL('../..', import.meta.url).pathname, HERE = ROOT + 'parts/roads_plan/', [piece, mode = 'foot', part] = process.argv.slice(2), TILES = process.env.TILES ?? ROOT + 'far/cache/uncut', DATA = process.env.DATA ?? ROOT + 'far/data', CAR = mode === 'car';
 globalThis.fetch = async (u) => {
   let f = ROOT + u.replace(/^\//, '');
   if (u === '/far/data/index.json' && existsSync(TILES + '/index.json')) f = TILES + '/index.json';
   else if (u.startsWith('/far/tiles/')) f = TILES + '/' + u.slice(11);
   else if (u.startsWith('/far/data/')) f = DATA + '/' + u.slice(10);
-  else if (u === '/new/data/light.bin') f = DATA + '/light.bin'; // city's new light has a layer more; walking does not need it
-  else if (u.startsWith('/new/')) f = process.env.NEW + '/' + u.slice(5);
-  if (!existsSync(f) && !u.startsWith('/new/')) f = ROOT + 'far/tiles/' + u.split('/').pop(); // balconies are kept only there
+  else if (/^\/new\d+\/data\/light\.bin$/.test(u)) f = DATA + '/light.bin'; // city's new light has a layer more; walking does not need it
+  else if (u.startsWith('/new')) f = NEW[+u.slice(4).split('/')[0]] + '/' + u.split('/').slice(2).join('/');
+  if (!existsSync(f) && !u.startsWith('/new')) f = ROOT + 'far/tiles/' + u.split('/').pop(); // balconies are kept only there
   const b = readFileSync(f);
   return { ok: true, json: async () => JSON.parse(b), arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length) };
 };
 globalThis.document = { createElementNS: () => ({ addEventListener: (type, f) => type === 'load' && setTimeout(f), removeEventListener() {} }) }; // pictures count as loaded at once
 globalThis.self = globalThis;
 const { openFar } = await import(ROOT + 'far/tiles.js'), { streets } = await import(ROOT + 'drive/city.js'),
-  scene = { add() {}, remove() {} }, open = await Promise.all(['/far/', ...(process.env.NEW ? ['/new/'] : [])].map((base) => openFar(scene, { around: false, base }))), roads = open.map((f) => streets(f)),
+  scene = { add() {}, remove() {} }, open = await Promise.all(['/far/', ...NEW.map((_, i) => `/new${i}/`)].map((base) => openFar(scene, { around: false, base }))), roads = open.map((f) => streets(f)),
   highest = (l) => l.reduce((a, b) => (b && !(a && a.z >= b.z) ? b : a), null),
   far = { under: (...q) => highest(open.map((f) => f.under(...q))), indoors: (...q) => open.some((f) => f.indoors(...q)), follow: (e) => open.reduce((n, f) => n + f.follow(e), 0) },
   road = { ground: (...q) => highest(roads.map((r) => r.ground(...q))), solid: (...q) => roads.flatMap((r) => r.solid(...q)) },
-  L = JSON.parse(readFileSync(HERE + `cache/${piece}-lines.json`)), { abs, hypot, floor, ceil, round, min, max, cos, sin, PI } = Math,
+  L = piece.split(',').map((p) => JSON.parse(readFileSync(HERE + `cache/${p}-lines.json`))).reduce((a, b) => ({ ...a, box: a.box.map((v, i) => (i < 2 ? Math.min : Math.max)(v, b.box[i])), old: [...new Map([...a.old, ...b.old].map((r) => [r[0], r])).values()], new: [...a.new, ...b.new], joints: [...a.joints, ...b.joints], beyond: [...a.beyond, ...b.beyond] })), { abs, hypot, floor, ceil, round, min, max, cos, sin, PI } = Math,
   D = 0.6, [X0, Y0, X1, Y1] = L.box, W = ceil((X1 - X0) / D), H = ceil((Y1 - Y0) / D), at = (x, y) => round((x - X0) / D) + W * round((y - Y0) / D),
   ways = [...L.old, ...(part === 'old' ? [] : L.new)].filter((r) => !CAR || r[6]); // also roads where only some may drive: the car's own parking place is in one
 

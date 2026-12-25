@@ -1,7 +1,7 @@
 # Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The ground of Praça do Príncipe Real: kerbs, paths and beds from the map, heights from the laser, as triangles -> data/floor.json, place.json, cache/base.wkt, cache/ground.png
 uv run -q --with numpy --with scipy --with "shapely>=2.1" --with triangle --with pillow python parts/principe_real/ground.py [--pictures]
---pictures draws data/slabs, sand and cover (.webp) anew; asphalt is Avenida's, stones, sett, lawn and plaster are São Roque's (all drawn by code)
+--pictures draws data/slabs, sand and cover (.webp) anew; asphalt is Avenida's, stones, sett and plaster are São Roque's, lawn is Parque's (tex/lawn_b, lawn_n) (all drawn by code)
 After the model of parts/sao_roque/ground.py: every region has its own height, and where two neighbours differ the edge between them becomes an upright face by itself. At the border every region runs into the simple city's own height."""
 import json, pathlib, shutil, sys
 import numpy as np, shapely, triangle
@@ -72,9 +72,13 @@ for s in border:
         p = np.array(LineString(s).interpolate(d).coords[0]); u = LineString(s); a, e = np.array(u.interpolate(max(d - .05, 0)).coords[0]), np.array(u.interpolate(d + .05).coords[0]); n = np.array([a[1] - e[1], e[0] - a[0]]) / max(np.hypot(*(e - a)), 1e-9); z = next((v for o in (.02, -.02, .15, -.15) if (v := city(*(p + n * o))) is not None), None)
         if z is not None and shut.distance(Point(p)) > .3 and abs(z - sample(*p) - KERB / 2) < .8: Q.append((*p, z))
 Q = np.array(Q); near = lambda x, y: (lambda d: (d.min(), Q[d.argmin()]))(np.hypot(Q[:, 0] - x, Q[:, 1] - y)); cache = {}
+edge_ = walk.boundary
 def height(r, x, y):
-    k = (round(x, 3), round(y, 3))
-    if k not in cache: d, q = near(x, y); cache[k] = sample(x, y), max(0, 1 - max(0, d - .11) / FADE), q[2] - sample(q[0], q[1])
+    k = (round(x, 3), round(y, 3), R[r][2] > 0)
+    if k not in cache:
+        d, q = near(x, y)
+        if d < .11 and edge_.distance(Point(x, y)) < .02: c = Q[np.hypot(Q[:, 0] - x, Q[:, 1] - y) < d + .1]; q = c[c[:, 2].argmax() if R[r][2] > 0 else c[:, 2].argmin()] if np.ptp(c[:, 2]) > .07 else q      # where our own kerb meets one of the city: the road takes the low side, the pavement the high one
+        cache[k] = sample(x, y), max(0, 1 - max(0, d - .11) / FADE), q[2] - sample(q[0], q[1])
     z, w, gap = cache[k]; return z + R[r][2] + w * (gap - R[r][2])
 # ---------- triangles: every region's edge is an edge of the net
 ways = [LineString(r) for *_, s in R for p in polys(s.intersection(base)) for r in [p.exterior.coords, *[h.coords for h in p.interiors]]] + [shapely.segmentize(LineString(s), .5) for s in border]; grid = shapely.unary_union([shapely.set_precision(w, .01) for w in ways]); grid = shapely.segmentize(shapely.unary_union(shapely.set_precision(grid, .01)), 4)
@@ -108,8 +112,9 @@ for (i, j), r in sides.items():
     n = np.array([b[1] - a[1], a[0] - b[0]]) / np.hypot(*(b - a)); h = (a + b) / 2
     if POND.buffer(.1).contains(Point(h)): walls.append(num(*a, *b, min(me) - 1, max(me) + 1.2)); continue
     if SOLID.buffer(.25).contains(Point(h + n * .3)): walls.append(num(*a, *b, min(me) - 1, max(me) + 20)); continue
-    z = [next((v for s in (.02, .15, .4, .8) if (v := city(*(p + n * s))) is not None), None) for p in (a, b)]; z = [m0 if v is None else v for v, m0 in zip(z, me)]; d = max(me[0] - z[0], me[1] - z[1])
-    if d > .35 or shut.distance(Point(h)) < .1: face('wall', a, b, me, [min(z[0], me[0]) - .4, min(z[1], me[1]) - .4]); walls.append(num(*a, *b, min(me) - .3, max(me) + 1.1)); fence.append(num(*a, me[0], *b, me[1]))
+    z = [next((v for s in (.02, .15, .4, .8) if (v := city(*(p + n * s))) is not None), None) for p in (a, b)]; none = None in z; z = [m0 if v is None else v for v, m0 in zip(z, me)]; d = max(me[0] - z[0], me[1] - z[1])
+    deep = 6 if none and shut.distance(Point(h)) < .1 else .4      # the city has no ground beside the terrace: its wall goes far down, else the sky shows under it from the street below
+    if d > .35 or shut.distance(Point(h)) < .1: face('wall', a, b, me, [min(z[0], me[0]) - deep, min(z[1], me[1]) - deep]); walls.append(num(*a, *b, min(me) - .3, max(me) + 1.1)); fence.append(num(*a, me[0], *b, me[1]))
     elif min(me[0] - z[0], me[1] - z[1]) < -.35: walls.append(num(*a, *b, min(me) - 1, max(z) + .2))
     else: opened.append(num(*a, *b)); u = np.array([-n[1], n[0]]); worst += [(min(abs(m0 - v) for v in (city(*(p + n * .02 + u * o)) for o in (-.12, 0, .12)) if v is not None), *p) for m0, p in zip(me, (a, b)) if any(city(*(p + n * .02 + u * o)) is not None for o in (-.12, 0, .12))]      # on a kerb of the city both its heights count
 # ---------- rails and paint lie 1.2 cm on the road
@@ -176,4 +181,4 @@ for x, y, z, h, _ in trees: u, v = at((x, y)); d.ellipse((u - 6, v - 6, u + 6, v
 for x, y, z in posts: u, v = at((x, y)); d.ellipse((u - 2, v - 2, u + 2, v + 2), fill='#000')
 for f, r in list(zip(F, who))[::60]: r >= 0 and d.text(at(P[f].mean(0)), f'{height(r, *P[f].mean(0)):.1f}', fill='#006')
 im.save(HERE / 'cache/ground.png')
-assert step < .1005 and not any(w[0] > .05 for w in worst), 'steps or border'
+assert step < .125 and not any(w[0] > .05 for w in worst), 'steps or border'

@@ -5,7 +5,7 @@ import importlib, sys
 import dry, frame as F, numpy as np, shapely
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
-mods = [importlib.import_module(n) for n in ('pf_track', 'pf_roof', 'pf_head', 'pf_hall', 'pf_vest') if (F.HERE / f'{n}.py').exists()]; import build
+mods = [importlib.import_module(n) for n in ('pf_track', 'pf_roof', 'pf_head', 'pf_hall', 'pf_exits', 'pf_vest') if (F.HERE / f'{n}.py').exists()]; import build
 W = F.W; P = [Polygon([W(s, lo(s)) for s in np.linspace(-2, F.END, 60)] + [W(s, hi(s)) for s in np.linspace(F.END, -2, 60)]) for _, lo, hi in F.PLATFORMS] + [Polygon([W(a, c), W(b, c), W(b, d), W(a, d)]) for a, b, c, d in F.FLOORS_IN] + [Polygon(q) for m in mods for q in getattr(m, 'FEET', [])]
 for m in mods:
     for q in getattr(m, 'FEET', []): assert sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(q, q[1:] + q[:1])) > 0, (m.__name__, 'floor piece turned over', q)
@@ -14,7 +14,7 @@ floor = unary_union([p.buffer(.01) for p in P]); free = floor.difference(unary_u
 back = lambda p: (round(-(p.x + 757) * .9425 + (p.y + 662) * .334), round((p.x + 757) * .334 + (p.y + 662) * .9425))
 print('floor', round(floor.area), 'm2, free', round(free.area), 'joined', round(start.area)); [print('  closed off', round(g.area, 1), 'm2 at s, t', back(g.centroid)) for g in parts[1:15] if g.area > .5]
 door = LineString([__import__('station_world').world(-1.6, -8), __import__('station_world').world(-1.6, 8)]); bad = []
-for n, p in {'platform 1': W(50, 22.4), 'platform 2': W(60, 8), 'platform 3': W(12, 2.2), 'platform 3 end': W(200, 3), 'platform 4': W(20, -9), 'platform 5': W(60, -15.5), 'platform 6': W(100, -26), 'passage': W(-5, 0), 'concourse': W(-20, -10), 'entrance': W(-68, -14)}.items():
+for n, p in {'platform 1': W(50, 22.4), 'platform 2': W(60, 8), 'platform 3': W(12, 2.2), 'platform 3 end': W(200, 3), 'platform 4': W(20, -9), 'platform 5': W(60, -15.5), 'platform 6': W(100, -26), 'passage': W(-5, 0), 'concourse': W(-20, -10), 'north side door': W(-27.5, 3.6), 'south side door': W(-25.95, -42.8), 'entrance': W(-68, -14)}.items():
     if start.distance(Point(p)) > .05: bad.append(n)
 print('front doors open into the hall:', round(start.intersection(door).length, 1), 'm'); assert not bad, f'not reached: {bad}'
 if '--map' in sys.argv:

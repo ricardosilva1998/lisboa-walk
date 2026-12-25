@@ -6,6 +6,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const TREE = 60, // metres from which a tree shows its light version
   LOW = { tuft: 50, dry: 50, laurel: 90, loose: 90, mound: 90, brown: 90, silver: 90 }, // metres from which grass and shrubs are not drawn: a pixel or two there, but 590,000 triangles with all of them
+  GROW = 15, // metres in which they grow to full size, so that none jumps into view
   FINE = 25, // metres from which the tiles stop casting shadows of their own
   PIECES = ['museum', 'ground', 'station', 'green'],
   // weather by place, so that no two metres of a wall are alike: how much [clouds, dark rain runs, warm and cold]
@@ -100,7 +101,8 @@ export function addNearMaat(scene, { base = '/parts/maat/', kit = null } = {}) {
       all = new THREE.Group(),
       levels = {},
       up = new THREE.Vector3(0, 1, 0),
-      at = new THREE.Matrix4();
+      at = new THREE.Matrix4(),
+      size = new THREE.Vector3();
     for (const kind in stands) for (const p of stands[kind]) (places[stands[kind].length < 50 ? kind : `${kind} ${Math.floor(p[0] / 40)} ${Math.floor(p[1] / 40)}`] ??= []).push(p);
     file.updateMatrixWorld(true); // green.py stores short numbers: place and size of each mesh are on its node
     file.traverse((o) => {
@@ -117,15 +119,16 @@ export function addNearMaat(scene, { base = '/parts/maat/', kit = null } = {}) {
     const spots = Object.entries(places).map(([kind, l]) => [kind, l.map(([x, y, z, turn, size]) => new THREE.Matrix4().compose(new THREE.Vector3(x, z, -y), new THREE.Quaternion().setFromAxisAngle(up, (turn * Math.PI) / 180), new THREE.Vector3(size, size, size)))]);
     let last;
     all.deal = (eye) => {
-      if (last && Math.hypot(eye.x - last.x, eye.z - last.z) < 4) return;
+      if (last && Math.hypot(eye.x - last.x, eye.z - last.z) < 2) return;
       last = { x: eye.x, z: eye.z };
       for (const [kind, l] of spots) {
         const n = { near: 0, mid: 0 };
         for (const m of l) {
           const away = Math.hypot(m.elements[12] - eye.x, m.elements[14] - eye.z);
-          if (away > (LOW[kind.split(' ')[0]] ?? Infinity)) continue;
+          const grown = Math.min(1, ((LOW[kind.split(' ')[0]] ?? Infinity) - away) / GROW);
+          if (grown <= 0) continue;
           const level = levels[kind].near.length && away < TREE ? 'near' : 'mid';
-          for (const o of levels[kind][level]) o.setMatrixAt(n[level], at.multiplyMatrices(m, o.userData.node));
+          for (const o of levels[kind][level]) o.setMatrixAt(n[level], at.copy(m).scale(size.setScalar(grown)).multiply(o.userData.node));
           n[level]++;
         }
         for (const level in n) for (const o of levels[kind][level]) [o.count, o.instanceMatrix.needsUpdate, o.boundingSphere] = [n[level], true, null];

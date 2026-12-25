@@ -4,10 +4,10 @@
 //   const floor = await kit.load('x/floor.glb', { dress: g => { lawn(g, { only: /_grass$/ }); bare(g, { only: /_soil$/ }); wall(g, { only: /_plaster$/, floor: /_floor_/ }); } });
 //   const green = await tufts(scene, kit, floor, { lawn: /_grass$/, bare: /_soil$/ });      then green.update(eye) in the place's update, green.dispose() in light() and dispose()
 // lawn: dry 0 watered .. 1 August, uneven 0 bowling green .. 1.5 meadow.   bare: grass 0 .. 1, stones 0 .. 1, tone [r, g, b] linear.   wall: much 0 restored .. 1 usual .. 1.6 neglected, calm as in walls/wear.js, moss 0 .. 1
-//   kit.load('props/road_kit.glb', { dress: g => used(g) })      street objects that stand on their own origin: dirt at the foot, rain, scratches, chips, faded paint, left-overs of stickers; every copy differs, also instances. much 0 new .. 1 usual .. 1.5 neglected; only: which materials (glass stays clean)
+//   kit.load('props/road_kit.glb', { dress: g => used(g) })      street objects that stand on their own origin: dirt at the foot, rain, scratches, chips, faded paint, left-overs of stickers; every copy differs, also instances. A switch for wave 3: much 0 clean (nothing is touched) .. 1 used; only: which materials (glass stays clean)
 // dry and grass of tufts must be the numbers given to lawn and bare, or blades and ground do not match.
 // Where a lawn ends, one of two (finds the end of the lawn itself, or lines: [[[x, y], ...], ...] in map metres with the lawn on the left; where: (x, y) => false leaves a stretch out):
-//   scene.add(rim(floor, { lawn: /_grass$/ }));      worn: thin grass, earth, small stones, wide .3 m on the average, never even. rim.geometry and rim.material: dispose() both
+//   scene.add(rim(floor, { lawn: /_grass$/ }));      worn: thin grass, earth, small stones, wide .3 m on the average, never even. A Group of 50 m pieces that rest over 90 m away; to drop it: traverse(o => { o.geometry?.dispose(); o.material?.dispose(); })
 //   scene.add(await kit.load('ground/kerb.glb', { dress: kerb(floor, { lawn: /_grass$/ }) }));      parks: a low kerb of single stones on the path's side of the line, .12 wide, .08 high
 // Lawn and ground need a material with a picture (its blades and grains stay, its colour does not) and faces that look up.
 import * as THREE from 'three';
@@ -69,6 +69,7 @@ function hook(root, only, name, mark, { head, vertex = '', body, normal }) {
     m.onBeforeCompile = function (s, r) { make.call(this, s, r); s.uniforms.skinMid = { value: mid }; s.uniforms.kTile = { value: noise() };
       s.vertexShader = put(put(s.vertexShader, '#include <common>', `#include <common>\nuniform vec3 skinMid; varying vec3 vSkin; ${head ?? ''}`), '#include <project_vertex>', `#include <project_vertex>${HERE}${vertex}`);
       s.fragmentShader = put(put(s.fragmentShader, '#include <common>', `#include <common>\nvarying vec3 vSkin; ${(head ?? '').replace(/attribute[^;]*;/g, '')}${NOISE}${GREEN}${/wall|used/.test(name) ? SOLID : ''}`), '#include <color_fragment>', `#include <color_fragment>\n${body}`);
+      if (/lawn|bare|rim/.test(name)) s.fragmentShader = put(s.fragmentShader, '#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = .06; material.specularColor *= .3; material.specularColorBlended *= .3;');      // blades and crumbs shade each other: without this a lawn seen flat mirrors the sky and turns mint
       if (normal) s.fragmentShader = put(s.fragmentShader, '#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${normal}`); }; }
   return [...mine].map(m => m.name);
 }
@@ -97,38 +98,51 @@ function rows(root, { lawn: green = /_(grass|lawn)/, lines, where = () => true }
     flush(row); }
   return { out, high: (x, z, y) => { const g = A.at(x, z, y + .25); return g && Math.abs(g.y - y) < .2 ? g.y : null; } };
 }
-const RIM = w => /* glsl */`{ vec2 p = vSkin.xz; float d = vRim, a = kNoise(p / 1.1 + 200.).x, b = kNoise(p / .27 + 57.).x - .5, c = kNoise(p / .07 + 11.).x - .5, in_ = ${num(w)} * (.15 + 1.7 * a) + .22 * b + .07 * c - d, out_ = ${num(w)} * .9 * kNoise(p / .7 + 400.).x * kNoise(p / 2.3 + 31.).x + .10 * b + .05 * c + d;
-  float hard = max(length(dFdx(p)), length(dFdy(p))); diffuseColor.a = d > 0. ? smoothstep(-.03, .12, in_) : .92 * smoothstep(-.004 - hard, .022 + hard, out_); }`;
+const RIM = w => /* glsl */`{ vec2 p = vSkin.xz; float d = vRim, a = kNoise(p / 1.1 + 200.).x, b = kNoise(p / .27 + 57.).x - .5, c = kNoise(p / .07 + 11.).x - .5, in_ = ${num(w)} * (.15 + 1.7 * a) + .22 * b + .07 * c - d, out_ = ${num(w)} * 1.5 * kNoise(p / .7 + 400.).x * kNoise(p / 2.3 + 31.).x + .12 * b + .09 * c + d;
+  float hard = max(length(dFdx(p)), length(dFdy(p))); diffuseColor.a = d > 0. ? smoothstep(-.03, .12, in_) : .92 * smoothstep(-.01 - hard, .06 + hard, out_); }`;
+// A long line in pieces of 50 m, each drawn only when in view and nearer than 90 m, where it is a pixel wide: drawn whole, the lawns of a park cost 270,000 triangles from everywhere
+const TILE = 50, SEEN = 90, tileOf = (x, z) => Math.floor(x / TILE) + ' ' + Math.floor(z / TILE);
+function tiles(name, parts, material) {      // parts: Map tile -> { position: [], ..., index: [] }
+  const all = new THREE.Group(); all.name = name;
+  for (const { index, ...list } of parts.values()) { const g = new THREE.BufferGeometry(), P = list.position, mid = new THREE.Box3().setFromArray(P).getCenter(new THREE.Vector3()); for (let i = 0; i < P.length; i += 3) { P[i] -= mid.x; P[i + 1] -= mid.y; P[i + 2] -= mid.z; }
+    for (const [n, a] of Object.entries(list)) g.setAttribute(n, new THREE.Float32BufferAttribute(a, { uv: 2, skinRim: 1 }[n] ?? 3)); if (index) g.setIndex(index);
+    const mesh = new THREE.Mesh(g, material), lod = new THREE.LOD(); mesh.name = name; mesh.receiveShadow = true; lod.position.copy(mid); lod.addLevel(mesh, 0); lod.addLevel(new THREE.Object3D(), SEEN, .05); all.add(lod); }
+  return all;
+}
 export function rim(root, { wide = .3, grass = .5, stones = .8, tone = [.25, .19, .125], ...o } = {}) {
-  const { out, high } = rows(root, o, .6), P = [], D = [], I = [], cols = [1.9 * wide + .1, .02, -.02, -.9 * wide];
-  for (const row of out) for (const [i, r] of row.entries()) { const at = P.length / 3; cols.forEach((c, j) => { const x = r.x + r.n[0] * c, z = r.z + r.n[1] * c, y = high(x, z, r.y); if (y === null) { P.push(r.x, r.y + .008, r.z); D.push(0); } else { P.push(x, y + .008, z); D.push(c); } }); if (i) for (let j = 0; j < 3; j++) { const a = at - 4 + j; I.push(a, a + 1, a + 4, a + 1, a + 5, a + 4); } }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('skinRim', new THREE.Float32BufferAttribute(D, 1)); g.setIndex(I); g.computeVertexNormals(); for (let i = 0, N = g.attributes.normal; i < N.count; i++) if (N.getY(i) < .1) N.setXYZ(i, 0, 1, 0);      // where nothing lies outside, the strip has no width
-  const m = new THREE.MeshStandardMaterial({ name: 'skin_rim', roughness: 1, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 }), mesh = new THREE.Mesh(g, m), q = { grass, stones, tone }; mesh.name = 'skin_rim'; mesh.receiveShadow = true; mesh.userData.skinMid = middle(root);
-  hook(mesh, /^skin_rim$/, 'rim', 'rim' + JSON.stringify([wide, q]), { head: 'attribute float skinRim; varying float vRim;', vertex: '\nvRim = skinRim;', body: BARE(q) + RIM(wide) }); return mesh;
+  const { out, high } = rows(root, o, .6), parts = new Map(), cols = [1.9 * wide + .1, .02, -.02, -.9 * wide];
+  for (const row of out) {
+    const R = row.map(r => cols.flatMap(c => { const x = r.x + r.n[0] * c, z = r.z + r.n[1] * c, y = high(x, z, r.y); return y === null ? [r.x, r.y + .008, r.z, 0] : [x, y + .008, z, c]; }));      // where nothing lies outside, the strip has no width
+    const even = (a, b) => { for (let i = a + 1; i < b; i++) { const f = (row[i].s - row[a].s) / (row[b].s - row[a].s); if (R[i].some((v, k) => Math.abs(R[a][k] + (R[b][k] - R[a][k]) * f - v) > .012)) return false; } return true; };
+    for (let a = 0, b; a + 1 < R.length; a = b) { for (b = a + 1; b + 1 < R.length && b - a < 10 && even(a, b + 1);) b++;      // straight and even: one long piece, up to 6 m
+      const k = tileOf(row[a].x, row[a].z); if (!parts.has(k)) parts.set(k, { position: [], normal: [], skinRim: [], index: [] }); const { position: P, normal: N, skinRim: D, index: I } = parts.get(k), at = P.length / 3;
+      for (const r of [a, b]) { const u = new THREE.Vector3(R[r][0] - R[r][12], R[r][1] - R[r][13], R[r][2] - R[r][14]), n = u.lengthSq() < 1e-6 ? new THREE.Vector3(0, 1, 0) : u.cross(new THREE.Vector3(R[b][4] - R[a][4], R[b][5] - R[a][5], R[b][6] - R[a][6])).normalize(); if (n.y < 0) n.negate(); if (n.y < .1) n.set(0, 1, 0); for (let j = 0; j < 4; j++) { P.push(...R[r].slice(4 * j, 4 * j + 3)); D.push(R[r][4 * j + 3]); N.push(n.x, n.y, n.z); } }
+      for (let j = 0; j < 3; j++) I.push(at + j, at + j + 1, at + j + 4, at + j + 1, at + j + 5, at + j + 4); } }
+  const m = new THREE.MeshStandardMaterial({ name: 'skin_rim', roughness: 1, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 }), all = tiles('skin_rim', parts, m), q = { grass, stones, tone }; all.userData.skinMid = middle(root);
+  hook(all, /^skin_rim$/, 'rim', 'rim' + JSON.stringify([wide, q]), { head: 'attribute float skinRim; varying float vRim;', vertex: '\nvRim = skinRim;', body: BARE(q) + RIM(wide) }); return all;
 }
 export const kerb = (root, { wide = .12, high = .08, ...o } = {}) => g => {
-  const R = rows(root, o, 1), P = [], N = [], U = [], C = [], bevel = .012; let id = 0;
-  for (const row of R.out) for (let i = 0; i + 1 < row.length; i++) { const e = [row[i], row[i + 1]], l = Math.hypot(e[1].x - e[0].x, e[1].z - e[0].z); if (l < .05) continue; const r = k => { const v = Math.sin(++id * 127.1 + k) * 43758.5453; return v - Math.floor(v); }, tone = .84 + .26 * r(1), up = .010 * (r(2) - .5), u = 7 * r(3), gap = Math.min(.004, l / 8) / l;
+  const R = rows(root, o, 1), parts = new Map(), bevel = .012; let id = 0;
+  for (const row of R.out) for (let i = 0; i + 1 < row.length; i++) { const e = [row[i], row[i + 1]], l = Math.hypot(e[1].x - e[0].x, e[1].z - e[0].z); if (l < .05) continue; const at = tileOf(e[0].x, e[0].z); if (!parts.has(at)) parts.set(at, { position: [], normal: [], uv: [], color: [] }); const { position: P, normal: N, uv: U, color: C } = parts.get(at), r = k => { const v = Math.sin(++id * 127.1 + k) * 43758.5453; return v - Math.floor(v); }, tone = .84 + .26 * r(1), up = .010 * (r(2) - .5), u = 7 * r(3), gap = Math.min(.004, l / 8) / l;
     const ends = e.map((q, k) => { const f = k ? 1 - gap : gap, x = e[0].x + (e[1].x - e[0].x) * f, z = e[0].z + (e[1].z - e[0].z) * f, y = R.high(q.x - q.n[0] * (wide + .05), q.z - q.n[1] * (wide + .05), q.y) ?? q.y, top = Math.max(q.y, y) + high + up + .006 * (r(4 + k) - .5), foot = Math.min(q.y, y) - .06; return [[0, foot], [0, top], [bevel - wide, top], [-wide, top - bevel], [-wide, foot]].map(([d, h]) => [x + q.n[0] * d, h, z + q.n[1] * d]); });      // lawn side, top, broken edge, path side
     const quad = (a, b, c, d, v, w) => { const n = new THREE.Vector3().subVectors(new THREE.Vector3(...b), new THREE.Vector3(...a)).cross(new THREE.Vector3().subVectors(new THREE.Vector3(...d), new THREE.Vector3(...a))).normalize().toArray(); for (const [q, s, t] of [[a, 0, v], [b, l, v], [c, l, w], [a, 0, v], [c, l, w], [d, 0, w]]) { P.push(...q); N.push(...n); U.push((u + s) / 2.4, t / 2.4); C.push(tone, tone, tone * .98); } };
     const [a, b] = ends; let v = 0; for (let k = 0; k < 4; k++) { const w = v + Math.hypot(a[k + 1][0] - a[k][0], a[k + 1][1] - a[k][1], a[k + 1][2] - a[k][2]); quad(b[k], a[k], a[k + 1], b[k + 1], v, w); v = w; }
     quad(a[4], a[3], a[1], a[0], 0, wide); quad(b[0], b[1], b[3], b[4], 0, wide); }
-  const geometry = new THREE.BufferGeometry(); for (const [n, a, k] of [['position', P, 3], ['normal', N, 3], ['uv', U, 2], ['color', C, 3]]) geometry.setAttribute(n, new THREE.Float32BufferAttribute(a, k));
-  g.traverse(o => { if (!o.isMesh) return; o.geometry.dispose(); o.geometry = geometry; o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1); o.material.vertexColors = true; o.castShadow = false; o.receiveShadow = true; });
+  const old = []; g.traverse(o => { if (o.isMesh) old.push(o); }); const { material } = old[0]; material.vertexColors = true; for (const o of old) { o.geometry.dispose(); o.removeFromParent(); } g.add(tiles('skin_kerb', parts, material));
 };
 
 const USED = M => /* glsl */`{ vec3 n_ = abs(vSkinN), c = diffuseColor.rgb; float tone = dot(c, vec3(.3, .5, .2)), up = vUsed.x, one = vUsed.y, two = fract(one * 7.31), px = max(length(dFdx(vSkin)), length(dFdy(vSkin))), near = 1. - smoothstep(.002, .012, px), M = ${num(M)} * (.6 + .8 * one); vec2 t = normalize(vec2(-vSkinN.z, vSkinN.x) + 1e-4), p = vec2(dot(vSkin.xz, t) + 40. * one, up); float side = 1. - smoothstep(.5, .8, n_.y);
   float a = kNoise3(vSkin / .55 + 40. * one), b = kNoise3(vSkin / .13 + 300.), s = kNoise3(vSkin / .035 + 900.), g = kNoise3(vSkin / .009 + 2000.);
-  c = mix(c, vec3(tone) * 1.12 + .018, min(.7, M * (.16 + .34 * a * two + .16 * (1. - side)))); c *= .90 + .20 * a;      // the sun has bleached it, unevenly
+  c = mix(c, vec3(tone) * 1.12 + .018, min(.7, M * (.16 + .34 * a * two + .16 * (1. - side)))); c *= 1. + min(1., M) * (.20 * a - .10);      // the sun has bleached it, unevenly
   vec3 dust = vec3(.200, .172, .130) * (.7 + .5 * b);
   float foot = (1. - smoothstep(.02, .22 + .55 * a, up + .10 * (b - .5))) * side; c = mix(c, dust * .62, min(.85, M * foot * (.45 + .45 * s)));      // splashed up from the street
   c = mix(c, dust, min(.6, M * (1. - side) * step(0., vSkinN.y) * (.22 + .5 * b)));      // dust on everything flat
   float run = kNoise(p * vec2(1. / .035, 1. / .8)).x * .6 + kNoise(p * vec2(1. / .11, 1. / 1.7) + 50.).x * .4; c *= mix(vec3(1.), vec3(.52, .50, .46), min(.9, M * side * smoothstep(.52, .80, run) * .75));
-  float worn = .42 * s + .33 * b + .25 * a - .735 + .05 * M + .05 * (1. - smoothstep(.0, .5, up)), off_ = smoothstep(.0, .012 + 3. * px, worn); vec3 bare_ = mix(vec3(.105, .052, .026), vec3(.24, .23, .22), step(.55, b) * .8) * (.7 + .6 * g); c = mix(c, bare_, off_ * .85 * step(.03, M));      // paint gone: rust, or the grey underneath
+  float worn = .38 * s + .22 * b + .22 * a + .18 * g - .708 + .05 * M + .05 * (1. - smoothstep(.0, .5, up)), off_ = smoothstep(.0, .012 + 3. * px, worn); vec3 bare_ = mix(vec3(.105, .052, .026), vec3(.24, .23, .22), step(.55, b) * .8) * (.7 + .6 * g); c = mix(c, bare_, off_ * .85 * step(.03, M));      // paint gone: rust, or the grey underneath
   float line_ = 0.; for (int k = 0; k < 2; k++) { float w = 1.1 + 1.7 * float(k) + 6. * one; vec2 q = mat2(cos(w), sin(w), -sin(w), cos(w)) * p; vec3 h = kNoise(q * vec2(1. / .30, 1. / .021) + 17. * float(k)); line_ += (1. - smoothstep(.0, .035, abs(h.x - .5))) * step(.70, kNoise(q / .17 + 80.).x); } c = mix(c, vec3(tone) * .5 + vec3(.20, .195, .185), min(.7, line_ * M * .5) * near * side);
   vec2 cell = vec2(.42, .55), i = floor(p / cell); float h = kHash(i + 31. * one); if (h < .10 * M && up > .7 && up < 2.1) { vec2 m = (i + .3 + .4 * vec2(kHash(i + 5.), kHash(i + 9.))) * cell, z = vec2(.035, .025) * (.7 + kHash(i + 3.)), e = z - abs(p - m) + .012 * (b - .5) + .010 * (s - .5); c = mix(c, vec3(.44, .42, .37) * (.65 + .5 * s), smoothstep(.0, .002 + px, min(e.x, e.y)) * side * .8 * step(.38, s * .6 + b * .4)); }      // a sticker somebody tore off
   diffuseColor.rgb = c; }`;
-export function used(root, { only = /^(?!.*glass)/, much = 1 } = {}) { return hook(root, only, 'used', 'used' + much, { head: 'varying vec3 vSkinN; varying vec2 vUsed;', vertex: `
+export function used(root, { only = /^(?!.*glass)/, much = 1 } = {}) { return much <= 0 ? [] : hook(root, only, 'used', 'used' + much, { head: 'varying vec3 vSkinN; varying vec2 vUsed;', vertex: `
 { vec4 o_ = vec4(0., 0., 0., 1.); vec3 m_ = objectNormal;
 #ifdef USE_INSTANCING
  o_ = instanceMatrix * o_; m_ = mat3(instanceMatrix) * m_;

@@ -2,10 +2,10 @@
 // Platforms, tracks, concourse and old entrance hall of Cais do Sodré station. Form: parts/sky/NOTES.md, "How a new place plugs in".
 //   at once: far.glb (canopies, masts, tracks), room.glb (dark room behind the front doors), floor.glb (exact ground for the feet, never drawn). full(): part.glb (platforms, gates), halls.glb (concourse, entrance hall).
 const json = async p => { const r = await fetch(new URL(p, import.meta.url)); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); };
-const FLOOR = /^cds_ground_(asphalt|sett|calcada|loose|grass|steps)/, DOOR = [-667.5, -692.2];
+const FLOOR = /^cds_ground_(asphalt|sett|calcada|loose|grass|steps)/, DOORS = [[-667.5, -692.2], [-728.2, -667.9], [-746.0, -711.5]];      // front, side ways out north and south (pf_exits.py)
 
-// Metres west from the head of the tracks and across them. 2: on the platforms, inside, in the streets beside them: all of it. 1: before the open doors: the halls, platforms in the light version. 0: from the square one sees only roofs, and the dark room behind the doors.
-export function close(x, y) { const s = -(x + 757) * .9425 + (y + 662) * .334, t = (x + 757) * .334 + (y + 662) * .9425, d = Math.hypot(x - DOOR[0], y - DOOR[1]), out = (x - DOOR[0]) * .9 + (y - DOOR[1]) * .4337; return s > -20 && s < 330 && Math.abs(t) < 110 || s > -112 && t > -28 && t < 20 && s <= -20 && out < 0 ? 2 : d < 40 ? 1 : 0; }
+// Metres west from the head of the tracks and across them. 2: on the platforms, inside, in the streets beside them: all of it. 1: before the open doors and side ways out: the halls, platforms in the light version. 0: from the square one sees only roofs, and the dark room behind the doors.
+export function close(x, y) { const s = -(x + 757) * .9425 + (y + 662) * .334, t = (x + 757) * .334 + (y + 662) * .9425, d = Math.min(...DOORS.map(([a, b]) => Math.hypot(x - a, y - b))), out = (x - DOORS[0][0]) * .9 + (y - DOORS[0][1]) * .4337; return s > -20 && s < 330 && Math.abs(t) < 110 || s > -112 && t > (s > -36 ? -44 : -28) && t < 20 && s <= -20 && out < 0 ? 2 : d < 60 ? 1 : 0; }
 
 export async function addCaisPlatforms(scene, kit) {
   const [walk, light, room, feet] = await Promise.all([json('./data/walk.json'), kit.load('cais_platforms/far.glb', { join: true }), kit.load('cais_platforms/room.glb', { join: true }), kit.load('cais_platforms/floor.glb')]);

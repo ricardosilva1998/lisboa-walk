@@ -417,8 +417,10 @@ def ashlar(m, o, y0, y1, top, tint, row=.62, long=1.25, seed=3, z0=-7.6):
     for i in range(math.ceil((T - z0) / row)):
         a, b = z0 + i * row, z0 + (i + 1) * row - 2 * j; cuts = [y0 + k * w for k in range(n + 1)] if i % 2 == 0 or n == 1 else [y0, *[y0 + (k + .5) * w for k in range(n)], y1]
         for ya, yb in zip(cuts, cuts[1:]):
-            ya, yb = ya + (j if ya > y0 else 0), yb - (j if yb < y1 else 0); ta, tb = min(b, top(ya)), min(b, top(yb)); f = g.uniform(.90, 1.08); h = g.uniform(-.02, .02)
-            if ta > a + .01 or tb > a + .01: m.add([(o, ya, a), (o, yb, a), (o, yb, max(tb, a)), (o, ya, max(ta, a))], [[0, 1, 2, 3]], 'stone', tint=tuple(c * f * (1 + k * h) for c, k in zip(tint, (1, 0, -1))))
+            ya, yb = ya + (j if ya > y0 else 0), yb - (j if yb < y1 else 0); ta, tb = top(ya), top(yb); f = g.uniform(.90, 1.08); h = g.uniform(-.02, .02); at = lambda z: ya + (yb - ya) * (z - ta) / (tb - ta)
+            if max(ta, tb) > a + .01:      # the stone below the sloping edge, whose corner may lie between its ends
+                q = [(ya if ta >= a else at(a), a), (yb if tb >= a else at(a), a), *([(yb, min(tb, b))] if tb > a else []), *([(at(b), b)] if (ta - b) * (tb - b) < 0 else []), *([(ya, min(ta, b))] if ta > a else [])]; m.add([(o, *p) for p in q], [list(range(len(q)))], 'stone', tint=tuple(c * f * (1 + k * h) for c, k in zip(tint, (1, 0, -1))))
+SIDE_DOORS = (0, 1, 2)                                                                                 # bays of the south wall, counted from the gates' end, with the doors towards the ferry (OSM: six entrances 2.06 m apart)
 def halls(m):
     """Train hall and low side halls behind; seen only from the west, the south lane and from above."""
     low = [(-14.0, -38.0), (-17.2, -45.3), (21.5, -83.9), (16.9, -88.5), (23.3, -95.8), (54.9, -64.5), (51.6, -47.7), (49.45, -49.65), (42.85, -42.35), (45.0, -40.4), (16.9, -12.6), (14., -12.6), (14., -20.6), (-14, -20.6), (-14.0, -12.5), (-15.2, -11.5), (-27.5, -23.5)]; q = [(o, y) for y, o in low]
@@ -430,18 +432,19 @@ def halls(m):
     ring = [(o, y) for y, o in big[::-1]]; skirt(m, ring, lou, 'paint', (.42, .43, .44), closed=FAR)                      # near: no gable towards the front, it would stand in the entrance hall's window
     c = [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in (((-9.5, -20.6), (11., -20.6)), ((-3.0, -36.0), (24., -33.8)), ((40.5, -79.3), (54.6, -64.8)))]
     V = [(o, y, 2.3) for y, o in big] + [(o, y, 2.85) for y, o in c]; m.add(V, [[0, 6, 7, 2, 1][::-1], [2, 7, 8, 3][::-1], [3, 8, 4][::-1], [4, 8, 7, 5][::-1], [5, 7, 6][::-1], *([[5, 6, 0][::-1]] if FAR else [])], 'seam', tint=(.62, .62, .60))
-    def side(a, b, z1, n, glass=(-6.2, -3.2), mat='glass'):                    # a = left end seen from outside
-        s = Mesh(); w = math.dist(a, b); p = w / n; H = [rect(i * p + .35, (i + 1) * p - .35, *glass) for i in range(n)]; pane(s, rect(0, w, -7.7, z1), H, 0, 'concrete', (.78, .76, .70))
-        for h in H:
-            s.add([(-.3, *q) for q in h], [[0, 1, 2, 3]], mat)
+    def side(a, b, z1, n, glass=(-6.2, -3.2), mat='glass', doors=()):                    # a = left end seen from outside
+        s = Mesh(); w = math.dist(a, b); p = w / n; H = [rect(i * p + .35, (i + 1) * p - .35, -6.6 if i in doors else glass[0], glass[1]) for i in range(n)]; pane(s, rect(0, w, -7.7, z1), H, 0, 'concrete', (.78, .76, .70))
+        for k, h in enumerate(H):
+            if k not in doors: s.add([(-.3, *q) for q in h], [[0, 1, 2, 3]], mat)      # doors: open to the concourse, parts/cais_platforms/pf_exits.py has the doors and what lies behind
             for i in range(4): u, v = h[i], h[(i + 1) % 4]; s.add([(0, *v), (0, *u), (-.3, *u), (-.3, *v)], [[0, 1, 2, 3]], 'concrete', tint=(.7, .68, .62))
-            if mat == 'glass' and not FAR: [bar(s, y - .03, y + .03, h[0][1], h[2][1], -.3, -.2) for y in np.linspace(h[0][0], h[1][0], 4)]
+            if mat == 'glass' and not FAR and k not in doors: [bar(s, y - .03, y + .03, h[0][1], h[2][1], -.3, -.2) for y in np.linspace(h[0][0], h[1][0], 4)]
         bar(s, 0, w, z1 - .35, z1, 0, .18, 'concrete', (.70, .68, .62)); t = Mesh(); t.join(s); a_, b_ = (a[1], a[0]), (b[1], b[0]); stand(m, t, a_, b_)
-    side((21.5, -83.9), (-17.2, -45.3), -.45, 12); side((23.3, -95.8), (16.9, -88.5), -.45, 2); side((16.9, -88.5), (21.5, -83.9), -.45, 1); side((-17.2, -45.3), (-13.3, -38.5), -.45, 1)
+    side((21.5, -83.9), (-17.2, -45.3), -.45, 12, doors=() if FAR else SIDE_DOORS); side((23.3, -95.8), (16.9, -88.5), -.45, 2); side((16.9, -88.5), (21.5, -83.9), -.45, 1); side((-17.2, -45.3), (-13.3, -38.5), -.45, 1)
     # entrance between the north wing and the metro (photos 28, 215): wide and dark under a concrete beam
     e = Mesh(); w = math.dist((45.0, -40.4), (51.6, -47.7)); wall_t, beam_t = (.80, .775, .71), (.70, .68, .61)
     box(e, -3.4, -2.9, -.5, w + .5, -2.6, -.58, 'concrete', tint=wall_t); box(e, -.5, .9, 0, w, -3.30, -2.62, 'concrete', L(.015, 0), tint=beam_t); box(e, -2.9, 1.0, -.02, w + .02, -2.62, -2.50, 'seam', tint=(.55, .56, .57)); [e.add([(0, y, -2.5), (-2.9, y, -2.5), (-2.9, y, -.58), (0, y, -.58)], [[0, 1, 2, 3][::1 if y == 0 else -1]], 'concrete', tint=wall_t) for y in (0, w)]; 
-    for y0, y1, t in ((-1, .30 * w, .075), (.30 * w, .42 * w, .115), (.42 * w, .75 * w, .055), (.75 * w, w + 1, .095)): e.add([(-7, y, z) for y, z in rect(y0, y1, -7.6, -2.6)], [[0, 1, 2, 3]], 'st_pit', tint=[(t * .55, t * .54, t * .50)] * 2 + [(t, t * .98, t * .92)] * 2)          # back of the hall: panels, paler under the lights
+    if FAR: # near: open to the concourse (parts/cais_platforms/pf_exits.py)
+     for y0, y1, t in ((-1, .30 * w, .075), (.30 * w, .42 * w, .115), (.42 * w, .75 * w, .055), (.75 * w, w + 1, .095)): e.add([(-7, y, z) for y, z in rect(y0, y1, -7.6, -2.6)], [[0, 1, 2, 3]], 'st_pit', tint=[(t * .55, t * .54, t * .50)] * 2 + [(t, t * .98, t * .92)] * 2)          # back of the hall: panels, paler under the lights
     plate2(e, -7, .9, -.5, w + .5, -3.29, 'concrete', (.16, .16, .152), True); [e.add([(0, y, -7.6), (-7, y, -7.6), (-7, y, -2.6), (0, y, -2.6)], [[0, 1, 2, 3][::1 if y == 0 else -1]], 'concrete', tint=[(.34, .33, .30), (.13, .127, .118), (.13, .127, .118), (.34, .33, .30)]) for y in (0, w)]
     if FAR: [box(e, -.3, .1, y, y + .4, -7.5, -3.2, 'concrete', tint=beam_t) for y in (.42 * w, .92 * w)]
     else:
@@ -453,11 +456,6 @@ def halls(m):
             for k in range(5): c_ = (.12 + .19 * k) * w; e.add([(o + .09 * math.cos(a), c_ + .09 * math.sin(a), -3.31) for a in np.arange(8) * -math.tau / 8], [list(range(8))], 'stlamp')
         for a in np.linspace(.2, 3.9, 25): box(e, .85 - a - .014, .85 - a + .014, .33, .36, -7.4, -4.55, 'paint', tint=(.34, .345, .36))                   # bar gate along the wing
         for z in (-7.2, -4.7): box(e, -3.1, .75, .325, .365, z, z + .05, 'paint', tint=(.34, .345, .36))
-        for a, b in ((.44, .515), (.525, .60), (.61, .685), (.695, .77)):                                                   # glazed doors to the platforms, daylight behind them, a dark train shed roof above
-            u, v = a * w, b * w; e.add([(-6.95, *q) for q in rect(u, v, -7.3, -4.05)], [[0, 1, 2, 3]], 'st_pit', tint=[(.24, .23, .21), (.24, .23, .21), (.62, .64, .66), (.62, .64, .66)]); [bar(e, y - .035, y + .035, -7.3, -4.0, -6.95, -6.88) for y in (u, (u + v) / 2, v)]; [bar(e, u, v, z - .03, z + .03, -6.95, -6.88) for z in (-5.2, -4.75, -4.05)]
-            bar(e, u, v, -6.2, -5.62, -6.945, -6.94, 'st_pit', (.10, .098, .092))
-        for a, b, z0, z1, t in ((.05, .36, -6.2, -5.15, (.030, .029, .028)), (.05, .36, -5.15, -5.09, (.20, .20, .19)), (.07, .17, -4.9, -3.75, (.16, .175, .18)), (.19, .34, -4.9, -3.75, (.045, .05, .055)), (.80, .93, -5.6, -4.1, (.14, .13, .11)), (.83, .90, -5.45, -4.25, (.05, .06, .07))): bar(e, a * w, b * w, -7.5 if z0 == -6.2 else z0, z1, -6.95, -6.3 if z0 <= -5.15 and z0 != -5.6 else -6.9, 'st_pit', t)          # counter, lit window, notice boards without writing
-        box(e, -4.6, -4.5, .42 * w, .82 * w, -3.95, -3.62, 'st_pit', tint=(.075, .080, .086)); [box(e, -4.5, -4.49, (.45 + .09 * i) * w, (.45 + .09 * i) * w + .22, -3.87, -3.70, 'st_pit', tint=(.42, .43, .43)) for i in range(4)]
         for o in (-2.6, -4.7): box(e, o - .15, o + .15, -.4, w + .4, -3.42, -3.28, 'concrete', tint=(.13, .13, .124)); [tube(e, [(o, a * w, -7.5), (o, a * w, -3.3)], .16, 'st_pit', 12, tint=(.17, .165, .15)) for a in (.40, .86)]
     stand(m, e, (-40.4, 45.0), (-47.7, 51.6))
     side(*((54.9, -64.5), (23.3, -95.8), -.45, 7) if FAR else ((40.57, -79.01), (23.3, -95.8), -.45, 4), (-7.3, -1.6), 'room')          # towards the platforms: wide dark bays; near: only south of the gates
@@ -473,7 +471,7 @@ def metro(m):
     for i, (a, b) in enumerate(zip(P, P[1:])): m.add([(*a, -6.3), (*b, -6.3), (*b, -3.7), (*a, -3.7)], [[0, 1, 2, 3]], 'glass' if 1 <= i <= 6 else 'concrete', tint=(.80, .78, .72))
     q = Mesh(); l = math.dist(P[0], P[1]); zt = lambda y: -1.0 - 1.1 * y / l; ashlar(q, .62, 0, l, zt, (1.12, 1.04, .90))
     for far_ in (0, 1): v = Mesh(); ashlar(v, 0, 0, .92, lambda _: zt(l * far_), (1.06, .98, .85), long=.92, seed=5); v.v = [(.62 - b, l + a, c) if far_ else (b - .3, -a, c) for a, b, c in v.v]; q.join(v)
-    q.add([(-.32, -.04, zt(0) + .05), (.70, -.04, zt(0) + .05), (.70, l + .04, zt(l) + .05), (-.32, l + .04, zt(l) + .05), (.70, -.04, zt(0) - .03), (.70, l + .04, zt(l) - .03)], [[0, 1, 2, 3], [4, 5, 2, 1]], 'seam', tint=(.5, .51, .52)); stand(m, q, P[0], P[1])                                   # stone wall beside the way in, its top falls towards the street (photo 28)
+    v = [(o, y, z + d) for d in (-.03, .17) for y, z in ((-.05, zt(0)), (l + .05, zt(l))) for o in (-.35, .69)]; q.add(v, [[4, 5, 7, 6], [2, 3, 1, 0], [0, 1, 5, 4], [3, 2, 6, 7], [1, 3, 7, 5], [2, 0, 4, 6]], 'seam', tint=(.5, .51, .52)); stand(m, q, P[0], P[1])                                   # stone wall beside the way in, its top falls towards the street (photo 28)
     if not FAR:
         for a, b in list(zip(P, P[1:]))[1:7]:
             n = max(1, round(math.dist(a, b) / 1.3))
@@ -510,6 +508,7 @@ def outline():
 def walls():
     p = outline(); a = sum(q[0] * r[1] - r[0] * q[1] for q, r in zip(p, p[1:] + p[:1])); p = p if a < 0 else p[::-1]                     # clockwise: the free side lies on the left
     r = []; gate = [(54.87, -64.6), (41.77, -77.81)]; gates = {((-7.82, G), (7.82, G)): [(-4.39, G), (-1.90, G), (-1.24, G), (1.24, G), (1.90, G), (4.39, G)], ((54.9, -64.5), (23.3, -95.8)): gate}          # open: the three middle doors, the gates to the platforms (y, o)
+    a, b = (45.0, -40.4), (51.6, -47.7); gates[a, b] = [tuple(np.array(a) + (np.array(b) - a) * k) for k in (.005, .995)]; a, b = (21.5, -83.9), (-17.2, -45.3); gates[a, b] = [tuple(np.array(a) + (np.array(b) - a) * k) for i in SIDE_DOORS for l in [.35 * 12 / math.dist(a, b)] for k in ((i + l) / 12, (i + 1 - l) / 12)]      # the side ways out: portal towards the avenue, three bays of doors towards the ferry
     ends = {frozenset(tuple(round(c, 3) for c in world(o, y)) for y, o in k): [world(o, y) for y, o in v] for k, v in gates.items()}
     for a_, b_ in zip(p, p[1:] + p[:1]):
         if math.dist(a_, b_) <= .05: continue

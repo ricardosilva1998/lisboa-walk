@@ -1,7 +1,7 @@
 # test copy far/cache/look/piece: far/cache/look/r37 (package + the cut after r36) + the pieces of the rest of Lisbon: sh far/look/piece-copy.sh
 cd "$(dirname "$0")/../.." || exit 1
 R=$PWD T=far/cache/look/piece
-python3 far/look/piece.py && sh far/look/small-copy.sh far/cache/look/r37 && rm -rf $T && cp -RP far/cache/look/small $T || exit 1
+uv run -q --with numpy --with "shapely>=2.1" python far/look/piece.py && T=$T sh far/look/small-copy.sh far/cache/look/r37 || exit 1  # never touches far/cache/look/small: a reviewer draws on it
 for d in far/cache/next/far-*; do p=${d##*/far-}; [ -d far/cache/small/$p/parts/edge ] && ln -s $R/$d $T/far-$p; done
 rm -rf $T/paint && cp -RL parts/roads_plan/cache/paint-saldanha $T/paint && ln -s $R/parts/roads_plan/paint.js $T/paint/paint.js
 rm $T/far/tiles.js $T/app/around.js && ln -s $R/far/cache/look/piece-tiles.js $T/far/tiles.js

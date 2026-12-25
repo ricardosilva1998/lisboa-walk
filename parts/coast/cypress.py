@@ -37,7 +37,7 @@ if __name__ == '__main__':
     g.J['materials'].append(dict(name='kit_leaves_coast', alphaMode='MASK', alphaCutoff=.42, doubleSided=True, extensions=dict(KHR_materials_specular=dict(specularFactor=0)), extras=dict(leaf_light=[.55, .6, .55, .3]), pbrMetallicRoughness=dict(roughnessFactor=.85, metallicFactor=0, baseColorTexture=dict(index=g.picture('river_atlas'))))); g.J['extensionsUsed'].append('KHR_materials_specular')
     for k, s in (('cypressa', 3), ('cypressb', 8)):
         for l, a in (('near', (1500, (1.0, 1.7), 10)), ('mid', (620, (1.5, 2.5), 7)), ('far', (105, (3.2, 4.8), 3, False))): q = flat(cypress(s, *a)); G.put(g, f'{k}_{l}_0', *q); n[f'{k}_{l}'] = len(q[0]); print(k, l, len(q[0]), 'triangles, high', q[0][..., 2].max().round(1), 'wide', np.ptp(q[0][..., 0]).round(1))
-    q = flat(scrub(5, 26)); G.put(g, 'scrub_far_0', *q)
+    q = flat(scrub(5, 18)); G.put(g, 'scrub_far_0', *q)
     f = HERE / 'data/hang.json'; R = np.random.default_rng(4); green = [(.7, (.20, .32, .09)), (.22, (.30, .36, .12)), (.08, (.50, .30, .07))]
     if f.exists() and (rows := json.loads(f.read_text())): P = [G.hanging(a, b, o, (.5, 2.3), 26, green, R, crown=.9) for a, b, o in rows]; T, UV, C, N = (np.concatenate([p[i] for p in P]) for i in (1, 2, 3, 4)); C = np.repeat(C[:, None], 3, 1) if C.ndim == 2 else C; G.put(g, 'hang_0', T, R_.placed(LEAF, UV), C, N)
     g.J['samplers'][0]['wrapS'] = 33071; g.save(HERE / 'green.glb'); print('green.glb', (HERE / 'green.glb').stat().st_size // 1024, 'KB'); assert n['cypressa_near'] < 3600 and n['cypressa_far'] < 480, n

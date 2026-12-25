@@ -3,7 +3,7 @@
 project coordinates. One material, so each kind is one draw.
   uv run -q --with numpy --with pillow --with rasterio --with pyproj python parts/trees_lamps/zone_trees.py [zone ...]
 Kinds come from the plane and palm of river_trees.py with other settings; each model is 9 m high and scaled to the tree's height."""
-import importlib.util, json, math, pathlib, sys
+import importlib.util, json, math, os, pathlib, sys
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; PARTS = HERE.parent; sys.dont_write_bytecode = True
 def load(name, f): s = importlib.util.spec_from_file_location(name, f); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
@@ -16,6 +16,7 @@ KINDS = dict(
     olive=(220, (.85, 1.25), 3.2, 2.2, 1.6, (.264, .308, .187)), poplar=(240, (.8, 1.2), 1.7, 1.6, 1.4, (.290, .478, .102)), cypress=(320, (.6, .95), 1.1, -.8, .4, (.130, .234, .091)),
     judas=(260, (.9, 1.3), 3.4, 1.8, 1.4, (.246, .392, .102)), casuarina=(240, (.6, 1.0), 2.2, 2.0, 1.8, (.261, .348, .217)),
     pine=(300, (1.0, 1.45), 4.8, 6.3, 4.4, (.285, .513, .190)))
+D_ = load('dark_trees', HERE / 'dark_trees.py')      # cedar, evergreen, araucaria
 PALM_H = 6.2      # trunk of the tall date palm model; with its fronds about 8.5 m
 
 def cypress(cards, size):
@@ -32,6 +33,7 @@ def cypress(cards, size):
 
 def grown(kind, far):
     if kind == 'palm': return R_.palm(2, fronds=16, segments=3, h=PALM_H) if far else R_.palm(2, h=PALM_H)
+    if kind in D_.TINT: return D_.grow(R_, kind, far)
     if kind == 'cypress': return cypress(60, (.9, 1.2)) if far else cypress(300, (.45, .7))
     cards, size, r, low, stem, tint = KINDS[kind]
     if far: t = R_.plane(sorted(KINDS).index(kind), 44, (size[0] * 2.1, size[1] * 2.1), 3, 0, r=r, low=low, stem=stem, tint=tint)
@@ -53,7 +55,7 @@ def model(kind):
 def kind_of(name):
     n = (name or '').lower()
     for key, kind in (('platanus', 'plane'), ('tomentosa', 'silver_lime'), ('argent', 'silver_lime'), ('prate', 'silver_lime'), ('tilia', 'lime'), ('jacaranda', 'jacaranda'), ('olea', 'olive'),
-                      ('schinus', 'olive'), ('pinus', 'pine'), ('cupress', 'cypress'), ('araucaria', 'cypress'), ('populus', 'poplar'), ('phoenix', 'palm'), ('washingtonia', 'palm'), ('trachycarpus', 'palm'),
+                      ('schinus', 'olive'), ('pinus', 'pine'), ('cupress', 'cypress'), ('cedrus', 'cedar'), ('lusitanica', 'cedar'), ('araucaria', 'cypress'), ('populus', 'poplar'), ('phoenix', 'palm'), ('washingtonia', 'palm'), ('trachycarpus', 'palm'),
                       ('palm', 'palm'), ('ligustrum', 'dark'), ('ficus', 'dark'), ('magnolia', 'dark'), ('quercus', 'dark'), ('taxus', 'dark'), ('myoporum', 'dark'), ('metrosideros', 'dark'), ('ceratonia', 'dark'), ('cercis', 'judas'), ('casuarina', 'casuarina')):
         if key in n: return kind
     return 'celtis'      # round broad crown: nettle tree, and whatever has no name
@@ -66,10 +68,11 @@ def mixed(rows, shares, seed):
     return [(x, y, z, top - z, str(R.choice(kinds, p=p))) for x, y, z, top, *_ in rows]
 
 def listed(zone):
+    if zone == 'dark': return [(0., 0., 0., 18., 'cedar'), (0., 0., 0., 16., 'evergreen'), (0., 0., 0., 20., 'araucaria')]      # one of each on the origin, true size: for places that set their own copies
     if zone == 'estrela': return [(x, y, z, h, kind_of(s)) for x, y, z, h, _, s in J('estrela/data/trees_placed.json')]
     if zone == 'principe_real':      # most have no name: "planes and other round crowns, evergreens in front"
         R = np.random.default_rng(5)
-        return [(x, y, z, h, kind_of(s) if s else str(R.choice(['plane', 'celtis', 'dark'], p=[.4, .4, .2]))) for x, y, z, h, s, *_ in J('principe_real/data/floor.json')['trees']]
+        return [(x, y, z, h, 'araucaria' if s == 'Araucaria' else kind_of(s) if s else str(R.choice(['celtis', 'dark', 'cedar', 'evergreen'], p=[.3, .1, .25, .35] if h > 11 else [.5, .5, 0, 0]))) for x, y, z, h, s, *_ in J('principe_real/data/floor.json')['trees']]
     if zone == 'sao_bento': return [(x, y, z, h, 'dark' if s == 'map' and y > 300 else kind_of(s)) for x, y, z, h, s, *_ in J('sao_bento/data/floor.json')['trees']]      # the unnamed ones behind the garden are the dark ones
     if zone == 'sao_roque':
         d = J('sao_roque/data/trees.json'); height = load('height', PARTS.parent / 'tools/height.py').height
@@ -86,20 +89,22 @@ def listed(zone):
         return [(x, y, z, h, 'lime' if 'Celtis' in s else kind_of(s)) for x, y, z, h, s in J('parque/data/plan.json')['trees'] if any(k in s for k in ('Pinus pinea', 'Cupressus', 'Cercis', 'Casuarina')) or ('Celtis' in s and h <= 9)]
     raise KeyError(zone)
 
-ZONES = ('estrela', 'sao_bento', 'principe_real', 'sao_roque', 'sao_carlos', 'arte_antiga', 'congressos', 'necessidades', 'belem_palace', 'junqueira', 'restelo', 'parque')
+ZONES = ('estrela', 'sao_bento', 'principe_real', 'sao_roque', 'sao_carlos', 'arte_antiga', 'congressos', 'necessidades', 'belem_palace', 'junqueira', 'restelo', 'parque', 'dark')
 
+OUT = pathlib.Path(os.environ.get('TREES_OUT', HERE))      # TREES_OUT: a trial beside the files of the project
 def build(zone, made):
-    rows = listed(zone); g = H.G.Glb(); R_.atlas(); H.G.TEX = HERE / 'cache'
+    rows = listed(zone); g = H.G.Glb(); [R_.ATLAS.pop(k, None) for k in D_.CELLS]; R_.atlas(); R_.ATLAS.update(D_.CELLS); H.G.TEX = HERE / 'cache'; dark = any(r[4] in D_.TINT for r in rows); name = 'dark_atlas' if dark else 'river_atlas'
+    if dark: D_.sheet(R_.Image.open(HERE / 'cache/river_atlas.webp').convert('RGBA')).save(HERE / 'cache/dark_atlas.webp', quality=88, exact=True)
     g.J['materials'].append(dict(name='kit_leaves_zone', alphaMode='MASK', alphaCutoff=.42, doubleSided=True, extras=dict(leaf_light=[.5, .87, .725, .435]),
-                                 pbrMetallicRoughness=dict(roughnessFactor=.85, metallicFactor=0, baseColorTexture=dict(index=g.picture('river_atlas')))))
+                                 pbrMetallicRoughness=dict(roughnessFactor=.85, metallicFactor=0, baseColorTexture=dict(index=g.picture(name)))))
     near = far = 0
     for kind in sorted({r[4] for r in rows}):
         if kind not in made: made[kind] = model(kind)
-        full, low, tall = made[kind]; mine = [r for r in rows if r[4] == kind]
+        full, low, tall = made[kind]; full, low = [(T, UV * ((2 / 3, 1) if dark else (1, 1)), C, N) for T, UV, C, N in (full, low)]; mine = [r for r in rows if r[4] == kind]
         at = np.array([(x, y, z, i * 2.39996, min(max(h, 3.), 25.) / tall) for i, (x, y, z, h, _) in enumerate(mine)])
         G.put(g, kind, *full, at=at); G.put(g, kind + '_far', *low, at=at)
         near += len(full[0]) * len(mine); far += len(low[0]) * len(mine)
-    g.J['samplers'][0]['wrapS'] = 33071; g.save(HERE / f'trees_{zone}.glb'); kinds = {k: sum(r[4] == k for r in rows) for k in sorted({r[4] for r in rows})}
+    g.J['samplers'][0]['wrapS'] = 33071; g.save(OUT / f'trees_{zone}.glb'); kinds = {k: sum(r[4] == k for r in rows) for k in sorted({r[4] for r in rows})}
     print(zone, len(rows), 'trees', kinds, f'near {near // 1000}k far {far // 1000}k')
 
 if __name__ == '__main__':

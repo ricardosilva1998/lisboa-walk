@@ -13,7 +13,8 @@ def main():
         sys.path.insert(0, str(HERE)); mod = importlib.import_module(n); mod.pieces(b)      # ours first again: things.py and pink.py put parts/props in front, which has a quay.py too
         if not only: mods.append(mod)
         if only and getattr(mod, 'FLOOR', None) is not None and not FAR: b.piece('testfloor', lambda m: plate(m, mod.FLOOR_AT, mod.FLOOR - .01, 'paving'), lightmap=False)
+    if not only and not FAR: import small; dealt = small.take(b)
     n = b.save(HERE / 'cache' / only if only else HERE, 'far' if FAR else 'part')
-    if not only and not FAR: import walk, subprocess; walk.write(mods); subprocess.run(["python3", str(HERE / "public.py")], check=True)
+    if not only and not FAR: import walk, subprocess; walk.write(mods, dealt); subprocess.run(["python3", str(HERE / "public.py")], check=True)
     if FAR and not only: assert n <= 30000, f'light version too heavy: {n}'
 if __name__ == '__main__': main()

@@ -1,11 +1,11 @@
 # Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
-"""Signs on posts, a bollard and three two-wheelers for the kerb helper (kerb.js) -> things.glb, nodes <name>, <name>_mid (two-wheelers only), <name>_far, origin on the ground, front to +Y (three: -Z).
+"""Signs on posts, a bollard, two bins (the wheelie's front to -Y) and three two-wheelers for the kerb helper (kerb.js) -> things.glb, nodes <name>, <name>_mid (two-wheelers only), <name>_far, origin on the ground, front to +Y (three: -Z).
 uv run -q --with pillow python parts/kerb/tex.py; python3 tools/slot.py blender -b --factory-startup --python-exit-code 1 -P parts/kerb/things.py
-Bollard and two-wheelers are the finished ones of parts/props; their paint is pale here, the helper colours each copy."""
+Bollard, bins and two-wheelers are the finished ones of parts/props; their paint is pale here, the helper colours each copy."""
 import sys, pathlib, math; D = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(D.parent / 'props')); sys.dont_write_bytecode = True
 import bpy, numpy as np
 bpy.ops.wm.read_factory_settings(use_empty=True)
-import cafe, details, avenida_river as ar
+import cafe, details, avenida_river as ar, street_props as sp
 from details import Bag, T, finish, piece
 cafe.SPEC['signs'] = dict(col='../../kerb/tex/signs', rough=.38); ZINC, ORDER = np.array((.36, .37, .375)), ('parking', 'no_parking', 'one_way', 'stop', 'give_way', 'crossing', 'no_entry')
 ROUND = lambda n, r=.30, turn=0: [(r * math.cos(a), r + r * math.sin(a)) for a in np.arange(n) * math.tau / n + turn]
@@ -28,7 +28,7 @@ def sign(kind='parking', low=2.2, wear=.35, seed=0, level='near'):
         g.lathe([(.055, 0), (.055, .006), (.034, .016)], (0, 0, 0), 'plain', ZINC * .7, 10); g.lathe([(.031, 0), (.033, .012), (0, .020)], (0, 0, low + top), 'plain', ZINC * .6, 10)
     g.tube([(0, 0, 0), (0, 0, low + top + (.004 if level == 'near' else 0))], .030, 10 if level == 'near' else 4, 'plain', ZINC, caps=False); return finish(g, f'sign_{kind}', level, wear, seed, settle=False)
 PALE = (.80, .80, .80); COLOURED = dict(scooter=('maxi', dict(topbox=True)), vespa=('classic', {}), moto=('moto', dict(lean=9)))
-MAKE = {**{f'sign_{k}': (lambda level, k=k: sign(k, level=level), ('near', 'far')) for k in ORDER}, 'bollard': (lambda level: ar.bollard('slim', level=level), ('near', 'far')),
+MAKE = {**{f'sign_{k}': (lambda level, k=k: sign(k, level=level), ('near', 'far')) for k in ORDER}, 'bollard': (lambda level: ar.bollard('slim', level=level), ('near', 'far')), 'wheelie': (lambda level: sp.wheelie_bin(far=level == 'far'), ('near', 'far')), 'litter': (lambda level: ar.litter_bin(level=level), ('near', 'far')),
         **{n: (lambda level, k=k, o=o: details.scooter(k, colour=PALE, level=level, **o), ('near', 'mid', 'far')) for n, (k, o) in COLOURED.items()}}
 def tris(me): me.calc_loop_triangles(); return len(me.loop_triangles)
 for name, (f, levels) in MAKE.items():

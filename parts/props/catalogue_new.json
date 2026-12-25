@@ -5,7 +5,7 @@
    "Avenue lamp, one arm, 9.5 m",
    "props/road_kit.glb#lamp",
    "props/road_kit.glb#lamp_far",
-   "Av. da República",
+   "Av. da Rep\u00fablica",
    "arm over the road (+Y)"
   ],
   [
@@ -13,7 +13,7 @@
    "Avenue lamp, two arms",
    "props/road_kit.glb#lamp_double",
    "props/road_kit.glb#lamp_double_far",
-   "Av. da República",
+   "Av. da Rep\u00fablica",
    "for median strips"
   ],
   [
@@ -267,6 +267,56 @@
    "props/beds.glb#litter_0_far",
    "avenida 267",
    "2 seeds"
+  ]
+ ],
+ "Garden shrubs and tall dark trees (new, `parts/props/shrubs.py`, `parts/trees_lamps/dark_trees.py`)": [
+  [
+   "sh_small",
+   "Loose shrub, small, .8 m",
+   "props/shrubs.glb#small_green_0",
+   "props/shrubs.glb#small_green_0_far",
+   "",
+   "green, dark, grey; _0, _1; far form from 16 m"
+  ],
+  [
+   "sh_big",
+   "Loose shrub, big, 1.7 m",
+   "props/shrubs.glb#big_green_0",
+   "props/shrubs.glb#big_green_0_far",
+   "",
+   "green, dark, grey; _0, _1; far form from 24 m"
+  ],
+  [
+   "sh_round",
+   "Round bush, 1.3 m",
+   "props/shrubs.glb#round_green_0",
+   "props/shrubs.glb#round_green_0_far",
+   "coast 144",
+   "green, dark; _0 to _2"
+  ],
+  [
+   "dt_cedar",
+   "Cedar, dark, 18 m",
+   "trees_lamps/trees_dark.glb#cedar",
+   "trees_lamps/trees_dark.glb#cedar_far",
+   "",
+   "far form from 60 m; addTrees changes at 110 m"
+  ],
+  [
+   "dt_evergreen",
+   "Dense evergreen, 16 m",
+   "trees_lamps/trees_dark.glb#evergreen",
+   "trees_lamps/trees_dark.glb#evergreen_far",
+   "",
+   "far form from 60 m; addTrees changes at 110 m"
+  ],
+  [
+   "dt_araucaria",
+   "Araucaria, 20 m",
+   "trees_lamps/trees_dark.glb#araucaria",
+   "trees_lamps/trees_dark.glb#araucaria_far",
+   "",
+   "far form from 60 m; addTrees changes at 110 m"
   ]
  ]
 }

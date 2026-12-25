@@ -11,7 +11,7 @@ import { bodies } from '../sao_domingos/near.js';
 import { mesh } from '../sao_roque/near.js';
 import { box, railing } from '../sao_roque/things.js';
 import { street } from './street.js';
-import { blocks, parked } from '../sapateiros_south/cars.js';
+import { kerb } from '../kerb/kerb.js';
 
 // ---------- made by hand in Blender: glb/<name>.glb. A file that is not there yet is skipped and its plain stand-in stays.
 // at: where the file's own zero point stands (x, y; its height comes from floor.json), null: the file is in project metres already
@@ -21,7 +21,7 @@ const HAND = {
 };
 const KIND = { asphalt: 'asphalt', sett: 'sett', calcada: 'calcada', kerb: 'calcada', slabs: 'calcada', edge: 'calcada', sand: 'loose', soil: 'loose', grass: 'grass' };
 // colour, picture, size of the picture in metres
-const LOOK = { asphalt: [[1, 1, 1], 'asphalt', 6], sett: [[.62, .6, .57], 'sett', 3.75, 1.41], calcada: [[.80, .745, .65], 'stones', 3.05], kerb: [[.42, .39, .34]], sand: [[.80, .78, .74], 'sand', 4], slabs: [[.92, .92, .92], 'slabs', 3], edge: [[.30, .275, .23]], grass: [[.40, .56, .27], 'lawn', 3, 6], soil: [[.13, .09, .06]], wall: [[.80, .78, .72], 'wall', 2.4], rail: [[.10, .095, .09]], paint: [[.62, .62, .60]] };
+const LOOK = { asphalt: [[1, 1, 1], 'asphalt', 6], sett: [[.62, .6, .57], 'sett', 3.75, 1.41], calcada: [[.80, .745, .65], 'stones', 3.05], kerb: [[.42, .39, .34]], sand: [[.80, .78, .74], 'sand', 4], slabs: [[.92, .92, .92], 'slabs', 3], edge: [[.30, .275, .23]], grass: [[.60, .92, .50], 'lawn', 3], soil: [[.13, .09, .06]], wall: [[.80, .78, .72], 'wall', 2.4], rail: [[.10, .095, .09]], paint: [[.62, .62, .60]] };
 const json = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
 const M = (x, y, z, turn = 0, s = 1) => new THREE.Matrix4().makeRotationY(turn).scale(new THREE.Vector3(s, s, s)).setPosition(x, z, -y);
 const tint = (g, rgb) => { g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv'); const n = g.attributes.position.count, c = new Float32Array(3 * n); for (let i = 0; i < n; i++) c.set(rgb, 3 * i); return g.setAttribute('color', new THREE.BufferAttribute(c, 3)); };
@@ -113,12 +113,6 @@ function standIns({ pond, level }) {
   return { solid: mergeGeometries(p.map((g) => (g.attributes.normal || g.computeVertexNormals(), g))), water };
 }
 
-// parked cars (parts/sapateiros_south/cars.js) without the finest level, wheels and body in one: 18 draws instead of 40. The middle level stands in for the finest
-const float = (g) => { g = g.clone(); for (const [k, a] of Object.entries(g.attributes)) { const n = a.itemSize, v = new Float32Array(a.count * n); for (let i = 0; i < a.count; i++) for (let c = 0; c < n; c++) v[i * n + c] = a.getComponent(i, c); g.setAttribute(k, new THREE.BufferAttribute(v, n)); } return g; };
-const plainCars = (kit) => ({ ...kit, load: (f, { dress }) => kit.load(f, { dress(g) { g.updateMatrixWorld(true); const all = []; g.traverse((o) => { if (!o.isMesh) return; let q = o; while (q && !/_[012](_\d+)?$/.test(q.name)) q = q.parent; const level = q && +/_([012])(?:_\d+)?$/.exec(q.name)[1]; if (level) all.push([level, o]); }); g.clear();
-  for (const level of [1, 2]) for (const m of new Set(all.filter((a) => a[0] === level).map((a) => a[1].material))) { const list = all.filter((a) => a[0] === level && a[1].material === m).map((a) => float(a[1].geometry).applyMatrix4(a[1].matrixWorld)), keys = Object.keys(list[0].attributes).filter((k) => list.every((l) => l.attributes[k])); for (const l of list) for (const k of Object.keys(l.attributes)) if (!keys.includes(k)) l.deleteAttribute(k);
-    const one = mergeGeometries(list); for (const to of level === 1 ? [0, 1] : [2]) g.add(Object.assign(new THREE.Mesh(one, m), { name: `hatch_body_${to}` })); } dress(g); } }) });
-
 // all meshes of a hand-made file that share a material become one: things.glb has 40, one draw each
 function joined(root) {
   root.updateMatrixWorld(true); const by = new Map(), back = root.matrixWorld.clone().invert(); root.traverse((o) => o.isMesh && by.set(o.material, [...by.get(o.material) ?? [], o]));
@@ -149,8 +143,8 @@ const metal = (g) => g.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiv
 
 export async function addPrincipeReal(scene, kit) {
   const data = (name) /* names in full: publish/build.py copies what it finds in quotes */ => json(new URL('./' + name, import.meta.url)), pic = async (file, space) => Object.assign(await new THREE.TextureLoader().loadAsync(new URL('./' + file, import.meta.url).href), { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: 8, colorSpace: space });
-  const PICTURES = { asphalt: ['data/asphalt_c.webp', 'data/asphalt_n.webp'], stones: ['data/stones_c.webp', 'data/stones_n.webp'], sett: ['data/sett_c.webp', 'data/sett_n.webp'], slabs: ['data/slabs_c.webp', 'data/slabs_n.webp'], sand: ['data/sand_c.webp'],  lawn: ['data/lawn_c.webp'], wall: ['data/wall_c.webp'] };
-  const [plan, houses, behind, garden, cars, worn, mirror, ...sheets] = await Promise.all([data('data/floor.json'), data('data/houses.json'), data('data/bodies.json'), data('data/solid.json') /* benches, busts, basin fence, roots: things.py */, data('data/cars.json') /* cars.py */, pic('data/worn.webp', THREE.NoColorSpace) /* ground.py */, pic('data/mirror.webp', THREE.SRGBColorSpace) /* mirror.py */, ...Object.values(PICTURES).map((l) => Promise.all(l.map((f, i) => pic(f, i ? THREE.NoColorSpace : THREE.SRGBColorSpace))))]);
+  const PICTURES = { asphalt: ['data/asphalt_c.webp', 'data/asphalt_n.webp'], stones: ['data/stones_c.webp', 'data/stones_n.webp'], sett: ['data/sett_c.webp', 'data/sett_n.webp'], slabs: ['data/slabs_c.webp', 'data/slabs_n.webp'], sand: ['data/sand_c.webp'],  lawn: ['data/lawn_c.webp', 'data/lawn_n.webp'] /* Parque's, watered: deeper green (photo 49) */, wall: ['data/wall_c.webp'] };
+  const [plan, houses, behind, garden, cars, worn, mirror, ...sheets] = await Promise.all([data('data/floor.json'), data('data/houses.json'), data('data/bodies.json'), data('data/solid.json') /* benches, busts, basin fence, roots: things.py */, data('data/rows.json') /* kerb lines for parts/kerb */, pic('data/worn.webp', THREE.NoColorSpace) /* ground.py */, pic('data/mirror.webp', THREE.SRGBColorSpace) /* mirror.py */, ...Object.values(PICTURES).map((l) => Promise.all(l.map((f, i) => pic(f, i ? THREE.NoColorSpace : THREE.SRGBColorSpace))))]);
   const maps = Object.fromEntries(Object.keys(PICTURES).map((k, i) => [k, sheets[i]])), own = [], shapes = [], { level } = plan;
   const material = (o) => { const m = new THREE.MeshStandardMaterial({ roughness: .9, ...o }); Object.assign(m.defines, kit.defines); own.push(m); return m; };
   const show = (g, m, name, shadow = true) => { const o = Object.assign(new THREE.Mesh(g, m), { name: 'pr ' + name, castShadow: shadow, receiveShadow: true }); shapes.push(g); return o; };
@@ -158,9 +152,10 @@ export async function addPrincipeReal(scene, kit) {
   for (const [name, part] of Object.entries(plan.mesh)) { const [rgb, sheet, w = 1, h = w] = LOOK[name], [map = null, normalMap = null] = maps[sheet] ?? [], o = mesh(name, part, plan.at, material({ name: name === 'grass' ? 'grass' : 'pr_' + name /* lawn.js knows it by this name */, map, normalMap, color: new THREE.Color(...rgb), ...(name === 'rail' ? { roughness: .5, metalness: .6 } : {}) }), [w, h]); o.name = 'pr_' + name; shapes.push(o.geometry); floor.add(o); if (KIND[name]) feet.add(new THREE.Mesh(o.geometry, new THREE.MeshBasicMaterial({ name }))); }
       // dirt at walls and kerbs, relaid pieces, hollows, moss (parts/ground)
   const { outline } = await data('place.json'); lay(floor, { outline, walls: plan.walls.map(([ax, ay, bx, by]) => ({ ax, ay, bx, by })), posts: plan.posts.map(([x, y]) => ({ x, y, r: .07 })), use: .9, only: /^pr_(asphalt|sett|calcada|kerb|slabs|sand)$/ }); worn.wrapS = worn.wrapT = mirror.wrapT = THREE.ClampToEdgeWrapping;
-  { const m = floor.getObjectByName('pr_grass').material; m.onBeforeCompile = (s) => { s.uniforms.prWorn = { value: worn }; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D prWorn;').replace('#include <map_fragment>', `#include <map_fragment>
+  { const m = floor.getObjectByName('pr_grass').material; m.normalScale.setScalar(.35); m.onBeforeCompile = (s) => { s.uniforms.prWorn = { value: worn }; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D prWorn;').replace('#include <map_fragment>', `#include <map_fragment>
+    { vec2 w = vMapUv * 3.; float dry = .55 * lNoise(w * .07) + .3 * lNoise(w * .23 + 9.) + .15 * lNoise(w * 1.1 + 4.), fine = lNoise(w * vec2(38., 9.)) * lNoise(w.yx * vec2(31., 8.)); diffuseColor.rgb *= mix(vec3(.88, 1., .80), vec3(1.08, 1.04, 1.05), smoothstep(.44, .70, dry)) * (.86 + .5 * fine); } // Parque's patches and grain (parque/near.js, worn)
     { vec2 w = (inverse(viewMatrix) * vec4(-vViewPosition, 1.)).xz; float e = texture2D(prWorn, (vec2(w.x, -w.y) - vec2(-760., 440.)) / 153.6).r * 2.4, n = .6 * lNoise(w * .55) + .3 * lNoise(w * 2.3) + .1 * lNoise(w * 9.), bare = smoothstep(.95, .1, e + 3.2 * (n - .42)); // trodden bare beside the paths
-      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.27, .215, .145) * (.75 + .5 * lNoise(w * 5.)), .82 * bare); }`); }; }
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.27, .215, .145) * (.75 + .5 * lNoise(w * 5.)), .82 * bare); }`).replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = .06; material.specularColor *= .3; material.specularColorBlended *= .3;'); }; } // blades shade each other: without this a lawn seen flat mirrors the sky and turns mint (props/skin.js)
   mow(floor); age(floor, { only: /^pr_sand$/, sunk: .7, moss: .3 });
   const ground = kit.floor(feet, /./, KIND), paint = material({ name: 'pr_painted', vertexColors: true, roughness: .8, side: THREE.DoubleSide });
   const rows = addRows(scene, houses.map(({ balustrade, ...f }) => f), { near: 14, dense: true }), backs = Object.assign(bodies(behind.filter((b) => !b.hand), kit), { name: 'pr backs' }), palace = Object.assign(bodies(behind.filter((b) => b.hand), kit), { name: 'pr palace, stand-in' });
@@ -175,43 +170,46 @@ export async function addPrincipeReal(scene, kit) {
 
   // near: real trees, plants, railing and posts
   const near = Object.assign(new THREE.Group(), { name: 'pr near' }), bar = material({ name: 'pr_iron', color: new THREE.Color(.035, .05, .04), roughness: .6, metalness: .3 });
-  const { bars, spots } = railing(plan.fence), many = (g, m, list, name) => { const o = new THREE.InstancedMesh(g, m, list.length); list.forEach((x, i) => o.setMatrixAt(i, x)); o.name = 'pr ' + name; o.castShadow = o.receiveShadow = true; shapes.push(g); near.add(o); return o; };
-  near.add(show(mergeGeometries([balustrades(houses.filter((f) => f.balustrade)), foot.parts, gableRail(part(96494536, 'b'), part(96494536, 'd')), lattice(front('96494500_0')), dormers(houses.filter((f) => f.id.startsWith('96494500')))]), paint, 'balustrades, lattice, dormers'), show(bars, bar, 'railing')); many(new THREE.CylinderGeometry(.009, .009, .86, 4, 1, true).translate(0, .5, 0), bar, spots.map(([x, y, z]) => M(x, y, z)), 'railing uprights'); many(mergeGeometries([new THREE.CylinderGeometry(.05, .06, .82, 8).translate(0, .41, 0), new THREE.SphereGeometry(.07, 8, 5).translate(0, .87, 0)]), bar, plan.posts.map(([x, y, z]) => M(x, y, z)), 'posts');
+  const { bars, spots } = railing(plan.fence), many = (g, list) => { const l = list.map((x) => g.clone().applyMatrix4(x)); g.dispose(); return l; };      // one mesh, one draw for the whole railing
+  near.add(show(mergeGeometries([balustrades(houses.filter((f) => f.balustrade)), foot.parts, gableRail(part(96494536, 'b'), part(96494536, 'd')), lattice(front('96494500_0')), dormers(houses.filter((f) => f.id.startsWith('96494500')))]), paint, 'balustrades, lattice, dormers'));
+  { const all = [bars, ...many(new THREE.CylinderGeometry(.009, .009, .86, 4, 1, true).translate(0, .5, 0), spots.map(([x, y, z]) => M(x, y, z))), ...many(mergeGeometries([new THREE.CylinderGeometry(.05, .06, .82, 8).translate(0, .41, 0), new THREE.SphereGeometry(.07, 8, 5).translate(0, .87, 0)]), plan.posts.map(([x, y, z]) => M(x, y, z)))].map((g) => { g = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(g.attributes)) if (!/^(position|normal)$/.test(k)) g.deleteAttribute(k); return g; }); near.add(show(mergeGeometries(all), bar, 'railing')); }
   const planted = plan.shrubs.filter(([x, y]) => Math.sin(x * .19 + 2 * Math.sin(y * .11)) + Math.sin(y * .23 + 1.4 * Math.sin(x * .13))  > .0); // groups of low shrubs, lawn between them
-  let tufts = null, crowns = null, big = [], small = []; near.visible = false; scene.add(near);
+  let tufts = null, crowns = null, low = null, big = [], small = [], leafed = []; near.visible = false; scene.add(near);
   const things = street({ plan, ground, material }); near.add(things.group); shapes.push(...things.geometries);
-  let real = null, job = 0, last = null, standing = null;
+  let real = null, job = 0, last = null;
   const tall = { strelitzia_0: [], flax_0: [] }, roomy = (x, y, r) => [0, 1, 2, 3, 4, 5, 6, 7].every((i) => ground(x + r * Math.cos(i * .785), y + r * Math.sin(i * .785))?.kind === 'grass'); // giant strelitzia and flax between the shrubs (photo 49)
   for (const [i, [x, y, z]] of planted.entries()) for (const [k, r, gap] of [['strelitzia_0', 2.4, 13], ['flax_0', 1.3, 8]]) if (roomy(x, y, r) && [...tall.strelitzia_0, ...tall.flax_0].every((q) => Math.hypot(q[0] - x, q[1] - y) > gap) && plan.trees.every((t) => Math.hypot(t[0] - x, t[1] - y) > r)) { tall[k].push([x, y, z, .75 + .3 * Math.abs(Math.sin(i))]); break; }
   function grow(eye) { // shrubs within 27 m; the big ones in full within 22 m, beyond as simple crowns
     if (last && last.distanceTo(eye) < 3) return false; last = eye.clone(); const near_ = (o, d) => { const x = o[12] - eye.x, z = o[14] - eye.z; return x * x + z * z < d * d; }, deal = (mesh, l) => { l.forEach((m, i) => mesh.instanceMatrix.array.set(m, 16 * i)); mesh.count = l.length; mesh.visible = l.length > 0; mesh.instanceMatrix.needsUpdate = true; };
-    deal(crowns, big.filter((o) => near_(o, 22))); deal(tufts, [...small.filter((o) => near_(o, 27)), ...big.filter((o) => !near_(o, 22))]); return true;
+    deal(crowns, big.filter((o) => near_(o, 22))); deal(low, small.filter((o) => near_(o, 27))); deal(tufts, big.filter((o) => !near_(o, 22))); for (const [l, full, plain] of leafed) { deal(full, l.filter((o) => near_(o, 22))); deal(plain, l.filter((o) => !near_(o, 22))); } return true;
   }
   const RING = (r, n, from = 0) => Array.from({ length: n }, (_, i) => [-661.6 + r * Math.cos(from + i * 2 * Math.PI / n), 499.1 + r * Math.sin(from + i * 2 * Math.PI / n)]), solid = ([x, y], r, z, h = 3) => ({ x, y, r, z0: z - 1, z1: z + h });
   const place = {
     ground,
-    walls: [...plan.walls.map(([ax, ay, bx, by, z0, z1]) => ({ ax, ay, bx, by, z0, z1 })), ...things.walls, ...blocks(cars), ...garden.walls, ...houses.filter((f) => f.id.startsWith('96494628')).map((f) => ({ ax: f.a[0], ay: f.a[1], bx: f.b[0], by: f.b[1], z0: f.base - 1, z1: f.base + 3 }))], street: things,
+    walls: [...plan.walls.map(([ax, ay, bx, by, z0, z1]) => ({ ax, ay, bx, by, z0, z1 })), ...things.walls, ...garden.walls, ...houses.filter((f) => f.id.startsWith('96494628')).map((f) => ({ ax: f.a[0], ay: f.a[1], bx: f.b[0], by: f.b[1], z0: f.base - 1, z1: f.base + 3 }))], street: things,
     posts: [...things.posts, ...garden.posts, ...plan.trees.map(([x, y, z, h]) => solid([x, y], h > 12 ? .4 : .25, z)), ...plan.posts.map(([x, y, z]) => solid([x, y], .07, z, .9)), solid([-661.6, 499.1], 3.5, level.cedar), ...[...RING(12.3, 16), ...RING(7.6, 8)].map((p) => solid(p, .09, level.cedar)), // cedar.py: fence round the trunk, posts of the trellis
       solid([-690.7, 549.1], 1.6, level.fig), solid([-618.6, 487], 2.2, level.kiosks[0]), solid([-701.5, 587.7], 2.2, level.kiosks[1]), solid([-644, 487], 1.1, level.monument), ...tall.strelitzia_0.map(([x, y, z]) => solid([x, y], .5, z))],
     async full(eye) {
-      if (real) return; const my = ++job, [wood, hand, beds, green, cars_] = await Promise.all([kit.load('trees_lamps/trees_principe_real.glb'), put(HAND.near), kit.load('props/beds.glb'), kit.load('trees_lamps/kit_garden.glb'), parked(plainCars(kit), cars), rows.full(eye)]);
-      if (my !== job) { for (const g of [wood, beds, green, cars_.root, ...Object.values(hand)]) kit.drop(g); cars_.free(); return; }
-      for (const k of ['things', 'palace']) if (hand[k]) joined(hand[k]); wood.traverse((o) => { if (/_far/.test(o.name)) o.visible = false; else if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } });
+      if (real) return; const my = ++job, [wood, hand, beds, green] = await Promise.all([kit.load('trees_lamps/trees_principe_real.glb'), put(HAND.near), kit.load('props/beds.glb'), kit.load('trees_lamps/kit_garden.glb'), rows.full(eye), row.load(kit)]);
+      if (my !== job) { for (const g of [wood, beds, green, ...Object.values(hand)]) kit.drop(g); row.drop(kit); return; }
+      for (const k of ['things', 'palace', 'cedar']) if (hand[k]) joined(hand[k]); wood.traverse((o) => { if (/_far/.test(o.name)) o.visible = false; else if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } });
       const copies = (g, m, n, name) => { const o = new THREE.InstancedMesh(g, m, n); o.name = 'pr ' + name; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; wood.add(o); return o; }, at = new THREE.Matrix4(), of = (name) => { const o = near.getObjectByName('pr st ' + name); o.visible = false; return Array.from({ length: o.count }, (_, i) => { o.getMatrixAt(i, at); return at.clone(); }); };
       // a shrub is the crown of the small dark tree, its trunk under the earth
-      const leafy = wood.getObjectByName('dark'), low = new THREE.Matrix4().makeScale(.29, .22, .29).setPosition(0, -.6, 0); big = of('bush').map((m) => m.multiply(low).toArray());
-      small = planted.map(([x, y, z], i) => { const k = .8 + .6 * Math.abs(Math.sin(i * 7.3)); return at.makeRotationY(i * 1.9).scale(new THREE.Vector3(.17 * k, .085 * k, .17 * k)).setPosition(x, z - .19 * k, -y).toArray(); });
-      crowns = copies(leafy.geometry, leafy.material, big.length, 'bushes'); tufts = copies(wood.getObjectByName('dark_far').geometry, leafy.material, big.length + small.length, 'plants'); tufts.castShadow = false;
+      const leafy = wood.getObjectByName('dark'), squat = new THREE.Matrix4().makeScale(.29, .25, .29).setPosition(0, -.84, 0); big = of('bush').map((m) => m.multiply(squat).toArray());
+      small = planted.map(([x, y, z], i) => { const k = .8 + .6 * Math.abs(Math.sin(i * 7.3)); return at.makeRotationY(i * 1.9).scale(new THREE.Vector3(k, .9 * k, k)).setPosition(x, z + .04 * k, -y).toArray(); }); // the cushion reaches .14 below its origin: deeper, the lawn cuts its leaves off in straight lines; higher, tufts hang free
+      crowns = copies(leafy.geometry, leafy.material, big.length, 'bushes'); tufts = copies(wood.getObjectByName('dark_far').geometry, leafy.material, big.length, 'bushes from afar'); const mound = beds.getObjectByName('mound_0'), leaves = mound.geometry.clone(), ix = [...leaves.index.array], uv = leaves.attributes.uv; shapes.push(leaves); leaves.setIndex(ix.filter((_, i) => { const t = ix.slice(i - i % 3, i - i % 3 + 3); return Math.max(...t.map((v) => Math.hypot(uv.getX(v) - uv.getX(t[0]), uv.getY(v) - uv.getY(t[0])))) > .002; })); // without its dark core, an open box that showed between the leaves
+      low = copies(leaves, mound.material, small.length, 'plants'); low.castShadow = false; // the shared leafy cushion
       // clipped hedge along the roads: the shared one; tall leaves in groups: shared bed plants
       const hedge = of('hedge').map((m) => m.multiply(new THREE.Matrix4().makeScale(1.03, .74, .8))); for (const k of ['hedge_1m', 'hedge_1m_fringe']) { const o = green.getObjectByName(k), c = copies(o.geometry, o.material, hedge.length, k); hedge.forEach((m, i) => c.setMatrixAt(i, m)); }
-      for (const [k, l] of Object.entries(tall)) { const o = beds.getObjectByName(k), c = copies(o.geometry, o.material, l.length, k); l.forEach(([x, y, z, s], i) => c.setMatrixAt(i, M(x, y, z - .03, i * 2.3, s))); }
-      cars_.root.name = 'pr cars'; hand.beds = beds; hand.green = green; hand.cars = cars_.root; beds.visible = green.visible = false; standing = cars_;
-      real = { wood, hand }; scene.add(wood, ...Object.values(hand)); near.visible = true; detail(true); clump.visible = false; for (const g of Object.values(far)) g.visible = false; palace.visible = !hand.palace; basin.visible = !hand.things;
+      leafed = Object.entries(tall).map(([k, l]) => [l.map(([x, y, z, s], i) => M(x, y, z - .03, i * 2.3, s).toArray()), ...[k, k + '_far'].map((q) => { const o = beds.getObjectByName(q); return copies(o.geometry, o.material, l.length, q); })]);
+      hand.beds = beds; hand.green = green; beds.visible = green.visible = false;
+      real = { wood, hand }; scene.add(wood, row.root, ...Object.values(hand)); near.visible = true; detail(true); clump.visible = false; for (const g of Object.values(far)) g.visible = false; palace.visible = !hand.palace; basin.visible = !hand.things;
       last = null; place.update(eye ?? new THREE.Vector3(-690, 68, -480));
     },
-    light() { job++; if (real) { for (const g of [real.wood, ...Object.values(real.hand)]) kit.drop(g); for (const o of real.wood.children) if (o.isInstancedMesh) o.dispose(); standing.free(); real = standing = null; } rows.light(); near.visible = false; detail(false); clump.visible = basin.visible = true; for (const g of Object.values(far)) g.visible = true; palace.visible = !far.palace_far; },
-    update(eye) { const a = rows.update(eye); if (!real) return a; const b = grow(eye), c = standing.update(eye); return a || b || c; },
+    light() { job++; if (real) { for (const g of [real.wood, ...Object.values(real.hand)]) kit.drop(g); for (const o of real.wood.children) if (o.isInstancedMesh) o.dispose(); row.root.removeFromParent(); row.drop(kit); real = null; } rows.light(); near.visible = false; detail(false); clump.visible = basin.visible = true; for (const g of Object.values(far)) g.visible = true; palace.visible = !far.palace_far; },
+    update(eye) { const a = rows.update(eye); if (!real) return a; const b = grow(eye), c = row.update(eye); return a || b || c; },
     dispose() { place.light(); rows.dispose(); for (const g of Object.values(far)) kit.drop(g); scene.remove(floor, backs, palace, extras, ashlar, basin, clump, near); worn.dispose(); mirror.dispose(); near.traverse((o) => o.isInstancedMesh && o.dispose()); for (const o of [backs, palace]) { o.geometry.dispose(); o.material.dispose(); } for (const g of shapes) g.dispose(); for (const m of own) m.dispose(); for (const t of [...Object.values(maps).flat(), ...things.textures]) t.dispose(); },
   };
+  const row = kerb(ground, cars.lines, { open: cars.open, posts: [...place.posts], walls: [...place.walls] }); place.walls.push(...row.walls); place.posts.push(...row.posts); // parked cars, van, scooters, signs, bollards along data/rows.json
   return place;
 }

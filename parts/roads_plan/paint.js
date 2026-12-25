@@ -29,11 +29,11 @@ const material = () => new THREE.ShaderMaterial({
 });
 
 export async function addPaint(scene, base) {
-  const { tile: S, tiles } = await fetch(base + 'paint.json').then((r) => r.json()), m = material(), all = tiles.map(([id, x, y]) => ({ id, x, y }));
+  const { tile: S, tiles } = await fetch(base + 'paint.json').then((r) => r.json()), m = [material(), new THREE.MeshBasicMaterial({ name: 'tunnel_lamp', color: 0xfff1d6, side: THREE.DoubleSide })], all = tiles.map(([id, x, y]) => ({ id, x, y }));
   async function load(t) {
     t.state = 1;
     try {
-      const r = await fetch(`${base}${t.id}.paint`), b = new DataView(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), pos = [], mark = [], idx = [];
+      const r = await fetch(`${base}${t.id}.paint`), b = new DataView(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), pos = [], mark = [], idx = [], lamps = [];
       for (let o = 0; o < b.byteLength; ) {
         const kind = b.getUint8(o), n = b.getUint8(o + 1), half = b.getUint8(o + 2) / 200, p = []; let s = b.getUint32(o + 4, true) / 100, long = 0; o += 8;
         for (let i = 0; i < n; i++, o += 6) p.push([b.getInt16(o, true) / 100 + S / 2, b.getInt16(o + 2, true) / 100 + S / 2, b.getUint16(o + 4, true) * 0.004 - 20 + 0.012]);
@@ -42,11 +42,11 @@ export async function addPaint(scene, base) {
           const a = p[Math.max(0, i - 1)], c = p[Math.min(n - 1, i + 1)], l = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1, x = (c[1] - a[1]) / l, y = -(c[0] - a[0]) / l; // to the right
           if (i) s += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
           for (const e of [-half, half]) { pos.push(p[i][0] + x * e, p[i][2], -(p[i][1] + y * e)); mark.push(e, s, kind, long); }
-          if (i) { const k = pos.length / 3 - 4; idx.push(k, k + 1, k + 2, k + 2, k + 1, k + 3); }
+          if (i) { const k = pos.length / 3 - 4; (kind === 11 ? lamps : idx).push(k, k + 1, k + 2, k + 2, k + 1, k + 3); }
         }
       }
       if (!t.state) return; // gone meanwhile
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('mark', new THREE.Float32BufferAttribute(mark, 4)); g.setIndex(idx);
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('mark', new THREE.Float32BufferAttribute(mark, 4)); g.setIndex([...idx, ...lamps]); g.addGroup(0, idx.length, 0); if (lamps.length) g.addGroup(idx.length, lamps.length, 1);
       t.mesh = new THREE.Mesh(g, m); t.mesh.name = 'road_paint'; t.mesh.position.set(t.x, 0, -t.y); t.mesh.renderOrder = 1; scene.add(t.mesh);
     } catch (e) { console.warn('paint', t.id, e); t.state = 0; t.wait = performance.now() + 10000; }
   }

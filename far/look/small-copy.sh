@@ -1,6 +1,6 @@
 # test copy far/cache/look/small: a package + this tiles.js + both small cities + the two stadiums: sh far/look/small-copy.sh parts/sky/cache/w/r36a6/.public/site
 cd "$(dirname "$0")/../.." || exit 1
-R=$PWD S=$PWD/$1 T=far/cache/look/small
+R=$PWD S=$PWD/$1 T=${T:-far/cache/look/small}
 rm -rf $T && mkdir -p $T/app $T/parts $T/far || exit 1
 for f in $S/*; do case ${f##*/} in app|parts|far) ;; *) ln -s $f $T/ ;; esac; done
 for d in app parts far; do for f in $S/$d/*; do ln -s $f $T/$d/; done; done

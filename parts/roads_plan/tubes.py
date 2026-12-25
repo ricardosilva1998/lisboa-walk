@@ -88,7 +88,25 @@ def layout(plan, G):  # the lines of the tunnels with their ramps, and the mouth
     for c in lines:  # cut at the edge of the piece: there the last wall closes it
         keep = np.flatnonzero(shapely.contains_xy(piece, *c["q"][:, :2].T))
         c["q"], c["cut"] = c["q"][keep[0] : keep[-1] + 1], [keep[0] > 0, keep[-1] < len(c["q"]) - 1]
+        for back in (0, 1):  # into a piece that stands: to the edge itself, and open
+            if c["cut"][back] and (go := [t for t in plan.get("through", []) if np.hypot(*(c["q"][-back, :2] - t[:2])) < 4]):
+                t = min(go, key=lambda t: np.hypot(*(c["q"][-back, :2] - t[:2])))
+                end = np.array([[*t, *c["q"][-back, 3:]]])
+                c["q"] = np.vstack([c["q"], end] if back else [end, c["q"]])
         c["long"] = [c["q"][max(a - 24, 0) : b + 25] for a, b in runs(c["q"][:, 4] > 0.5) if b > a]  # ramps long enough to have been smeared by the scan, and 12 m of the tunnel behind them
+    room = [c["q"][:, 3].copy() for c in lines]
+    for n, c in enumerate(lines):  # two tunnels side by side share the room between their lines
+        for m, o in enumerate(lines):
+            l, p = LineString(o["q"][:, :2]), shapely.points(c["q"][:, :2])
+            d = shapely.distance(l, p)
+            if m == n or d.min() < 1.2:  # they cross or fork
+                continue
+            near = np.hypot(*(c["q"][:, None, :2] - o["q"][None, :, :2]).transpose(2, 0, 1)).argmin(1)
+            same = np.abs((sideways(c["q"]) * sideways(o["q"])[near]).sum(1)) > 0.94
+            room[n] = np.where(same, np.minimum(room[n], np.maximum(d - 0.1, 3.2)), room[n])
+    for c, w in zip(lines, room):
+        w = np.array([w[max(k - 10, 0) : k + 11].min() for k in range(len(w))])
+        c["q"][:, 3] = np.convolve(np.pad(w, 10, "edge"), np.ones(21) / 21, "valid")
     mouths, group = [], list(range(len(lines)))
     whole = [LineString(c["q"][:, :2]) for c in lines]
     for n, c in enumerate(lines):
@@ -102,26 +120,52 @@ def layout(plan, G):  # the lines of the tunnels with their ramps, and the mouth
                 continue
             r = min((r for r in plan["ramps"] if "to" not in r), key=lambda r: np.hypot(*(np.array(r["line"][0]) - q[0, :2])))
             r = even(np.array([[*p, 0, q[0, 3], 1] for p in r["line"]], float))  # outward
-            t = np.arange(len(r)) * 0.5
-            for wide, far in ((0.42, 15), (0.54, 1e9)):  # a road in a cutting is level at the mouth, only its corners touch the slope; a ramp in a street is not
-                g = across(r, G, np.linspace(-wide, wide, 11))
-                mid = np.median(g[3:8], axis=0)
-                rough = np.abs(g - mid).max(0)
-                rough = np.maximum(rough, np.r_[rough[2:], rough[-1:], rough[-1:]])  # and still so a metre farther
-                steep = np.abs(mid - q[0, 2]) / np.maximum(t, 0.5)
-                good = np.flatnonzero((rough < 0.05) & (steep < 0.09) & (t >= 2) & (t <= far))
-                if len(good):
+            far = [np.inf]
+            for m, o in enumerate(lines):
+                if m == n:
+                    continue
+                d, z = shapely.distance(LineString(o["q"][:, :2]), shapely.points(r[:, :2])), o["q"][:, 2]
+                if o.get("ramped") and len(k := np.flatnonzero(d < 0.6)) and k[0] > 4:  # both come out on the same road: this one ends where the other's ramp lies already
+                    k = k[0]
+                    r = r[: k + 1][::-1].copy()
+                    near = np.hypot(*(o["q"][:, None, :2] - r[None, :, :2]).transpose(2, 0, 1)).argmin(0)
+                    m0 = min(np.flatnonzero(d[: k + 1][::-1] < (o["q"][0, 3] + r[0, 3]) / 2).max(), k - 4)  # where the two roads touch they have one height
+                    r[:, 2] = np.r_[z[near[: m0 + 1]], np.linspace(z[near[m0]], q[0, 2], k + 1 - m0)[1:]]
+                    q = np.vstack([r[:-1], q])
+                    c["q"], c["ramped"] = q[::-1] if back else q, True
+                    group = [group[m] if g == group[n] else g for g in group]
+                    far = None
                     break
-            k = good[0] if len(good) else 4 + np.argmin(rough[4:] + 5 * np.maximum(steep[4:] - 0.09, 0))
+                k = np.flatnonzero(d < (o["q"][0, 3] + r[0, 3]) / 2 + 1)
+                k = k[(k > 8) & (d[8] > d[k[0]] + 1 if len(k) else False)] if len(k) else k  # it runs into the other tunnel's room, for example over it: the ramp ends before
+                far += [k[0] - 2] if len(k) else []
+            if far is None:
+                continue
+            if min(far) < len(r):
+                r = r[: int(min(far)) + 1]
+            t = np.arange(len(r)) * 0.5
+            top = np.max(across(r, G, [-0.5 - 4 / r[0, 3], 0.5 + 4 / r[0, 3]]) - np.median(across(r, G, np.linspace(-0.3, 0.3, 5)), axis=0), axis=0)
+            street = top[min(20, len(r) - 1)] > 2.5 and top.min() < 0.5  # a ramp between walls in a street: high beside it at the mouth, level with it at its end. Else the road lies in a cutting and goes on level
+            g = across(r, G, np.linspace(-0.54, 0.54, 11) if street else np.linspace(-0.42, 0.42, 11))
+            mid = np.median(g[3:8], axis=0)
+            rough = np.abs(g - mid).max(0)
+            rough = np.maximum(rough, np.r_[rough[2:], rough[-1:], rough[-1:]])  # and still so a metre farther
+            steep = np.abs(mid - q[0, 2]) / np.maximum(t, 0.5)
+            here = (t >= 2) & (top < 0.5 if street else t <= 15)
+            if not street and not ((rough < 0.05) & (steep < 0.09) & here).any():
+                here = t >= 2  # no even road near the tunnel: look along the whole ramp
+            good = np.flatnonzero((rough < 0.05) & (steep < 0.09) & here)
+            k = good[0] if len(good) else np.argmin(rough + 5 * np.maximum(steep - 0.09, 0) + 99 * ~here)
+            ahead = LineString(r[k : k + 31, :2]).buffer(r[0, 3] / 2, cap_style="flat") if k < len(r) - 1 else Polygon()  # the road one drives in on
             r = r[: k + 1][::-1].copy()
             r[:, 2] = np.linspace(mid[k], q[0, 2], k + 1)
             if not len(good):
                 notes.append(f"mouth of {c['ids']} at ({r[0, 0]:.0f}, {r[0, 1]:.0f}): the road before it is uneven by {rough[k] * 100:.0f} cm, slope {steep[k] * 100:.0f} %")
             q = np.vstack([r[:-1], q])
-            c["q"] = q[::-1] if back else q
+            c["q"], c["ramped"] = q[::-1] if back else q, True
             e = r[0, :2] + sideways(r)[:1] * r[0, 3] * np.array([[-0.6], [0.6]])
-            mouths.append({"ids": c["ids"], "edge": LineString(e), "ramp": k * 0.5, "rough": float(rough[k])})
-            if k > 30:
+            mouths.append({"ids": c["ids"], "edge": LineString(e), "ramp": k * 0.5, "rough": float(rough[k]), "ahead": ahead})
+            if k > 30:  # built longer than 15 m: the scan has smeared it over the streets beside it
                 c["long"].append(np.vstack([r[:-1], q[len(r) - 1 : len(r) + 24]]))
     return {"ways": ways, "lines": lines, "mouths": mouths, "group": group, "notes": notes}
 
@@ -131,7 +175,9 @@ def level(lay, ground, X0, Y0, wide=7.0):  # the scan's ramps lie smeared over t
     from scipy.sparse.linalg import spsolve
 
     area = shapely.union_all([LineString(r[:, :2]).buffer(r[0, 3] / 2 + wide, cap_style="flat") for c in lay["lines"] for r in c["long"]])
-    area = area.difference(shapely.union_all([m["edge"].buffer(1.5) for m in lay["mouths"]]))
+    if area.is_empty:
+        return ground.copy()
+    area = area.difference(shapely.union_all([g for m in lay["mouths"] for g in (m["edge"].buffer(1.5), m["ahead"])]))
     b = np.array(area.bounds).round().astype(int)
     x, y = np.meshgrid(np.arange(b[0], b[2] + 1), np.arange(b[1], b[3] + 1))
     m = np.zeros(ground.shape, bool)
@@ -162,6 +208,8 @@ def tubes(plan, G, lay):
         put(np.concatenate([np.stack([c(b, zb), c(a, za), c(a, ta)], 1), np.stack([c(b, zb), c(a, ta), c(b, tb)], 1)]), "stone", [*i, *i])
 
     built = []
+    edge = LineString([*plan["edge"], plan["edge"][0]])
+    doors = shapely.union_all([shapely.intersection(edge, Point(t[:2]).buffer(12)) for t in plan.get("through", [])])
     for name in sorted(set(group), key=lambda g: -max(len(lines[n]["q"]) for n in range(len(lines)) if group[n] == g)):
         mine = [lines[n] for n in range(len(lines)) if group[n] == name]
         for c in mine:
@@ -196,7 +244,7 @@ def tubes(plan, G, lay):
             z = (w * z).sum(0) / w.sum(0)
             m = shapely.dwithin(s, outer, 0.02)
             g = G(*p[m].T)
-            z[m] = np.where(np.abs(g - z[m]) < 0.1, g, z[m])  # the outer edge lies on city's road, corner by corner
+            z[m] = np.where(np.abs(g - z[m]) < 0.25, g, z[m])  # the outer edge lies on city's road, corner by corner
             return z, d.argmin(0)
 
         lid = lambda p, floor_z=floor_z, high=high: (lambda z, k: np.minimum(z + high[k], G(*p.T) - THICK))(*floor_z(p))
@@ -221,6 +269,7 @@ def tubes(plan, G, lay):
                 a, b = p[:-1], p[1:]
                 m = shapely.points((a + b) / 2)
                 joint = shapely.dwithin(m, low if roof else top, 0.02)
+                gate = shapely.dwithin(m, doors, 0.05)
                 (za, ka), (zb, _) = floor_z(a), floor_z(b)
                 free = shapely.dwithin(m, outer, 0.02) & (not roof) & (G(*((a + b) / 2).T) < (za + zb) / 2 + 0.05)
                 ga, gb = G(*a.T) + KERB, G(*b.T) + KERB
@@ -233,23 +282,23 @@ def tubes(plan, G, lay):
                         if k.any():
                             ta[k] = np.maximum(za[k], other[4](a[k])[0]) + 0.9
                             tb[k] = np.maximum(zb[k], other[4](b[k])[0]) + 0.9
-                j = ~joint & ~free
+                j = ~joint & ~free & ~gate
                 wall(a[j], za[j], b[j], zb[j], ta[j], tb[j], ids[ka[j]])
                 if roof:  # the portal: from the roof to the ground above, seen from the ramp
                     j = joint
                     wall(b[j], tb[j], a[j], ta[j], np.maximum(gb[j], tb[j]), np.maximum(ga[j], ta[j]), ids[ka[j]])
-    X = np.concatenate(X)
+    X = np.concatenate(X) if X else np.zeros((0, 3, 3))
     good = np.linalg.norm(np.cross(X[:, 1] - X[:, 0], X[:, 2] - X[:, 0]), axis=1) > 1e-5
     return {
         "X": X[good],
-        "kind": np.array(kind)[good],
-        "way": np.array(way)[good],
+        "kind": np.array(kind, str)[good],
+        "way": np.array(way, int)[good],
         "covers": sorted(ways) + sorted({i for r in plan["ramps"] if "to" in r for i in [r["way"]]} - set(ways)),
         "open": opened,
         "mouths": mouths,
         "lines": lines,
         "notes": notes,
-        "clear": min(clear),
+        "clear": min(clear, default=(99.0, 0, 0)),
     }
 
 
@@ -260,7 +309,7 @@ if __name__ == "__main__":
         sys.path.insert(0, str(graded.parents[1]))
         from ground import X0, Y0, sample  # the piece's own copy: it knows where its raster lies
 
-        ground = np.load(graded)["z"]
+        ground = next(iter(np.load(graded).values()))
     else:  # before city has built the piece: the laser's ground
         from scipy.ndimage import map_coordinates
         from plan import PIECES, height
@@ -270,7 +319,14 @@ if __name__ == "__main__":
         x, y = np.meshgrid(np.arange(X0, b[2]), np.arange(Y0, b[3]))
         ground = height(x.ravel(), y.ravel())[0].reshape(x.shape)
         sample = lambda a, x, y: map_coordinates(a, [y - Y0, x - X0], order=1, mode="nearest")
-    G = lambda x, y: sample(ground, np.asarray(x, float), np.asarray(y, float))
+
+    def G(x, y):  # as in far/build.py: at a wall either the ground above or the ground below, nothing between
+        x, y = np.asarray(x, float), np.asarray(y, float)
+        a, b = np.floor(y - Y0).astype(int).clip(0, len(ground) - 2), np.floor(x - X0).astype(int).clip(0, ground.shape[1] - 2)
+        four = np.array([ground[a, b], ground[a + 1, b], ground[a, b + 1], ground[a + 1, b + 1]])
+        near = ground[np.round(y - Y0).astype(int).clip(0, len(ground) - 1), np.round(x - X0).astype(int).clip(0, ground.shape[1] - 1)]
+        return np.where(np.ptp(four, axis=0) > 0.9, near, sample(ground, x, y))
+
     plan = json.loads((HERE / f"{name}.json").read_text())
     lay, before = layout(plan, G), ground
     ground = level(lay, ground, X0, Y0)
@@ -278,6 +334,8 @@ if __name__ == "__main__":
     print(f"{len(j)} m2 of ground beside and over the ramps levelled, by up to {np.abs(ground - before).max():.1f} m")
     t = tubes(plan, G, lay)
     X, kind, bad = t["X"], t["kind"], list(t["notes"])
+    if not len(X):
+        sys.exit(print("no road below ground in this piece: ok"))
     n = np.cross(X[:, 1] - X[:, 0], X[:, 2] - X[:, 0])
     floor = (kind == "asphalt")
     if not (n[floor][:, 2] > 0).all():
@@ -304,7 +362,7 @@ if __name__ == "__main__":
         slope = np.abs(np.diff(q[:, 2])) / np.maximum(np.diff(along(q)), 1e-6)
         z = at(q[2:-2:2, :2], c["ids"])
         print(f"  tube {c['ids']}: {along(q)[-1]:.0f} m, open {(~c['deep']).mean() * along(q)[-1]:.0f} m, steepest {slope.max() * 100:.0f} %, points without floor {np.isnan(z).sum()}, largest jump {np.nanmax(np.abs(np.diff(z))) * 100:.0f} cm a metre")
-        if np.isnan(z).any() or np.nanmax(np.abs(np.diff(z))) > 0.14:
+        if np.isnan(z).any() or np.nanmax(np.abs(np.diff(z))) > 0.25:  # the car climbs 0.27 m in 0.6 m
             bad.append(f"tube {c['ids']}: a hole or a step in the floor")
     if t["clear"][0] < 3.5:
         bad.append("lower than 3.5 m somewhere")

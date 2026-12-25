@@ -122,13 +122,19 @@ open_ = (kind_ > 0) & (top < ground + 1.5) & (kind_ != names.index("pool"))
 if PIECE:  # nor does a road: grass and paving run on evenly to its kerb
     open_ &= ~np.isin(kind_, [names.index(k) for k in ("asphalt", "sett", "tram", "rail", "ballast")])
 grows = (kind_ == names.index("green")) * 1.0 + (kind_ == names.index("block")) * 0.5
-if PIECE:  # nobody has bare earth right up to the wall: 2 m of paving along the houses, and rather more than half of the yards paved all over
+if PIECE:  # nobody has bare earth: 2 m of paving along the houses, rather more than half of the yards paved all over, gardens in the others
     block = kind_ == names.index("block")
     yards = nd.label(block)[0]
     lucky = np.random.default_rng(5).random(yards.max() + 1) < 0.6
-    lucky[np.bincount(yards.ravel(), minlength=len(lucky)) > 2500] = False
+    big = np.bincount(yards.ravel(), minlength=len(lucky)) > 2500
+    lucky &= ~big
+    grows[block] = 1  # what is not paved is garden: a plot of bare earth in front of a house looked like a hole in the map
     thin = block & ~nd.binary_opening(block, np.ones((5, 5), bool))  # what the map leaves between a road and its pavement
-    grows[block & (nd.binary_dilation(top > ground + 2.2, iterations=2) | lucky[yards] | thin)] = 0
+    lawn = kind_ == names.index("green")
+    grows[lawn & ~nd.binary_opening(lawn, np.ones((3, 3), bool))] = 0
+    high_ = top > ground + 2.2
+    grows[block & (nd.binary_dilation(high_, iterations=2) | big[yards] & nd.binary_dilation(high_, iterations=7) | lucky[yards] | thin)] = 0  # a big plot: 7 m of drive and parking along the houses
+    say(f"yards {block.sum():.0f} m2, paved {(block & (grows == 0)).sum() / max(block.sum(), 1):.0%}")
 soft = lambda s: nd.gaussian_filter(np.where(open_, grows, 0).astype(np.float32), s) / np.maximum(nd.gaussian_filter(open_.astype(np.float32), s), 1e-6)
 grown = np.where(nd.gaussian_filter(open_.astype(np.float32), 0.7) > 0.02, soft(0.7), np.where(nd.gaussian_filter(open_.astype(np.float32), 2.0) > 0.001, soft(2.0), 0))
 layers.append((np.round(half(grown) * 15).clip(0, 15) * 17).astype(np.uint8))

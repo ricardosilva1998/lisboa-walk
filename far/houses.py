@@ -335,7 +335,7 @@ say(len(rows), "houses stand;", dict(drop))
 group = np.zeros(len(rows), int)
 for n, o in enumerate([*places().values(), *(Polygon(q) for v in landmarks().values() for q in v["houses"])], 1):
     group[shapely.contains(o, shapely.centroid(tree.geometries))] = n
-ids = [*HIDE["houses"], *(i for v in HIDE["stands"].values() for i in v.get("ids", []))]
+ids = [*HIDE["houses"], *HIDE.get("houses_low", []), *(i for v in HIDE["stands"].values() for i in v.get("ids", []))]
 for n, (k, _, _) in enumerate(rows):
     if k in ids:
         group[n] = -1 - n
@@ -853,7 +853,7 @@ for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerat
             to_ = to_[1] - to_[0]
             shop = 128 * bool(to_ @ out_ > 0.75 * np.hypot(*to_))
         shop *= bool(np.ptp(mid) < max(0.7, 0.07 * l[s]))  # no shop window high above a steep street
-        if l[s] > 5 and hall > 5 and not blind and not t.get("barrier") and not shed and road_near[int(mid_.y - Y0), int(mid_.x - X0)]:
+        if l[s] > 5 and hall > 5 and not modern and not blind and not t.get("barrier") and not shed and road_near[int(mid_.y - Y0), int(mid_.x - X0)]:
             lamps.append((*(mid_.coords[0] - 0.95 * out_), mid[2] + 4.3, np.arctan2(out_[1], out_[0])))
         bays = 0 if t.get("barrier") or shed or SMALL and HALL(g) and not modern or l[s] < 1.7 or hall < 2.6 else max(1, round(l[s] / 2.75))
         bays = min(bays, 62) if modern else bays
@@ -957,6 +957,8 @@ for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerat
                                 slope_(P0, P1, p1, p0, floor_ + 2.42, floor_ + 2.95, "plain", cloth)
                                 slope_(p0, p1, P1, P0, floor_ + 2.93, floor_ + 2.40, "plain", cloth)
                                 quad(P0, P1, floor_ + 2.20, floor_ + 2.42, "plain", cloth)
+                                quad(p0, P0, np.array([floor_ + 2.42, floor_ + 2.20]), np.array([floor_ + 2.95, floor_ + 2.42]), "plain", cloth)  # the two ends closed
+                                quad(P1, p1, np.array([floor_ + 2.20, floor_ + 2.42]), np.array([floor_ + 2.42, floor_ + 2.95]), "plain", cloth)
                                 extra_ = False
                                 stats["awnings on flats"] += 1
                 add(

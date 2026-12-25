@@ -1,7 +1,7 @@
 # Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground of this part, cut out of the simple city's surface so that the edges meet without a step.
 uv run -q --with numpy --with shapely --with scipy --with pyproj --with rasterio python parts/cais_do_sodre/plan.py      -> cache/ground.npz (triangles, kind of each) and place.json (outline with the kept simple houses left out)"""
-import functools, json, pathlib, sys
+import functools, json, math, pathlib, sys
 import numpy as np, shapely
 from shapely.geometry import Polygon, LineString, Point, box
 from shapely.ops import unary_union, nearest_points
@@ -12,7 +12,12 @@ OUT = [(-66,-818.8),(-91.5,-818.8),(-91.5,-806),(-119,-803),(-119,-756),(-196,-7
 OURS = {'w285355889', 'w636432783', 'w636444743', 'w39729235', 'w708571908', 'c4901012001001'}          # buildings we model: station with its two halls, market, the three-cornered house (TRIANGLE; the simple city has it under the council's number) and the piece of Rua do Alecrim between its two arches, which the map calls a building. Houses in cache/rows.json are built by houses.py; the others inside keep their simple house
 # the street trees beyond the west end of the pink street: plain crowns of the simple city, seen down its middle; hidden, and ours stand there (places.py): x, y, z, scale
 ROW = [(-646.88, -513.69, -6.80, 1.0), (-650.98, -510.22, -6.78, 1.06), (-654.8, -506.95, -6.78, 1.2), (-657.95, -503.44, -6.76, 1.14), (-662.06, -499.59, -6.74, 1.2), (-666.02, -496.08, -6.73, 1.16), (-669.54, -492.74, -6.71, 1.14), (-673.16, -489.65, -6.62, 1.08), (-677.02, -486.12, -6.61, 1.02)]
-HIDE = [[[x - .15, y - .15], [x + .15, y - .15], [x + .15, y + .15], [x - .15, y + .15]] for x, y in [(-110.2, -756.7), *[q[:2] for q in ROW]]]
+HIDE = [[[x - .15, y - .15], [x + .15, y - .15], [x + .15, y + .15], [x - .15, y + .15]] for x, y in [q[:2] for q in ROW]]      # the lamp at (-110.2, -756.7) is hidden by ribeira_das_naus
+TAKEN = ('w96321717', 'w96358489', 'w96358435', 'w285337618', 'w285337619', 'w285337622', 'r9423896', 'r3282334', 'w678738096', 'w678738097', 'w678738098', 'w689516036')      # simple houses built here since 25 December: hidden by a spot at their middle, so the outline and the cut of the city stay
+def hidden():
+    """Writes only "hide" of place.json: run alone (--hide) after a change of TAKEN or after far/tiles/*.house were built again."""
+    import tiles
+    M = tiles.read(Polygon(OUT).buffer(90).bounds)[2]; f = HERE / 'place.json'; d = json.loads(f.read_text()); spots = [p for k in TAKEN for p in M[k]]; d['hide'] = HIDE + [[[round(x + i, 2), round(y + j, 2)] for i, j in ((-.15, -.15), (.15, -.15), (.15, .15), (-.15, .15))] for x, y in spots]; f.write_text(json.dumps(d, ensure_ascii=False)); print('hidden', len(d['hide']), spots)
 def buildings():
     from osm import load
     A = load()[-1]; return {k: g for k, (t, g) in A.items() if 'building' in t and g.intersects(Polygon(OUT))}
@@ -290,7 +295,7 @@ def notched(out, middles, rows):
     return line, sorted(set(kept))
 def outline(out, middles, rows):
     line, kept = notched(out, middles, rows)
-    (HERE / 'place.json').write_text(json.dumps(dict(name='Cais do Sodré', add='addCaisDoSodre', outline=line, hide=HIDE, noCars=[], files=[f'ground/{n}' for n in ('square', 'kerb', 'asphalt', 'paint', 'rail')] + ['trees_lamps/cais_things', 'trees_lamps/cais_bikes'] + [f'cais_do_sodre/{n}' for n in ('far', 'floor', 'trees_far', 'part', 'trees_near')]), ensure_ascii=False)); print('outline', len(line), 'points, kept houses', kept)
+    (HERE / 'place.json').write_text(json.dumps(dict(name='Cais do Sodré', add='addCaisDoSodre', outline=line, hide=HIDE, noCars=[], files=[f'ground/{n}' for n in ('square', 'kerb', 'asphalt', 'paint', 'rail')] + ['trees_lamps/cais_things', 'trees_lamps/cais_bikes'] + [f'cais_do_sodre/{n}' for n in ('far', 'floor', 'trees_far', 'part', 'trees_near', 'small')]), ensure_ascii=False)); print('outline', len(line), 'points, kept houses', kept); hidden()
 def filled():
     """the outline without its notches"""
     o = Polygon(json.loads((HERE / 'place.json').read_text())['outline']); g = o.buffer(.01, join_style='mitre').buffer(-.01, join_style='mitre'); g = Polygon(max(getattr(g, 'geoms', [g]), key=lambda q: q.area).exterior); assert g.area - o.area < 9; return g
@@ -361,4 +366,16 @@ def kerb(meet=meet_kerb):      # the ground of the last run stays, the simple ci
     f = HERE / 'cache/ground.npz'; G = dict(np.load(f)); k = [str(n) for n in G['kinds']].index
     for t, i in ('T', 'K'), ('T0', 'K0'): G[t], G[i] = meet(G[t], G[i]); G[t] = upright(G[t], G[i], k)      # cut() turns faces over
     np.savez_compressed(f, **G)
-if __name__ == '__main__': notches() if '--outline' in sys.argv else kerb() if '--kerb' in sys.argv else kerb(meet_city) if '--city' in sys.argv else kerb(meet_sand) if '--sand' in sys.argv else give_rooms() if '--rooms' in sys.argv else main()
+def exits():
+    """The two side ways out of the concourse (parts/cais_platforms/pf_exits.py has their floors): our ground goes there, and the heights along both thresholds are written down for it. May run twice."""
+    import tiles
+    f = HERE / 'cache/ground.npz'; G = dict(np.load(f)); at = lambda p, q, l: np.array(p) + (np.array(q) - p) * (l / math.dist(p, q)); S = dict(north=[(-34.04, 4.44), (-24.22, 3.89)], south=[(-33.9, -42.945), (-20.2, -42.99)]); inner = dict(north=-5.75, south=-26.05); out = {}
+    for n, (a, b) in S.items():
+        a, b = at(a, b, -.12), at(b, a, -.12); z = shapely.Polygon([W(*q) for q in (a, b, (b[0], inner[n]), (a[0], inner[n]))]); u = np.linspace(0, 1, 15); d = .03 if n == 'north' else -.03; L = a + np.outer(u, b - a); h = tiles.heights(G['T'].astype(float), np.array([W(s, t + d) for s, t in L])); assert np.isfinite(h).all(), (n, h)
+        out[n] = [[round(float(q), 4) for q in (*l, k)] for l, k in zip(L, h)]
+        for t, i in ('T', 'K'), ('T0', 'K0'): G[t], G[i] = split(G[t], G[i], z)
+        print(n, 'threshold', h.min().round(3), h.max().round(3))
+    k = [str(n) for n in G['kinds']].index
+    for t, i in ('T', 'K'), ('T0', 'K0'): G[t] = upright(G[t], G[i], k)
+    np.savez_compressed(f, **G); (HERE.parent / 'cais_platforms/data/exits.json').write_text(json.dumps(out))
+if __name__ == '__main__': hidden() if '--hide' in sys.argv else exits() if '--exits' in sys.argv else notches() if '--outline' in sys.argv else kerb() if '--kerb' in sys.argv else kerb(meet_city) if '--city' in sys.argv else kerb(meet_sand) if '--sand' in sys.argv else give_rooms() if '--rooms' in sys.argv else main()

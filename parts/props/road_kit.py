@@ -7,10 +7,15 @@ Where each goes: docs/objects-rest-of-lisbon.md. Photos looked at: the same tabl
 import math, random
 import numpy as np
 from mathutils import Matrix
-from details import Bag, T, finish, piece
+import details
+from details import Bag, T, piece
 from terrace_kit import stone, rod, I
 GREEN, IRON, STEEL, GOLD = np.array((.020, .034, .029)), (.014, .015, .016), np.array((.46, .47, .47)), (.52, .32, .055)
 BLUE, WOOD, STONE = (.010, .070, .285), np.array((.170, .062, .030)), np.array((.56, .54, .49))
+def finish(g, *a):
+    """Paint that has stood in the sun for years: a quarter of the colour gone, a little paler. Dirt is not in here: used() of skin.js, wave 3"""
+    for i, c in enumerate(g.c): c = np.asarray(c, float); y = (c[..., :3] @ (.3, .5, .2))[..., None]; q = c.copy(); q[..., :3] = np.where(y > .5, c[..., :3], c[..., :3] * .74 + y * .26 + .012); g.c[i] = q
+    return details.finish(g, *a)
 def soft(P, k=3):
     """The same path with k steps between its points (Catmull-Rom)"""
     P = np.array(P, float); Q = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]]); t = (np.arange(k) / k)[:, None]
@@ -110,7 +115,7 @@ def shelter(length=4., tone=(.045, .16, .20), wear=.4, seed=0, level='near'):
 
 @piece
 def stop_post(wear=.4, seed=0, level='near'):
-    """Bus stop: post, plate with a bus sign on both sides, frame for the times. The plate reaches to -X, square to the road."""
+    """Bus stop: post, plate with a bus sign on both sides, frame for the times. The plate reaches to -Y, away from the road, and is square to it: read from the pavement and by a driver."""
     g = Bag(); near = level == 'near'; YEL = (.66, .40, .012); g.tube([(0, 0, 0), (0, 0, 2.80)], .034, 8 if near else 3, 'plain', STEEL * .7)
     g.box((.46, .024, .58), T((-.27, 0, 2.46)), 'plain', (.70, .70, .67), .004 if near else 0)
     for s in (1, -1):      # yellow head, dark bus
@@ -122,7 +127,8 @@ def stop_post(wear=.4, seed=0, level='near'):
         else: q(-.15, 2.28, .15, 2.52, (.10, .11, .12))
     g.box((.30, .085, .46), T((0, 0, 1.41)), 'plain', STEEL * .55, .006 if near else 0)
     if near: g.lathe([(.09, 0), (.09, .012), (.036, .02)], (0, 0, 0), 'plain', STEEL * .5, 8)
-    return finish(g, 'stop_post', level, wear, seed)
+    turned = Bag(); turned.put(g, Matrix.Rotation(math.pi / 2, 4, 'Z'))      # out of the way of the bus, faces up and down the street
+    return finish(turned, 'stop_post', level, wear, seed)
 
 @piece
 def bench(back=False, wear=.7, seed=0, level='near'):

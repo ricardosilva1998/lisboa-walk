@@ -71,7 +71,8 @@ export async function addDrive(world) {
   const cube = new THREE.CubeCamera(0.3, 4000, new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType })),
     seen = { side: 0, x: 1e9, y: 0 },
     // each side is painted here first: one broken number (not a number, or endless) in the river's glitter spreads over the whole blurred cube, and paint, lamps and plate turn black
-    raw = new THREE.WebGLRenderTarget(256, 256, { type: THREE.HalfFloatType }),
+    // in the format of the page's own picture (city/main.js, rt.scene): with another one the graphics card built 30 setups anew at the landing (25 December)
+    raw = new THREE.WebGLRenderTarget(256, 256, { type: THREE.HalfFloatType, samples: 4, depthTexture: new THREE.DepthTexture(256, 256, THREE.FloatType) }),
     clean = new THREE.Mesh(
       new THREE.PlaneGeometry(2, 2),
       new THREE.ShaderMaterial({
