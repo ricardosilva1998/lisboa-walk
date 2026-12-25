@@ -9,7 +9,8 @@ import { tint } from '../santa_catarina/things.js';
 
 export const D = [-1215.7, 235.9], U = [.7001, .7140], V = [-.7140, .7001];
 export const world = (u, v) => [D[0] + U[0] * u + V[0] * v, D[1] + U[1] * u + V[1] * v];
-const STONE = [.70, .665, .59], TRIM = [.76, .73, .66], DIM = [.56, .53, .47], DARK = [.022, .024, .026], BLUE = [.05, .10, .19], ROOF = [.42, .40, .37], TILE = [.36, .16, .10], WHITE = [.74, .74, .72], IRON = [.025, .027, .028], SHADE = [.17, .16, .14], DEEP = [.06, .056, .05], GREEN = [.005, .11, .03], RED = [.55, .012, .012], GOLD = [.75, .52, .01];      // SHADE, DEEP: the page has no light from walls to walls, so the vestibule is painted as dark as the photos show it
+export const SHADE = [.25, .235, .205], WOOD = [.115, .085, .055];      // the vestibule's stone
+const STONE = [.70, .665, .59], TRIM = [.76, .73, .66], DIM = [.56, .53, .47], DARK = [.022, .024, .026], BLUE = [.05, .10, .19], ROOF = [.42, .40, .37], TILE = [.36, .16, .10], WHITE = [.74, .74, .72], IRON = [.025, .027, .028], DEEP = [.06, .056, .05], GREEN = [.005, .11, .03], RED = [.55, .012, .012], GOLD = [.75, .52, .01];      // SHADE, DEEP: the page has no light from walls to walls, so the vestibule is painted as dark as the photos show it
 export const ARCHES = [-10.75, -4.85, 0, 4.85, 10.75], SEATS = [-14, -8, 8, 14];
 const COLUMNS = [-14.2, -13.1, -8.35, -7.25, -2.4, 2.4, 7.25, 8.35, 13.1, 14.2], HALF = 1.6, CROWN = 28.05, FLOOR = 31.4, BEAM = 40.3;
 const NEW = [[92.7, 105.2], [165.8, 106.1], [165.6, 121.7], [149.1, 121.5], [149, 130.1], [123.9, 129.8], [124, 122.7], [109.2, 121.2], [109.1, 130.3], [92.5, 130.1]], LINK = [[64.8, 104.9], [92.7, 105.2], [92.6, 120.7], [64.7, 120.5]];
@@ -65,6 +66,9 @@ export function palace(kit) {
   for (const [a, b] of [[[15.3, 0], [15.3, 5.2]], [[-15, 5.2], [-15, 0]]]) { const f = side(a, b); wall(f, 17, FLOOR, []); bands(f, [[29.9, 30.3, .15], [30.3, 30.9, .5], [30.9, FLOOR, .3]], .05, f.l - .05); }
   for (const u of SEATS) { P.box(X(u) - 1.05, X(u) + 1.05, 18.9, 21.75, 0, 1.95, STONE); P.box(X(u) - 1.12, X(u) + 1.12, 21.75, 22, 0, 2.02); }
   if (near) { const inner = side([-14, 7.5], [14, 7.5]); wall(inner, 20.6, 29.8, ARCHES.map((u, i) => ({ x: u + 14, w: i === 2 ? 2.7 : 2.9, z0: 20.8, z1: i === 2 ? 26 : 26.6, arch: true, door: i === 2 ? [.03, .028, .025] : DEEP, deep: i === 2 ? .5 : .25 })), SHADE);
+    // doors: frame, rails and a fan of bars in every arch (photos 277, 278)
+    for (const [i, u] of ARCHES.entries()) { const x = u + 14, w = (i === 2 ? 2.7 : 2.9) / 2, up = (i === 2 ? 26 : 26.6) - w, o = i === 2 ? -.5 : -.25, bar = (a, b, z0, z1) => inner.box(x + a, x + b, z0, z1, o, o + .07, WOOD); for (const [a, b] of [[-w, -w + .12], [-.06, .06], [w - .12, w]]) bar(a, b, 20.8, up); for (const z of [20.8, 21.9, 23.4]) bar(-w, w, z, z + .12); bar(-w, w, up - .1, up + .08);
+      for (const k of [1, 2, 3, 4]) { const a = k * Math.PI / 5, l = w - .05; inner.put(new THREE.BoxGeometry(l, .06, .06).translate(l / 2, 0, 0).applyMatrix4(new THREE.Matrix4().makeRotationZ(a)).translate(x, up, o + .035), WOOD); } if (i === 2) for (let q = -w + .3; q < w - .2; q += .16) if (Math.abs(q) > .1) inner.box(x + q, x + q + .025, 22.02, up - .1, o, o + .03, IRON); }
     for (const [a, b] of [[[-14, .9], [-14, 7.5]], [[14, 7.5], [14, .9]]]) wall(side(a, b), 20.6, 29.8, [], SHADE); const ceiling = side([-14, .9], [14, .9]); ceiling.put(new THREE.PlaneGeometry(28, 6.6).rotateX(Math.PI / 2).translate(14, 29.8, -3.3), SHADE); for (const x of [2.1, 7.7, 11.6, 16.4, 20.3, 25.9]) ceiling.box(x - .3, x + .3, 29.3, 29.8, -6.6, 0, SHADE);
     for (const u of ARCHES) { ceiling.box(u + 14 - .02, u + 14 + .02, 26.9, 29.8, -3.32, -3.28, IRON); ceiling.put(new THREE.CylinderGeometry(.34, .2, .85, 6).translate(u + 14, 26.5, -3.3), IRON); } }
   // loggia: balustrade, columns, wall with arched windows, beam

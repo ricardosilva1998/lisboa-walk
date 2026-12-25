@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const TREE = 60, // metres from which a tree shows its light version
+  LOW = { tuft: 50, dry: 50, laurel: 90, loose: 90, mound: 90, brown: 90, silver: 90 }, // metres from which grass and shrubs are not drawn: a pixel or two there, but 590,000 triangles with all of them
   FINE = 25, // metres from which the tiles stop casting shadows of their own
   PIECES = ['museum', 'ground', 'station', 'green'],
   // weather by place, so that no two metres of a wall are alike: how much [clouds, dark rain runs, warm and cold]
@@ -121,7 +122,9 @@ export function addNearMaat(scene, { base = '/parts/maat/', kit = null } = {}) {
       for (const [kind, l] of spots) {
         const n = { near: 0, mid: 0 };
         for (const m of l) {
-          const level = levels[kind].near.length && Math.hypot(m.elements[12] - eye.x, m.elements[14] - eye.z) < TREE ? 'near' : 'mid';
+          const away = Math.hypot(m.elements[12] - eye.x, m.elements[14] - eye.z);
+          if (away > (LOW[kind.split(' ')[0]] ?? Infinity)) continue;
+          const level = levels[kind].near.length && away < TREE ? 'near' : 'mid';
           for (const o of levels[kind][level]) o.setMatrixAt(n[level], at.multiplyMatrices(m, o.userData.node));
           n[level]++;
         }

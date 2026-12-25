@@ -3,7 +3,7 @@
 Laser scan where reference/dgt/ has a tile (any MDT-2m or MDS-2m tile put there is picked up), the city's street levels everywhere else, blended over 60 m.
 python3 tools/slot.py uv run -q --with numpy --with scipy --with rasterio --with pyproj python far/ground.py"""
 
-import glob, math, pathlib, sys, time
+import glob, json, math, pathlib, sys, time
 import numpy as np, shapely
 from scipy import ndimage as nd
 
@@ -21,6 +21,10 @@ s3, n3, w3, e3 = MORE["east"][:4]
 AREA = shapely.union_all(  # the first area, Belém down to the tower, Marquês and the park above it, Santa Apolónia; they overlap a little, so that no line is left between them
     [quad(S, N, W, E), quad(s, n, w, e + 0.0005).intersection(shapely.box(-7450, -900, 0, 1250)), quad(s_ - 0.0002, n_, w_, e_), quad(s3, n3, w3 - 0.0002, e3)], grid_size=1 / 16
 )
+if (f := HERE / "data/area.json").exists():  # a small city of its own, see small.py
+    q = json.loads(f.read_text())
+    AREA = shapely.set_precision(shapely.Polygon(q["polygon"]) if "polygon" in q else shapely.Point(q["circle"][:2]).buffer(q["circle"][2], quad_segs=16), 1 / 16)
+    AREA = shapely.Polygon(AREA.exterior.coords)  # without its grid: on one, buffer(-2) of a large plain shape comes back empty (GEOS 3.14.1)
 assert AREA.geom_type == "Polygon" and not AREA.interiors
 CORNERS = [tuple(c) for c in shapely.get_coordinates(AREA.simplify(0.2).exterior)[:-1]]  # in our metres
 X0, Y0 = (math.floor((min(c[i] for c in CORNERS) - 40) / 256) * 256 for i in (0, 1))
@@ -115,6 +119,6 @@ if __name__ == "__main__":
     print(
         f"grid {NX} x {NY}, laser {have.mean():.0%}, {time.time() - t:.0f} s; off the street levels: median {np.median(d):.2f}, 95% {np.percentile(d, 95):.2f}"
     )
-    assert np.isfinite(z).all() and np.median(d) < 0.4 and abs(sample(z, 10, 20) - 0.2) < 0.4
+    assert np.isfinite(z).all() and np.median(d) < 0.4 and ((HERE / "data/area.json").exists() or abs(sample(z, 10, 20) - 0.2) < 0.4)
     np.savez(HERE / "cache/ground.npz", z=z, laser=have)
     np.save(HERE / "cache/top.npy", laser("MDS"))

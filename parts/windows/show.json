@@ -1,0 +1,78 @@
+{
+ "parts/chiado/rows.js": [
+  [
+   "import { everywhere } from '../walls/wear.js';",
+   "import { everywhere } from '../walls/wear.js';\nimport { vary, only, cellOf, cloth, everywhere as shown } from '../windows/show.js';"
+  ],
+  [
+   "const WARES = /^(cakes|gold|souvenir|display|cafe|clothes)d?[+=]?$/",
+   "const WARES = /^(cakes|gold|souvenir|display|show|tops|cafe|clothes)d?[+=]?$/"
+  ],
+  [
+   "GOODS.cakes = () =>",
+   "GOODS.show = () => []; GOODS.tops = GOODS.clothes;      // show: ten displays in one piece, beyond `wares` only the lit room\nGOODS.cakes = () =>"
+  ],
+  [
+   "function mirror(defines, street, rooms) {",
+   "function mirror(defines, street, rooms, shows) {      // shows: clearer glass and the sheet of parts/windows/data/rooms.webp, six rows, whose alpha says where a cloth colour goes"
+  ],
+  [
+   "'rowsmirror' + !!rooms;",
+   "'rowsmirror' + !!rooms + (shows ? 's' : '');"
+  ],
+  [
+   "float bar(float x, float a, float b, float e) {",
+   "${shows ? cloth : ''}float bar(float x, float a, float b, float e) {"
+  ],
+  [
+   "F = .10 + .90 * pow(1. - cosV, 5.);",
+   "F = ${shows ? '.055 + .945' : '.10 + .90'} * pow(1. - cosV, 5.);"
+  ],
+  [
+   "vec3 room = pow(textureGrad(rooms, (cell + q) / vec2(4., 3.), dFdx(vRoom) / vec2(4., 3.), dFdy(vRoom) / vec2(4., 3.)).rgb, vec3(2.2)) * vLook.b;",
+   "const vec2 GRID = vec2(4., ${shows ? '6.' : '3.'}); vec4 pic = textureGrad(rooms, (cell + q) / GRID, dFdx(vRoom) / GRID, dFdy(vRoom) / GRID); vec3 room = pow(pic.rgb, vec3(2.2)) * vLook.b${shows ? ' * mix(vec3(1.), clothOf(vLook.a, (q.x - .5) * 2.2, cell.y > 4.5 && cell.x > 1.5 ? cell.x + 1. : 2.), clamp(2. - 2. * pic.a, 0., 1.))' : ''};"
+  ],
+  [
+   "dress = null, street = 0,",
+   "dress = null, shows = shown ? 1 : 0 /* 1: ten displays instead of the two dummies, chosen by house, and clearer shop glass (parts/windows/show.js) */, street = 0,"
+  ],
+  [
+   "cast: part === 'solid', size: 0 }",
+   "cast: part === 'solid' && !name.startsWith('show') /* its shadow would hold all ten */, size: 0 }"
+  ],
+  [
+   "b.m.count = l.length; b.m.visible = l.length > 0; if (!l.length) continue;",
+   "b.m.count = l.length; b.m.visible = l.length > 0; if (!l.length) continue; if (/^show.*solid/.test(b.key)) only(b.g, l);"
+  ],
+  [
+   "h.f = f; dress?.(h, c.P);",
+   "h.f = f; dress?.(h, c.P); if (shows) { vary(h, f, c.P); if (street) mirrored(c.P, 'display'); /* a place may still set single windows of the old kind (Chiado's tower) */ }"
+  ],
+  [
+   "look: [k % 4, 2 - Math.floor(k / 4), .72",
+   "look: [...(shows && /^(show|topsd?)$/.test(q.name) ? cellOf(q) : [k % 4, 2 - Math.floor(k / 4)]), .72"
+  ],
+  [
+   "room: mirror(defines, street, await new THREE.TextureLoader().loadAsync(new URL('./data/rooms.webp', import.meta.url).href)) }",
+   "room: mirror(defines, street, await new THREE.TextureLoader().loadAsync(shows ? '/parts/windows/data/rooms.webp' : new URL('./data/rooms.webp', import.meta.url).href), shows) }"
+  ],
+  [
+   "{ pane: mirror(defines, street), room:",
+   "{ pane: mirror(defines, street, null, shows), room:"
+  ]
+ ],
+ "city/look.js": [
+  [
+   "import { wearHouse } from '../parts/walls/wear.js';",
+   "import { wearHouse } from '../parts/walls/wear.js';\nimport { cloth, FOLD } from '../parts/windows/show.js';"
+  ],
+  [
+   "varying vec4 vKind;\\n#ifdef USE_INSTANCING\\nattribute vec4 alook;\\n#endif',",
+   "varying vec4 vKind;\\n#ifdef USE_INSTANCING\\nattribute vec4 alook;\\n' + cloth + '#endif',"
+  ],
+  [
+   "its own age, sooty underneath\\n#endif`",
+   "its own age, sooty underneath\\n ${FOLD}\\n#endif`"
+  ]
+ ]
+}

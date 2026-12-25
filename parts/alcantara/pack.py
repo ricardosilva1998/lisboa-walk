@@ -4,7 +4,7 @@
 Copies by APFS clone (no bytes), never changes the package. Own files are overwritten; a shared file is only added when it is missing. One that differs is named: with --shared it is taken from the folder too.
 Then, as sky says: walls.py and clamp.py on the copy. Collecting files: the rules of publish/build.py, which cannot be imported (it deletes .public/site)."""
 import json, os, pathlib, re, shutil, subprocess, sys
-ROOT = pathlib.Path(__file__).resolve().parents[2]; OURS = ['alcantara', 'rocha', 'junqueira']; FROM = pathlib.Path(sys.argv[1]).resolve(); OUT = ROOT / 'parts/alcantara/cache' / os.environ.get('PKG', 'pkg'); SITE = OUT / 'site'
+ROOT = pathlib.Path(__file__).resolve().parents[2]; OURS = os.environ.get('ONLY', 'alcantara,rocha,junqueira').split(','); FROM = pathlib.Path(sys.argv[1]).resolve(); OUT = ROOT / 'parts/alcantara/cache' / os.environ.get('PKG', 'pkg'); SITE = OUT / 'site'
 opt = lambda n: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else ''; ALSO = [n for n in opt('--also').split(',') if n]
 assert (FROM / 'app/places.json').exists(), f'no package in {FROM}'
 shutil.rmtree(OUT, ignore_errors=True); OUT.mkdir(parents=True); subprocess.run(['cp', '-Rc', str(FROM), str(SITE)], check=True)

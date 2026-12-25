@@ -110,11 +110,24 @@ export function bodies(gone, kit) {
 }
 
 // The special fronts from far away: one flat picture each (far.py), holes where the sky shows
+const GATE = [57.2, 139.0]; // the palace's gate in far.json
 export function pictures(fronts, map, kit) {
-  const pos = [], uv = [], nor = [];
+  const pos = [], uv = [], nor = [], W = 2048, H = 1024; // W, H: size of far.webp
   for (const [ax, ay, bx, by, z0, z1, u0, v0, u1, v1] of fronts) {
-    const L = Math.hypot(bx - ax, by - ay), nx = (by - ay) / L, ny = (ax - bx) / L, q = [[ax, ay, z0, u0, v0], [bx, by, z0, u1, v0], [bx, by, z1, u1, v1], [ax, ay, z1, u0, v1]];
-    for (const i of [0, 1, 2, 0, 2, 3]) { const [x, y, z, u, v] = q[i]; pos.push(x + nx * 0.3, z, -y - ny * 0.3); nor.push(nx, 0, -ny); uv.push(u, v); }
+    const L = Math.hypot(bx - ax, by - ay), nx = (by - ay) / L, ny = (ax - bx) / L;
+    // from, to: metres along the front
+    const quad = (low, high, ua, va, ub, vb, out = 0.3, from = 0, to = L) => { const p = [ax - ny * from, ay + nx * from], e = [ax - ny * to, ay + nx * to], q = [[...p, low, ua, va], [...e, low, ub, va], [...e, high, ub, vb], [...p, high, ua, vb]]; for (const i of [0, 1, 2, 0, 2, 3]) { const [x, y, z, u, v] = q[i]; pos.push(x + nx * out, z, -y - ny * out); nor.push(nx, 0, -ny); uv.push(u, v); } };
+    quad(z0, z1, u0, v0, u1, v1);
+    const u = u0 + 12.5 / W, v = v0 + 6.5 / H; quad(z0 - 6, z0 + 0.3, u, v, u, v, 0.26); // up behind the picture's edge, which grows transparent from afar. The terrace wall below is only in the full version: one stone of the plinth down into the ground, or the palace floats over a strip of sky
+    // where two fronts meet, a strip of the picture's edge behind both: its outermost pixels are transparent, and round a corner the fronts stand 30 cm apart (a slit of sky through roof and wall)
+    for (const [ox, oy, px, py] of fronts) {
+      const before = px === ax && py === ay, after = ox === bx && oy === by;
+      if (!before && !after) continue;
+      const M = Math.hypot(px - ox, py - oy), mx = (py - oy) / M, my = (ox - px) / M, cross = (before ? -1 : 1) * (nx * my - ny * mx), more = 0.05 + Math.max(0, (0.24 * cross) / (1 + nx * mx + ny * my));
+      const c = before ? u0 + 9.5 / W : u1 - 9.5 / W, span = before ? [-more, 0.5] : [L - 0.5, L + more];
+      quad(z0, z1, c, v0, c, v1, 0.24, ...span); quad(z0 - 6, z0 + 0.3, u, v, u, v, 0.24, ...span);
+    }
+    if (ax === GATE[0] && ay === GATE[1]) { const m = (u0 + u1) / 2, d = v0 + 9.5 / H; quad(z0, z0 + 5.5, m, d, m, d, -0.1); } // dark behind the gate's open arch
   }
   const at = (a, n) => new THREE.Float32BufferAttribute(a, n), mat = new THREE.MeshStandardMaterial({ map, alphaTest: 0.5, roughness: 0.9 });
   Object.assign(mat.defines, kit.defines);

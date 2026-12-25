@@ -1,7 +1,7 @@
 # Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Plane tree and short date palm for the riverside -> parts/trees_lamps/river_trees.glb (our own textures in parts/props/tex, embedded).
   uv run -q --with numpy --with pillow python parts/trees_lamps/river_trees.py [--draw out.png]
-Nodes plane_0..2 (9 m high, crown radius 4, at most 850 triangles), plane_mid_0 (about 240), palm_0, palm_1 (trunk 1.8 m, at most 1,525).
+Nodes plane_0..2 (9 m high, crown radius 4, at most 850 triangles), plane_mid_0 (about 240), palm_0, palm_1 (trunk 1.4 m, at most 1,525).
 Origin at the foot; the place scales copies (radius / 4, height / 9 for the planes). One picture and one material for bark and leaves: one draw a kind."""
 import importlib.util, json, math, pathlib, sys
 import numpy as np
@@ -54,19 +54,19 @@ def plane(seed, cards=300, size=(1.15, 1.75), sides=8, branches=10, r=4., low=3.
         quad(t, leaf, q, [(u0, 1 - v0), (u0 + .5, 1 - v0), (u0 + .5, 1 - v0 - .46875), (u0, 1 - v0 - .46875)], col, n)
     return t
 
-def palm(seed, fronds=46, segments=5, h=None):
+def palm(seed, fronds=46, segments=5, h=None, up=(1.35, 1.6), bow=(.08, .09), long=(2.1, 2.7), green=(.15, .23, .085), aged=.35, brown=.9, rings=(.37, .02, .28, .015), bark_col=(.34, .22, .12), stubs=12):
     R = np.random.default_rng([seed, 7]); t = Tree(); bark, leaf = 'kit_bark_palm', 'kit_leaves_palm'; h = h or 1.8 + .15 * (seed % 2)
     zs, rr = [-.2], [.36]
-    for i in range(5): zs += [h * i / 5 + .12, h * (i + 1) / 5 - .02]; rr += [.37 - .02 * i, .28 - .015 * i]      # rings of old leaf stumps
-    limb(t, bark, [(0, 0, z) for z in zs + [h + .15, h + .45]], rr + [.38, .14], 10, col=(.34, .22, .12), tile=.7)
-    for i in range(12):      # cut leaf bases standing out under the crown
-        a = i * 2.39996; o = np.array((math.cos(a), math.sin(a), 0)); z = h - .35 + .5 * (i / 12)
-        limb(t, bark, [o * .24 + (0, 0, z), o * .50 + (0, 0, z + .24)], [.07, .03], 4, col=(.45, .27, .1), tile=.5)
+    for i in range(5): zs += [h * i / 5 + .12, h * (i + 1) / 5 - .02]; rr += [rings[0] - rings[1] * i, rings[2] - rings[3] * i]      # rings of old leaf stumps
+    limb(t, bark, [(0, 0, z) for z in zs + [h + .15, h + .45]], rr + [.38, .14], 10, col=bark_col, tile=.7)
+    for i in range(stubs):      # cut leaf bases standing out under the crown
+        a = i * 2.39996; o = np.array((math.cos(a), math.sin(a), 0)); z = h - .35 + .5 * (i / stubs)
+        limb(t, bark, [o * .24 + (0, 0, z), o * .50 + (0, 0, z + .24)], [.07, .03], 4, col=(.45, .27, .1) if stubs == 12 else np.array(bark_col) * 1.5, tile=.5)
     for i in range(fronds):
-        a = i * 2.39996 + R.uniform(-.2, .2); age = (i + .5) / fronds; e = 1.35 - 1.6 * age + R.uniform(-.15, .15); L = R.uniform(2.1, 2.7) * (.75 + .25 * min(1, age * 3))
+        a = i * 2.39996 + R.uniform(-.2, .2); age = (i + .5) / fronds; e = up[0] - up[1] * age + R.uniform(-.15, .15); L = R.uniform(*long) * (.75 + .25 * min(1, age * 3))
         o = np.array((math.cos(a), math.sin(a), 0)); side = np.array((-o[1], o[0], 0)); p = np.array((0, 0, h + .3)) + o * .12; q = e; P, Ds = [p], []
-        for k in range(segments): d = o * math.cos(q) + UP * math.sin(q); p = p + d * L / segments; P.append(p); Ds.append(d); q -= (.08 + .09 * k) * (1.1 - .3 * (e < .3))
-        col = np.array((.15, .23, .085)) * R.uniform(.8, 1.2) * (1.12 - .35 * age) if age < .9 else np.array((.3, .2, .08))      # the oldest are brown
+        for k in range(segments): d = o * math.cos(q) + UP * math.sin(q); p = p + d * L / segments; P.append(p); Ds.append(d); q -= (bow[0] + bow[1] * k) * (1.1 - .3 * (e < .3))
+        col = np.array(green) * R.uniform(.8, 1.2) * (1.12 - aged * age) if age < brown else np.array((.3, .2, .08))      # the oldest are brown
         row = int(R.integers(2)); rib, tips = (232 - 0) / 1024 if row == 0 else 475 / 1024, 10 / 1024 if row == 0 else 255 / 1024
         for k in range(segments):
             x0, x1 = k / segments, (k + 1) / segments
@@ -76,7 +76,8 @@ def palm(seed, fronds=46, segments=5, h=None):
     return t
 
 TEXTURES = dict(kit_bark_plane='trees_plane_bark', kit_leaves_plane='trees_plane_leaf', kit_bark_palm='trees_datepalm_bark', kit_leaves_palm='trees_palm_leaf')
-MODELS = dict(plane_0=lambda: plane(0), plane_1=lambda: plane(1), plane_2=lambda: plane(2), plane_mid_0=lambda: plane(0, 85, (2.1, 2.8), 5, 0), palm_0=lambda: palm(0), palm_1=lambda: palm(1))
+YOUNG = dict(up=(1.4, 1.), bow=(.05, .055), long=(2.6, 3.2), green=(.26, .36, .10), aged=.2, brown=.957, rings=(.37, .01, .34, .01), bark_col=(.16, .12, .08), stubs=24)      # Belem's park, photos 1575 and 1763: green fountain on a short dark trunk
+MODELS = dict(plane_0=lambda: plane(0), plane_1=lambda: plane(1), plane_2=lambda: plane(2), plane_mid_0=lambda: plane(0, 85, (2.1, 2.8), 5, 0), palm_0=lambda: palm(0, h=1.35, **YOUNG), palm_1=lambda: palm(1, h=1.5, **YOUNG))
 
 ATLAS = dict(kit_bark_plane=(0, 0, 192, 1024), kit_bark_palm=(192, 0, 192, 1024), kit_leaves_plane=(384, 0, 640, 640), kit_leaves_palm=(384, 640, 640, 640))
 
@@ -106,6 +107,7 @@ if __name__ == '__main__':
         nv = J['bufferViews'][J['accessors'][a['NORMAL']]['bufferView']]; g.bin[nv['byteOffset']:nv['byteOffset'] + nv['byteLength']] = own.tobytes()
     counts = {n: t.count() for n, t in built.items()}
     assert all(counts[f'plane_{i}'] <= 850 for i in range(3)) and counts['plane_mid_0'] <= 300 and max(counts['palm_0'], counts['palm_1']) <= 1525, counts
+    J['samplers'][0]['wrapS'] = 33071      # fronds and cards end at the picture's right edge; repeating it brought a line of bark there: dark bits floating beyond the tips
     g.save(HERE / 'river_trees.glb'); print(counts)
     if '--draw' in sys.argv:
         pics = {m: np.asarray(Image.open(PROPS / f'tex/{t}.webp').convert('RGBA'), float) for m, t in TEXTURES.items()}

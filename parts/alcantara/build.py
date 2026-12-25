@@ -15,7 +15,7 @@ SHED = {155614364, 98709816, 155614384, 98960372, 1299150370, 155614393, 1556144
 BRICK = {155614393: '#8f9290', 155614411: '#e4e0d4', 155614414: None, 155614377: None}          # red brick with the colour of pillars and eaves band: riverside-200, 544, 559
 def side(a, b): return COAST.buffer(b).difference(COAST.buffer(a)).intersection(LAND)
 def inland(x, y): p = shapely.points(x, y); q = shapely.distance(COAST, p); return np.where(shapely.contains_xy(LAND, x, y), q, -q)
-def bank(x, y): s = inland(x, y); return np.interp(s, [-6, 2.9, 3.4, 3.75, 4.2], [-11.35, -7.2, -6.98, -6.88, -6.8])          # laser sections, NOTES
+def bank(x, y): z = np.interp(inland(x, y), [-6, 2.9, 3.4, 3.75, 4.2], [-11.35, -7.2, -6.98, -6.88, -6.8]); return z + np.interp(z, [-10, -9.5, -9, -8.5, -8, -7.5, -7.1, -6.9, -6.8], [.48, .47, .39, .27, .17, .1, .09, .13, .17])*np.clip(1 - shapely.distance(land.STRIP, shapely.points(x, y))/8, 0, 1)          # at MAAT's quay as high as its slope, 8 m of transition.          # laser sections, NOTES
 soup, more = {}, {}; S = lambda k: soup.setdefault(k, Soup()); N = lambda k: more.setdefault(k, Soup())          # floor.glb (always there) and part.glb (near only)
 # ground
 Z = dict(d['zones']); body = L.difference(unary_union(DRY)) if DRY else L; z = lambda k, x, y: RAISED.get(k, 0.)
@@ -24,13 +24,25 @@ quay = side(0, .8).intersection(body).difference(bankbox)
 if DRY: quay = quay.union(unary_union([q.buffer(.7) for q in DRY]).intersection(body))
 Z = {'coping': quay, **{k: g.difference(quay) for k, g in Z.items()}}; b = Z.pop('building').intersection(body)
 if not d['slope'].is_empty:
-    s = COAST.buffer(5.5).intersection(O).intersection(bankbox).difference(L); Z['bank'] = s; body = body.union(s).buffer(.02).buffer(-.02)
+    s = COAST.buffer(5.5).intersection(O.union(land.STRIP)).intersection(bankbox).difference(L); Z['bank'] = s; body = body.union(s).buffer(.02).buffer(-.02)
 top = lambda k, x, y: np.where(inland(x, y) < 4.35, bank(x, y) - H(x, y), .09) if k == 'bank' else np.full(len(x), RAISED.get(k, 0.))
 t = land.theirs(); SEAM = shapely.union_all([*(shapely.buffer(shapely.points(t[0].data), 3.) if t else []), *(land.outline(n).boundary.buffer(1.) for n in land.NAMES if n != name)]).simplify(.3)
-tri, kerb = kit.ground({'building': b, **Z}, body, H, top, 36. if name == 'alcantara' else 24., seam=SEAM, every=6. if name == 'alcantara' else 4., pins=[q.intersection(body) for c, w in decks.ROADS[name] for p in (c[0], c[-1]) for r in (w/2, w) for q in [Point(p[:2]).buffer(r, quad_segs=2).exterior] if body.contains(Point(p[:2]))]); tri.pop('building', None)
+tri, kerb = kit.ground({'building': b, **Z}, body, H, top, 36. if name == 'alcantara' else 24., seam=SEAM, every=6. if name == 'alcantara' else 4., pins=[q.intersection(body) for c, w in decks.ROADS[name] for p in (c[0], c[-1]) for r in (w/2, w) for q in [Point(p[:2]).buffer(r, quad_segs=2).exterior] if body.contains(Point(p[:2]))] + ([shapely.segmentize(O.boundary.intersection(land.CORNER.boundary.buffer(.05)), 1.), shapely.segmentize(land.STRIP.boundary.intersection(box(-4965, -471, -4940, -461)).intersection(body), 1.)] if name == 'junqueira' else [])); tri.pop('building', None)
 LOOK = dict(coping=('concrete', 4, '#aaa598'), ballast=('gravel', 2.4, '#8d857a'), cycle=('asphalt', 4, '#6d6d70'), road=('asphalt', 4, '#d4d4d4'), paving=('paving', 7.2, '#ffffff'), grass=('grass', 7.3, '#c8c4a4'), gravel=('gravel', 2.4, '#a89e8c'), yard=('yard', 16, '#a3a19a'), rough=('grass', 7.3, '#d2c69c'), bank=('bank', 4.2, '#dcdad4'))
 def shade(T, c, seed, k=.10): p = T.reshape(-1, 3)[:, :2]; return (np.array(lin(c))*(1 + k*noise(p, 38., seed) + k*.7*noise(p, 9., seed + 1))[:, None]).reshape(T.shape)
-for i, (k, T) in enumerate(tri.items()): f, tile, c = LOOK[k]; S('floor_' + f).add(T, shade(T, c, i), T[..., :2]/tile)
+CITY_TONE = np.array((1.62, 1.37, 1.13))          # the simple city's asphalt against ours, measured in one picture (25 December)
+def mouths(T, C):          # where a street of the city meets our road, ours goes over to its tone in 14 m; triangles there are cut small enough to carry it
+    line = shapely.from_geojson(json.dumps(json.loads((HERE/'data/city_ground.json').read_text())['mouth'])); away = lambda p: shapely.distance(line, shapely.points(p.reshape(-1, 3)[:, :2])).reshape(p.shape[:-1]); done = []
+    while len(T):
+        big = (shapely.distance(line, shapely.polygons(T[..., :2])) < 14) & (np.linalg.norm(T - np.roll(T, 1, 1), axis=2).max(1) > 4); done.append((T[~big], C[~big])); T, C = T[big], C[big]
+        j = np.linalg.norm(np.roll(T, -1, 1) - T, axis=2).argmax(1) if len(T) else np.zeros(0, int); turn = (j[:, None] + np.arange(3)) % 3; T, C = np.take_along_axis(T, turn[..., None], 1), np.take_along_axis(C, turn[..., None], 1)          # longest side first, halved
+        h, e = (T[:, 0] + T[:, 1])/2, (C[:, 0] + C[:, 1])/2; T, C = (np.concatenate([np.stack([a[:, 0], m, a[:, 2]], 1), np.stack([m, a[:, 1], a[:, 2]], 1)]) for a, m in ((T, h), (C, e)))
+    T, C = (np.concatenate([d[i] for d in done]) for i in (0, 1)); w = np.clip(1 - away(T)/14, 0, 1)[..., None]; w = w*w*(3 - 2*w); return T, np.minimum(C*(1 + w*(CITY_TONE - 1)), 1)
+for i, (k, T) in enumerate(tri.items()):
+    f, tile, c = LOOK[k]; C = shade(T, c, i, .04 if name == 'junqueira' and k == 'road' else .10)
+    if name == 'junqueira' and k == 'road': T, C = mouths(T, C)
+    if name == 'junqueira' and k in ('grass', 'rough'): p = T.reshape(-1, 3)[:, :2]; w = np.clip(.5 + .5*noise(p, 17, 8) + .3*noise(p, 4.5, 9), 0, 1)[:, None]; C = np.minimum(C*(1 + w*(.75, .12, .25)).reshape(T.shape), 1)          # dry patches, the same as on Belem riverside's lawn
+    S('floor_' + f).add(T, C, T[..., :2]/tile)
 if len(kerb): N('kerb').add(kerb, lin('#b9b5aa'), (kerb[..., :2].sum(-1, keepdims=True)*[1, 0] + kerb[..., 2:]*[0, 1])/4)
 west = HERE/'data/rocha_edge.json'          # upright faces under Rocha's edges where the neighbour lies lower: else one looks under the ground. shortcut: measured beside the simple city and Santos of r34; run skirt.py again when Alcantara goes online or a neighbour changes
 if name == 'rocha' and west.exists():
@@ -111,11 +123,17 @@ if name in port.CRANES:
 more_walls, floors = decks.build(name, S, N, H, O); walls += more_walls; floors += [[[round(v, 2) for v in p] for p in g.exterior.coords[:-1]] for g in land.strips(name)]; floors += [[[round(v, 2) for v in p] for p in swing.exterior.coords[:-1]]] if name == 'rocha' else []; over = unary_union([Polygon(f).buffer(2) for f in floors] or [Polygon()])
 # trees where the laser has them (cache/tops_*.json from tops.py: x, y, height)
 TREES = {'olive': 5.55, 'young': 6.28, 'nettle': 9.12, 'jacaranda': 9.63, 'plane': 16.2, 'pine': 13.4}; rnd = np.random.default_rng(8); trees = {k: [] for k in TREES}; near_built = unary_union([g.buffer(2.5) for g in d['blocks'].values()] + [NORTH.buffer(8.5), COAST.buffer(3.5 if name == 'junqueira' else 1.5), *[LineString([w[:2], w[2:4]]).buffer(1.) for w in walls]]); shapely.prepare(near_built); roads = d['zones']['road'].union(d['zones']['cycle']).buffer(-1.2); shapely.prepare(roads); last = []
+KIND = json.loads((HERE/'data/tree_kinds_junqueira.json').read_text()) if name == 'junqueira' else {}          # trees_lamps made the small ones after these kinds: they stay when a tree more or less falls away
 for x, y, h in json.loads((HERE/f'cache/tops_{name}.json').read_text()):
     p = Point(x, y)
     if h < 2.6 or h > 15 or not L.contains(p) or near_built.intersects(p) or roads.contains(p) or over.contains(p) or any((x - a)**2 + (y - b)**2 < 9 for a, b in last): continue
-    k = rnd.choice(['olive', 'young', 'nettle'], p=[.5, .3, .2]) if h < 6.5 else rnd.choice(['nettle', 'jacaranda', 'pine'], p=[.55, .15, .3]) if h < 10.5 else rnd.choice(['plane', 'pine'], p=[.6, .4]); last.append((x, y)); trees[k].append([x, y, round(float(H(x, y)[0]) + .02, 2), round(rnd.uniform(0, 360)), round(h*1.08/TREES[k], 2), h])
-trees = {k: v for k, v in trees.items() if v}; (OUT/'data/trees.json').write_text(json.dumps(trees))
+    k = rnd.choice(['olive', 'young', 'nettle'], p=[.5, .3, .2]) if h < 6.5 else rnd.choice(['nettle', 'jacaranda', 'pine'], p=[.55, .15, .3]) if h < 10.5 else rnd.choice(['plane', 'pine'], p=[.6, .4]); k = KIND.get(f'{x:g},{y:g}', k); last.append((x, y)); trees[k].append([x, y, round(float(H(x, y)[0]) + .02, 2), round(rnd.uniform(0, 360)), round(h*1.08/TREES[k], 2), h])
+if name == 'junqueira':          # street beside the Cordoaria, laser of 25 December (cache/g4/corner_laser.npz): big trees on the strip between the two roadways, two small ones at the avenue; stem x, y, height
+    for i, (x, y, h) in enumerate(((-4546., -352., 14.5), (-4546.8, -361.5, 15.), (-4547.8, -370.5, 11.5), (-4549.3, -389.5, 7.4), (-4525.5, -403., 5.2), (-4524.5, -408.8, 5.6))): k = 'plane' if h > 10 else 'nettle'; trees[k].append([x, y, 0., 77*i, round(h*1.08/TREES[k], 2), h])
+# the floor as drawn: its triangles are up to 24 m long and H() lies up to half a metre off it, so trees, lamps and benches stand on this
+drawn = np.concatenate([v.get()[0] for k, v in soup.items() if k.startswith('floor_')]); near_ = shapely.STRtree(shapely.polygons(drawn[..., :2]))
+def level(p): return max([float(np.linalg.solve(np.c_[t[:, :2], np.ones(3)], t[:, 2]) @ [*p, 1]) for t in drawn[near_.query(Point(p), 'intersects')] if abs(np.linalg.det(np.c_[t[:, :2], np.ones(3)])) > .02] or [float(H(*p)[0])])
+trees = {k: [[*t[:2], round(level(t[:2]) - .03, 2), *t[3:]] for t in v] for k, v in trees.items() if v}; (OUT/'data/trees.json').write_text(json.dumps(trees))
 # bank: loose rocks at the water, near only; white line of the road, lamps
 def rock(seed):
     r = np.random.default_rng(seed); g = (1 + 5**.5)/2; v = np.array([(-1, g, 0), (1, g, 0), (-1, -g, 0), (1, -g, 0), (0, -1, g), (0, 1, g), (0, -1, -g), (0, 1, -g), (g, 0, -1), (g, 0, 1), (-g, 0, -1), (-g, 0, 1)], float); f = np.array([(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)])
@@ -128,9 +146,62 @@ if name == 'junqueira':
         a = Soup(); T = rock(v); c = np.array(lin('#3f3b35'))*(.8, 1., 1.25, .92, 1.1)[v]; a.add(T, c*(1 + .28*T[..., 2:]/.36)); m = np.arange(len(q)) % 5 == v; copies_near.append(('rocks', a, np.c_[q[m], z[m], r.uniform(0, 6.28, m.sum()), np.where(r.random(m.sum()) < .05, .9, r.uniform(.25, .6, m.sum()))]))
     for off in (11.75, 16.6):
         for q in kit.lines(COAST.buffer(off, join_style='mitre').boundary.intersection(LAND).intersection(d['zones']['road'])): kit.sweep(N('paint'), kit.cut(q.simplify(.05), 14), [(-.06, .012), (.06, .012)], H, lin('#c9c9c4'))
+    # lanes of both avenues beside the railway (photo 969): a thin line at the fence, then a broken one every 3.3 m as long as a whole lane is left before the kerb
+    o = NORTH if NORTH.coords[0][0] < NORTH.coords[-1][0] else NORTH.reverse(); way = d['zones']['road'].difference(COAST.buffer(18)).difference(land.CORNER); shapely.prepare(way); count = 0
+    for sign, first in ((1, 5.7), (-1, 7.6)):
+        for k in range(5):
+            for a in np.arange(0, o.length - 7, 12. if k else 6.):
+                P = np.array([o.interpolate(v).coords[0][:2] for v in np.arange(a, a + (4.1 if k else 6.1), 2.)]); _, _, n, _ = kit.frames(P); Q = P + sign*n*(first + 3.3*k); far_ = P + sign*n*(first + 3.3*k + (2.9 if k else 1.))
+                if len(Q) > 1 and all(way.contains(LineString(v)) for v in (Q, far_)): kit.sweep(N('paint'), Q, [(-.06, .014), (.06, .014)], lambda x, y: np.array([level(p) for p in np.c_[np.atleast_1d(x), np.atleast_1d(y)]]), lin('#c9c9c4')); count += 1
+    print('lane marks', count)
+    # street beside the Cordoaria (photos cordoaria-016, 026): a broken line in the middle of each carriageway, and grey posts on the pavement along the wall
+    post, posts, e = Soup(), [], np.array(((-.06, -.06), (-.06, .06), (.06, .06), (.06, -.06))); post.rod([0, 0, -.1], [0, 0, .86], .05, lin('#6b6e70'), 8, .05); post.rod([0, 0, .86], [0, 0, .88], .05, lin('#8a8d8e'), 8, .02)
+    def lanes_at(y): return sorted((g.bounds[0], g.bounds[2]) for g in kit.lines(LineString([(-4562, y), (-4533, y)]).intersection(d['zones']['road'])) if 6 < g.length < 9)
+    for y in np.arange(-397, -345, 7.):
+        for (a0, a1), (b0, b1) in zip(lanes_at(y), lanes_at(y + 3)): kit.sweep(N('paint'), np.array([((a0 + a1)/2, y), ((b0 + b1)/2, y + 3)]), [(-.06, .014), (.06, .014)], lambda x, y: np.array([level(p) for p in np.c_[np.atleast_1d(x), np.atleast_1d(y)]]), lin('#c9c9c4'))
+    for y in np.arange(-394, -341, 2.2):
+        p = np.array((lanes_at(y)[0][0] - .4, y))
+        if d['zones']['paving'].buffer(-.1).contains(Point(p)): posts.append([*p, level(p), 0., 1.]); walls += [[*(p + e[i]), *(p + e[(i + 1) % 4]), posts[-1][2] - .5, posts[-1][2] + .9] for i in range(4)]
+    copies.append(('posts', post, posts)); print('posts beside the Cordoaria', len(posts))
+    zlevel = lambda x, y: np.array([level(p) for p in np.c_[np.atleast_1d(x), np.atleast_1d(y)]]); road = d['zones']['road']; near_street = land.CORNER.intersection(box(-4562, -404, -4528, -340.2))
+    for q in kit.lines(road.buffer(.12).boundary.intersection(near_street).intersection(d['zones']['paving'])):          # pale kerb stones (photo 026)
+        if q.length > 1: kit.sweep(N('stone'), kit.cut(q.simplify(.02), 6), [(-.12, .012), (.12, .012)], zlevel, lin('#d8d3c6'))
+    for t in trees['plane'] + trees['nettle']:          # earth round the stems on the strip
+        if land.CORNER.contains(Point(t[:2])) and d['zones']['paving'].contains(Point(t[:2])):
+            r = np.c_[np.cos(np.arange(8)*np.pi/4), np.sin(np.arange(8)*np.pi/4)]*.95 + t[:2]; z = level(t[:2]) + .015; S('floor_gravel').add([[[*t[:2], z], [*r[i], z], [*r[(i + 1) % 8], z]] for i in range(8)], lin('#6d5c48'), None)
+    W0, W1 = np.array((-4481.5, -386.)), np.array((-4481.5, -341.)); zs = [level(W0), level(W1)]; c = lin('#d9d5ca')          # low white wall behind the plot (laser: 1 m high at x -4482; photo 043)
+    f = lambda e, k, h: [(W0, W1)[k][0] + e, (W0, W1)[k][1], zs[k] + h]
+    for a, b in (((-.13, -.2), (-.13, 1.1)), ((-.13, 1.1), (.13, 1.1)), ((.13, 1.1), (.13, -.2))): S('wall').quad(f(a[0], 1, a[1]), f(a[0], 0, a[1]), f(b[0], 0, b[1]), f(b[0], 1, b[1]), c, [(0, 0), (11, 0), (11, .3), (0, .3)])
+    for k, s in ((0, -1), (1, 1)): p = [f(-.13, k, -.2), f(.13, k, -.2), f(.13, k, 1.1), f(-.13, k, 1.1)]; S('wall').quad(*(p if s < 0 else p[::-1]), c, [(0, 0), (.1, 0), (.1, .3), (0, .3)])
+    walls += [[*W0, *W1, min(zs) - .5, max(zs) + 1.2], [*W1, *W0, min(zs) - .5, max(zs) + 1.2]]
+    side_lamps = [[p[0], p[1], level(p), np.pi/2, .9] for y in (-393., -367., -342.) for p in [(lanes_at(y)[-1][1] + .8, y)]]
     lamp = Soup(); c = lin('#7d8486'); lamp.rod([0, 0, -.2], [0, 0, 9.2], .1, c, 6, .06)
     for e in (-1, 1): lamp.rod([0, 0, 9.1], [0, e*1.5, 9.35], .035, c, 4); lamp.box([0, e*1.75, 9.3], [0, 1], (.75, .26, .1), c)
-    l = COAST.buffer(17.6, join_style='mitre').boundary.intersection(LAND).intersection(inner); l = max(kit.lines(l), key=lambda g: g.length); at = [[*l.interpolate(k).coords[0], *H(*l.interpolate(k).xy), -.0884, 1.] for k in np.arange(12, l.length, 36)]; copies.append(('lamps', lamp, at)); walls += [[*(np.array(a[:2]) + e), *(np.array(a[:2]) + f), a[2] - 1, a[2] + 3] for a in at for e, f in (((-.15, -.15), (-.15, .15)), ((-.15, .15), (.15, .15)), ((.15, .15), (.15, -.15)), ((.15, -.15), (-.15, -.15)))]
+    l = COAST.buffer(17.6, join_style='mitre').boundary.intersection(LAND).intersection(inner); l = max(kit.lines(l), key=lambda g: g.length); at = [[*l.interpolate(k).coords[0], *H(*l.interpolate(k).xy), -.0884, 1.] for k in np.arange(12, l.length, 36)]; at += side_lamps; copies.append(('lamps', lamp, at)); walls += [[*(np.array(a[:2]) + e), *(np.array(a[:2]) + f), a[2] - 1, a[2] + 3] for a in at for e, f in (((-.15, -.15), (-.15, .15)), ((-.15, .15), (.15, .15)), ((.15, .15), (.15, -.15)), ((.15, -.15), (-.15, -.15)))]
+    # benches and bins on the lawn beside the road, looking at the river (photo 1145), and concrete blocks on the pale strip, two of them painted (photo 1072, without its writing)
+    def prop(kind):          # one model of parts/props/promenade.glb: triangles and their colours
+        b = (HERE.parent/'props/promenade.glb').read_bytes(); n = int.from_bytes(b[12:16], 'little'); J = json.loads(b[20:20 + n]); p, = J['meshes'][next(q['mesh'] for q in J['nodes'] if q['name'] == kind)]['primitives']
+        def get(i): a = J['accessors'][i]; v = J['bufferViews'][a['bufferView']]; assert not v.get('byteStride'); t = np.dtype({5126: '<f4', 5125: '<u4', 5123: '<u2', 5121: 'u1'}[a['componentType']]); w = {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4}[a['type']]; q = np.frombuffer(b, t, a['count']*w, 28 + n + v.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(-1, w); return q/np.iinfo(t).max if a.get('normalized') else q
+        i = get(p['indices']).ravel(); V = get(p['attributes']['POSITION'])[i]; return np.c_[V[:, 0], -V[:, 2], V[:, 1]].reshape(-1, 3, 3), get(p['attributes']['COLOR_0'])[i, :3].reshape(-1, 3, 3).mean(1)
+    for a in at: a[2] = level(a[:2]) - .03
+    # the row of small trees comes ready made from trees_lamps: the same file, every tree set to our height -> trees.glb
+    b = bytearray((HERE.parent/'trees_lamps/trees_junqueira.glb').read_bytes()); n = int.from_bytes(b[12:16], 'little'); J = json.loads(b[20:20 + n]); foot = np.array([t[:3] for k in ('olive', 'young') for t in trees[k]]); moved = 0
+    for q in J['nodes']:
+        a = J['accessors'][q['extensions']['EXT_mesh_gpu_instancing']['attributes']['TRANSLATION']]; v = J['bufferViews'][a['bufferView']]; assert a['componentType'] == 5126 and not v.get('byteStride'); P = np.frombuffer(b, '<f4', a['count']*3, 28 + n + v.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(-1, 3)          # x, height, -y; a view into b
+        e = np.hypot(foot[:, :1] - P[:, 0], foot[:, 1:2] + P[:, 2]); off = e.min(0) > .1; P[:, 1] = np.where(off, -60, foot[e.argmin(0), 2]); moved += len(P); off.any() and print('   on the road now, sunk out of sight:', q['name'], P[off][:, ::2].round().tolist())
+        if 'min' in a: a['min'], a['max'] = P.min(0).tolist(), P.max(0).tolist()
+    h = json.dumps(J, separators=(',', ':')).encode(); h += b' '*(-len(h) % 4); rest = bytes(b[20 + n:]); (OUT/'trees.glb').write_bytes(b'glTF' + b''.join(int(k).to_bytes(4, 'little') for k in (2, 20 + len(h) + len(rest), len(h))) + b'JSON' + h + rest); print('small trees set down', moved)
+    def stand(T, C, p, a, half): c, s = np.cos(a), np.sin(a); z = min(level(p + k*half*np.array((c, s))) for k in (-1, 0, 1)) - .01; N('stone').add(T @ np.array(((c, s, 0), (-s, c, 0), (0, 0, 1))) + (*p, z), C); e = np.array((c, s))*half; walls.append([*(p - e), *(p + e), z - .5, z + .9]); walls.append([*(p + e), *(p - e), z - .5, z + .9])
+    def row(off, first, step): g = max(kit.lines(COAST.buffer(off, join_style='mitre').boundary.intersection(LAND).intersection(inner)), key=lambda g: g.length); return [(np.array(g.interpolate(k).coords[0]), np.arctan2(*(lambda t: (t[1], t[0]))(np.subtract(g.interpolate(k + .1).coords[0], g.interpolate(k).coords[0])))) for k in np.arange(first, g.length - 5, step)]
+    out = unary_union([Point(t[:2]).buffer(1.8) for v in trees.values() for t in v] + [Point(a[:2]).buffer(1.5) for a in at] + [over]); lawn = d['zones']['grass'].union(d['zones']['rough']).buffer(-.6); river = lambda p: np.subtract(COAST.interpolate(COAST.project(Point(p))).coords[0], p); count = {}
+    for i, (p, _) in enumerate(row(20.4, 20, 21)):
+        kind = 'bin' if i % 4 == 2 else 'bench'
+        if lawn.contains(Point(p)) and not out.intersects(Point(p).buffer(.9)): v = river(p); stand(*prop(kind), p, np.arctan2(v[0], -v[1]), .95 if kind == 'bench' else .28); count[kind] = count.get(kind, 0) + 1
+    side_ = [(-.3, 0), (.3, 0), (.3, .12), (.14, .36), (.09, .8), (-.09, .8), (-.14, .36), (-.3, .12)]          # section of a road barrier
+    for i, (p, a) in enumerate(row(5.6, 55, 90)):
+        A, B = [np.array([(x, y, z) for y, z in side_]) for x in (-1.1, 1.1)]; n = len(side_); T = [t for j in range(n) for t in ((A[j], B[(j + 1) % n], B[j]), (A[j], A[(j + 1) % n], B[(j + 1) % n]))] + [t for j in range(1, n - 1) for t in ((A[0], A[j + 1], A[j]), (B[0], B[j], B[j + 1]))]
+        T = np.array(T); back = np.einsum('ij,ij->i', np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), T.mean(1) - (0, 0, .3)) < 0; T[back] = T[back][:, ::-1]; stand(T, lin({3: '#5fb3bd', 8: '#c9a34e'}.get(i, '#a9a69c')), p, a, 1.1); count['block'] = count.get('block', 0) + 1
+    print('on the promenade', count)
 if name == 'rocha': walls += decks.swing(S, N, H, SWING)
 # places for the orders to the specialists (ORDERS.md): [x, y, z, heading in radians]
 def spots(lines, step, clear=None, apart=0):
@@ -167,6 +238,6 @@ for q in p:
     i = tree.query(Point(q), 'dwithin', .03); z = [float(np.linalg.solve(np.c_[t[:, :2], np.ones(3)], t[:, 2]) @ [*q, 1]) for t in F[i] if abs(np.linalg.det(np.c_[t[:, :2], np.ones(3)])) > .02]; z = [v for v in z if v < -2]
     if z: edge.append([round(float(q[0]), 2), round(float(q[1]), 2), round(max(z), 3)])
 (OUT/'data/edge_north.json').write_text(json.dumps(edge)); print(len(edge), 'of', len(p), 'metres of the north line with a height')
-MORE = dict(junqueira=['trees_lamps/trees_junqueira', 'ground/pale', 'ground/kerb', 'ground/asphalt', 'ground/paint'], alcantara=['ground/worn', 'ground/paint', 'ground/pale', 'ground/kerb', 'props/quay_alcantara'], rocha=['ground/paint', 'ground/rail', 'props/quay_rocha'])          # files: every model near.js loads, for the public version (publish/)
-(OUT/'place.json').write_text(json.dumps({'name': land.NAMES[name], 'add': 'add' + name.title(), 'outline': ring, 'hide': HIDE, 'files': [f'{name}/floor', 'cais_do_sodre/trees_far', *MORE[name], f'{name}/part', 'cais_do_sodre/trees_near'], 'noCars': [[[round(x, 2), round(y, 2)] for x, y in land.plan(name).exterior.coords[:-1]]], **({'floors': floors + ([SLIT, STRIP] if SLIT else []) + [p['edge'] for p in PATCH]} if floors else {})}, ensure_ascii=False))
+MORE = dict(junqueira=['junqueira/trees', 'ground/pale', 'ground/kerb', 'ground/asphalt', 'ground/paint'], alcantara=['ground/worn', 'ground/paint', 'ground/pale', 'ground/kerb', 'props/quay_alcantara'], rocha=['ground/paint', 'ground/rail', 'props/quay_rocha'])          # files: every model near.js loads, for the public version (publish/)
+(OUT/'place.json').write_text(json.dumps({'name': land.NAMES[name], 'add': 'add' + name.title(), 'outline': ring, 'hide': HIDE, 'marks': True, 'files': [f'{name}/floor', 'cais_do_sodre/trees_far', *MORE[name], f'{name}/part', 'cais_do_sodre/trees_near'], 'noCars': [[[round(x, 2), round(y, 2)] for x, y in land.plan(name).exterior.coords[:-1]]], **({'floors': floors + ([SLIT, STRIP] if SLIT else []) + [p['edge'] for p in PATCH]} if floors else {})}, ensure_ascii=False))
 print({k: len(v) for k, v in trees.items()}, 'trees over 7 m:', sum(t[5] >= 7 for v in trees.values() for t in v), len(walls), 'walls;', {k: v.n for k, v in soup.items()}, {k: v.n*len(a) for k, v, a in copies})

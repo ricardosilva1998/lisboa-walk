@@ -28,7 +28,7 @@ def lantern_at(x, y, z, s=1.):
 def wall_lantern():
     """On a scrolled iron arm standing out along +x from a wall at x = 0 (z = the arm's height)."""
     scroll = [(.02, 0, -.42), (.20, 0, -.40), (.44, 0, -.20), (.66, 0, .02)]
-    curl = [(.30 + .09 * math.cos(a) * (1 - a / 9), 0, -.17 + .09 * math.sin(a) * (1 - a / 9)) for a in np.linspace(0, 5.5, 10)]
+    curl = [(.30 + r * math.cos(a), 0, -.17 + r * math.sin(a)) for a in np.linspace(-.2, 7.2, 15) for r in (.142 - .108 * max(0, (a - 1.6) / 5.6),)]      # grows out of the brace, touches the arm
     return [tube([(0, 0, 0), (.76, 0, 0)], .022, IRON, 4), tube(scroll, .015, IRON, 4), tube(curl, .009, IRON, 3), box(-.005, .035, -.06, .06, -.5, .08, IRON), *lantern_at(.74, 0, .08)]
 
 # ---------- Bairro Alto

@@ -186,9 +186,10 @@ const game = window.walk ?? null;      // app/game.js, when the menu stands abov
 const EYE = 1.62, me = { x: 0, y: 0, z: 0 }, keys = new Set(), speed = new THREE.Vector2(), look = new THREE.Euler(0, 0, 0, 'YXZ'), KEY = { KeyW: 'f', ArrowUp: 'f', KeyS: 'b', ArrowDown: 'b', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r', ShiftLeft: 'run', ShiftRight: 'run' };
 function place(x, y) {
   if (town?.roam(me, x, y)) return;
+  const z = me.z + (town?.drop(me.y) ?? 0), shut = (a, b) => town?.spots?.solid(a, b, .05).some(w => w.z0 < z + 1.6 && w.z1 > z + .3) ?? false, touch = (a, b) => { let n = shut(a, b) ? 20 : 0; for (let i = 0; i < 12; i++) if (shut(a + .2 * Math.cos(i * Math.PI / 6), b + .2 * Math.sin(i * Math.PI / 6))) n++; return n; };      // vehicles, in the Rossio too, as step() in app/around.js feels them: counting walls let you through one you already touched
+  if (shut(me.x, me.y) || town?.spots?.solid(me.x, me.y, 1).length) { const now = touch(me.x, me.y); [x, y] = [[x, y], [x, me.y], [me.x, y]].find(p => touch(...p) <= now) ?? [me.x, me.y]; }      // two questions a step; the ring's 26 to 52 only within a metre of a wall. shut() first: asked with a wide r, a vehicle does not answer from inside
   if (square && y > square.begins && (town || me.x < 62)) return void ([me.x, me.y] = square.place(x, y));
-  const z = me.z + (town?.drop(me.y) ?? 0), hits = (a, b) => town?.spots?.solid(a, b, .35).filter(w => w.z0 < z + 1.6 && w.z1 > z + .3).length ?? 0, now = hits(me.x, me.y);      // walls of places in the street: trams
-  [me.x, me.y] = inStreet(...[[x, y], [x, me.y], [me.x, y]].find(p => hits(...p) <= now) ?? [me.x, me.y]);
+  [me.x, me.y] = inStreet(x, y);
 }
 const roomsAt = (at, y) => {      // where you can be at this y: one street, a side street from one to the other, or Rua dos Correeiros between them. With the simple city round it (town) the streets go on
   const a = cx(y), b = cx2(y), skew = .0187 * Math.max(0, at - a - 6.62), side = S.sides.findIndex(([n, z]) => y + skew < n - .35 && y + skew > z + .35);

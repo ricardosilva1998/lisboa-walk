@@ -1,0 +1,20 @@
+{
+ "city/main.js": [
+  [
+   "import { split, inside, works, church } from './road.js';",
+   "import { split, inside, works, church } from './road.js';\nimport { vary, only } from '/parts/windows/show.js';"
+  ],
+  [
+   "m.castShadow = b.part === 'solid'; m.receiveShadow = true; scene.add(m);\n}",
+   "m.castShadow = b.part === 'solid' && !b.key.startsWith('show'); m.receiveShadow = true; scene.add(m);\n}"
+  ],
+  [
+   "b.look.array.set(q.look, 4 * i); });",
+   "b.look.array.set(q.look, 4 * i); }); if (l.length && /^show.*solid/.test(b.key)) only(b.g, l);"
+  ],
+  [
+   "function load(f, h) {\n",
+   "function load(f, h) {\n  vary(h, f, P);      // the displays of parts/windows/show.js instead of the two dummies\n"
+  ]
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "parts/chiado/near.js": [
+  [
+   "dense: true, street: 11 })",
+   "dense: true, street: 11, shows: 1 })"
+  ],
+  [
+   "[['display=', [.05, .018, .012, .3]], ['=sheet', [0, 2, .8, .3]]]",
+   "[['show=', [14, 2, 0, .3]], ['=sheet', [3, 3, .8, .3]]]"
+  ]
+ ],
+ "parts/aurea_south/street.js": [
+  [
+   "{ near: 14, street: WIDE,",
+   "{ near: 14, shows: 1, street: WIDE,"
+  ]
+ ]
+}

@@ -51,7 +51,7 @@ def join(parts):
 
 # ---------------------------------------------------------------- materials and glb
 S, L = ROOT / 'parts/street/tex', ROOT / 'parts/calcada_square/tex'
-LOOKS = {'trees_leaf_cypress': dict(c=TEX / 'trees_cypress_leaf.webp', leaf=[.5, .87, .725, .435]), 'trees_leaf_fig': dict(c=TEX / 'trees_fig_leaf.webp', leaf=[.72, .42, .36, .18], rough=.5), 'trees_olive': dict(c=PT / 'trees_olive_bark.webp', n=PT / 'trees_olive_bark_n.webp', deep=1.4, rough=.92), 'trees_nettle': dict(c=PT / 'trees_nettle_bark.webp', n=PT / 'trees_nettle_bark_n.webp', deep=1.4, rough=.8),
+LOOKS = {'trees_leaf_cypress': dict(c=TEX / 'trees_cypress_leaf.webp', leaf=[.5, .87, .725, .435]), 'trees_leaf_fig': dict(c=TEX / 'trees_fig_leaf.webp', leaf=[.5, .87, .725, .435], rough=.85), 'trees_olive': dict(c=PT / 'trees_olive_bark.webp', n=PT / 'trees_olive_bark_n.webp', deep=1.4, rough=.92), 'trees_nettle': dict(c=PT / 'trees_nettle_bark.webp', n=PT / 'trees_nettle_bark_n.webp', deep=1.4, rough=.8),
     'iron': dict(n=S / 'paint_n.webp', deep=.6, rough=.42), 'stone': dict(c=L / 'lioz_color.webp', rough=.8), 'soil': dict(c=TEX / 'soil.webp', rough=1.), 'av_leaf': dict(rough=.6, both=True), 'bronze': dict(rough=.42, metal=.55), 'white': dict(rough=.25, glow=[.10, .095, .08]), 'water': dict(n=ROOT / 'parts/avenida/tex/water_n.webp', deep=.15, rough=.04)}
 def save(name, meshes, nodes):
     """meshes: {key: parts}; nodes: [(name, key, (x, y, z), turn in radians)], several may share a mesh. Axes: x east, y north, z up here; y up in the file."""
@@ -78,12 +78,15 @@ def save(name, meshes, nodes):
             assert all(np.isfinite(p[k]).all() for k in 'vn') and p['f'].max() < len(p['v']), (name, key); v = up(p['v']); big = len(v) > 65535; uv = np.c_[p['uv'][:, 0], 1 - p['uv'][:, 1]].astype('f4'); prims.append(dict(material=mat(p['mat']), indices=acc(p['f'].ravel().astype('u4' if big else 'u2'), 5125 if big else 5123, 'SCALAR', 34963), attributes=dict(POSITION=acc(v, 5126, 'VEC3', 34962, min=v.min(0).tolist(), max=v.max(0).tolist()), NORMAL=acc(up(p['n']), 5126, 'VEC3', 34962), TEXCOORD_0=acc(uv, 5126, 'VEC2', 34962), COLOR_0=acc((np.c_[np.clip(p['c'], 0, 1), np.ones(len(v))] * (255 if p['mat'].startswith('trees_') else 65535) + .5).astype('u1' if p['mat'].startswith('trees_') else 'u2'), 5121 if p['mat'].startswith('trees_') else 5123, 'VEC4', 34962, normalized=True))))
         J['meshes'].append(dict(name=key, primitives=prims)); at[key] = len(J['meshes']) - 1
     for n, key, (x, y, z), a in nodes: J['nodes'].append(dict(name=n, mesh=at[key], translation=[x, z, -y], **(dict(rotation=[0, math.sin(a / 2), 0, math.cos(a / 2)]) if a else {}))); total += tris(meshes[key])
-    B.extend(bytes(-len(B) % 4)); J['buffers'] = [dict(byteLength=len(B))]; j = json.dumps({k: v for k, v in J.items() if v != []}, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); GLB.mkdir(exist_ok=True); f = GLB / f'{name}.glb'; f.write_bytes(struct.pack('<4sIIII', b'glTF', 2, 28 + len(j) + len(B), len(j), 0x4E4F534A) + j + struct.pack('<II', len(B), 0x004E4942) + B)
+    B.extend(bytes(-len(B) % 4)); J['buffers'] = [dict(byteLength=len(B))]; j = json.dumps({k: v for k, v in J.items() if v != []}, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); GLB.mkdir(exist_ok=True); f = GLB / f'{name}.glb'; f.write_bytes(struct.pack('<4sIIII', b'glTF', 2, 28 + len(j) + len(B), len(j), 0x4E4F534A) + j + struct.pack('<II', len(B), 0x004E4942) + B); load('noshine', 'trees_lamps/noshine.py').patch(f)      # leaves without gloss, else grey and white against the sky
     print(f.name, round(f.stat().st_size / 1e6, 2), 'MB', total, 'triangles', len(mats), 'materials,', {k: tris(p) for k, p in meshes.items()}, flush=True); return total
 def sheet(kind, draw, bark, seed):
     """Leaf picture by the tools of parts/props/trees_tex.py: four sprays, below them bark and closed foliage for the far version"""
     from PIL import Image
     X = load('trees_tex', 'props/trees_tex.py'); X.TEX = TEX; TEX.mkdir(parents=True, exist_ok=True); Image.open(ROOT / 'parts/trees_lamps/tex/soil.webp').convert('RGB').resize((512, 512)).save(TEX / 'soil.webp', quality=82, method=6); setattr(X, kind, lambda r: draw(X, r)); X.sheet(kind, np.random.default_rng(seed), [X.lin(np.asarray(Image.open(PT / f'trees_{bark}_bark.webp').convert('RGB').resize((1024, 1024)), np.float32) / 255)])
+    if kind == 'cypress':      # sky between the sprays: the cords alone are so fine that from 10 m on every card closed to one soft patch
+        from scipy import ndimage as nd
+        f = TEX / 'trees_cypress_leaf.webp'; q = np.asarray(Image.open(f)).copy(); h, r = 960, np.random.default_rng(8); g = nd.gaussian_filter(r.normal(size=(h, 1024)), 9, mode='wrap'); g /= g.std(); k = np.clip((g + .35) * 3, 0, 1); q[:h, :, 3] = q[:h, :, 3] * k; light = np.clip(1 + .22 * nd.gaussian_filter(r.normal(size=(h, 1024)), 14, mode='wrap') * 40, .6, 1.4); q[:h, :, :3] = np.clip(q[:h, :, :3] * light[..., None], 0, 255); Image.fromarray(q).save(f, quality=82, exact=True); print('cover with gaps', round(float((q[:h, :, 3] > 107).mean()), 2))
 
 # ---------------------------------------------------------------- pictures with Blender
 def shot(files, views, at, z0, floor=lambda x, y: 0 * x):
@@ -105,7 +108,7 @@ def shot(files, views, at, z0, floor=lambda x, y: 0 * x):
     for k in want: pos, look, mm, r.resolution_x, r.resolution_y, v.exposure = views[k]; o = Vector((*at, z0)); cam.location = o + Vector(pos); cam.rotation_euler = (Vector(look) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler(); cam.data.lens = mm; r.filepath = str(HERE / f'cache/garden/{files[0]}-{k}.jpg'); bpy.ops.render.render(write_still=True); print('SHOT', r.filepath, flush=True)
 
 # ================================================================ the cedar
-LEAF, BARK = (.070, .108, .032), np.array([.215, .165, .122]); GREEN, RUST, SLAT, BLACK = (.032, .054, .042), (.075, .040, .022), (.105, .030, .016), (.012, .012, .013)
+LEAF, BARK = (.046, .092, .027), np.array([.145, .108, .080]); GREEN, RUST, SLAT, BLACK = (.032, .054, .042), (.075, .040, .022), (.105, .030, .016), (.012, .012, .013)
 AT = (-661.6, 499.1); VIEWS = {'169': ((-1.2, -11.6, 1.6), (.35, 0, 2.25), 25, 1280, 853, .6), '176': ((.2, -5.0, 1.5), (0, 0, 1.45), 28, 1280, 960, .6), '37': ((-1.5, -21.5, 1.65), (-.6, 0, 2.2), 28, 1280, 834, 0), '163': ((-32, 3.0, 1.9), (0, 0, 3.2), 45, 1280, 853, 0), 'under': ((4.5, -6.5, 1.6), (-2, 1, 3.0), 24, 1280, 853, .8)}
 RINGS = (3.3, 4.7, 6.1, 7.6, 9.2, 10.8, 12.3); N = 16                                 # iron rings (m from the trunk) and radial bars
 def deck(r): return 2.75 + .42 * np.clip((np.asarray(r) - 7.6) / 4.7, 0, 1)           # height of the trellis: level, then a little up to the rim (photo 37)
@@ -167,10 +170,10 @@ def near():
         out[i] = .30 + .70 * np.clip((near.min(1) + .015) / .08, 0, 1) ** .8; return out
     # leaves: flat clouds under the laser's surface, with open wells; a few hang through the trellis and over the rim (photo 37)
     n = 330; a, q = trees.spiral(rng, n); q = q * 12.7 * (1 + .05 * np.sin(3 * a + 1)); x, y = q * np.cos(a) + rng.normal(0, .25, n), q * np.sin(a) + rng.normal(0, .25, n); s = rng.uniform(.72, 1.12, n); h = H(x, y); c = np.c_[x, y, h - .30 * s - np.abs(rng.normal(0, .22, n))]; r = np.c_[s, s, s * rng.uniform(.36, .55, n)]
-    well = noise(np.c_[x, y, 0 * x], .95, 8) < np.interp(q, (0, 5, 12), (-.85, -.52, -.62)); c, r = c[~well], r[~well]
-    m = 36; a, q = trees.spiral(rng, m); q *= 9.5; x, y = q * np.cos(a), q * np.sin(a); s = rng.uniform(.45, .75, m); low = np.c_[x, y, deck(q) + rng.uniform(.25, .9, m)]; keep = (q > 1.8) & (H(x, y) - low[:, 2] > .7); c, r = np.r_[c, low[keep]], np.r_[r, np.c_[s, s, s * .4][keep]]
+    well = noise(np.c_[x, y, 0 * x], .95, 8) < np.interp(q, (0, 5, 12), (-1.05, -.85, -.80)); c, r = c[~well], r[~well]
+    m = 90; a, q = trees.spiral(rng, m); q *= 11.2; x, y = q * np.cos(a), q * np.sin(a); s = rng.uniform(.45, .75, m); low = np.c_[x, y, deck(q) + rng.uniform(.25, .9, m)]; keep = (q > 1.8) & (H(x, y) - low[:, 2] > .7); c, r = np.r_[c, low[keep]], np.r_[r, np.c_[s, s, s * .4][keep]]
     a = np.arange(66) * tau / 66 + rng.normal(0, .03, 66); q = 12.5 + rng.normal(0, .35, 66); s = rng.uniform(.5, .9, 66); c, r = np.r_[c, np.c_[q * np.cos(a), q * np.sin(a), 3.10 + rng.uniform(-.42, .35, 66)]], np.r_[r, np.c_[s, s, s * .62]]
-    Q = Quads(); W = np.concatenate(bones); k = trees.crown(Q, rng, (c, r), 9., 7300, .60, LEAF, W, -9., up=.30, radial=.42, inside=.10, gaps=.10, holes=.9, droop=.25, dry=.05, shade=.3, snap=.5, grow=1.15, base=lambda h: deck(h) + np.interp(h, (0, 6, 10.5), (.75, .45, -.30)))
+    Q = Quads(); W = np.concatenate(bones); k = trees.crown(Q, rng, (c, r), 9., 9200, .48, LEAF, W, -9., up=.30, radial=.42, inside=.10, gaps=.10, holes=.9, droop=.25, dry=.05, shade=.3, snap=.5, grow=1.15, base=lambda h: deck(h) + np.interp(h, (0, 6, 10.5), (.75, .45, -.30)))
     w = W[(W[:, 2] > 2.7) & (np.hypot(W[:, 0], W[:, 1]) > 1.6)]; w = w[rng.permutation(len(w))[:350]]; d = unit(rng.normal(0, .8, (len(w), 3)) * [1, 1, .3] - [0, 0, .75]); f = unit(np.cross(d, rng.normal(0, 1, d.shape))); l = rng.uniform(.35, .62, len(w)); Q.cards(w, d, f, l, l * .9, rng.integers(0, 4, len(w)), rel(LEAF)[None] * rng.uniform(.6, 1., (len(w), 1)), unit(f + Z), rng.random(len(w)) < .5)      # sprays that hang from the limbs
     return dict(wood=[wood(M, 'trees_olive', shade=shade)], leaves=[leaves(Q, 'trees_leaf_cypress')], trellis=join(kit(trellis(), angle=125.)), bench=kit(bench(), wear=.3), earth=[earth()])
 def bar(m, a, b, w=.045, h=.055, tint=GREEN):

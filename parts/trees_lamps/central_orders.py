@@ -53,25 +53,60 @@ def thin_post(): return [cyl(0, 0, -.05, .84, .042, STEEL, 8), cyl(0, 0, .84, .9
 
 def crossing_sign():
     """Blue square with a white triangle and a walker, both faces, on a grey pole."""
-    shapes = [cyl(0, 0, -.05, 2.22, .032, STEEL, 8), box(-.3, .3, -.012, .012, 2.2, 2.8, BLUE)]
+    plate = lambda half: [(x * (half - .04) + .04 * math.cos(a), 2.5 + y * (half - .04) + .04 * math.sin(a)) for x, y, t in ((1, 1, 0), (-1, 1, 1), (-1, -1, 2), (1, -1, 3)) for a in (t + np.linspace(0, 1, 4)) * math.pi / 2]
+    shapes = [cyl(0, 0, -.05, 2.22, .032, STEEL, 8), H.flat(H.hull([(x, .012, z) for x, z in plate(.3)], [(x, -.012, z) for x, z in plate(.3)]), WHITE)]
+    def limb(*pts):      # (x, z, width) from joint to joint
+        out = []
+        for (x0, z0, w0), (x1, z1, w1) in zip(pts, pts[1:]):
+            l = math.hypot(x1 - x0, z1 - z0); nx, nz = (z1 - z0) / l / 2, (x0 - x1) / l / 2; out.append([(x0 + nx * w0, z0 + nz * w0), (x0 - nx * w0, z0 - nz * w0), (x1 - nx * w1, z1 - nz * w1), (x1 + nx * w1, z1 + nz * w1)])
+        return out
+    walker = [[(.012 + .030 * math.cos(a), 2.565 + .030 * math.sin(a)) for a in np.arange(12) * math.tau / 12], *limb((.004, 2.532, .062), (-.006, 2.425, .056)),
+        *limb((.006, 2.436, .044), (.046, 2.366, .036), (.062, 2.300, .028)), *limb((-.012, 2.436, .044), (-.026, 2.362, .036), (-.082, 2.306, .028)), *limb((.018, 2.524, .032), (.060, 2.462, .026), (.094, 2.470, .020)), *limb((-.012, 2.524, .032), (-.054, 2.472, .026), (-.070, 2.436, .020)),
+        [(.050, 2.300), (.094, 2.300), (.094, 2.286), (.050, 2.286)], [(-.096, 2.312), (-.056, 2.300), (-.056, 2.286), (-.100, 2.296)]]
+    stripes = [[(x - .021, 2.252), (x + .021, 2.252), (x * .94 + .018, 2.280), (x * .94 - .018, 2.280)] for x in (-.165, -.055, .055, .165)]
     for s in (-1, 1):
-        flat = lambda pts, col, d: H.flat(H.fan([(x * s, s * d, z) for x, z in (pts if s < 0 else pts[::-1])][::-1]), col)
-        shapes += [flat([(-.26, 2.26), (.26, 2.26), (0, 2.73)], WHITE, .0135), flat([(-.028, 2.52), (.028, 2.52), (.03, 2.58), (-.03, 2.58)], BLACK, .015)]
-        for a, b in (((0, 2.51), (0, 2.41)), ((0, 2.41), (-.08, 2.30)), ((0, 2.41), (.07, 2.31)), ((0, 2.49), (-.07, 2.42)), ((0, 2.49), (.07, 2.44))):
-            shapes.append(tube([(a[0], s * .015, a[1]), (b[0], s * .015, b[1])], .014, BLACK, 3))
+        def flat(pts, col, d):
+            turn = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1])); pts = pts if turn * s < 0 else pts[::-1]      # counter clockwise from its own side
+            return H.flat(H.fan([(x, s * d, z) for x, z in pts]), col)
+        shapes += [flat(plate(.285), BLUE, .0135), flat([(-.272, 2.236), (.272, 2.236), (.258, 2.262), (.012, 2.752), (-.012, 2.752), (-.258, 2.262)], WHITE, .015)] + [flat(p, BLACK, .0165) for p in walker + stripes]
     return shapes
 
+def poster_picture():
+    """What is pasted round the drum: 2048 x 352 for 5.3 x .92 m, ten invented posters and scraps of older ones -> props/tex/central_posters_b.webp"""
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    R = np.random.default_rng(5); W, Hh = 2048, 352; im = Image.new('RGB', (W, Hh), (196, 192, 182)); font = lambda px: ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf', px)
+    words = ['FADO', 'TEATRO', 'JAZZ', 'CINEMA', 'MERCADO', 'FESTA', 'DANÇA', 'LIVROS', 'MAR', 'CIRCO']; inks = [((206, 62, 44), (246, 226, 190)), ((28, 62, 116), (240, 196, 70)), ((236, 178, 44), (40, 34, 40)), ((24, 92, 84), (240, 232, 210)), ((232, 226, 208), (176, 40, 44)), ((44, 38, 48), (232, 120, 60)), ((120, 172, 190), (24, 40, 74)), ((212, 116, 128), (52, 28, 52)), ((238, 232, 216), (30, 80, 130)), ((92, 44, 96), (244, 206, 96))]
+    def poster(i, w, h):
+        back, ink = inks[i % 10]; q = Image.new('RGB', (w, h), back); d = ImageDraw.Draw(q); mix = lambda t: tuple(int(a + (b - a) * t) for a, b in zip(back, ink)); k = i % 5; m = h * .56
+        if k == 0: [d.ellipse([w * .5 - r, m * .55 - r, w * .5 + r, m * .55 + r], fill=mix(t)) for r, t in ((w * .42, .35), (w * .30, .7), (w * .16, 1.))]
+        elif k == 1: d.ellipse([w * .55, h * .06, w * .85, h * .06 + w * .3], fill=ink); [d.polygon([(w * x, m), (w * (x + .16), m * y), (w * (x + .34), m)], fill=mix(t)) for x, y, t in ((.02, .5, .3), (.3, .35, .5), (.62, .55, .75))]
+        elif k == 2: [d.line([(x, m + 8 * math.sin(x / 14 + j)) if False else (x, h * .12 + j * h * .055 + 7 * math.sin(x / 17 + j * .8)) for x in range(0, w, 4)], fill=mix(.3 + .08 * j), width=6) for j in range(8)]
+        elif k == 3: d.ellipse([w * .34, h * .08, w * .66, h * .08 + w * .36], fill=ink); d.polygon([(w * .12, m), (w * .3, h * .33), (w * .7, h * .33), (w * .88, m)], fill=mix(.8)); d.rectangle([w * .28, h * .10, w * .72, h * .13], fill=mix(.55))
+        else: [d.rectangle([w * (.08 + .22 * (j % 4)), h * (.06 + .16 * (j // 4)), w * (.26 + .22 * (j % 4)), h * (.19 + .16 * (j // 4))], fill=mix(R.uniform(.15, 1))) for j in range(12)]
+        px = int(min(w / len(words[i % 10]) * 1.45, h * .2)); d.text((w / 2, h * .66), words[i % 10], ink, font(px), 'mm')
+        for j in range(4): u = w * R.uniform(.5, .84); d.rectangle([(w - u) / 2, h * (.77 + .05 * j), (w + u) / 2, h * (.785 + .05 * j)], fill=mix(.75))
+        return q
+    def paste(q, x, y, tilt, torn):
+        mask = Image.new('L', q.size, 255); d = ImageDraw.Draw(mask); w, h = q.size
+        for cx, cy in ((0, 0), (w, 0), (w, h), (0, h)):
+            if R.random() < torn: r = R.uniform(14, 46); d.polygon([(cx, cy), (cx + (r if cx == 0 else -r), cy), (cx + (r if cx == 0 else -r) * .5, cy + (r if cy == 0 else -r) * .4), (cx, cy + (r if cy == 0 else -r))], fill=0)
+        q, mask = q.convert('RGB').rotate(tilt, expand=True), mask.rotate(tilt, expand=True)
+        for dx in (0, -W): im.paste((120, 114, 104), (int(x) + dx + 2, int(y) + 2), mask); im.paste(q, (int(x) + dx, int(y)), mask)
+    for i in range(26): paste(poster(int(R.integers(10)), int(R.uniform(70, 170)), int(R.uniform(80, 200))), R.uniform(0, W), R.uniform(-20, 220), R.uniform(-6, 6), .6)
+    for i in range(10): paste(poster(i, int(R.uniform(.55, .60) * 388), int(R.uniform(.72, .80) * 383)), i * W / 10 + R.uniform(-8, 8), R.uniform(10, 34), R.uniform(-1.6, 1.6), .35)
+    a = np.asarray(im).astype(float); blot = np.asarray(Image.fromarray((R.random((9, 52)) * 255).astype('uint8')).resize((W, Hh), Image.BICUBIC)) / 255.; a = a * (.80 + .22 * blot)[..., None]
+    y = np.arange(Hh)[:, None]; foot = np.clip((y - 262) / 90, 0, 1) * (.35 + .5 * blot); a = a * (1 - foot[..., None]) + np.array((104, 98, 88)) * foot[..., None]
+    Image.fromarray(np.clip(a, 0, 255).astype('uint8')).save(H.G.TEX / 'central_posters_b.webp', quality=82)
+
 def poster_stand():
-    """Low wide drum with posters and a slightly domed red top, 1.8 m by 1.3 m (photo 24); posters of no real thing."""
-    R = np.random.default_rng(5); n = 10; shapes = [cyl(0, 0, 0, .1, .9, STEEL, n), cyl(0, 0, .1, 1.05, .84, WHITE, n), cyl(0, 0, 1.05, 1.13, .92, STEEL, n),
-        cyl(0, 0, 1.13, 1.24, .9, (.55, .06, .05), n, .6), cyl(0, 0, 1.24, 1.3, .6, (.62, .52, .50), n, .02)]
-    for f in range(n):
-        a, b = (np.array((.846 * math.cos(t), .846 * math.sin(t), 0.)) for t in (f * math.tau / n, (f + 1) * math.tau / n))
-        for _ in range(3):
-            u, w, z, h = R.uniform(.02, .6), R.uniform(.2, .36), R.uniform(.16, .66), R.uniform(.2, .36); col = [(.55, .05, .04), (.03, .12, .35), (.7, .5, .03), (.04, .25, .1), (.02, .02, .02), (.6, .6, .58)][R.integers(6)]
-            p, q = a + (b - a) * u, a + (b - a) * min(u + w, .98); out = (a + b) / np.linalg.norm(a + b) * (.004 + .002 * R.random())
-            shapes.append(H.flat(H.fan([p + out + (0, 0, z), q + out + (0, 0, z), q + out + (0, 0, z + h), p + out + (0, 0, z + h)]), col))
-    return shapes
+    """Low wide drum pasted all round with posters, faded red and white top, 1.8 m by 1.3 m (photo 24); posters of no real thing. -> plain shapes, (triangles, uv) of the picture"""
+    n = 24; R = np.random.default_rng(6); ring = lambda r, z: [(r * math.cos(a), r * math.sin(a), z) for a in np.arange(n) * math.tau / n]; off = (.50, .48, .43)
+    band = lambda r0, z0, r1, z1, col: [H.flat(H.fan([p0, p1, q1, q0]), col(i)) for i, (p0, p1, q1, q0) in enumerate(zip(ring(r0, z0), ring(r0, z0)[1:] + ring(r0, z0)[:1], ring(r1, z1)[1:] + ring(r1, z1)[:1], ring(r1, z1)))]
+    same = lambda i: off; red = lambda i: np.array((.50, .07, .055) if (i // 3) % 2 == 0 else (.56, .50, .44)) * R.uniform(.75, 1.1)
+    shapes = band(.87, 0, .87, .04, same) + band(.87, .04, .84, .04, same) + band(.84, .96, .90, .97, same) + band(.90, .97, .90, 1.01, same) + band(.90, 1.01, .62, 1.12, red) + band(.62, 1.12, .30, 1.19, red) + band(.30, 1.19, .001, 1.21, red)
+    a, b = ring(.84, .04), ring(.84, .96); T, UV = [], []
+    for i in range(n): j = (i + 1) % n; u0, u1 = i / n, (i + 1) / n; T += [[a[i], a[j], b[j]], [a[i], b[j], b[i]]]; UV += [[(u0, 1), (u1, 1), (u1, 0)], [(u0, 1), (u1, 0), (u0, 0)]]
+    return shapes, (np.array(T), np.array(UV))
 
 def cais():
     Gd = np.load(PARTS / 'cais_do_sodre/cache/ground.npz'); T = Gd['T0'].astype(float); kinds = [str(k) for k in Gd['kinds']]; road = T[Gd['K0'] == kinds.index('asphalt')]
@@ -97,7 +132,7 @@ def cais():
     plain(g, 'light', grey, np.array([(x, y, zz, h) for (x, y, h), zz in zip(lights, ground(lights))]), .5, .4)
     z = ground(signs)
     plain(g, 'crossing_sign', crossing_sign(), np.array([(x, y, zz, h) for (x, y, h), zz in zip(signs, z)]), .5, .2)
-    stand = [(-741.4, -720.4)]; plain(g, 'poster_stand', poster_stand(), np.c_[stand, ground(stand), np.zeros(1)], .7, 0.)
+    stand = [(-741.4, -720.4)]; at = np.c_[stand, ground(stand), np.zeros(1)]; shapes, (Tp, uv) = poster_stand(); poster_picture(); plain(g, 'poster_stand', shapes, at, .7, 0.); g.mesh('poster_stand_print', Tp, np.ones((len(Tp), 3)), g.material('kit_posters', .75, 'central_posters'), uv, 1., at=at)
     park = np.array([(-751. + .75 * i, -749.9, 0, 0) for i in range(6)]); park[:, 2] = ground(park + (0, .8, 0, 0)); drawn = bikes(park)
     stand_hoops = np.array([(-751.375 + 1.5 * i, -749.1, 0, 0) for i in range(4)]); stand_hoops[:, 2] = ground(stand_hoops); plain(g, 'bike_hoop', bike_hoop(), stand_hoops, .5, .5)
     ride = np.array([(-745.9 + .6 * i, -749.2, 0, .12 - .1 * i) for i in range(3)]); ride[:, 2] = ground(ride); plain(g, 'scooter', scooter(), ride, .5, .3)
@@ -165,7 +200,7 @@ def duque():
 def walk_light():
     """Walkers' signal on a black post, facing +y, a grey box beside it."""
     return [cyl(0, 0, -.05, 2.75, .045, BLACK, 8), box(-.15, .15, -.02, .14, 2.2, 2.78, BLACK), box(-.095, .095, .14, .146, 2.52, 2.71, (.65, .03, .02)), box(-.095, .095, .14, .146, 2.27, 2.46, (.008, .03, .016)),
-            box(.07, .25, -.09, .09, .95, 1.4, STEEL)]
+            box(.04, .22, -.09, .09, .95, 1.4, STEEL)]
 
 def mouth():
     lights = [(-33.2, -335., -2.95, math.pi / 2), (-33.4, -342.4, -2.95, math.pi / 2), (-46.4, -335., -2.7, -math.pi / 2), (-46.6, -342.4, -2.7, -math.pi / 2)]      # facing across Rua do Ouro
@@ -180,5 +215,5 @@ if __name__ == '__main__':
         from PIL import Image
         H.PIECES.clear(); flat = lambda shapes: {'p': [(T[i:i + 1], np.asarray(C)[i:i + 1].reshape(-1, 3).mean(0, keepdims=True), None) for T, C, *_ in shapes for i in range(len(T))]}
         R = np.random.default_rng(3); leaves, rest = citrus(R)
-        for k, v in dict(post=thin_post(), sign=crossing_sign(), stand=poster_stand(), tree=rest + stone_ring(), stone=stone_post(), walk=walk_light()).items(): H.PIECES[k] = flat(v)
+        for k, v in dict(post=thin_post(), sign=crossing_sign(), stand=poster_stand()[0], tree=rest + stone_ring(), stone=stone_post(), walk=walk_light()).items(): H.PIECES[k] = flat(v)
         H.draw(sys.argv[sys.argv.index('--draw') + 1], Image.new('RGB', (8, 8)), dict(post=.5, sign=1.8, stand=3.2, tree=5.8, stone=8, walk=9.5), k=130, H=700)

@@ -42,6 +42,7 @@ export function traffic({ lines, follow, shared, clash }) {
   const mine = (t, z) => taken[z.k].some((c) => c.t === t && (!pairs || c.z === z)), bars = (p, q) => p.k === q.k && (!pairs || pairs[p.k].has(p.e * 999 + q.e)), free = (t, z) => taken[z.k].every((c) => c.t === t || !bars(z, c.z));
   const lay = (a, a0, a1, b, b0, b1) => { const m = (onto[a][b] ??= new Float32Array(Math.ceil(tracks[a].length) + 2).fill(NaN)); for (let i = Math.ceil(a0); i <= a1; i++) m[i] = b0 + ((i - a0) / (a1 - a0)) * (b1 - b0); }; // for every metre of a the place on b
   for (const [a, a0, a1, b, b0, b1] of follow) { lay(a, a0, a1, b, b0, b1); if (a !== b && b1 > b0) lay(b, b0, b1, a, a0, a1); }
+  const rests = (T) => !(T.stops[0] < T.size.front + 40); // does it wait at the start of its line? Not with its first stop right there: the 15 stood across the arch, the way into the Praça do Comércio, and 29 m on once more
   const lead = (T, from, to) => { const d = to - from; return T.loop ? ((d % T.length) + T.length) % T.length : d; }; // metres from one place on to the other
   const within = (t, z) => { const { loop, length } = tracks[t.line]; return (t.s > z.a && t.s < z.b) || (loop && ((z.a < 0 && t.s > z.a + length) || (z.b > length && t.s < z.b - length))); }; // a stretch may reach over the seam of a round line: without that its owner lost it there for a metre
   const nextStop = (T, s) => { const i = T.stops.findIndex((q) => q > s + .1); return i < 0 && T.loop && T.stops.length ? 0 : i; };
@@ -77,9 +78,9 @@ export function traffic({ lines, follow, shared, clash }) {
     const wide = HALF + (visitor[2] ?? .35);
     const T = tracks[t.line], { front, back } = T.size, [x, y] = T.at(t.s);
     if (Math.hypot(visitor[0] - x, visitor[1] - y) > LOOK + front + 3) return Infinity;
-    const { at: [a, b], u } = nose(T, t.s), f = visitor[0] - a, g = visitor[1] - b, along = f * u[0] + g * u[1];
-    if (along <= 0 && along > -front - back && Math.abs(f * u[1] - g * u[0]) < wide) return Infinity; // already behind the nose, within the body: it does not wait for them, they would lock each other
-    for (let d = 0; d <= LOOK; d += .5) { const { at: [p, q] } = nose(T, t.s + d); if (Math.hypot(visitor[0] - p, visitor[1] - q) < wide) return d; }
+    const { hold } = T.size, long = hold[1] < 0 ? front + back : front - hold[1] + 2.5, seen = (s) => { const { at: [a, b], u } = nose(T, s), f = visitor[0] - a, g = visitor[1] - b; return [f * u[0] + g * u[1], Math.abs(f * u[1] - g * u[0])]; }, [along, off] = seen(t.s), beside = along <= 0 && along > -front - back && off < wide; // long: its front body, of one without a joint all of it: the tail swings out too
+    if (beside && off < HALF) return Infinity; // already within the body: it does not wait for them, they would lock each other
+    for (let d = 0; d <= LOOK; d += .5) { const [f, g] = seen(t.s + d); if ((!beside && Math.hypot(f, g) < wide) || (f <= 0 && f > -long && g < HALF)) return d; } // the nose, or in a bend its side, which swings in behind the nose
     return Infinity;
   }
 
@@ -118,7 +119,8 @@ let next = null; // only the first one that is not its own yet: who holds the se
       for (const z of here[t.line]) { const d = lead(T, t.s, z.a); if (d < LOOK && d >= 0 && !mine(t, z)) room = Math.min(room, d + SPACE - 1); } // it stops one metre before the meeting place
       const next = t.stop < 0 ? Infinity : lead(T, t.s, T.stops[t.stop]), end = T.loop ? Infinity : T.length - t.s, i = Math.max(0, Math.min(T.most.length - 1, Math.floor(t.s)));
       const most = Math.min(T.most[i], roomFor(next, brake), roomFor(room - SPACE, brake), roomFor(end, brake), roomFor(who - SPACE, 1.4));
-      t.v += Math.max(-(who < Infinity ? HARD : brake * 1.5) * dt, Math.min(pull * dt, most - t.v));
+      const onFoot = who < LOOK ? guests.reduce((d, g) => (g[2] === undefined ? Math.min(d, one(t, g)) : d), Infinity) : Infinity, need = onFoot < Infinity ? t.v * t.v / 2 / Math.max(.01, onFoot - .5) : 0; // who runs across right in front of it: it stops as hard as it must, or they were inside it
+      t.v += Math.max(-(who < Infinity ? Math.max(HARD, need) : brake * 1.5) * dt, Math.min(pull * dt, most - t.v));
       if (t.v < 1e-3) t.v = 0;
       t.s += t.v * dt;
       t.went += t.v * dt;
@@ -128,23 +130,23 @@ let next = null; // only the first one that is not its own yet: who holds the se
         if (t.rider) { t.v = 0; t.stands = 1e-3; continue; } // somebody rides along: doors open here first, it changes over when they are out
         const line = lines[t.line].next, N = tracks[line], { front } = N.size, s = front + .1, zones = here[line].filter((z) => s > z.a && s < z.b);
         t.v = 0;
-        const near = guests.some((g) => [0, front, 2 * front].some((q) => { const [a, b] = N.at(q); return Math.hypot(g[0] - a, g[1] - b) < front + 3; })); // it does not appear on top of somebody
+        t.ends ??= clock; const wait = clock - t.ends < 20, near = guests.some((g) => { for (let q = 0; q <= 2 * front; q++) { const [a, b] = N.at(q); if (Math.hypot(g[0] - a, g[1] - b) < (wait ? front + 3 : HALF + (g[2] ?? .35))) return true; } return false; }); // it does not appear beside somebody; after 20 s only not on top of them, or who stays there holds up every tram behind it: they stood across the arch for good
         if (near || zones.some((z) => !free(t, z)) || trams.some((o) => { const q = o === t ? null : on(o, line); return q !== null && q < 20 + 2 * front; })) continue;
         for (const z of zones) taken[z.k].push({ t, z });
-        Object.assign(t, { line, s, stands: 1e-3 }); t.stop = nextStop(N, s);
+        Object.assign(t, { line, s, stands: rests(N) ? 1e-3 : 0, ends: undefined }); t.stop = nextStop(N, s);
       }
       if (T.loop && t.s >= T.length) t.s -= T.length;
     }
   }
   // ---------- for who waits at a stop (ride.js): s, the place of the stop on the line
   const PACE = 4.6; // m/s between two stops, by what the trams really need (check/rides.check.mjs)
-  const between = (T, from, d) => T.stops.filter((q) => { const k = lead(T, from, q); return k > .1 && k < d - .1; }).length;
+  const between = (T, from, d) => T.stops.filter((q) => { const k = lead(T, from, q); return k > .05 && k < d - .1; }).length; // .05: a stop counts until one stands there (step() lands from .06 m), or the time drops by 20 s for a moment
   function coming(line, s) { // [{ t, d: metres, seconds }], the soonest first
     const T = tracks[line], P = T.loop ? null : Object.keys(lines).find((n) => n !== line && lines[n].next === line), list = [];
     for (const t of trams) {
       let d = t.line === line ? lead(T, t.s, s) : t.line === P ? tracks[P].length - t.s + s - T.size.front : -1; if (d < -.1) continue; d = Math.max(0, d);
       if (d < .1 && (t.stands > STOP.shut - 1 || (!t.stands && T.stops[t.stop] !== s))) { if (!T.loop) continue; d = T.length; } // its doors shut, or it is just leaving: the next one
-      const halts = t.line === line ? between(T, t.s, d) : between(tracks[P], t.s, Infinity) + 1 + between(T, T.size.front, s - T.size.front);
+      const halts = t.line === line ? between(T, t.s, d) : between(tracks[P], t.s, Infinity) + rests(T) + between(T, T.size.front, s - T.size.front);
       list.push({ t, d, seconds: d < .1 ? 0 : d / PACE + DWELL * halts + (t.stands > 0 ? DWELL - t.stands : 0) });
     }
     return list.sort((a, b) => a.seconds - b.seconds);

@@ -2,6 +2,7 @@
 // Calçada do Duque in the shared walk (parts/sky/NOTES.md, "How a new place plugs in"). At once: floor.glb (ground between the flights, walls, bodies), the steps in their light form, the house rows from far; full(): part.glb, steps with worn edges, the rows
 import * as THREE from 'three';
 import { addRows } from '../chiado/rows.js';
+import { rest } from '../ground/rest.js';
 import { spread } from '../ground/strew.js';
 import { duque } from '../ground/duque.js';
 import { addStairs, flight } from '../stairs/stairs.js';
@@ -18,8 +19,8 @@ const alone = g => { g.traverse(o => { if (o.isMesh && /^duque_plaster_/.test(o.
 export async function addDuque(scene, kit) {
   const [houses, solid, flights, all, far, props] = await Promise.all([json('./data/houses.json'), json('./data/walls.json'), json('./data/stairs.json'), json('./data/things.json'), kit.load('duque/floor.glb', { dress }).then(alone), kit.load('props/cafe_baixa.glb')]);
   const kinds = {}; far.traverse(o => { const m = o.isMesh && FLOOR.exec(o.material.name); if (m) kinds[o.material.name] = m[1]; });
-  const floor = kit.floor(far, FLOOR, kinds), under = (x, y) => floor(x, y)?.z, steps = light => addStairs(scene, kit, flights.map((stations, i) => flight({ stations, kind: 'calcada', rise: .146, sides: 'house', ground: under, light, seed: i + 1, band: [3, 4].includes(i) ? undefined : { inset: 1.05, w: .3 }, rails: [{ side: 'middle', kind: 'double', light }] })));
-  const rows = addRows(scene, houses, { street: 6, wear: 1, roofs: await json('./data/roofs.json') }), list = all.filter(t => t[0] !== 'lamp'), things = stand(props, list), low = steps(true); scene.add(far, things); const cafe = on => things.children.forEach(o => { if (!/^parasol/.test(o.name)) o.visible = on; }); cafe(false);      // from afar only the parasols
+  await rest(); const floor = kit.floor(far, FLOOR, kinds), under = (x, y) => floor(x, y)?.z, steps = light => addStairs(scene, kit, flights.map((stations, i) => flight({ stations, kind: 'calcada', rise: .146, sides: 'house', ground: under, light, seed: i + 1, band: [3, 4].includes(i) ? undefined : { inset: 1.05, w: .3 }, rails: [{ side: 'middle', kind: 'double', light }] })));
+  const roofs = await json('./data/roofs.json'); await rest(); const rows = addRows(scene, houses, { street: 6, wear: 1, roofs }), list = all.filter(t => t[0] !== 'lamp'); await rest(); const things = stand(props, list); await rest(); const low = steps(true); await rest(); scene.add(far, things); const cafe = on => things.children.forEach(o => { if (!/^parasol/.test(o.name)) o.visible = on; }); cafe(false);      // from afar only the parasols
   for (const [kind, x, y, z, turn] of all) if (kind === 'lamp') rows.spot('lamp', x, y, z, turn);
   const at = solid.posts.filter(p => p[2] === .17), M = new THREE.Matrix4();      // where the stone posts really stand: three were ordered a little off
   let rails = [], real = null, high = null, job = 0, gone = false;

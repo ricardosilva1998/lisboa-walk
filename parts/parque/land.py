@@ -85,7 +85,7 @@ def net(fine=.6, small=8, large=32):
         s, u, l = todo.pop(); q = box(s, u, s + l, u + l)
         if not OUT.intersects(q): continue
         a = np.linspace(0, 1, 5 if l > 2 else 3); p, r = np.meshgrid(a, a, indexing='ij'); h = H(s + p * l, u + r * l); flat = (h[0, 0] * (1 - p) + h[-1, 0] * p) * (1 - r) + (h[0, -1] * (1 - p) + h[-1, -1] * p) * r
-        if l > small and abs(h - flat).max() > fine: todo += [(s + i * l // 2, u + j * l // 2, l // 2) for i in (0, 1) for j in (0, 1)]
+        if (l > small and abs(h - flat).max() > fine) or (2 < l <= small and small <= 8 and abs(h - flat).max() > .25 and EDGE.distance(q) < 1): todo += [(s + i * l // 2, u + j * l // 2, l // 2) for i in (0, 1) for j in (0, 1)]
         else: lines.append(q.exterior)
     ring = [LINE.interpolate(d).coords[0] for d in sorted({*BD, *[LINE.project(Point(p)) for p in P['outline']]})]; edge = LineString(np.c_[su(*np.array(ring + ring[:1]).T)]); net_ = shapely.union_all([edge, *lines, *[g.boundary for g in Z.values()]], grid_size=.01); faces = np.array([f for f in polygonize(net_) if f.area > 2e-4]); pts = np.array([f.representative_point().coords[0] for f in faces]); room = shapely.contains_xy(OUT, *pts.T); faces, pts = faces[room], pts[room]; kind = np.full(len(faces), '', object)
     for k, g in Z.items(): kind[(kind == '') & shapely.contains_xy(g, *pts.T)] = k

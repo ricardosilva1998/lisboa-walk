@@ -104,6 +104,8 @@ export function dress(m, frame, toSun, kind) { // kind.plain: wood and cloth ins
   };
   m.customProgramCacheKey = () => 'tram ' + kind.name + m.transparent + !!kind.plain;
 }
+// Rossio and the streets are painted after the vehicles, through their panes, and no tint holds them back. This draws nothing and only keeps them out, in a share of the picture's 4 samples per point: an even fade in four small steps. With whole points left out at random the pane showed a pattern of dots in motion
+const veil = () => new THREE.ShaderMaterial({ transparent: true, colorWrite: false, alphaToCoverage: true, uniforms: { share: { value: 0 } }, vertexShader: 'void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform float share; void main() { gl_FragColor = vec4(0., 0., 0., share); }' });
 // lamp glasses keep their reflections (NOTES, "For whoever loads the cars"); for everything called glass the page does it
 export const cure = (m) => { if (/lens/.test(m.name) && m.transparent) Object.assign(m, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, depthWrite: false }); };
 
@@ -154,7 +156,7 @@ export async function addTrams(scene, kit) {
 
   // ---------- one tram out of the file: its own materials (own place, own signs, own brake lamps), shapes and pictures are shared
   function make(root, n) {
-    const kind = KINDS[n], group = new THREE.Group(), body = root.clone(), frame = { value: kind.bodies.map(() => new THREE.Matrix4()) }, mine = new Map(), signs = {}, brakes = [], car = { group, frame, signs, brakes, mine, level: -1, doors: [], wheels: [], steer: [], parts: [] };
+    const kind = KINDS[n], group = new THREE.Group(), body = root.clone(), frame = { value: kind.bodies.map(() => new THREE.Matrix4()) }, mine = new Map(), signs = {}, brakes = [], car = { group, frame, signs, brakes, mine, panes: [], veils: [], level: -1, doors: [], wheels: [], steer: [], parts: [] };
     group.rotation.order = 'YXZ'; group.visible = false; group.add(body); scene.add(group);
     car.levels = [0, 1, 2].map((i) => body.getObjectByName(`${kind.name}LOD${i}`));
     if (car.levels.some((o) => !o)) throw new Error(`${kind.name}: a level is missing`);
@@ -167,12 +169,13 @@ export async function addTrams(scene, kit) {
       if (!mine.has(was)) {
         const m = was.clone(); m.defines = { ...was.defines }; dress(m, frame, toSun, kind); mine.set(was, m);
         const [colour, strength] = kind.lit[m.name] ?? []; if (colour) { m.emissive.setRGB(...colour); m.emissiveIntensity = strength; }
-        if (m.name === kind.brake[0]) brakes.push(m); if (m.name === kind.glass) car.glass = m;
+        if (m.name === kind.brake[0]) brakes.push(m); if (m.name === kind.glass) car.glass = m; if (m.transparent && /glass/.test(m.name) && !/inside/.test(m.name)) car.panes.push([m, m.opacity, m.specularIntensity ?? 1]);
         if (/^sign_/.test(m.name)) { m.map = m.emissiveMap = m.map.clone(); signs[m.name] = m; }
       }
       o.material = mine.get(was);
     });
     car.levels.forEach((l, i) => { l.visible = false; car.parts.push(Object.fromEntries((kind.axles ? ['body2', 'bellows1', 'bellows2', 'bellows3'] : n === '28' ? ['body', 'pole_foot', 'pole', 'pole_rope'] : ['front', 'middle', 'rear', 'bogie_1', 'bogie_3', ...['front', 'rear'].flatMap((q) => [1, 2, 3].map((k) => `bellows_${q}${k}`))]).map((k) => [k, l.getObjectByName(`${k}_${i}`) ?? l.getObjectByName(`${kind.name}${k}_${i}`)]))); });
+    if (!kind.glass) car.levels[0].traverse((o) => { if (o.isMesh && car.panes.some(([m]) => m === o.material)) car.veils.push(o); }); car.veils = car.veils.map((o) => { const q = new THREE.Mesh(o.geometry, veil()); q.renderOrder = 9; q.visible = false; o.add(q); return q; });
     if (n === '15') { body.position.z -= BOGIE; }
     if (n !== '28') for (const p of car.parts) for (const o of Object.values(p)) if (o) o.rotation.order = 'YXZ';
     return car;
@@ -289,8 +292,9 @@ export async function addTrams(scene, kit) {
 
   // The page asks `moving` in every picture, also while it rests and does not call update(): the traffic goes on in both, or nobody at a stop would ever see a tram come
   const eyeWas = new THREE.Vector3(0, 1e4, 0); let clock = performance.now();
+  let asked = false; // the page asks `mover` first in a picture and calls update() after it, just before it draws: until then nothing moves on and the mark stays, or the blend follows nobody and every text on a bus shows twice
   function tick(own) {
-    if (ride.on && !own) return; // somebody rides: only their own step moves the time, once in a picture and before the eye is set, or the vehicle shakes round them. While the menu is open there is no step and all stands still
+    if ((ride.on || asked) && !own) return; // somebody rides: only their own step moves the time, once in a picture and before the eye is set, or the vehicle shakes round them. While the menu is open there is no step and all stands still
     const now = performance.now(), dt = Math.min((now - clock) / 1000, own ? .1 : .5); clock = now; time += dt;
     const { car, paused } = globalThis.walk ?? {}, you = ride.on || paused || car?.inside ? [] : [[eyeWas.x, -eyeWas.z]]; // who drives: the car counts, not the camera behind it
     if (car?.car?.p) { const { p } = car.car, h = car.car.heading(); for (const f of CAR.at) you.push([p[0] + f * Math.cos(h), p[1] + f * Math.sin(h), CAR.wide]); } // also when it stands somewhere, left alone
@@ -316,11 +320,11 @@ export async function addTrams(scene, kit) {
     ground: () => null,
     walls: [],
     posts: [],
-    solid: (x, y, r) => [...others.flatMap((o) => o.solid(x, y, r)), ...all.flatMap((o) => (o.p && !o.out && o.d < 60 && Math.hypot(x - o.p[0], y - o.p[1]) < 14 + r ? o.parts.flatMap(([p, u, [back, front, side]]) => { const more = r < .1 ? Math.min(AIR, o.gap - .0501) : 0, box = [back - more, front + more, side + more], f = (x - p[0]) * u[0] + (y - p[1]) * u[1], l = (y - p[1]) * u[0] - (x - p[0]) * u[1]; const inside = f > box[0] && f < box[1] && Math.abs(l) < box[2]; return inside && r > .1 ? [] : walls(p, u, box, o.z - 1, o.z + 4, o.t.v).filter((w) => inside || toLine(x, y, w) <= r); }) : []))], // somebody inside is let out; in the squares app/around.js feels with points (r .05), lets you come within 5 cm of any wall, and a point inside is in the wall
+    solid: (x, y, r) => [...others.flatMap((o) => o.solid(x, y, r)), ...all.flatMap((o) => (o.p && !o.out && o.d < 60 && Math.hypot(x - o.p[0], y - o.p[1]) < 14 + r ? o.parts.flatMap(([p, u, [back, front, side]]) => { const f = (x - p[0]) * u[0] + (y - p[1]) * u[1], l = (y - p[1]) * u[0] - (x - p[0]) * u[1], off = Math.hypot(Math.max(0, back - f, f - front), Math.max(0, Math.abs(l) - side)), box = [back, front, side], all = () => walls(p, u, box, o.z - 1, o.z + 4, o.t.v); /* the air is round at the corners: square, they caught on a corner that is not there */ return r < .1 ? (off <= r + Math.min(AIR, o.gap - .0501) ? all() : []) : off ? all().filter((w) => toLine(x, y, w) <= r) : []; }) : []))], // somebody inside is let out; in the squares app/around.js feels with points (r .05), lets you come within 5 cm of any wall, and a point inside is in the wall
     get moving() { tick(); return others.map((o) => o.moving(seen)).includes(true) || all.some((o) => { const { t, kind } = o; if (!(t.v > 0 || (t.doors > 0 && t.doors < 1)) || !pool[o.n].root) return false; const [x, y] = o.T().at(t.s); return Math.hypot(x - eyeWas.x, y + eyeWas.z) < kind.levels[2] && seen(x, y, o.z ?? eyeWas.y - 1.6); }); },
-    get mover() { tick(); let best = null; for (const o of shown()) if (o.t.v > 0 && o.d < (best?.d ?? 90)) best = o; if (best) pose(best, best.car.level); const m = others.map((o) => o.mover).filter(Boolean).sort((a, b) => a.d - b.d)[0]; const of = m && !(best?.d <= m.d) ? m : best && { frame: best.car.frame, matrix: best.car.group.matrixWorld }; mark(of?.frame); return of?.matrix ?? null; }, // the nearest one that moves, for the page's blend over time
+    get mover() { asked = false; tick(); asked = true; let best = null; for (const o of shown()) if (o.t.v > 0 && o.d < (best?.d ?? 90)) best = o; if (best) pose(best, best.car.level); const m = others.map((o) => o.mover).filter(Boolean).sort((a, b) => a.d - b.d)[0]; const of = m && !(best?.d <= m.d) ? m : best && { frame: best.car.frame, matrix: best.car.group.matrixWorld }; mark(of?.frame); return of?.matrix ?? null; }, // the nearest one that moves, for the page's blend over time
     update(eye) {
-      board ??= addBoard(globalThis.walk, ride); eyeWas.copy(eye); tick(); mark(null); // app/enter.js may come after the place. The page asks `mover` afterwards, but not while somebody drives
+      board ??= addBoard(globalThis.walk, ride); eyeWas.copy(eye); tick(); if (!asked) mark(null); asked = false; // app/enter.js may come after the place. Not asked: somebody drives, and the car is what the blend follows
       for (const n in pool) { pool[n].used = 0; pool[n].near = Infinity; }
       for (const o of all) {
         const p = pool[o.n], { t, kind } = o, T = o.T(), [x, y] = T.at(t.s); let d = Math.hypot(x - eye.x, y + eye.z, eye.y - (o.z ?? eye.y));
@@ -335,6 +339,10 @@ export async function addTrams(scene, kit) {
         if (car.glass) car.glass.opacity = ride.on === o ? .12 : 1; // from outside tinted and mirroring, from the seat a grey veil over the whole view
         car.group.visible = pose(o, level); follow(car);
         o.gap = o.p && o.parts ? Math.min(...o.parts.map(([p, u, [back, front, side]]) => { const f = (eye.x - p[0]) * u[0] + (-eye.z - p[1]) * u[1], l = (-eye.z - p[1]) * u[0] - (eye.x - p[0]) * u[1]; return Math.max(f - front, back - f, Math.abs(l) - side); })) : AIR; // metres from the eye to its paint: the air round it ends just before who stands closer, or step() feels walls on every side and lets them in; .0501, no more, or who keeps pushing gains a little with every step
+        if (!level) { // close up one sees nothing but window: from 3 m to 1 m it mirrors more and more, or who stands beside it seems to sit inside (shots/309)
+          const n = ride.on === o ? 0 : Math.max(0, Math.min(1, (3 - o.gap) / 2)); for (const [m, clear, mirror] of car.panes) { m.ior = 1.5 + (m === car.glass ? .8 : .3) * n; m.specularIntensity = mirror + (1 - mirror) * n; if (m !== car.glass) m.opacity = clear + (.88 - clear) * n; }
+          for (const q of car.veils) { q.visible = n > 0; q.material.uniforms.share.value = n; }
+        }
         o.out = o.p && !globalThis.walk?.car?.inside && Math.abs(eye.y - o.z) < 4 && within(o, eye.x, -eye.z, o.out ? .4 : -.02); // somebody inside it: it lets them through until they are clear of it, or they are held until it drives off. Not who drives: their camera may be inside while the car is not
         if (!(p.near < d)) { p.near = d; if (o.p) p.where.setFromCenterAndSize(v3.set(o.p[0], o.z + 1.5, -o.p[1]), ball.center.set(3, 3, 3)); }
         if (d < SHADE && car.group.visible && p.dark) { const q = (p.shades[p.used] ??= sheet(light, toSun, kind)); p.used++; over(q.mesh); q.mesh.visible = true; lay(o, q); }

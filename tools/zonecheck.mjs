@@ -8,7 +8,7 @@ import { walkPage } from './walkpage.mjs';
 const { values: o } = parseArgs({ options: { test: { type: 'boolean' }, place: { type: 'string' }, places: { type: 'string' }, out: { type: 'string' }, views: { type: 'string', default: '24' } } });
 if (o.test) { (await import('./zonecheck-rules.js')).test(assert); console.log('ZONECHECK RULES OK'); process.exit(0); }
 const report = { failed: {} }, save = () => writeFileSync(join(o.out, 'report.json'), JSON.stringify(report, null, 1));
-const w = await walkPage(o.places, { say: t => console.log(t) }), name = JSON.stringify(o.place);
+const w = await walkPage(o.places, { site: process.env.WALK, say: t => console.log(t) }), name = JSON.stringify(o.place);
 const ask = (file, call) => w.run(`import('/tools/${file}').then(m => m.${call})`);
 const step = async (key, work) => { const t = Date.now(); try { await work(); } catch (e) { report.failed[key] = String(e.message ?? e).split('\n')[0].slice(0, 300); console.log(key, 'failed:', e.message ?? e); } console.log(key, ((Date.now() - t) / 1000).toFixed(0), 's'); report.errors = w.errors; save(); };
 try {

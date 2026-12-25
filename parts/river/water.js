@@ -539,13 +539,29 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
     M = new THREE.Matrix4(),
     plane = new THREE.Vector4(),
     size = new THREE.Vector2();
-  function hidden(what, then) {
+  // a mirrored ray starts at the water and runs away from you: with no water on the way to a thing, it never shows in the mirror. True when you and all of it stand more than 20 m inland of the shore between (when you are far, its middle: all that is left of a square then are its quay edges, and their reflection lies on the river's side); not where the size is unknown or children hang on it
+  function inland(o, far) {
+    if (!o.isMesh || !o.frustumCulled || o.children.length) return false;
+    const ball = o.boundingSphere === undefined ? o.geometry.boundingSphere : o.boundingSphere;
+    if (!ball) return false;
+    Y.copy(ball.center).applyMatrix4(o.matrixWorld);
+    const r = far ? 0 : ball.radius * o.matrixWorld.getMaxScaleOnAxis(),
+      { x, z } = u.eye.value,
+      south = Math.min(-z, -Y.z - r) - 20,
+      west = Math.min(x, Y.x - r),
+      east = Math.max(x, Y.x + r);
+    return south > shoreAt(west) && south > shoreAt(east) && SHORE.every(([a, b]) => a < west || a > east || b < south);
+  }
+  let turn = 0;
+  function hidden(what, then, dry = 0) {
+    if (dry) turn = (turn + 1) % 40;
     // draw the scene without water, sky and see-through things
     // 'shade' also leaves out sheets with cut-out holes (the far ground over the river): the shadow drawing would fill the holes
     // 'solid' keeps those holes open: over the river such a sheet lies 1 m above the water and counted as land, up to a straight line at its last tile
     const off = [], cut = [], holes = (map, below) => { lookDown.uniforms.cut.value = map; lookDown.uniforms.holes.value = below; lookDown.uniformsNeedUpdate = true; };
     scene.traverseVisible((o) => {
       if (o === river || o === sky || (what && (o.isLight || !o.material ? false : o.material.transparent || o.material.isShaderMaterial || o.geometry?.isInstancedBufferGeometry)) || (what === 'shade' && o.material?.alphaTest && o.material.map && !o.isInstancedMesh)) off.push(o);
+      else if (dry && o.id % 40 !== turn && inland(o, dry > 150)) off.push(o); // a fortieth of them in every picture: what the card draws in the mirror for the first time must not all come at once by the shore
       else if (what === 'solid' && o.material?.alphaTest && o.material.map && !o.isInstancedMesh) cut.push([o, o.onBeforeRender, o.onAfterRender]);
     });
     for (const [o] of cut) { o.onBeforeRender = () => holes(o.material.map, o.material.alphaTest); o.onAfterRender = () => holes(null, 0); }
@@ -612,7 +628,7 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
     }
     (shade ? chart.shadeBox : chart.box).value.set(x, z, 1 / chart.size, chart.size);
   }
-  function reflect(renderer, camera) {
+  function reflect(renderer, camera, dry) {
     // the scene from as far below the water as you are above it, only what stands out of the water
     renderer.getDrawingBufferSize(size).multiplyScalar(0.5).floor();
     if (mirror.width !== size.x || mirror.height !== size.y) mirror.setSize(size.x, size.y);
@@ -652,7 +668,7 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
     hidden('', () => {
       renderer.setRenderTarget(mirror);
       renderer.render(scene, mirrorCam);
-    });
+    }, dry);
   }
   function heavens(renderer) {
     // the page's own sky as light from every side, without the sun's disc: that one glitters by itself
@@ -783,7 +799,8 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
       const every = u.mirrorOn.value > 0 ? (off > 150 && !covered ? 3 : 1) : !low ? 0 : now < until ? 60 : covered && off < 1000 ? 10 : 0;
       if (!every) age = Infinity;
       else if (stale(camera, every)) {
-        reflect(renderer, camera);
+        // the unseen pictures keep what stands inland, they are there to draw everything once
+        reflect(renderer, camera, u.mirrorOn.value > 0 && !covered ? off : 0);
         moved = true;
       }
       fresh = false;

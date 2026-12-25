@@ -12,7 +12,7 @@ from kit import MATS, Front, Model, beam, lathe
 from floors import PLAT_Z, height, line
 P = ROOT / 'parts'; ONE = (1, 1, 1)
 MATS.update(swim=MATS['plain'], white_wall=((1.42, 1.56, 2.06), *MATS['plaster'][1:]), bank=(ONE, .85, HERE / 'tex/bank_c.webp', HERE / 'tex/bank_n.webp', 5), paint=(ONE, .8, None, MATS['plaster'][3], 2.6), rib=(ONE, .6, HERE / 'tex/rib_c.webp', None, 1), clear=((.80, .88, .88), .08, None, None, 1, 'both', .5), boulder=(ONE, .75, P / 'maat/tex/stone_c.webp', P / 'maat/tex/stone_n.webp', 1.3), lawn=(ONE, .95, HERE / 'tex/lawn_c.webp', HERE / 'tex/lawn_n.webp', 5), concrete=(ONE, .9, P / 'docas/tex/concrete_c.webp', P / 'docas/tex/concrete_n.webp', 4), plank=(ONE, .8, P / 'docas/tex/plank_c.webp', P / 'docas/tex/plank_n.webp', 2.5),
-    ballast=(ONE, .95, P / 'ccb/tex/ballast_c.webp', P / 'ccb/tex/ballast_n.webp', 2), panel=(ONE, .25, HERE / 'tex/panel_c.webp', None, 1), mesh=((.55, .58, .56), .6, P / 'ccb/tex/mesh_c.webp', None, .5, 'both', .35), steps=MATS['calcada'], platform=MATS['slab'], edge=MATS['kerb'], path=MATS['asphalt'], deck=(ONE, .8, P / 'docas/tex/concrete_c.webp', None, 4), dark=((.02, .022, .025), .5, None, None, 1), steel=(ONE, .35, None, None, 1))
+    track=(ONE, .95, P / 'alcantara/tex/track_b.webp', P / 'alcantara/tex/track_n.webp', 1), ballast=(ONE, .95, P / 'ccb/tex/ballast_c.webp', P / 'ccb/tex/ballast_n.webp', 2), panel=(ONE, .25, HERE / 'tex/panel_c.webp', None, 1), mesh=((.55, .58, .56), .6, P / 'ccb/tex/mesh_c.webp', None, .5, 'both', .35), steps=MATS['calcada'], platform=MATS['slab'], edge=MATS['kerb'], path=MATS['asphalt'], deck=(ONE, .8, P / 'docas/tex/concrete_c.webp', None, 4), dark=((.02, .022, .025), .5, None, None, 1), steel=(ONE, .35, None, None, 1))
 WALLS, POSTS = [], []
 WHITE, CREAM, GREY, RED, TILE = (.74, .73, .69), (.72, .66, .50), (.42, .43, .43), (.22, .035, .03), (.95, .62, .42)
 def bump(a, b, z0, z1): WALLS.extend([[round(float(v), 2) for v in (*p[:2], *q[:2], z0, z1)] for p, q in ((a, b), (b, a))])
@@ -207,19 +207,17 @@ TRACKS = _tracks(); MID = LineString([np.mean([TRACKS[0].interpolate(t, True).co
 if MID.coords[0][0] > MID.coords[-1][0]: MID = LineString(list(MID.coords)[::-1])      # runs west to east
 def way(l, s): p, q = np.array(l.interpolate(max(0, s - 1)).coords[0]), np.array(l.interpolate(min(l.length, s + 1)).coords[0]); d = (q - p)/np.linalg.norm(q - p); return np.array(l.interpolate(s).coords[0]), d, np.array((-d[1], d[0]))
 def bed(x, y): h = height(x, y, -6.2); return h[0] if h else -6.7
+_shared = None
+def shared():      # the railway all river places share (parts/vehicles/track.py)
+    global _shared
+    if _shared is None: from importlib import util; s = util.spec_from_file_location('track', P / 'vehicles/track.py'); _shared = util.module_from_spec(s); s.loader.exec_module(_shared)
+    return _shared
+def rail_bed(x, y):      # our own ground; towards Junqueira the shared height, so that the rails run through
+    x, y = np.atleast_1d(x), np.atleast_1d(y); w = np.clip((x + 4990)/50, 0, 1); return shared().bed(x, y)*w + np.array([bed(*q) for q in zip(x, y)])*(1 - w)
 def railway(m, fine):
-    """Two tracks, gauge 1.668, contact wire on portals (photos 1519, 1763, 1765). shortcut: our own plain track until parts/santos has its railway repeat."""
-    for l in TRACKS:
-        S = np.arange(0, l.length, 8. if fine else 40.); S = np.r_[S, l.length]; W = [way(l, s) for s in S]; Z = [bed(*w[0]) for w in W]
-        for k in (-.87, .87):
-            for (p, d, n), (q, e, o), a, b in zip(W, W[1:], Z, Z[1:]):
-                u, v = p + n*k, q + o*k; c = (.32, .30, .28)
-                if not fine: m.quad('plain', *((*(x + y_*.06*s), z + .1) for x, y_, s, z in ((u, n, -1, a), (v, o, -1, b), (v, o, 1, b), (u, n, 1, a))), col=c); continue
-                m.quad('steel', *((*(x + y_*.036*s), z + .20) for x, y_, s, z in ((u, n, -1, a), (v, o, -1, b), (v, o, 1, b), (u, n, 1, a))), col=(.55, .54, .52))
-                for s in (-1, 1): r = [(*(u + n*.036*s), a), (*(v + o*.036*s), b), (*(v + o*.036*s), b + .20), (*(u + n*.036*s), a + .20)]; m.quad('plain', *(r if s < 0 else r[::-1]), col=(.10, .055, .035))
-        if fine:
-            for s in np.arange(.3, l.length, .62):
-                p, d, n = way(l, s); z = np.interp(s, S, Z) + .035; c = np.array((.36, .35, .33))*(.85 + .3*((s*7.3) % 1)); a, b = d*.12, n*1.25; q = [p - a - b, p + a - b, p + a + b, p - a + b]; m.quad('plain', *((*x, z) for x in q), col=c); m.quad('plain', (*q[1], z - .06), (*q[2], z - .06), (*q[2], z), (*q[1], z), c*.7); m.quad('plain', (*q[3], z - .06), (*q[0], z - .06), (*q[0], z), (*q[3], z), c*.7)
+    """Two tracks, gauge 1.668, contact wire on portals (photos 1519, 1763, 1765). Ballast, sleepers and rails: the shared ones."""
+    got = shared().railway(F.OUT, rail_bed, clear=F.OUT, fine=fine)
+    for k, mat in (('bed', 'track'), ('iron', 'plain')): T_, C_, U_ = got[k].get(); m.tris(mat, T_, C_, U_)
     prev = None
     for s in np.r_[np.arange(12, MID.length - 5, 46.)]:      # portals and wires
         p, d, n = way(MID, s); w = 6.6 if -5540 < p[0] < -5240 else 4.6
@@ -240,7 +238,9 @@ def railway(m, fine):
     for side in (-1, 1):
         for a in np.arange(0, MID.length - 1, 12.):
             q = []
-            for s in (a, min(a + 12, MID.length)): p, d, n = way(MID, s); q.append(p + n*side*5.05)
+            for s in (a, min(a + 12, MID.length)): p, d, n = way(MID, s); q.append(p + n*side*(5.05 + np.interp(p[0], (-5110, -5075), (0, 1.6 if side > 0 else .15))))      # Junqueira's fence stands there
+            q = LineString(q).intersection(F.OUT.buffer(.3)); q = max(getattr(q, 'geoms', [q]), key=lambda g: g.length); q = [np.array(v) for v in q.coords]
+            if len(q) < 2: continue
             if any(P_.distance(Point(v)) < 2.6 for P_ in (F.PLAT_N, F.PLAT_S) for v in q): continue
             rail(m, [(*v, ground(*v, -5.9)) for v in q], 1.15, (.12, .24, .17), 2.4, True, True, .025, fine)
 def station(m, fine):

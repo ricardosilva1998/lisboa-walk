@@ -29,8 +29,8 @@ for k, d in P.items():
         continue
     lost = shapely.difference(shapely.polygons(T[i]), g)
     lost = [q for q in shapely.get_parts(unary_union(lost).buffer(-0.15)) if q.area > 0.5]
-    rest += sum(q.area for q in lost)
+    rest += 0 if d.get("marks") else sum(q.area for q in lost)  # marks take whole triangles on purpose
     if lost:
         lost.sort(key=lambda q: -q.area)
-        print(f"{k:20} {sum(q.area for q in lost):7.1f} m2 in {len(lost)} spots, largest", [(round(q.area, 1), round(q.centroid.x, 1), round(q.centroid.y, 1)) for q in lost[:4]])
+        print(f"{k:20} {sum(q.area for q in lost):7.1f} m2 in {len(lost)} spots, largest", [(round(q.area, 1), round(q.centroid.x, 1), round(q.centroid.y, 1)) for q in lost[:4]], "marks: meant to go" if d.get("marks") else "")
 print(f"{len(T)} ground triangles, {rest:.0f} m2 lost beyond hidden areas")

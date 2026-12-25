@@ -1,5 +1,19 @@
 [
  {
+  "version": 11.3,
+  "date": "2026-12-25",
+  "when": "25 December, afternoon",
+  "title": "A calm start and a calm walk",
+  "picture": "news-113.webp",
+  "lines": [
+   "No more long stops: from Rossio to the river, not one was longer than 0.2 seconds on our Windows test PC. Before, they added up to several seconds.",
+   "From opening the game to walking in the Rossio: about 50 instead of 70 seconds on the same PC.",
+   "The flight down to the square is clear now, without the blur.",
+   "Houses in the Baixa cast their proper shadows; the sun no longer shines through some walls.",
+   "Next: the metro at Rossio, and a car you can drive."
+  ]
+ },
+ {
   "version": 11.2,
   "date": "2026-12-24",
   "when": "24 December, late night",

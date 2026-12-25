@@ -13,7 +13,7 @@ const TRACKS = [
 const MIDDLE = [-680, 510], STOP = [-626.3, 526.6], SIGN = [-606.4, 473.9], SIGNS = ['↑ Cais do Sodré', '↑ Bairro Alto', '↑ Chiado', 'R. Século →', 'S. Bento →'];
 // nothing of this in these rounds [x, y, radius]: cedar and its benches, monument, basin with its fence, fig, the two kiosks, playground
 const KEEP = [...[[-672, 520.12], [-657.62, 520.5], [-690, 532.25], [-712, 540], [-720.12, 484.75], [-666, 484], [-674.75, 501.4], [-648.35, 497.9]].map(([x, y]) => [x, y, 2.2]), // benches and busts of things.py
-  [-727, 470.4, 2.5], [-655.9, 546.2, 2.5], [-637.8, 522.9, 2.5], [-586.8, 446.4, 2], // gaps where mapped ways go through (near.check.mjs)
+  [-634.9, 530.8, 1.5], [-621, 482.2, 2.4], [-727, 470.4, 2.5], [-655.9, 546.2, 2.5], [-637.8, 522.9, 2.5], [-586.8, 446.4, 2], // gaps where mapped ways go through (near.check.mjs)
   [-661.6, 499.1, 15], [-644, 487.6, 7], [-690, 503.2, 15], [-690.7, 549.1, 9], [-618.6, 487, 4.5], [-701.5, 587.7, 4.5], [-731, 508, 9]];
 const IRON = [.022, .045, .033], DARK = [.015, .018, .017], WOOD = [.14, .034, .018], PANE = [.42, .40, .30], BIN = [.02, .06, .04], WHITE = [.75, .74, .70], YELLOW = [.75, .52, .04];
 
@@ -32,6 +32,9 @@ const mastShape = () => mergeGeometries([tube(.17, .13, .9, -.05, 6, IRON), tube
   tube(.06, .24, .22, 7.5, 8, IRON, false), tint(new THREE.CircleGeometry(.2, 8).rotateX(Math.PI / 2).translate(0, 7.49, 1.7), PANE)].map((g, i) => (i === 4 ? g.translate(0, 0, 1.7) : g)));
 const postShape = () => mergeGeometries([tube(.055, .042, .86, -.03, 6, DARK), tint(new THREE.SphereGeometry(.068, 6, 4).translate(0, .87, 0), DARK)]);
 const binShape = () => mergeGeometries([tube(.17, .21, .78, -.02, 8, BIN), tube(.23, .2, .08, .74, 8, DARK, false), tube(.03, .03, 1.05, -.02, 4, DARK).translate(0, 0, -.25)]);
+// blue square with a white triangle, at the zebras (photo 116); grey cabinet with a plinth (photo 24)
+const crossingShape = () => mergeGeometries([tube(.03, .03, 2.7, -.03, 6, [.32, .33, .34]), box(.6, .6, .03, 0, 2.55, .04, [.02, .09, .36]), tint(new THREE.CircleGeometry(.27, 3, Math.PI / 2).translate(0, 2.5, .058), WHITE), box(.05, .2, .004, 0, 2.5, .06, DARK), box(.6, .6, .01, 0, 2.55, .02, [.30, .31, .32])]);
+const cabinetShape = () => mergeGeometries([box(.86, .12, .4, 0, .04, 0, [.30, .29, .27]), box(.8, 1.15, .34, 0, .66, 0, [.34, .36, .35]), box(.86, .05, .42, 0, 1.25, 0, [.40, .42, .41]), box(.012, 1.05, .01, 0, .66, .172, DARK), box(.03, .12, .02, .06, .72, .175, DARK)]);
 const stopShape = () => mergeGeometries([tube(.035, .035, 2.55, -.03, 6, DARK), box(.36, .5, .05, 0, 2.72, 0, YELLOW), box(.3, .14, .056, 0, 2.62, 0, DARK), box(.3, .42, .03, 0, 1.45, .03, WHITE)]);
 // hedge: one metre of clipped box, its top and sides uneven; bush: a lumpy ball, radius 1
 function lumpy(g, k) { const p = g.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const q = 1 + k * Math.sin(v.x * 9.1 + v.y * 5.3) * Math.sin(v.z * 7.7 + v.y * 8.9 + 1); if (v.y > -.03) p.setXYZ(i, v.x, v.y * q, v.z * q); } g.computeVertexNormals(); return g; }
@@ -50,7 +53,7 @@ function loops(at, { v, f }) {
 function along(line, step, from = step / 2) { const out = []; let gone = from; for (let i = 1; i < line.length; i++) { const [a, b] = [line[i - 1], line[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (!l) continue; const ux = (b[0] - a[0]) / l, uy = (b[1] - a[1]) / l; for (; gone < l; gone += step) out.push([a[0] + ux * gone, a[1] + uy * gone, ux, uy]); gone -= l; } return out; }
 const cross = (ax, ay, bx, by, [cx, cy, dx, dy]) => { const d = (bx - ax) * (dy - cy) - (by - ay) * (dx - cx); if (Math.abs(d) < 1e-9) return null; const t = ((cx - ax) * (dy - cy) - (cy - ay) * (dx - cx)) / d, u = ((cx - ax) * (by - ay) - (cy - ay) * (bx - ax)) / d; return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? t : null; };
 
-export function street({ plan, ground, material, leaves }) {
+export function street({ plan, ground, material }) {
   const posts = [], walls = [], things = [], made = new Map(), group = Object.assign(new THREE.Group(), { name: 'pr street' }), geometries = [], textures = [];
   const Z = (x, y) => ground(x, y)?.z, kind = (x, y) => ground(x, y)?.kind, road = (x, y) => /asphalt|sett/.test(kind(x, y) ?? '');
   const free = (x, y, r = 0) => KEEP.every(([a, b, c]) => Math.hypot(x - a, y - b) > c + r) && plan.trees.every(([a, b]) => Math.hypot(x - a, y - b) > .8 + r);
@@ -98,6 +101,10 @@ export function street({ plan, ground, material, leaves }) {
     if (hit) { spans++; line(v(X, Y, z + 6.5), v(X - nx * reach, Y - ny * reach, z + 6.5), .2); }
   }
   const zebra = []; { const { v: p } = plan.mesh.paint; for (let i = 0; i < p.length; i += 3) zebra.push([plan.at[0] + p[i] / 100, plan.at[1] + p[i + 1] / 100]); }
+  // one sign and, at every third, a cabinet beside a zebra, on the pavement .4 m behind the kerb
+  { const middles = []; for (const p of zebra) { const m = middles.find((q) => Math.hypot(q.x / q.n - p[0], q.y / q.n - p[1]) < 7); if (m) { m.x += p[0]; m.y += p[1]; m.n++; } else middles.push({ x: p[0], y: p[1], n: 1 }); }
+    middles.forEach((q, i) => { const [x, y] = [q.x / q.n, q.y / q.n]; if (Math.hypot(x + 624, y - 527) < 9) return; /* the tram stop: mapped paths on both sides */ let best = null; for (let k = 0; k < 24; k++) { const [ux, uy] = [Math.cos(k * .2618), Math.sin(k * .2618)]; for (let d = 1; d < 9; d += .2) if (kind(x + ux * d, y + uy * d) === 'calcada') { const [X, Y] = [x + ux * (d + .45), y + uy * (d + .45)]; if (kind(X, Y) === 'calcada' && apart(zebra, X, Y, 2.3) && apart([...masts, ...plan.posts], X, Y, .9) && free(X, Y) && (!best || d < best[0])) best = [d, X, Y, ux, uy]; break; } }
+      if (!best) return; const [, X, Y, ux, uy] = best; put('crossing', stand(X, Y, Z(X, Y), -uy, ux)); thing('crossing', X, Y, .06, 2.8); if (i % 3 === 1) { const [a, b] = [X + ux * .5 + uy * 1.6, Y + uy * .5 - ux * 1.6]; if (kind(a, b) === 'calcada' && free(a, b) && apart([...masts, ...plan.posts, ...zebra], a, b, 1.2)) { put('cabinet', stand(a, b, Z(a, b), -ux, -uy)); thing('cabinet', a, b, .42, 1.3); } } }); }
   const bollards = [];
   for (const q of along(TRACKS[1], 1.9)) for (const side of [1, -1]) {
     const [x, y] = q, [gx, gy] = garden(q, x, y), [nx, ny] = [gx * side, gy * side], d = toKerb(x, y, nx, ny); if (d === null) continue;
@@ -117,8 +124,8 @@ export function street({ plan, ground, material, leaves }) {
   const boards = mergeGeometries([0, Math.PI].map((turn) => new THREE.PlaneGeometry(1.3, .82).translate(0, 0, .06).rotateY(turn).translate(0, 2.85, 0))).applyMatrix4(face);
 
   const paint = material({ name: 'pr_street', vertexColors: true, roughness: .6, metalness: .2 });
-  const green = material({ name: 'pr_hedge', map: leaves, color: new THREE.Color(.62, .72, .5), roughness: .95 });
-  const SHAPES = { lamp: lampShape, bench: benchShape, mast: mastShape, post: postShape, bin: binShape, stop: stopShape, signpost: () => mergeGeometries([tube(.06, .06, 3.3, -.03, 6, DARK), box(1.34, .86, .1, 0, 2.85, 0, DARK)]), hedge: hedgeShape, bush: bushShape };
+  const green = material({ name: 'pr_hedge', color: new THREE.Color(.05, .08, .03), roughness: .95 });
+  const SHAPES = { lamp: lampShape, bench: benchShape, mast: mastShape, post: postShape, bin: binShape, stop: stopShape, crossing: crossingShape, cabinet: cabinetShape, signpost: () => mergeGeometries([tube(.06, .06, 3.3, -.03, 6, DARK), box(1.34, .86, .1, 0, 2.85, 0, DARK)]), hedge: hedgeShape, bush: bushShape };
   for (const [name, list] of made) { const geo = SHAPES[name](), o = new THREE.InstancedMesh(geo, /hedge|bush/.test(name) ? green : paint, list.length); list.forEach((m, i) => o.setMatrixAt(i, m)); o.name = 'pr st ' + name; o.castShadow = o.receiveShadow = true; geometries.push(geo); group.add(o); }
   const signs = new THREE.Mesh(boards, material({ name: 'pr_signs', map, roughness: .5 })); signs.name = 'pr st sign names';
   const wireMaterial = new THREE.LineBasicMaterial({ color: 0x1c1d20 }), wires = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(wire), wireMaterial); wires.name = 'pr st wires'; group.add(signs, wires); geometries.push(boards, wires.geometry);

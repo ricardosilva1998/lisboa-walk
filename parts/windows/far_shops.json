@@ -1,0 +1,22 @@
+{
+ "parts/chiado/rows.js": [
+  [
+   "import { flatWindows } from '../windows/glass.js';",
+   "import { flatWindows } from '../windows/glass.js';\nimport { farShops } from '../windows/far_shops.js';"
+  ],
+  [
+   "spans = [], v = new THREE.Vector3(), srgb = c => (c / 255) ** 2;",
+   "spans = [], v = new THREE.Vector3(), n1 = new THREE.Vector3(), srgb = c => (c / 255) ** 2;"
+  ],
+  [
+   "g.index.array.forEach((v, i) => idx.push(n0 + (bars.has(i - i % 6) ? 0 : v))); g.dispose(); }",
+   "g.index.array.forEach((v, i) => idx.push(n0 + (bars.has(i - i % 6) ? 0 : v))); g.dispose();\n    for (const [a, e, lo, hi, o, c0, c1] of farShops(raised(f), GOODS)) { const k = pos.length / 3; idx.push(k, k + 1, k + 2, k, k + 2, k + 3); n1.set(1, 0, 0).transformDirection(M);      // shop openings: door, shutter or window instead of distant()'s black rectangle\n      for (const [y, z] of [[a, lo], [e, lo], [e, hi], [a, hi]]) { v.set(...within(f, o, y), b.lift(y, z)).applyMatrix4(M); pos.push(v.x, v.y, v.z); nor.push(n1.x, n1.y, n1.z); col.push(...z === lo ? c0 : c1); bar.push(0, 0); if (across) { win.push(0, 0, 0, 0); wid.push(0); } } } spans.at(-1)[1] = idx.length; }"
+  ]
+ ],
+ "parts/baixa_cross/cross.js": [
+  [
+   "const shops = rows && /^cross_/.test(place) ? shopfaces(rows, kit.defines) : null;",
+   "const shops = null;      // farMesh() paints them itself now (parts/windows/far_shops.js)"
+  ]
+ ]
+}

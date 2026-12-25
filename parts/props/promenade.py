@@ -20,10 +20,13 @@ def bench():
     return paint
 
 def litter_bin():
-    return [H.cyl(0, 0, 0, .06, .2, DARK, 10), H.cyl(0, 0, .06, .82, .23, DARK, 10, .25), H.cyl(0, 0, .82, .86, .27, STEEL, 10), H.cyl(0, 0, .86, .88, .21, (.004, .004, .004), 10)]
+    n = 20; ring = lambda r, z: [(r * np.cos(a), r * np.sin(a), z) for a in np.arange(n) * 2 * np.pi / n]
+    def band(r0, z0, r1, z1, c): a, b = ring(r0, z0), ring(r1, z1); return H.flat(H.quads([[a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]] for i in range(n)]), c)
+    return [band(.2, 0, .2, .06, DARK), band(.2, .06, .23, .06, DARK), band(.23, .06, .25, .80, DARK), band(.25, .80, .27, .81, STEEL), band(.27, .81, .27, .86, STEEL), band(.27, .86, .21, .86, STEEL), band(.21, .86, .21, .62, (.010, .010, .011)), H.flat(H.fan(ring(.21, .62)), (.006, .006, .006))]      # open mouth
 
 def cycle_stand():
-    return [H.tube([(-.35, 0, 0), (-.35, 0, .68), (-.3, 0, .76), (-.2, 0, .8), (.2, 0, .8), (.3, 0, .76), (.35, 0, .68), (.35, 0, 0)], .025, STEEL)]
+    bend = [(.23 + .12 * np.cos(a), 0, .68 + .12 * np.sin(a)) for a in np.linspace(0, np.pi / 2, 5)]
+    return [H.tube([(-.35, 0, 0)] + [(-x, y, z) for x, y, z in bend] + bend[::-1] + [(.35, 0, 0)], .025, STEEL, 8)]
 
 def quay_lamp():
     spec = importlib.util.spec_from_file_location('quay', HERE / 'quay.py'); Q = importlib.util.module_from_spec(spec); spec.loader.exec_module(Q); T, C = Q.lamp()
@@ -41,7 +44,7 @@ if __name__ == '__main__':
     g = H.G.Glb(); mat = g.material('kit_promenade', .65, metal=.15); tris = {}
     H.PIECES.update(bench=dict(paint=bench()), bin=dict(paint=litter_bin()), cycle_stand=dict(paint=cycle_stand()), lamp_two_arm=dict(paint=quay_lamp()), flood_mast=dict(paint=flood_mast()))
     for name, by in H.PIECES.items():
-        tris[name] = g.mesh(name, np.concatenate([s[0] for s in by['paint']]), np.concatenate([s[1] for s in by['paint']]), mat)
-    assert 20 * tris['bench'] + 15 * tris['bin'] + 10 * tris['cycle_stand'] < 9000, tris
+        tris[name] = g.mesh(name, np.concatenate([s[0] for s in by['paint']]), np.concatenate([s[1] for s in by['paint']]), mat, smooth=dict(bin=.75, cycle_stand=1.).get(name, 0))
+    assert 20 * tris['bench'] + 15 * tris['bin'] + 10 * tris['cycle_stand'] < 13000, tris
     g.save(HERE / 'promenade.glb'); print(tris)
     if '--draw' in sys.argv: H.draw(sys.argv[sys.argv.index('--draw') + 1], Image.new('RGB', (8, 8)), dict(bench=2., bin=4., cycle_stand=5.2, lamp_two_arm=7., flood_mast=8.6))

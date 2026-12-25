@@ -1,0 +1,19 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
+// Lawn, wall and bare ground of skin.js at the places of skinshot.json.   python3 tools/slot.py --pics node parts/props/skinshot.mjs <site folder> <out> [name,...|-] [views.json]; BENCH=1 also measures ms per frame. A view may hold a 4th entry: things to set down there first, [['props/road_kit.glb#lamp', x, y, turn in degrees], ...]      (CHROME: tools/walkpage.mjs)
+import { spawn } from 'node:child_process'; import { mkdirSync, readFileSync } from 'node:fs'; import { resolve } from 'node:path'; import { walkPage } from '../../tools/walkpage.mjs';
+const [site, out, only, views = 'parts/props/skinshot.json'] = process.argv.slice(2), V = JSON.parse(readFileSync(views)), PORT = 50000 + process.pid % 8000, server = spawn('python3', ['tools/serve.py', PORT, resolve(site)], { stdio: 'ignore' }); process.on('exit', () => server.kill()); mkdirSync(out, { recursive: true });
+const w = await walkPage('vehicles', { width: 1280, height: 853 }), sleep = ms => new Promise(r => setTimeout(r, ms)); let bad = 0;
+try {
+  w.errors.length = 0; await w.run(`location.href = 'http://127.0.0.1:${PORT}/city/?nobrands&places=${JSON.parse(readFileSync(site + '/app/places.json')).join()}'`);
+  for (let i = 0; !(await w.run(`location.port === '${PORT}' && !!window.city?.square?.town?.spots`).catch(() => false)); i++) { if (i > 300) throw new Error('the package did not get ready: ' + w.errors.join('\n')); await sleep(300); }
+  await w.run(`document.querySelectorAll('p').forEach(p => { p.style.display = 'none'; })`);
+  for (const [n, [pos, look, mm, things]] of Object.entries(V)) { if (only && only !== '-' && !only.split(',').includes(n)) continue;
+    await w.go(pos, look, mm);
+    for (let i = 0; i < 100; i++) { if (await w.run(`(() => { const s = city.square.town.spots, l = [...s.all].sort((a, b) => a.d - b.d).slice(0, 2); return !s.busy && l.every(p => p.full || p.d > 150); })()`)) break; await sleep(300); }
+    if (things) console.log(n, 'set down at', JSON.stringify(await w.run(`(async () => { const THREE = await import('three'), { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'), G = window.kits ??= {}, S = city.square.town.scene, out = []; const all = ${JSON.stringify(things)}, ray = new THREE.Raycaster(); S.updateMatrixWorld(true);
+      const heights = all.map(([, x, y]) => { ray.set(new THREE.Vector3(x, ${pos[2]} - .8, -y), new THREE.Vector3(0, -1, 0)); const h = ray.intersectObject(S, true).find(h => h.face && h.object.visible); return h?.point.y ?? null; });
+      for (const [i, [what, x, y, turn = 0]] of all.entries()) { const [f, k] = what.split('#'), g = (G[f] ??= await (async () => { const g = await new GLTFLoader().loadAsync('/parts/' + f); if (/road_kit/.test(f)) (await import('/parts/props/skin.js')).used(g.scene); return g; })()).scene.getObjectByName(k).clone(); if (heights[i] === null) { out.push(k + ' NO GROUND'); continue; } g.traverse(o => { o.castShadow = o.receiveShadow = true; }); g.position.set(x, heights[i], -y); g.rotation.y = turn * Math.PI / 180; S.add(g); out.push(k + ' ' + heights[i].toFixed(2)); } await city.bench(3); return out; })()`)));
+    await sleep(2500); await w.shot(`${out}/${n}.jpg`); const i = await w.run(`(() => { const i = city.renderer.info.render; return [(i.triangles / 1e6).toFixed(2) + ' M', i.calls + ' draws', 'exposure ' + city.renderer.toneMappingExposure]; })()`); if (process.env.BENCH) i.push((await w.run('(async () => { await city.bench(40); const t = []; for (let k = 0; k < 12; k++) t.push((await city.bench(30)).msPerFrame); return Math.min(...t); })()')).toFixed(2) + ' ms a frame'); console.log(n, i.join(', ')); }
+  console.log('page errors:', w.errors.length, [...new Set(w.errors)].slice(0, 6).join('\n')); bad += w.errors.length;
+} finally { await w.close(); }
+process.exit(bad ? 1 : 0);

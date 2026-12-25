@@ -1,0 +1,157 @@
+# Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
+"""A small city of its own round one place that lies far from the rest: a circle, built by the same scripts in a folder of its own, far/cache/small/<name>/ (parts of the repo are links, the scripts copies).
+python3 far/small.py luz|alvalade      then: python3 tools/slot.py sh far/small.sh luz|alvalade
+The circle is far/cache/small/<name>/far/data/area.json, which ground.py reads instead of its own list."""
+
+import json, math, pathlib, shutil, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
+PIECES = {"saldanha": [(-1110.1, 2371.5), (541.1, 1831.8), (1162.5, 3732.8), (-488.7, 4272.5)]}  # the rest of Lisbon, piece by piece (docs/rest-of-lisbon.md): the first side lies on the big city's edge
+SMALL = {"luz": (-2401.3, 5325.9, 400), "alvalade": (-134.0, 5580.9, 400)}  # x, y, metres; agreed with "stadiums"
+
+
+def link(at, to):
+    at.parent.mkdir(parents=True, exist_ok=True)
+    if not at.is_symlink():
+        at.symlink_to(to)
+
+
+def edge(a, b):  # the big city's own ground along the line a, b: x, y and the height under its pavements, a point at every corner of its triangles
+    import gzip, struct
+    import numpy as np
+
+    index = json.loads((HERE / "cache/uncut/index.json").read_text())
+    a, b = np.array(a), np.array(b)
+    u = (b - a) / np.hypot(*(b - a))
+    low = {"asphalt", "sett", "tram", "rail", "ballast", "tram_up"}
+    out = []
+    for t in index["tiles"]:
+        raw = gzip.decompress((HERE / f"cache/uncut/{t[0]}.tile").read_bytes())
+        h = struct.unpack_from("<I", raw)[0]
+        head = json.loads(raw[4 : 4 + h])
+        n, m, o = head["n"], head["m"], 4 + h
+        v = np.frombuffer(raw, "<u2", 4 * n, o).reshape(-1, 4)[:, :3] * (0.01, 0.01, 0.004) + (t[1] - 128, t[2] - 128, -20)
+        k = np.frombuffer(raw, "u1", n, o + 10 * n)
+        d = v[:, :2] - a
+        s, off = d @ u, d[:, 0] * -u[1] + d[:, 1] * u[0]
+        on = (np.abs(off) < 0.08) & (s > -0.05) & (s < np.hypot(*(b - a)) + 0.05) & (np.array(index["kinds"])[k] != "stone")
+        out += [(s[i], *v[i, :2], v[i, 2] - (0 if index["kinds"][k[i]] in low else 0.02 if index["kinds"][k[i]] == "pool" else 0.12)) for i in np.flatnonzero(on)]
+    out = np.array(sorted(out))
+    s, p, z = [], [], []
+    for g in np.split(out, np.flatnonzero(np.diff(out[:, 0]) > 0.02) + 1):
+        zs = np.sort(g[:, 3])
+        if np.ptp(zs) > 0.05:
+            print(f"edge at {g[0, 0]:.1f} m: heights from {zs[0]:.2f} to {zs[-1]:.2f}, the lower one counts")
+            zs = zs[zs < zs[0] + 0.05]
+        s.append(g[:, 0].mean()), p.append(g[:, 1:3].mean(0)), z.append(zs.mean())  # they stand up to 5 cm beside the straight line
+    print(f"edge: {len(s)} points, {z[0]:.1f} to {z[-1]:.1f} m, the longest gap {np.diff(s).max():.1f} m")
+    return [[*q.round(3).tolist(), round(float(h), 3)] for q, h in zip(p, z)]
+
+
+def folder(name):
+    root = HERE / "cache/small" / name
+    far = root / "far"
+    for d in ("data", "cache/checks", "tiles", "shots"):
+        (far / d).mkdir(parents=True, exist_ok=True)
+    for f in [*HERE.glob("*.py"), HERE / "tiles.js", HERE / "make.sh", HERE / "ways.mjs"]:
+        shutil.copy2(f, far)
+    if (HERE / "cache/look/piece-tiles.js").exists():  # its colours (look/piece.py) are read by houses.py and sheet.py
+        shutil.copy2(HERE / "cache/look/piece-tiles.js", far / "tiles.js")
+    for d in ("tools", "city", "reference", "layout.json"):
+        link(root / d, ROOT / d)
+    link(far / "data/trees.glb", HERE / "data/trees.glb")
+    link(far / "cache/around.npz", HERE / "cache/around.npz")
+    (root / "app").mkdir(exist_ok=True)
+    return root, far
+
+
+def piece(name):
+    from map import back
+    import fetch
+
+    p = PIECES[name]
+    root, far = folder(name)
+    a, b = p[:2]
+    line = edge(a, b)
+    on = [q[:2] for q in line if min(math.dist(q[:2], a), math.dist(q[:2], b)) > 0.3]  # the outline has a corner wherever the big city has one
+    (far / "data/area.json").write_text(json.dumps({"polygon": [a, *on, *p[1:]]}))
+    n = (b[1] - a[1], a[0] - b[0])
+    k = 60 / math.hypot(*n)
+    back_ = [[round(q[0] + n[0] * k, 3), round(q[1] + n[1] * k, 3)] for q in (b, a)]  # 60 m into the big city: there it stands as a place of its own
+    here = root / "parts/edge"
+    here.mkdir(parents=True, exist_ok=True)
+    (here / "seam.json").write_text(json.dumps(line + [[*q, 0] for q in back_]))
+    (here / "place.json").write_text(json.dumps({"name": "the big city", "outline": [list(a), list(b), *back_]}))
+    if (plan := HERE.parent / f"parts/roads_plan/{name}.json").exists():
+        (here / "roads.json").write_bytes(plan.read_bytes())
+        (here / "tubes.py").write_bytes((HERE.parent / "parts/roads_plan/tubes.py").read_bytes())
+    (here / "city.json").write_text(json.dumps(json.loads((HERE / "data/index.json").read_text())["area"]))
+    (root / "app/places.json").write_text(json.dumps(["edge"]))
+    hide = {k: type(v)() for k, v in json.loads((HERE / "data/hide.json").read_text()).items()} | {"note": f"the piece {name}, written by small.py", "seams": ["edge"], "fitted_to_next": ["the big city"]}
+    del hide["hold_to"]
+    (far / "data/hide.json").write_text(json.dumps(hide))
+    q = [back(x, y) for x, y in p]
+    lat, lon = zip(*q)
+    fetch.OUT = far / "cache"
+    m = 0.0012  # 100 m
+    fetch.osm("osm", min(lat) - m, max(lat) + m, min(lon) - m, max(lon) + m, 2, 2)
+    f = far / "cache/osm-crossings.json"  # fetch.py asks for lines and areas only
+    if not f.exists():
+        import urllib.parse
+
+        box = f"{min(lat) - m:.5f},{min(lon) - m:.5f},{max(lat) + m:.5f},{max(lon) + m:.5f}"
+        f.write_bytes(fetch.get("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": f"[out:json][timeout:100][bbox:{box}];node[highway=crossing];out body;"}).encode()))
+    for f in (far / "cache").glob("osm-[0-9]*.json"):  # a crossing comes twice, the second time without its tags
+        d = json.loads(f.read_text())
+        every = {}
+        for e in d["elements"]:
+            if (k := (e["type"], e["id"])) not in every or "tags" in e:
+                every[k] = e
+        if len(every) < len(d["elements"]):
+            f.write_text(json.dumps({"elements": list(every.values())}))
+    fetch.city("", min(lat), max(lat), min(lon), max(lon))
+
+
+def prepare(name):
+    from fetch import city, osm
+    from map import back
+    import fetch
+
+    x, y, r = SMALL[name]
+    root, far = folder(name)
+    (far / "data/area.json").write_text(json.dumps({"circle": [x, y, r]}))
+    # its place: outline as it is now, and the heights along it as a seam
+    p = json.loads((ROOT / f"parts/{name}/place.json").read_text())
+    here = root / "parts" / name
+    here.mkdir(parents=True, exist_ok=True)
+    (here / "place.json").write_text(json.dumps(p))
+    ring = [[*q, z] for q, z in zip(p["outline"], p["height"], strict=True)]
+    seam = []
+    for a, b in zip(ring, ring[1:] + ring[:1]):  # a point a metre, or the ground sags between them
+        n = max(1, round(math.dist(a[:2], b[:2])))
+        seam += [[round(a[i] + (b[i] - a[i]) * k / n, 3) for i in range(3)] for k in range(n)]
+    (here / "seam.json").write_text(json.dumps(seam + seam[:1]))
+    (root / "app/places.json").write_text(json.dumps([name]))
+    empty = json.loads((HERE / "data/hide.json").read_text())
+    hide = {k: type(v)() for k, v in empty.items()} | {"note": f"the small city round {name}, written by small.py", "seams": [name], "stands": {name: {"place": name}}, "fitted_to_next": [p["name"]]}
+    del hide["hold_to"]
+    (far / "data/hide.json").write_text(json.dumps(hide))
+    # the map: what "stadiums" has fetched already (460 m to each side), and the city's open layers (CC0)
+    every = {}
+    for e in json.loads((ROOT / f"parts/{name}/cache/osm-raw.json").read_text())["elements"]:  # a crossing comes twice, the second time without its tags
+        k = (e["type"], e["id"])
+        if k not in every or "tags" in e:
+            every[k] = e
+    (far / "cache/osm-00.json").unlink(missing_ok=True)  # it was a link once
+    (far / "cache/osm-00.json").write_text(json.dumps({"elements": list(every.values())}))
+    q = [back(x + a * (r + 60), y + b * (r + 60)) for a in (-1, 1) for b in (-1, 1)]
+    lat, lon = zip(*q)
+    fetch.OUT = far / "cache"
+    city("", min(lat), max(lat), min(lon), max(lon))
+
+
+if __name__ == "__main__":
+    sys.path[:0] = [str(HERE), str(ROOT / "city")]
+    for name in sys.argv[1:]:
+        (piece if name in PIECES else prepare)(name)

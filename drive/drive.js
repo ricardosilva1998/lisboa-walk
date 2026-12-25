@@ -120,7 +120,7 @@ reflectedLight.directSpecular *= .1;
     // a lit screen shows its own light only, or its black turns into a grey card; the pane over it does the mirroring
     if (/screen/.test(m.name)) m.onBeforeCompile = (s) => (moves(s), (s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = totalEmissiveRadiance;\n#include <opaque_fragment>')));
     if (/lens_red/.test(m.name)) (Object.assign(m, { clearcoat: 0, ior: 1.5, specularIntensity: 0.35, opacity: 0.8 }), m.color.setRGB(0.12, 0.003, 0.004)); // as in the file it lies milky over the lamps, in the shade the grey housing showed through, from the side the paving in it
-    if (!scene.environment) m.envMap = cube.renderTarget.texture;
+    m.envMap = cube.renderTarget.texture; // from the start: the page's own sky has another size, and with the change all 15 shaders of the car were made again in one picture, 3 s on a first visit
     // the walk turns fine bumps into roughness (Toksvig in app/shaders.js), whatever normalScale says: metal flakes then lie on the doors as specks of dirt
     if (/paint/.test(m.name)) m.normalMap = null;
     if (/paint/.test(m.name))
@@ -145,10 +145,10 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
     m.needsUpdate = true;
   }
   const drawCity = (from) => (world.draw ? world.draw(from) : renderer.render(scene, from)); // the shared scene is more than one
-  function mirror(o) {
+  function mirror(o, early) {
     if (!seen.side) {
-      if (hypot(o[0] - seen.x, o[1] - seen.y) < 0.4 || hypot(camera.position.x - o[0], camera.position.z + o[1]) > 90) return;
-      Object.assign(seen, { x: o[0], y: o[1] });
+      if (!early && (hypot(o[0] - seen.x, o[1] - seen.y) < 0.4 || hypot(camera.position.x - o[0], camera.position.z + o[1]) > 90)) return;
+      Object.assign(seen, { x: early ? 1e9 : o[0], y: o[1] }); // early: taken again once somebody is near, by then the houses round it are there
       cube.position.set(o[0], o[2] + 0.9, -o[1]);
       if (cube.coordinateSystem !== renderer.coordinateSystem) ((cube.coordinateSystem = renderer.coordinateSystem), cube.updateCoordinateSystem());
       cube.updateMatrixWorld(true);
@@ -166,8 +166,14 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
     seen.side = (seen.side + 1) % 6;
     if (seen.side) return void (seen.all || scene.environment || mirror(o)); // without a sky of the page's own the first six at once, or the car starts black
     cube.renderTarget.texture.needsPMREMUpdate = true;
-    if (!seen.all) for (const m of paint) if ('envMap' in m) m.envMap = cube.renderTarget.texture;
     seen.all = true;
+  }
+  // all six sides before anyone sees the car, one in each picture. A page with a sky of its own calls it before it sends the car to the graphics card, or the car is black for six pictures
+  async function reflect(o) {
+    for (let i = 0; i < 6; i++) {
+      mirror(o, true);
+      await new Promise(requestAnimationFrame);
+    }
   }
 
   // ---------- mirrors: from the seat each glass shows what is behind the car, one glass in each picture. Seen from the driver's place an adjusted mirror is a window
@@ -243,7 +249,8 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
   }
 
   // ---------- shadow: the city's own shadow map is drawn only now and then, so the moving car brings its own
-  const SPAN = 7,
+  const lamp = scene.children.find((o) => o.isDirectionalLight && o.intensity > 0 && o.shadow.map?.depthTexture), // the walk's sun with the map of the houses' shade; /drive/ alone has none
+    SPAN = 7,
     ink = new THREE.MeshBasicMaterial({ color: 0xffffff }),
     dark = new THREE.WebGLRenderTarget(256, 256, { depthBuffer: false }),
     sunEye = new THREE.OrthographicCamera(-SPAN / 2, SPAN / 2, SPAN / 2, -SPAN / 2, 0.1, 60),
@@ -260,13 +267,15 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
         polygonOffset: true,
         polygonOffsetFactor: -2, // towards the eye; three.js turns the sign itself for reversed depth
         polygonOffsetUnits: -2,
-        uniforms: { map: { value: dark.texture }, toMap: { value: new THREE.Matrix4() }, toCar: { value: new THREE.Matrix4() }, sun: { value: 1 }, fogDensity: { value: 0 } },
-        vertexShader: 'uniform mat4 toMap, toCar; varying vec2 q; varying vec3 c; void main() { vec4 w = modelMatrix * vec4(position, 1.); q = (toMap * w).xy * .5 + .5; c = (toCar * w).xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-        fragmentShader: `uniform sampler2D map; uniform float sun; varying vec2 q; varying vec3 c;
+        uniforms: { map: { value: dark.texture }, toMap: { value: new THREE.Matrix4() }, toCar: { value: new THREE.Matrix4() }, sun: { value: 1 }, city: { value: null }, toCity: { value: lamp?.shadow.matrix ?? new THREE.Matrix4() }, has: { value: 0 } },
+        vertexShader: 'uniform mat4 toMap, toCar; varying vec2 q; varying vec3 c, w; void main() { vec4 p = modelMatrix * vec4(position, 1.); w = p.xyz; q = (toMap * p).xy * .5 + .5; c = (toCar * p).xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
+        fragmentShader: `uniform sampler2D map, city; uniform mat4 toCity; uniform float sun, has; varying vec2 q; varying vec3 c, w;
           void main() { float s = 0.; for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) s += texture2D(map, q + vec2(i, j) * .0032).r; s /= 25.;
+            vec3 h = (toCity * vec4(w, 1.)).xyz; float lit = sun; // where a house already throws its shade there is no sun to take away, looked up for every spot of the ground as parts/vehicles does: asked once for the whole car, it stood without a shadow at the edge of the shade
+            if (has > .5 && all(greaterThan(h.xy, vec2(.002))) && all(lessThan(h.xy, vec2(.998)))) { lit = 0.; for (int i = 0; i < 4; i++) lit += step(h.z - .0002, textureLod(city, h.xy + (vec2(i & 1, i >> 1) - .5) * .0016, 0.).r) / 4.; }
             vec2 d = abs(vec2(c.x, c.z + .07)) - vec2(.62, 1.85); float near = 1. - smoothstep(-.25, .55, length(max(d, 0.)) + min(max(d.x, d.y), 0.));
             float tyre = 1. - smoothstep(0., .16, length(max(abs(abs(c.xz) - vec2(.794, 1.335)) - vec2(.07, .06), 0.))); // where the four tyres touch, or the car seems to float
-            float under = 1. - (1. - near * .72) * (1. - tyre * .8); gl_FragColor = vec4(vec3(0.), 1. - (1. - under) * (1. - s * sun * .62)); }`,
+            float under = 1. - (1. - near * .72) * (1. - tyre * .8); gl_FragColor = vec4(vec3(0.), 1. - (1. - under) * (1. - s * lit * .62)); }`,
       }),
     );
   if (levels.length) copy.children.filter((o) => !/_2$/.test(o.name)).forEach((o) => o.removeFromParent());
@@ -415,7 +424,9 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
     if (inside || !ready || !beside(at)) return null;
     const far = ([x, y]) => hypot(x - at[0], y - at[1]),
       [door] = sides().sort((a, b) => far(a) - far(b));
-    return door ? { door, at: edge(at), far: away(at), line: [{ key: 'E', text: 'Drive' }], go: enter } : null;
+    // right beside the car one's own feet will do: its middle can lie in a wall, and E let out there but not in again
+    const here = away(at) < 1 && abs(at[2] - (car.p[2] - cg)) < 0.8 && world.sight(at[0], at[1], ...edge(at), at[2] + 0.4) === 1;
+    return door ? { door: here ? at : door, at: edge(at), far: away(at), line: [{ key: 'E', text: 'Drive' }], go: enter } : null;
   }
   // no pole and no other car in that place. Walls: sight
   const open = (x, y) =>
@@ -531,7 +542,10 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
       cy = o[1] - s[1] * 0.8;
     shadow.visible = hypot(camera.position.x - cx, camera.position.z + cy) < 260;
     if (!shadow.visible) return;
-    shadow.material.uniforms.sun.value = sunnyNow;
+    const { sun, city, has } = shadow.material.uniforms;
+    sun.value = sunnyNow;
+    city.value = lamp?.shadow.map?.depthTexture ?? null;
+    has.value = city.value ? 1 : 0;
     // standing still it lies as it lay; now and then anew, because the ground under it can change when a place opens
     const lies = M.elements.join();
     if (lies === laid && frames % 60) return;
@@ -601,7 +615,11 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
         up = 1.62 - eye.turnY * 4.5,
         space = (a) => {
           const seen = world.sight(o[0], o[1], o[0] - cos(a) * (want + 0.5), o[1] - sin(a) * (want + 0.5), o[2] + 1.35);
-          return seen < 1 ? max(0.4, seen * (want + 0.5) - 0.45) : want;
+          let far = seen < 1 ? max(0.4, seen * (want + 0.5) - 0.45) : want;
+          // some houses have no wall there, or too low a one: nearer, until the camera is out of what is closed to walkers. A mere bench or edge is less than 80 cm deep and may stay under it
+          const closed = (px, py) => world.shut?.(px, py) === true;
+          while (far > 0.9 && [[0, 0], [0.8, 0], [-0.8, 0], [0, 0.8], [0, -0.8]].every(([p, q]) => closed(o[0] - cos(a) * far + p, o[1] - sin(a) * far + q))) far -= 0.5;
+          return far;
         };
       // standing or creeping with a wall or a car where the camera belongs: it goes round to the nearest side that is free
       if (speed > 4 || car.select === 'R' || abs(eye.turnX) > 0.3) eye.aim = 0;
@@ -761,14 +779,16 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
     ask,
     look,
     rescue,
+    reflect,
     eye,
     root,
     sound,
     shadow, // stands in `scene`; a page that paints more scenes on top moves it to the last one
     // for a page that draws all hints itself: what the driver should read now
     get line() {
-      const out = { key: 'E', text: 'Get out' };
-      return !hud.said || hud.said.key === 'E' ? [out] : hud.said.key ? [hud.said, out] : [hud.said];
+      const out = abs(car.speed) < 2 && rests < 8 ? [{ key: 'E', text: 'Get out' }] : []; // while it drives, and once read, the line only covers the back of the car
+      if (hud.said && hud.said.key !== 'E') out.unshift(hud.said);
+      return hud.said && !hud.said.key ? [hud.said] : out.length ? out : null;
     },
     veil: hud.veil, // true: the menu is open, nothing of the car's shows through it
     matrix: root.matrix, // where the car is in the picture, for smear.js

@@ -10,7 +10,8 @@ from scipy import ndimage as nd
 from shapely import Polygon
 from ground import CORNERS, HERE, ROOT
 
-REACH, MOST = 2600, 9000  # metres; blocks
+SMALL = (HERE / "data/area.json").exists()  # a small city (small.py): only the blocks on its ring; the picture is the big city's
+REACH, MOST = (540, 2500) if SMALL else (2600, 9000)  # metres; blocks
 D = np.load(HERE / "cache/around.npz")
 X0, Y0, X1, Y1, CELL = (int(v) for v in D["box"])
 ground, over, kind = D["ground"], D["over"] / 10, D["kind"]
@@ -50,7 +51,8 @@ near = nd.distance_transform_edt(~known, return_distances=False, return_indices=
 fade = np.clip(nd.distance_transform_edt(known) * CELL / 500, 0, 1)
 fade *= z > -9.7  # the river
 picture = np.dstack([half(rgb[tuple(near)]), half(fade) * 255]).clip(0, 255).astype(np.uint8)
-Image.fromarray(picture[::-1], "RGBA").save(HERE / "data/land.webp", quality=68, method=6, exact=True, alpha_quality=60)
+if not SMALL:
+    Image.fromarray(picture[::-1], "RGBA").save(HERE / "data/land.webp", quality=68, method=6, exact=True, alpha_quality=60)
 
 # ---------- blocks: every roof piece as one box along its own direction; one that fills its box badly is cut in two
 gy, gx = np.mgrid[0:h, 0:w].astype(np.float32)
@@ -116,5 +118,5 @@ print("blocks off the scan by more than 5 m before:", int((abs(foot[0] - 1 - np.
 q = np.column_stack([B[:, 0] - X0, B[:, 1] - Y0, B[:, 2] + 20, B[:, 3:6], B[:, 6] * 100, B[:, 7]]) * (2, 2, 50, 100, 100, 100, 100, 1)
 (HERE / "data/land.bin").write_bytes(np.round(q).clip(0, 65535).astype("<u2").tobytes())
 (HERE / "data/land.json").write_text(json.dumps({"x": X0, "y": Y0, "w": w * CELL, "h": h * CELL}, separators=(",", ":")))
-print(picture.shape, *(f"{f} {(HERE / 'data' / f).stat().st_size >> 10} KB" for f in ("land.webp", "land.bin")), len(out), "blocks,", len(B), "kept, the farthest", int(from_edge[np.argsort(score)[:MOST]].max()), "m from the edge")
+print(picture.shape, f"land.bin {(HERE / 'data/land.bin').stat().st_size >> 10} KB", len(out), "blocks,", len(B), "kept, the farthest", int(from_edge[np.argsort(score)[:MOST]].max()), "m from the edge")
 Image.fromarray(picture[::-1][:, :, :3]).resize((1400, 1100)).save(HERE / "cache/checks/land.jpg", quality=88)

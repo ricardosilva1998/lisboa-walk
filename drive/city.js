@@ -214,13 +214,13 @@ export function streets(far, extra = [], also = {}) {
     return w;
   }
   function turn(o) {
-    // some houses list a front the wrong way round. Walkers do not notice, a car would drive in and its back would hold it. Something closed or no floor within 1.6 m of the free side, and open street behind: turn it
+    // some houses list a front the wrong way round. Walkers do not notice, a car would drive in and its back would hold it. Something closed or no floor 1 to 1.6 m before the free side (nearer it is only the distance walkers keep, as at the Arco do Bandeira), and open street behind: turn it
     if (o.nx === undefined || o.vx !== undefined || !also.shut) return o;
     let w = turned.get(o);
     if (w) return w;
     const wrong = [0.25, 0.5, 0.75].every((t) => {
       const at = (d) => [o.ax + (o.bx - o.ax) * t + d * o.nx, o.ay + (o.by - o.ay) * t + d * o.ny];
-      return [0.45, 1, 1.6].some((d) => also.shut(...at(d)) || !open(...at(d), Infinity)) && [-0.45, -1.5].every((d) => also.shut(...at(d)) === false && open(...at(d), Infinity));
+      return [1, 1.6].some((d) => also.shut(...at(d)) || !open(...at(d), Infinity)) && [-0.45, -1.5].every((d) => also.shut(...at(d)) === false && open(...at(d), Infinity));
     });
     w = wrong ? { ...o, ax: o.bx, ay: o.by, bx: o.ax, by: o.ay, nx: -o.nx, ny: -o.ny, ca: o.cb, cb: o.ca } : o;
     turned.set(o, w);

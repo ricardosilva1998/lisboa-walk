@@ -231,12 +231,18 @@ def fence(m):
     for x, y, main in wk['gates']:          # two stone pillars at every gate, open wings; the main gate is larger (photo 159)
         e = min((s for q in G.PARK.exterior.coords[:-1] for s in [q]), key=lambda q: 0); s = G.PARK.exterior; d = s.project(Point(x, y)); hw = 3.2 if main else 2.; p, q = [np.array(s.interpolate((d + k * hw) % s.length).coords[0]) for k in (-1, 1)]; z = float(hat(x, y)[0]) + G.KERB; t = (q - p) / np.linalg.norm(q - p); nrm = np.array([-t[1], t[0]]); nrm = nrm if G.PARK.contains(Point(np.array([x, y]) + nrm * .5)) else -nrm; h = 4.0 if main else 2.9; c = .55 if main else .38
         for o, sgn in ((p, 1), (q, -1)):
-            F = Mesh(); box(F, -c, c, -c, c, -.8, .5, 'trim', .03, back=True); box(F, -c + .08, c - .08, -c + .08, c - .08, .5, h, 'trim', .03, back=True); box(F, -c - .08, c + .08, -c - .08, c + .08, h, h + .28, 'trim', .06, back=True); lathe(F, [(.1, h + .28), (.08, h + .7), (.26, h + .8), (.34, h + 1.5), (.1, h + 1.8), (0, h + 2.)], (0, 0, 0), 'iron', 6); F.v = [(a, b, k + z) for a, b, k in F.v]; stand(m, F, o, o + t)
+            F = Mesh(); box(F, -c, c, -c, c, -.8, .5, 'trim', .03, back=True); box(F, -c + .08, c - .08, -c + .08, c - .08, .5, h, 'trim', .03, back=True); box(F, -c - .08, c + .08, -c - .08, c + .08, h, h + .28, 'trim', .06, back=True); lantern(F, h + .28); F.v = [(a, b, k + z) for a, b, k in F.v]; stand(m, F, o, o + t)
             if FAR: continue
             wing = Mesh(); l = hw - c - .1; k = 14; top = lambda y: (3.4 if main else 2.5) - .9 * (y / l) ** 1.5
             for j in range(k + 1): tube(wing, [(0, l * j / k, .08), (0, l * j / k, top(l * j / k))], .016, 'iron', 3)
             for f in (lambda y: .12, lambda y: 1.1, lambda y: top(y) - .1): tube(wing, [(0, y, f(y)) for y in np.linspace(0, l, 9)], .025, 'iron', 4)
             wing.v = [(a, b, v + z) for a, b, v in wing.v]; o2 = o + t * sgn * c; stand(m, wing, o2, o2 + nrm); 
+def lantern(F, h):
+    """Six-sided iron lantern with glass, a roof and a knob on a short foot (photo 159), 1.9 m high."""
+    lathe(F, [(.17, h), (.17, h + .1), (.07, h + .18), (.06, h + .36), (.16, h + .46), (.2, h + .5)], (0, 0, 0), 'iron', 6); lathe(F, [(.17, h + .5), (.27, h + 1.2)], (0, 0, 0), 'plaster', 6)
+    if not FAR:
+        for i in range(6): a = i * math.pi / 3; c, s = math.cos(a), math.sin(a); tube(F, [(.19 * c, .19 * s, h + .48), (.29 * c, .29 * s, h + 1.22)], .016, 'iron', 4)
+    lathe(F, [(.34, h + 1.2), (.34, h + 1.25), (.2, h + 1.42), (.14, h + 1.6), (.05, h + 1.66), (.09, h + 1.76), (0, h + 1.9)], (0, 0, 0), 'iron', 6)
 def bollards(m):
     for x, y, r, z0, z1 in json.loads((HERE / 'data/walk.json').read_text())['posts']: turned(m, x, y, z0, L([(.42, -.2), (.42, .12), (.33, .2), (.4, .45), (.3, .85), (.26, .95), (.4, 1.0), (.4, 1.3), (.26, 1.42), (.0, 1.5)], [(.4, -.2), (.3, .9), (.4, 1.2), (0, 1.5)]), 'trim', 14)
 def rails(m):

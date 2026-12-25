@@ -1,10 +1,10 @@
 # Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The finished glb files with pictures, sun and shadow, without Blender or browser (own small depth buffer), some 10 s a view:
-uv run -q --with numpy --with pillow python parts/panteao/look.py out.png b [--far] [--width 1000]          one camera of view.py, or x,y,z,lookx,looky,lookz,mm in project metres"""
+uv run -q --with numpy --with pillow python parts/panteao/look.py out.png b [--far] [--width 1000]          one camera of view.py, or x,y,z,lookx,looky,lookz,mm in project metres; --in parts/sao_vicente: another place with part, far and floor.glb"""
 import io, json, math, pathlib, re, struct, sys
 import numpy as np
 from PIL import Image
-HERE = pathlib.Path(__file__).resolve().parent; CAM = eval(re.search(r'^CAM = (dict\(.*\))$', (HERE / 'view.py').read_text(), re.M)[1]); LIN = lambda c: (np.asarray(c, float) / 255) ** 2.2
+HERE = pathlib.Path(sys.argv[sys.argv.index('--in') + 1] if '--in' in sys.argv else __file__).resolve(); HERE = HERE if HERE.is_dir() else HERE.parent; CAM = eval(re.search(r'^CAM = (dict\(.*\))$', (HERE / 'view.py').read_text(), re.M)[1]); LIN = lambda c: (np.asarray(c, float) / 255) ** 2.2
 def load(f):
     b = f.read_bytes(); n, = struct.unpack('<I', b[12:16]); J = json.loads(b[20:20 + n]); B = b[28 + n:]; view = lambda i: (J['bufferViews'][i], B[J['bufferViews'][i].get('byteOffset', 0):][:J['bufferViews'][i]['byteLength']])
     def acc(i):
@@ -24,9 +24,9 @@ def raster(X, Y, W, w, h):
         if ok.any(): Z[c:d, a:b][ok] = z[ok]; I[c:d, a:b][ok] = t; K[c:d, a:b][ok] = np.stack([q, u, v], -1)[ok]
     return Z, I, K
 def main():
-    parts = [q for n in ('far' if '--far' in sys.argv else 'part', 'floor') for q in load(HERE / f'{n}.glb')]; P, N, C, U = (np.concatenate([p[i] for p in parts]) for i in range(4)); own = np.repeat(np.arange(len(parts)), [len(p[0]) for p in parts]); G = np.array([(1100, -430, 24), (1420, -430, 24), (1420, -110, 24), (1100, -110, 24)], float)
+    parts = [q for n in ('far' if '--far' in sys.argv else 'part', 'floor') for q in load(HERE / f'{n}.glb')]; P, N, C, U = (np.concatenate([p[i] for p in parts]) for i in range(4)); own = np.repeat(np.arange(len(parts)), [len(p[0]) for p in parts]); cx, cy = P.mean((0, 1))[:2]; low = np.percentile(P[..., 2], 1) - 1.5; wide = np.ptp(P[..., :2], axis=(0, 1)).max() + 10; G = np.array([(cx - 160, cy - 160, low), (cx + 160, cy - 160, low), (cx + 160, cy + 160, low), (cx - 160, cy + 160, low)])
     P = np.concatenate([P, G[[[0, 1, 2], [0, 2, 3]]]]); N = np.concatenate([N, np.tile([0, 0, 1.], (2, 3, 1))]); C = np.concatenate([C, np.full((2, 3, 3), .2)]); U = np.concatenate([U, np.zeros((2, 3, 2))]); own = np.r_[own, -1, -1]; W = int(sys.argv[sys.argv.index('--width') + 1]) if '--width' in sys.argv else 1000; H = W * 2 // 3
-    a = math.radians(222); sun = np.array([math.cos(a) * math.cos(.6), math.sin(a) * math.cos(.6), math.sin(.6)]); sx = np.cross((0, 0, 1), sun); sx /= np.linalg.norm(sx); sy = np.cross(sun, sx); mid = P[:-2].mean((0, 1)); n = 1400; s = n / 130; to = lambda p: ((p - mid) @ sx * s + n / 2, (p - mid) @ sy * s + n / 2, p @ sun); shade, _, _ = raster(*to(P[:-2]), n, n)
+    a = math.radians(222); sun = np.array([math.cos(a) * math.cos(.6), math.sin(a) * math.cos(.6), math.sin(.6)]); sx = np.cross((0, 0, 1), sun); sx /= np.linalg.norm(sx); sy = np.cross(sun, sx); mid = P[:-2].mean((0, 1)); n = 1800; s = n / wide; to = lambda p: ((p - mid) @ sx * s + n / 2, (p - mid) @ sy * s + n / 2, p @ sun); shade, _, _ = raster(*to(P[:-2]), n, n)
     k = sys.argv[2]
     if k in CAM: (g, d, z), look, mm = CAM[k]; g = math.radians(g + 13); eye = np.array([1252.9 + d * math.cos(g), -272.2 + d * math.sin(g), z]); at = np.array([1252.9, -272.2, look])
     else: v = [float(c) for c in k.split(',')]; eye, at, mm = np.array(v[:3]), np.array(v[3:6]), v[6]

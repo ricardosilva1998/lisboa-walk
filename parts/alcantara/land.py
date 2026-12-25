@@ -30,6 +30,7 @@ def _barrier():          # where the fence really stands: at Alcantara-Mar south
     a = line(98429814).parallel_offset(4., 'right' if W[98429814]['pts'][0][0] < W[98429814]['pts'][-1][0] else 'left'); a = [p for p in sorted(a.coords) if p[0] > -3372]; f = LineString(FENCE)
     k = next(i for i in range(len(a) - 1) if LineString(a[i:i + 2]).intersects(f)); x = LineString(a[k:k + 2]).intersection(f); return [p for p in FENCE if p[0] < -3375] + a[:k + 1] + [(x.x, x.y)] + [p for p in FENCE if p[0] > x.x + .5]
 BARRIER = _barrier()
+CORNER = Polygon([(-4566, -340), (-4480.69, -340), (-4480.69, -411), (-4566, -402)])          # Junqueira: street beside the Cordoaria (Rua Mecia Mouzinho) as far as one sees from the avenue, and the level empty plot east of it; behind x -4480 the laser has a pit
 RAILWAY = Polygon([(FENCE[0][0], -900), *FENCE, (FENCE[-1][0], -900)]).buffer(.4)          # everything on our side of the fence
 def their(n): return Polygon(json.loads((P/n/'place.json').read_text())['outline']).buffer(0)
 def plan(name):          # our own idea of the outline; outline() is what the page gets
@@ -88,6 +89,7 @@ def zones(name, o):
     if name == 'junqueira':
         side = lambda a, b: COAST.buffer(b).difference(COAST.buffer(a)).intersection(LAND).intersection(box(BANK[0] - 100, -700, -3780, -300)); band = side(0, 18)
         z['cycle'] = [g.difference(band) for g in z['cycle']] + [side(8, 11.4)]; z['paving'] = [g.difference(band) for g in z['paving']] + [side(4.2, 8)]; z['road'] = [side(11.4, 17.)] + z['road']; z['grass'] = [g.difference(side(0, 11.4)) for g in z['grass']]
+        c = json.loads((HERE/'data/city_ground.json').read_text()); no = NORTH.buffer(7.2).intersection(RAILWAY).union(side(0, 17.)); [z[k].append(shapely.from_geojson(json.dumps(c[k])).intersection(NORTH.buffer(30).union(CORNER)).difference(no)) for k in ('road', 'paving')]          # both avenues, which our map lacks before the Cordoaria (avenue.py); the car park at -4600, -460 stays a lawn: trees stand all over it in the laser
         slope = side(0, 4.2).intersection(box(BANK[0] - 100, -700, BANK[1], -300)); land = land.difference(slope)
     else: slope = Polygon()
     out, left = {}, land
@@ -115,7 +117,7 @@ def H(x, y):
     d = shapely.distance(MAIN, shapely.points(x, y)); n = d < 9
     if n.any(): h = h.copy(); h[n] += (track.bed(x[n], y[n]) - h[n])*np.clip((9 - d[n])/5.5, 0, 1)          # beside both running tracks: the one height all river places share
     t = theirs()
-    if t is not None: d, i = t[0].query(np.c_[x, y], k=6); z = t[1][i].mean(1); h = h + (z - h)*np.clip(1 - (d[:, 0] - 1)/12, 0, 1)          # last: at a border the neighbour's height counts, at the tracks too
+    if t is not None: d, i = t[0].query(np.c_[x, y], k=6); w = np.where((shapely.contains_xy(CORNER.buffer(3), x, y) & (x > -4500))[:, None], 1/(d*d + .02), 1.); z = (t[1][i]*w).sum(1)/w.sum(1); h = h + (z - h)*np.clip(1 - (d[:, 0] - 1)/12, 0, 1)          # last: at a border the neighbour's height counts, at the tracks too; at the corner, where the city's ground goes up and down by 1.3 m, the nearest one most
     return h
 _t = 0
 def theirs():

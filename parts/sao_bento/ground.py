@@ -42,17 +42,17 @@ for k, t in TAG.items():
         near = L[k].buffer(MAIN[t['highway']] + (2.5 if t['highway'] != 'residential' else 0), cap_style='flat'); near = near.union(L[k].buffer(2.5))
         road.append((t.get('surface') == 'sett', union([c.intersection(near) for c in cells if c.intersection(L[k]).length > 1.])))
 islands = union([Polygon(L[k]) for k in ('1279775005', '1279775006', '1286790673', '1286790674', '1286790675')]); tidy = lambda g, r=.3: g.buffer(-r).buffer(2 * r).buffer(-r)
-setts = tidy(union([g for s, g in road if s])).difference(islands).intersection(base); asphalt = tidy(union([g for s, g in road if not s])).difference(islands).difference(setts).intersection(base); roads = union([setts, asphalt])
+TRACK = union([L[k].buffer(1.45) for k in ('149309275', '460588083')]).buffer(.6).buffer(-.6); setts = tidy(union([g for s, g in road if s])).union(TRACK).difference(islands).intersection(base); asphalt = tidy(union([g for s, g in road if not s] + [TRACK])).difference(islands).difference(setts).intersection(base); roads = union([setts, asphalt])
 STEPS0 = ring('1566046408').union(quad(-15, 15.3, 0, 5.2)); BIG = ring('1527150058'); LAWN = union([ring('1191918651'), ring('1191918652')]).difference(BIG)
 front = union([ring('1566046468'), quad(-66.5, 64.8, -19, 1.2)]).difference(union([STEPS0, BIG, LAWN])); behind = Polygon([(-1348.6, 266.1), (-1412, 317.3), (-1300, 420), (-1240, 370), (-1268.9, 346.2), (-1255, 362)]).convex_hull      # not used outside our outline
 WALLED = LineString([*L['475523824'].coords, world(-64.9, 5.0)]);      # its last piece is the closed gate beside the palace's corner
-garden_behind = quad(-140, 66, 70, 150).union(quad(-140, -64.6, -3, 150)).intersection(base).difference(front)      # between palace, railing and the back line: seen, not walked
+garden_behind = quad(-140, 66, 70, 150).union(quad(-140, -64.6, -3, 150)).intersection(base).difference(front).difference(ring('307659634'))      # not Jardim das Francesinhas, or its paths lie under lawn (25 December). Between palace, railing and the back line: seen, not walked
 loop = union([L[k].buffer(4.2) for k in ('652900654',) if k in L]).intersection(garden_behind)
 square = union([ring('59530136'), L['160008724'].buffer(5), L['242716800'].buffer(5), quad(64.2, 74, 6, 118)]).intersection(base).difference(roads)
 def pit(line, w=3.3): return line.buffer(w, cap_style='flat')
 PITS = [LineString([(-1213.4, 336.7), (-1230.2, 352.7)]), LineString([(-1200.2, 324.3), (-1184.6, 309.4)])]; pits = union([pit(l) for l in PITS])
 slabs = quad(64.2, 71, 54, 70).union(quad(70, 90, 57, 67)).difference(pits)
-park = ring('307659634').intersection(base).difference(roads); paths = union([L[k].buffer(1.2) for k, t in TAG.items() if k in L and t.get('highway') == 'footway' and park.buffer(1).contains(L[k])] + [ring('771546750').buffer(2.2)]).intersection(park)
+park = ring('307659634').intersection(base).difference(roads); paths = union([L[k].buffer(1.2) for k, t in TAG.items() if k in L and t.get('highway') == 'footway' and park.buffer(1).contains(L[k])] + [ring('771546750').buffer(2.2), Point(-1329.9, 172.5).buffer(5.5)]).intersection(park)
 beds = union([ring(i) for i in ('1562058742',) if 'w' + i in M['areas']] or [Polygon()])
 
 # ---------- heights
@@ -97,6 +97,7 @@ def side(a, b):      # what a stretch of our edge looks onto, a to b with our gr
     return ('way' if any(l.distance(h) < .7 for l in WAYS.values()) else 'edge'), n
 def theirs(a, n, s):
     if s == 'estrela': return float(np.interp(EST.project(Point(a)), run, AGREED[:, 2]))
+    if s == 'way' and abs(a[1] - 433) < .1 and a[0] > -1148.3: a = np.array([-1148.4, a[1]])      # Rua de São Bento, north: our last metre lies under the city's corner house, whose ground climbs; the long edge to it stood 20 cm above the pavement
     return next((v for yard in (False, True)[:1 + (s == 'way')] for o in (.05, .15, .3, .6) if (v := city(*(np.array(a) + n * o), yard)) is not None), None)      # beside a way a yard counts too, else the laser's slope next to it bleeds into the street
 Q = []
 for r in [base.exterior, *base.interiors]:
@@ -162,7 +163,7 @@ def rim(x, y): p = Point(x, y); k = int(np.argmin(shapely.distance(held, p))); r
 pave = base; kerb = roads.buffer(.22, quad_segs=1, join_style='mitre', mitre_limit=1.5).difference(roads).difference(union([front, garden_behind]).buffer(-.5)).intersection(base)
 grass = [LAWN.intersection(base), park.difference(paths), garden_behind.difference(loop), islands.buffer(-.4).intersection(Polygon()), ring('59530136').buffer(-1.5).intersection(base).difference(union([slabs.buffer(.4), pits.buffer(1)]))]
 R = [('calcada', high_, pave), ('sett', street, front.union(loop)), ('sett', street, square.intersection(base)), ('gravel', high_, ring('59530136').difference(union([L['160008724'].buffer(4.5), L['242716800'].buffer(4.5), pits.buffer(1), slabs])).difference(roads).intersection(square)), ('gravel', high_, paths), ('grass', high_, union(grass[:3])), ('slabs', high_, slabs.intersection(base)), ('kerb', high_, kerb), *[('calcada', (lambda h: lambda x, y: h)(h), Point(world(u, v)).buffer(5.).difference(union([LAWN, BIG]))) for u, v, h in ((-20.4, -38.5, 10.14), (20.6, -38.5, 10.14), (-20.4, -19.4, 17.72), (20.7, -19.4, 17.72))],      # round bays of the four lamps: level
-    ('road_sett', street, setts), ('asphalt', street, asphalt), *[('asphalt', f, pit(l)) for f, l in zip(RAMP, PITS)], ('wall', rim, HELD.buffer(.2, cap_style='flat', join_style='mitre', mitre_limit=1.5)), *[('stair', (lambda h: lambda x, y: h)(h), g) for g, h in STEPS]]
+    ('road_sett', street, setts), ('asphalt', street, asphalt), *[('asphalt', f, pit(l)) for f, l in zip(RAMP, PITS)], ('wall', rim, HELD.buffer(.2, cap_style='flat', join_style='mitre', mitre_limit=1.5)), *[('slabs' if k == BIGN - 1 else 'stair', (lambda h: lambda x, y: h)(h), g) for k, (g, h) in enumerate(STEPS)]]
 R = [(m, h, shapely.set_precision(g.intersection(base).buffer(.004), .01)) for m, h, g in R]; FIRST = len(R) - len(STEPS); GREEN = [i for i, r in enumerate(R) if r[0] == 'grass']; INNER = garden_behind; memo = {}
 # ---------- triangles: every region's edge is an edge of the net
 def net(R, FIRST, light=False):
@@ -172,6 +173,7 @@ def net(R, FIRST, light=False):
         if k not in memo: memo[k] = R[r][1](x, y)
         return memo[k]
     ways = [LineString(r) for *_, s in R for g in polys(s) for r in [g.exterior.coords, *[h.coords for h in g.interiors]]]; ways = [w.simplify(.25 if light else .05) for w in ways]; seams = LineString(AGREED[:, :2])
+    if not light: ways.append(LineString([(-1148.35, 432.4), (-1148.35, 433.2)]).intersection(base))      # a corner where the city's house begins: see theirs()
     grid = shapely.unary_union(ways, grid_size=.02); grid = shapely.unary_union(shapely.segmentize(grid, 12. if light else 5.), grid_size=.02); pts, segs = {}, set()
     for g in getattr(grid, 'geoms', [grid]):
         i = [pts.setdefault((round(x, 2), round(y, 2)), len(pts)) for x, y in g.coords]; segs |= {(min(a, b), max(a, b)) for a, b in zip(i, i[1:]) if a != b}
@@ -184,7 +186,8 @@ def net(R, FIRST, light=False):
         if key not in have: have[key] = len(o['v']) // 3; o['v'] += [round((x - AT[0]) * 100), round((y - AT[1]) * 100), round(z * 100, 1)]
         return have[key]
     def face(mat, a, b, top, foot): k = [corner(mat, *a, foot[0]), corner(mat, *b, foot[1]), corner(mat, *b, top[1]), corner(mat, *a, top[0])]; out[mat]['f'] += [k[0], k[1], k[2], k[0], k[2], k[3]]      # upright, seen with a on the left
-    def lid(mat, a, b, n, za, zb, w=.3): c, d = np.array(b) + n * w, np.array(a) + n * w; k = [corner(mat, *a, za), corner(mat, *d, za), corner(mat, *c, zb), corner(mat, *b, zb)]; out[mat]['f'] += [k[0], k[1], k[2], k[0], k[2], k[3]]
+    # the strip starts at our edge and dives under the neighbour's, in our own ground's look; where the neighbour is higher an upright face closes the gap. Level and 3 cm lower it left a slit, a white line across every street (25 December)
+    def lid(mat, a, b, n, za, zb, w=.3, out_=None): c, d = np.array(b) + n * w, np.array(a) + n * w; oa, ob = out_ or (za, zb); k = [corner(mat, *a, za), corner(mat, *d, oa), corner(mat, *c, ob), corner(mat, *b, zb)]; out[mat]['f'] += [k[0], k[1], k[2], k[0], k[2], k[3]]
     sides, walls, opened, edge, worst, jumps, shut = {}, [], [], [], [], [], []
     shapely.prepare(INNER)
     for f, r in zip(F, who):
@@ -205,7 +208,7 @@ def net(R, FIRST, light=False):
         if s == 'house': walls.append(num(*a, *b, min(me) - 1, max(me) + 20)); continue
         other = [theirs(p, n, s) for p in (a, b)]
         if None in other: other = [e if v is None else v for e, v in zip(me, other)]
-        if max(abs(e - v) for e, v in zip(me, other)) < (9 if s != 'edge' else .35 if WEST.distance(Point((a + b) / 2)) < 1 else -1): opened.append(num(*a, *b)); lid('calcada' if light else 'kerb', a, b, n, me[0] - .03, me[1] - .03); s != 'edge' and worst.extend((abs(e - v), *p) for e, v, p in zip(me, other, (a, b))); continue
+        if max(abs(e - v) for e, v in zip(me, other)) < (9 if s != 'edge' else .35 if WEST.distance(Point((a + b) / 2)) < 1 else -1): opened.append(num(*a, *b)); lid(R[r][0], a, b, n, *(me if not light else [e - .03 for e in me]), out_=[min(e, v) - .03 for e, v in zip(me, other)]); light or max(v - e for e, v in zip(me, other)) < .01 or face(R[r][0], b, a, [max(e, v) for e, v in zip(me, other)][::-1], me[::-1]); s != 'edge' and worst.extend((abs(e - v), *p) for e, v, p in zip(me, other, (a, b))); continue
         if max(abs(e - v) for e, v in zip(me, other)) < .35 and R[r][0] not in ('grass', 'wall'): shut.append(num(*a, *b, *me, *other))
         lo = [min(e, v) - .6 for e, v in zip(me, other)]; hi = [max(e, v + .9) for e, v in zip(me, other)]      # a fall or a bank at our edge: a wall with a parapet
         face('wall', b, a, hi[::-1], me[::-1]); face('wall', a + n * .3, b + n * .3, hi, lo); lid('wall', a, b, n, *hi); walls.append(num(*a, *b, min(me) - 1, max(hi) + 1.5))

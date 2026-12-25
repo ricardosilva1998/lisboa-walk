@@ -10,8 +10,9 @@ from kit import FAR, L, Mesh, box, lathe, tube, ball, skirt, pane, stand, run, p
 from church import rect, arched, bars, cross
 PLACE = (1252.9, -272.2, 13.)                                   # x, y, turn in degrees
 GROUND, PODIUM = 31.5, 32.5
-W, OLD, PALE = (1, 1, 1), (.80, .79, .76), (.96, .95, .92)
+W, OLD, PALE, SOOT = (1, 1, 1), (.80, .79, .76), (.96, .95, .92), (.15, .15, .145)
 STAINS = []
+NICHES = []                                                      # (a, b, middle) of the bays with a saint, filled by panel(); whole.py puts the figures of parts/statues in
 
 # ---------------------------------------------------------------- plan
 FACE = [(0, .35), (2.1, .35), (2.1, .18), (3.4, .18), (3.4, 0), (7.9, 0), (7.9, .18), (9.2, .18), (9.2, .35), (11.3, .35)]
@@ -29,7 +30,7 @@ def outline():
         if side in 'SEN':
             X = [(-11.2, 0, 'c'), (-10.3, 0, 'slot'), (-8.7, 0, 'c'), (-7.1, 0, 'c'), (-7.1, .12, 'p'), (-6.3, .12, 'p'), (-6.3, .25, 'p'), (-5, .25, 'p'), (-5, .12, 'p'), (-4.2, .12, 'p'), (-4.2, 0, 'b'), (-2.6, 0, 'b'), (-.9, 0, 'mid'), (.9, 0, 'b'), (2.6, 0, 'b')]
             X += [(-x, o, 'p' if o else 'c') for x, o, _ in X[10:4:-1]] + [(7.1, 0, 'c'), (8.7, 0, 'slot'), (10.3, 0, 'c'), (11.2, 0, 'c')]
-        else: X = [(-11.2, 0, 'c'), (-10.1, 0, 'c'), (-9.1, 0, 'p'), (-9.1, .2, 'p'), (-7.3, .2, 'p'), (-7.3, 0, 'bay'), (-3.8, 0, 'p'), (-3.8, .2, 'p'), (-2, .2, 'p'), (-2, 0, 'bay'), (2, 0, 'p'), (2, .2, 'p'), (3.8, .2, 'p'), (3.8, 0, 'bay'), (7.3, 0, 'p'), (7.3, .2, 'p'), (9.1, .2, 'p'), (9.1, 0, 'c'), (10.1, 0, 'c'), (11.2, 0, 'c')]
+        else: X = [(-11.2, 0, 'c'), (-10.5, 0, 'c5'), (-9.1, 0, 'p'), (-9.1, .2, 'p'), (-7.3, .2, 'p'), (-7.3, 0, 'bay'), (-3.8, 0, 'p'), (-3.8, .2, 'p'), (-2, .2, 'p'), (-2, 0, 'bay'), (2, 0, 'p'), (2, .2, 'p'), (3.8, .2, 'p'), (3.8, 0, 'bay'), (7.3, 0, 'p'), (7.3, .2, 'p'), (9.1, .2, 'p'), (9.1, 0, 'c5'), (10.5, 0, 'c'), (11.2, 0, 'c')]
         for x, o, k in X: d, s = curve(side, x); n = math.hypot(1, s); pts.append((x - o * s / n, d + o / n, k))
         pts += [(11.2 + y, 22.5 + o, 'T' if (y, o) == (3.4, 0) else 't') for y, o in FACE[:-1]]
         for x, d, k in pts:
@@ -125,14 +126,17 @@ def porch(m):
     m.add([(a, b, z1) for a, b in both], [[i, i + 1, n + i + 1, n + i] for i in range(n - 1)], 'stone', tint=PALE); m.add([(a, b, z0) for a, b in both], [[i, n + i, n + i + 1, i + 1] for i in range(n - 1)], 'paving')
 # ---------------------------------------------------------------- body
 SLOTS = [(36.5, 37.6), (39.6, 40.7), (42.7, 43.8), (47.9, 48.9), (52.4, 53.5), (55.3, 56.4)]
+WEST = [(36.1, 37.35), (40.4, 42.5), (47.5, 48.35), (49.8, 51.6), (52.7, 54.2)]          # five windows between tower and columns, photos 121 and 197 scaled by the tower windows
 def panel(i):
     """One stretch of wall, 31 to 59.2, with what is on it; drawn flat and stood on its line."""
     a, b = LINE[i], LINE[(i + 1) % N]; w = math.dist(a, b); k = KEY[i]; F = Mesh(); H = []; c = w / 2; z0 = GROUND - .7
     if k == 'T':
-        pane_ = lambda *q, **s: H.append(window(F, *q, **s)); pane_(c, 1.6, 40.1, 43.0, fill='wood', grid=None); pane_(c, 1.7, 36.3, 37.6, grid=(5, 3)); pane_(c, 1.6, 49.7, 52.7, fill='wood', grid=None)
+        pane_ = lambda *q, **s: H.append(window(F, *q, **s)); pane_(c, 1.6, 40.1, 43.0, grid=(2, 4)); pane_(c, 1.7, 36.3, 37.6, grid=(5, 3)); pane_(c, 1.6, 49.7, 52.7, grid=(2, 4))
         pediment(F, c, 2.7, 43.45, .85, True); pediment(F, c, 2.7, 53.1, .85); balcony(F, c, 2.6, 40.08)
         if not FAR:
             for z in (40.1, 49.7): bars(F, c - .8, c + .8, z, z + 1., -.12, 11, 0, r=.012)
+    elif k == 'c5':                                                    # 'c...': cornices and plinth run on across it like on plain wall
+        for p, q in WEST: H.append(window(F, c, 1.15, p, q, d=.3, grid=(2, max(2, round((q - p) / .45))), frame=.16))
     elif k.startswith('slot'):
         for p, q in SLOTS: H.append(window(F, c, .95, p, q, d=.3, grid=(2, 2), frame=.16))
         H.append(window(F, c, 1.05, GROUND + .55, 35., d=.3, fill='wood', grid=None, frame=.2))
@@ -152,7 +156,7 @@ def panel(i):
                 r = poly[::-1]; n = len(r); F.add([(o, *q) for o in (-d, 0) for q in r], [[j, (j + 1) % n, n + (j + 1) % n, n + j] for j in range(n)], 'stone'); H.append(poly)
                 if back: pane(F, poly, [], -d, back)
                 g = kit.inset(poly, -f); F.add([(o, *q) for o, p in ((.09, poly), (.09, g), (0, g)) for q in p], [[e * n + j, e * n + n + j, e * n + n + (j + 1) % n, e * n + (j + 1) % n] for e in range(2) for j in range(n)], 'trim')
-            statue(F, c, 39.65, 2.4, -.22); gate(F, c, 3.0, -.55, mid)
+            NICHES.append((a, b, c)); gate(F, c, 3.0, -.55, mid)
             t = Mesh(); pane(t, rect(-.2, w + .2, PODIUM - .1, 39.2), [door], -1.3, 'stone'); t.f = [list(q)[::-1] for q in t.f]; F.join(t)          # the wall seen from inside the porch
     pane(F, rect(0, w, z0, 59.2), [h for h in H if h], 0, 'stone', W); return F, a, b
 ENTAB = lambda z0, z1, out: [(0, z0), (.07, z0 + .02), (.07, z0 + .55), (.14, z0 + .62), (.03, z0 + .70), (.03, z1 - .95), (.12, z1 - .88), (.20, z1 - .70), (out * .72, z1 - .55), (out * .78, z1 - .30), (out, z1 - .10), (out, z1), (-.05, z1 + .06)] if not FAR else [(.03, z0), (.03, z1 - .8), (out, z1 - .3), (out, z1), (-.05, z1 + .06)]
@@ -191,11 +195,11 @@ def front(m):
         lathe(F, [(r, z + foot - .42) for r, z in prof] + body_ + [(.65, top - .72), (.65, top - .62), (.60, top - .6), (.61, top - .4), (.80, top - .24), (.80, top - .2)] if not FAR else [(.92, foot - .42), (.92, foot + .2), (.7, foot + .4)] + body_ + [(.9, top - .3)], (o, 0, 0), 'stone', L(28, 9)); kit.box(F, o - .92, o + .92, -.92, .92, top - .22, top, 'trim', L(.02, 0), True)
         path = [(-.1, -.95), (o + .85, -.95), (o + .85, .95), (-.1, .95)]; skirt(F, path, ENTAB(top, 47., .6), 'trim'); plate(F, path, top + .01, 'trim'); F.f[-1:]  # soffit
         F.add([(a, b, top + .005) for a, b in path], [[3, 2, 1, 0]], 'trim'); F.add([(a, b, 47.04) for a, b in path], [[0, 1, 2, 3]], 'stone', tint=OLD)
-        zz = [47.0, 48.7, 48.8, 49.3, 50.1, 51., 52., 53., 54., 55., 56.3]; oo = [1.9, 1.9, 1.62, 1.75, 1.72, 1.42, 1.02, .72, .52, .4, .3]
-        run(F, [(-.1, 47.)] + [(a + .0, b) for a, b in zip(oo, zz)] + [(-.1, 56.3)], -.72, .72, 'stone', OLD if not FAR else PALE, 9)
+        kit.box(F, -.1, 1.9, -.74, .74, 47., 48.7, 'stone', L(.02, 0)); kit.box(F, -.1, 2.02, -.85, .85, 48.7, 48.95, 'trim', L(.04, 0))          # white pedestal, on it the black scroll, as high as the big windows (photos 34, 121)
+        zz = [48.95, 49.2, 49.6, 50.05, 50.45, 50.75, 51.05, 51.4, 51.8, 52.15, 52.4, 52.55]; oo = [1.45, 1.68, 1.8, 1.78, 1.6, 1.3, 1.05, .9, .82, .84, .7, .4]
+        run(F, [(-.1, zz[0])] + list(zip(oo, zz)) + [(-.1, zz[-1])], -.6, .6, 'stone', SOOT, 9)
         if not FAR:
-            for y in (-.74, .74): a = np.linspace(0, 2.1 * math.tau, 36); r = .78 * (1 - .82 * a / a[-1]); tube(F, [(1.0 + b * math.cos(t), y, 49.75 + b * math.sin(t)) for b, t in zip(r, a)], .06, 'trim', 5, tint=OLD)
-            kit.box(F, 0, 2.02, -.85, .85, 48.62, 48.82, 'trim', .04)
+            for y in (-.61, .61): a = np.linspace(0, 2.1 * math.tau, 36); r = .7 * (1 - .82 * a / a[-1]); tube(F, [(1.0 + b * math.cos(t), y, 49.78 + b * math.sin(t)) for b, t in zip(r, a)], .06, 'trim', 5, tint=SOOT)
         a = (x, d); t = (nd, -nx)                                # along the wall to the right seen from outside, in side coordinates (x, depth)
         c0, s0 = [(1, 0), (0, 1), (-1, 0), (0, -1)][3]; w = lambda p: (p[0] * c0 + p[1] * s0, p[0] * s0 - p[1] * c0); stand(m, F, w(a), w((a[0] + t[0], a[1] + t[1])))
 

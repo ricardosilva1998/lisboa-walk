@@ -5,7 +5,7 @@ python3 tools/slot.py uv run -q --with numpy --with scipy --with rasterio --with
 
 import collections, gzip, json, re, struct, time, zlib
 import numpy as np, shapely
-from rasterio.features import rasterize
+from rasterio.features import rasterize, shapes
 from rasterio.transform import Affine
 from scipy import ndimage as nd
 from shapely import LineString, Point, Polygon, unary_union
@@ -19,6 +19,9 @@ WALLS, ROOFS, FLATS = 14, 24, 8  # how many colours of each tiles.js has
 t0 = time.time()
 say = lambda *a: print(f"{time.time() - t0:5.0f} s", *a, flush=True)
 AREA = Polygon(CORNERS)
+SMALL = (HERE / "data/area.json").exists()  # a small city (small.py): one walks everywhere in it, and it is the newer north of Lisbon
+PIECE = SMALL and "polygon" in json.loads((HERE / "data/area.json").read_text())  # a piece of the rest of Lisbon: plain fronts, so that it stays small
+HALL = lambda g: g.area > 1200 and g.area > 9 * g.length  # there: a shopping centre, a sports hall, no block of flats: flat grey roof, walls without windows and old doors
 shapely.prepare(AREA)
 HIDE = json.loads((HERE / "data/hide.json").read_text())
 ground = np.load(HERE / "cache/graded.npz")["z"]
@@ -27,6 +30,20 @@ M = np.load(HERE / "cache/mesh.npz")
 KINDS = json.loads((HERE / "data/index.json").read_text())["kinds"]
 PX = Affine(1, 0, X0 - 0.5, 0, 1, Y0 - 0.5)
 raster = lambda pairs, dtype=np.int32: rasterize(pairs, (NY, NX), transform=PX, dtype=dtype) if len(pairs) else np.zeros((NY, NX), dtype)
+if SMALL:  # the ground as it is drawn: in yards its triangles are large and lie up to 1.6 m below the grid, and a wall has to reach down to them
+    drawn_t = M["X"][~np.isin(M["K"], [KINDS.index("stone")])]
+    drawn_n = np.cross(drawn_t[:, 1] - drawn_t[:, 0], drawn_t[:, 2] - drawn_t[:, 0])
+    drawn_t, drawn_n = drawn_t[np.abs(drawn_n[:, 2]) > 1e-4], drawn_n[np.abs(drawn_n[:, 2]) > 1e-4]
+    drawn_tree = shapely.STRtree(shapely.polygons(drawn_t[:, :, :2]))
+
+
+def drawn(p):
+    z = sample(ground, *p.T)
+    i, k = drawn_tree.query(shapely.points(p), "intersects")
+    np.minimum.at(z, i, drawn_t[k, 0, 2] - ((p[i] - drawn_t[k, 0, :2]) * drawn_n[k, :2]).sum(1) / drawn_n[k, 2])
+    return z
+
+
 road_t = shapely.polygons(
     M["X"][np.isin(M["K"], [0, 1, 2, 3, 4, 5, 6]) & (np.abs(M["X"][:, :, 2] - sample(ground, M["X"][:, :, 0], M["X"][:, :, 1])).max(1) < 0.5)][
         :, :, :2
@@ -50,6 +67,8 @@ real = lambda t: (
     and not str(t.get("layer", "0")).startswith("-")
 )
 rows = [(k, t, g) for k, (t, g) in A.items() if real(t) and g.area > 6 and AREA.contains(g.centroid)]
+if PIECE:  # one entry of the map with several outlines is several houses
+    rows = [(k if not n else f"{k}.{n}", t, q) for k, t, g in rows for n, q in enumerate(sorted((q for q in shapely.get_parts(g) if q.geom_type == "Polygon" and q.area > 6), key=lambda q: -q.area))]
 city = [
     ("c" + f["attributes"]["COD_SIG"], {}, shapely.make_valid(Polygon(np.column_stack(xy(np.array(r)[:, 1], np.array(r)[:, 0])))))
     for f in osm.city("houses")
@@ -167,6 +186,115 @@ for name, o in places().items():  # these are cut at the border of a place that 
         elif 0.3 < in_.area < 20 and out_.area > 20:  # only a strip reaches in: it goes
             geo[i] = out_
             say("strip cut off at the border of", name, rows[i][0], round(in_.area, 1), "m2")
+
+
+def stepped(g, deep=0):  # a tall block of several heights, cut where the laser shows a step of 5 m or more, along its own directions
+    if g.area < 350 or deep > 2 or g.interiors and Polygon(g.exterior).area > 1.6 * g.area:
+        return [g]
+    c = shapely.get_coordinates(g.minimum_rotated_rectangle)[:4]
+    u = (c[1] - c[0]) / np.hypot(*(c[1] - c[0]))
+    R = np.array([u, [-u[1], u[0]]])
+    lo, hi = (c @ R.T).min(0), (c @ R.T).max(0)
+    nx, ny = np.maximum(np.round((hi - lo) / 2).astype(int), 1)
+    yy, xx = np.mgrid[0:ny, 0:nx]
+    size = (hi - lo) / (nx, ny)
+    at = np.column_stack([lo[0] + (xx.ravel() + 0.5) * size[0], lo[1] + (yy.ravel() + 0.5) * size[1]]) @ R
+    j, i = np.round(at[:, 1] - Y0).astype(int), np.round(at[:, 0] - X0).astype(int)
+    h = (top[j, i] - ground[j, i]).reshape(ny, nx)
+    in_ = shapely.contains_xy(g.buffer(-1), *at.T).reshape(ny, nx) & np.isfinite(h)
+    v = np.sort(h[in_])
+    if len(v) < 60 or np.percentile(v, 90) < 15:
+        return [g]
+    s = np.r_[0, np.cumsum(v)]
+    k = np.arange(20, len(v) - 20)
+    low_, high_ = s[k] / k, (s[-1] - s[k]) / (len(v) - k)
+    n = k[int(np.argmax(k * (len(v) - k) * (high_ - low_) ** 2))]  # the cut that parts the heights best
+    if v[n:].mean() - v[:n].mean() < 6:
+        return [g]
+    up = np.where(in_, h, np.nan) > (v[:n].mean() + v[n:].mean()) / 2
+    up = nd.binary_closing(nd.binary_opening(up, np.ones((4, 4), bool)), np.ones((3, 3), bool))  # nothing narrower than 8 m: lift houses and aerials stay out
+    if not up.any():
+        return [g]
+    grow = nd.binary_dilation(up, np.ones((3, 3), bool)) & ~in_ | up  # out to the front where it stands at the front
+    tower = unary_union([shapely.geometry.shape(q) for q, one in shapes(grow.astype(np.uint8), mask=grow) if one]).simplify(2.1)
+    tower = shapely.transform(tower, lambda p: (lo + p * size) @ R)
+    a, b = (poly(q) if q.geom_type != "Polygon" else q for q in (shapely.intersection(g, tower, grid_size=1 / 64), shapely.difference(g, tower, grid_size=1 / 64)))
+    if min(a.area, b.area) < 90 or a.buffer(-3).is_empty or b.buffer(-1.5).is_empty or a.area + b.area < 0.97 * g.area:
+        return [g]
+    return [*stepped(a, deep + 1), *stepped(b, deep + 1)]
+
+
+def ring(g):
+    c = shapely.get_coordinates(shapely.orient_polygons(g).exterior)[:-1]
+    return c[np.hypot(*(c - np.roll(c, 1, 0)).T) > 0.05]
+
+
+def corners(c):
+    e = np.roll(c, -1, 0) - c
+    p = np.roll(e, 1, 0)
+    return np.arctan2(p[:, 0] * e[:, 1] - p[:, 1] * e[:, 0], (p * e).sum(1))  # turn at each corner, negative = inward corner
+
+
+def lots(g):  # one outline of the map round a whole row of old houses: a house every 15 m of front, party walls square to it
+    c = ring(g)
+    e = np.roll(c, -1, 0) - c
+    l = np.hypot(*e.T)
+    bend = np.abs(corners(c)) > 0.6
+    at, along = [], np.r_[0, np.cumsum(l)]
+    stops = [along[k] for k in np.flatnonzero(bend)] if bend.any() else [0.0]
+    for a, b in zip(stops, [*stops[1:], stops[0] + along[-1]]):
+        n = max(1, round((b - a) / 15))
+        at += [a + (b - a) * k / n for k in range(n)]
+    line = LineString([*c, c[0]])
+    at = shapely.get_coordinates(shapely.line_interpolate_point(line, np.array(at) % along[-1]))
+    far_ = [at[0]]
+    for q in at[1:]:
+        if min(np.hypot(*(np.array(far_) - q).T)) > 7:
+            far_.append(q)
+    if len(far_) < 3:
+        return [g]
+    cells_ = shapely.get_parts(shapely.voronoi_polygons(shapely.multipoints(np.array(far_)), extend_to=g))
+    out = [q for cell in cells_ for q in shapely.get_parts(shapely.intersection(cell, g, grid_size=1 / 64)) if q.geom_type == "Polygon" and q.area > 0.5]
+    while len(out) > 1 and (small_ := min(out, key=lambda q: q.area)).area < 70:  # what is too small for a house joins the neighbour it touches most
+        rest = [q for q in out if q is not small_]
+        k = int(np.argmax([shapely.length(shapely.intersection(q, small_)) for q in rest]))
+        both = shapely.union(rest[k], small_, grid_size=1 / 64)
+        if both.geom_type != "Polygon":
+            return [g]
+        rest[k] = both
+        out = rest
+    out = [poly(q) for q in out]
+    return out if sum(q.area for q in out) > 0.97 * g.area else [g]
+
+
+if PIECE:
+    many = 0
+    for i in range(len(geo)):
+        g, t = geo[i], rows[i][1]
+        if t.get("building") not in ("yes", "residential", "apartments", "house", "terrace") or t.get("historic") or any(k in t for k in ("amenity", "office", "name", "tourism")) or g.area < 700:
+            continue
+        c = shapely.get_coordinates(shapely.segmentize(g.buffer(-3), 4)).round().astype(int)
+        h = top[c[:, 1] - Y0, c[:, 0] - X0] - ground[c[:, 1] - Y0, c[:, 0] - X0] if len(c) else [99]
+        if not np.nanpercentile(h, 75) < 16:
+            continue
+        first_, *more_ = lots(g)
+        geo[i] = first_
+        for n, g in enumerate(more_, 1):
+            geo.append(g)
+            rows.append((f"{rows[i][0]}/{n}", *rows[i][1:]))
+        many += bool(more_)
+    say(many, "outlines of whole rows cut into houses,", sum("/" in r[0] for r in rows), "houses more")
+    many = 0
+    for i in range(len(geo)):
+        if rows[i][1].get("barrier") or rows[i][1].get("shed"):
+            continue
+        first_, *more_ = stepped(geo[i])
+        geo[i] = first_
+        for n, g in enumerate(more_, 1):
+            geo.append(g)
+            rows.append((f"{rows[i][0]}+{n}", *rows[i][1:]))
+        many += bool(more_)
+    say(many, "blocks of several heights cut into steps")
 geo = np.array(geo)
 
 # ---------- what the laser sees inside each outline
@@ -217,7 +345,7 @@ CORE = ("Rossio", "Praça da Figueira", "Praça dos Restauradores", "Rua Augusta
 ALSO = ("Avenida", "Alfama", "Chiado", "Martim", "Largo de São Domingos")
 middle = shapely.get_coordinates(shapely.centroid(tree.geometries))
 seen_much = unary_union([o.buffer(400) for n, o in places().items() if n.startswith(CORE)] + [o.buffer(150) for n, o in places().items() if n.startswith(ALSO)])
-fine = shapely.contains_xy(seen_much, *middle.T) & (group == 0)
+fine = ((SMALL and not PIECE) | shapely.contains_xy(seen_much, *middle.T)) & (group == 0)
 AVENUE = LineString([(-150, 330), (-520, 1420)])
 # share of houses with balconies on every floor, on the first floor only; dormers, tiled fronts; stone cornice or tiled eave and how far it stands out
 DISTRICT = {
@@ -226,10 +354,13 @@ DISTRICT = {
     "chiado": (0.40, 0.45, 0.45, 0.15, "stone", 0.32),
     "bairro alto": (0.40, 0.35, 0.30, 0.22, "tiles", 0.34),
     "alfama": (0.15, 0.40, 0.15, 0.22, "tiles", 0.34),
+    "new": (0.70, 0.05, 0.0, 0.03, "stone", 0.18),
 }
 
 
 def district(x, y):
+    if SMALL:
+        return "new"
     if -75 < x < 250 and -660 < y < -100:
         return "baixa"
     if y > 330 and AVENUE.distance(Point(x, y)) < 190:
@@ -270,17 +401,6 @@ say(int(fine.sum()), "houses near the detailed places,", len(photo_at), "photogr
 
 
 # ---------- roofs
-def ring(g):
-    c = shapely.get_coordinates(shapely.orient_polygons(g).exterior)[:-1]
-    return c[np.hypot(*(c - np.roll(c, 1, 0)).T) > 0.05]
-
-
-def corners(c):
-    e = np.roll(c, -1, 0) - c
-    p = np.roll(e, 1, 0)
-    return np.arctan2(p[:, 0] * e[:, 1] - p[:, 1] * e[:, 0], (p * e).sum(1))  # turn at each corner, negative = inward corner
-
-
 def outlines(g):  # every wall line of a house, courtyards included: from, to, with the house on the left
     r = [ring(Polygon(q)) for q in [g.exterior, *g.interiors]]
     r = [q if n == 0 else q[::-1] for n, q in enumerate(r)]
@@ -402,7 +522,7 @@ for i, (key, t, g0) in enumerate(rows):
                 best = (r, s, e) if r < best[0] else best
             if t.get("roof:shape") in ("hipped", "gabled") and not best[1]:
                 best = (rf, 0.42, float(np.median((zz - 0.42 * d)[inner])))
-            if (t.get("roof:shape") == "flat" or t.get("barrier")) and best[1]:
+            if (t.get("roof:shape") == "flat" or t.get("barrier") or SMALL and (HALL(g) or flat - low > 17)) and best[1]:
                 best = (rf, 0.0, flat)
             if best[1] == 0 and g.area < 260 and rf > 0.5:
                 e = float(np.median((zz - 0.42 * d)[inner]))
@@ -490,6 +610,7 @@ def flat_tris(g):
     return c.reshape(-1, 2)
 
 
+OFFICE = ("office", "commercial", "hotel", "hospital", "university", "retail", "government", "public")
 info, lamps = {}, []
 for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerate(zip(rows, plans)):
     seed = zlib.crc32(key.encode())
@@ -519,10 +640,19 @@ for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerat
         style = 32 * (level == 2) + 64 * bool(photo_tiled[k] if key[1:] in photo_own else lot[1] < with_tiles)
         wall_kind = "balconies" if level else "windows"
         stats["fine: " + where_] += 1
+    tone_ = 0
+    modern = SMALL and not (t.get("barrier") or t.get("shed") or t.get("historic") or t.get("building") in ("church", "cathedral", "chapel", "monastery", "convent")) and (hall > 15 or slope == 0 and (hall > 17 or g.area > 700 or t.get("building") in OFFICE))
+    if modern:  # tower blocks and offices: tiles.js draws one of three modern fronts for colours 29 to 31, in one of four tones
+        office = t.get("building") in OFFICE or "office" in t or hall > 45
+        colour = (29, 31, 31)[seed % 3] if office else (30, 30, 29)[seed % 3]
+        style, level, rich, wall_kind = 32 * (seed // 64 % 4), 0, False, "wall"
+        tone_ = seed // 256 % 4  # with style one of 16 paints (tiles.js); u starts at 1 + 64 * tone_. An odd one: flats with balconies that stand out, 1 with a wall, 3 with a railing
+        stats["modern"] += 1
     if look_ is not None:
         style, level, wall_kind = 0, 0, "windows" if rich else "wall"
         colour = int(np.argmin(((plaster - rgb(look_["wall"])) ** 2).sum(1))) if "wall" in look_ else colour
         tint = int(np.argmin([((rgb(h) - rgb(look_["roof"])) ** 2).sum() for h in ROOF_COLOURS])) if "roof" in look_ else tint
+    blank, u0 = (style, 1 + 64 * tone_) if modern else (0, 0)  # a wall without windows in the house's own paint
     c, c_to = outlines(g)
     turns = np.zeros((len(c), 2))
     if rich:  # how the outline bends at both ends of every wall
@@ -581,6 +711,7 @@ for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerat
     else:
         f3 = flat_tris(g)
         add(np.column_stack([f3, np.full(len(f3), eave)]), np.arange(len(f3)).reshape(-1, 3), "flat", seed // 16 % FLATS, floors)
+        boxed = False
         if (
             g.area > 60 and not shed and not t.get("barrier")
         ):  # what stands on the roof, from the laser: lift houses, chimney blocks, machines, as plain boxes along the walls
@@ -603,12 +734,32 @@ for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerat
                     (x0, y0), (x1, y1) = r.min(0) - 0.4, r.max(0) + 0.4
                     box_ = np.array([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) @ turn_
                     if len(a) < 0.45 * (x1 - x0) * (y1 - y0) or not g.buffer(0.3).contains(Polygon(box_)):
-                        continue
-                    lid = min(float(np.median(z[up_][lab == q])), eave + 9)
-                    add(np.column_stack([box_, np.full(4, lid)]), fan(4), "flat", (seed // 16 + q) % FLATS, 0)
+                        if not PIECE or len(a) < 30:
+                            continue
+                        # a big one that is no box: its own outline from the laser, a little inside the walls
+                        own_ = poly(shapely.intersection(unary_union(shapely.box(*(a - 0.6).T, *(a + 0.6).T)).buffer(1).buffer(-1).simplify(1.6), g.buffer(-0.3)))
+                        if own_.area < 25 or own_.interiors and not (own_ := Polygon(own_.exterior)).within(g):
+                            continue
+                        box_ = shapely.get_coordinates(shapely.geometry.polygon.orient(own_).exterior)[:-1]
+                    lid = min(float(np.median(z[up_][lab == q])), eave + (30 if PIECE and len(a) > 60 else 9))
+                    f3 = box_ if len(box_) == 4 else flat_tris(Polygon(box_))
+                    add(np.column_stack([f3, np.full(len(f3), lid)]), fan(4) if len(box_) == 4 else np.arange(len(f3)).reshape(-1, 3), "flat", (seed // 16 + q) % FLATS, 0)
                     for a, b in zip(box_, np.roll(box_, -1, 0)):
-                        add(np.array([[*a, eave], [*b, eave], [*b, lid], [*a, lid]]), [(0, 1, 2), (0, 2, 3)], "wall", colour, 0)
+                        add(np.array([[*a, eave], [*b, eave], [*b, lid], [*a, lid]]), [(0, 1, 2), (0, 2, 3)], "wall", colour, blank, np.full(4, u0))
                     stats["boxes on flat roofs"] += 1
+                    boxed = True
+        if PIECE and modern and not boxed and g.area > 90:  # the laser's grid missed it: every block of flats has a lift house and vents
+            m_ = np.array(shapely.maximum_inscribed_circle(g).coords[0])
+            k = np.argmax(l)
+            u = e[k] / l[k]
+            turn_ = np.array([u, [-u[1], u[0]]])
+            for x, y, sx, sy, high_ in ((0, 0, 1.7, 1.4, 2.5), (3.6, 0.6, 0.35, 0.35, 1.3), (-3.4, -0.8, 0.6, 0.45, 1.1)):
+                box_ = m_ + (np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]]) * (sx, sy) + (x, y)) @ turn_
+                if g.buffer(-0.4).contains(Polygon(box_)):
+                    add(np.column_stack([box_, np.full(4, eave + high_)]), fan(4), "flat", (seed // 16 + 1) % FLATS, 0)
+                    for a, b in zip(box_, np.roll(box_, -1, 0)):
+                        add(np.array([[*a, eave], [*b, eave], [*b, eave + high_], [*a, eave + high_]]), [(0, 1, 2), (0, 2, 3)], "wall", colour, blank, np.full(4, u0))
+            stats["flat roofs with a lift house of ours"] += 1
     if planes and roofed < 0.95 * g.area:
         stats["roof smaller than the outline"] += 1
     if shed:  # the underside of a flat one, and posts at the edge where no road is
@@ -666,7 +817,7 @@ for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerat
         if not planes and not blind and not shed and not t.get("barrier") and l[s] > 1.5 and g.area > 60:  # a low wall round a flat roof
             hi = hi + 0.8
             b_, a_ = c[s], c[s] + e[s]
-            add(np.array([[*a_, eave], [*b_, eave], [*b_, eave + 0.8], [*a_, eave + 0.8]]), [(0, 1, 2), (0, 2, 3)], "wall", colour, 0)
+            add(np.array([[*a_, eave], [*b_, eave], [*b_, eave + 0.8], [*a_, eave + 0.8]]), [(0, 1, 2), (0, 2, 3)], "wall", colour, blank, np.full(4, u0))
         under = beside.min() if (beside > -99).all() else -99
         if under >= hi.max() - 0.1:
             stats["walls hidden by the neighbour"] += 1
@@ -674,7 +825,11 @@ for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerat
         pts = a + e[s] * f[:, None]
         mid = sample(ground, *(a + e[s] * np.linspace(0, 1, 5)[:, None]).T)
         line = mid[0] + (mid[-1] - mid[0]) * np.linspace(0, 1, 5)
-        bottom = np.maximum(mid[[0, -1]] - HIDE.get("feet", {}).get(key, 0.3) - max((line - mid).max(), 0), under)
+        sag = max((line - mid).max(), 0)
+        if SMALL:  # five points miss a hollow under a long wall: one every 2 m, and half a metre before it
+            v = np.linspace(0, 1, max(5, int(l[s] / 2)))[:, None]
+            sag = max(sag, *((mid[0] + (mid[-1] - mid[0]) * v[:, 0] - drawn(a + e[s] * v + out_ * o)).max() for o in (0, 0.2)))
+        bottom = np.maximum(mid[[0, -1]] - HIDE.get("feet", {}).get(key, 0.3) - sag, under)
         spans = [(0.0, 1.0, None)]
         if hole is not None and (x := shapely.intersection(lines[s], way_)).length > min(0.5, 0.6 * l[s]):  # not with hole: its edge lies on this wall only up to rounding
             r = [float((np.array(v) - a) @ e[s] / l[s] ** 2) for y in shapely.get_parts(x) for v in y.coords]
@@ -692,16 +847,22 @@ for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerat
             spans = [(0.0, r0, None), (r0, r1, lid), (r1, 1.0, None)]
         mid_ = Point(c[s] + e[s] / 2 + out_)
         shop = 128 * bool(len(busy.query(mid_, "dwithin", 11)) or (seed // 4096 % 5 == 0 and road_near[int(mid_.y - Y0), int(mid_.x - X0)]))
+        if PIECE and not shop and not blind and len(k := busy.query(mid_, "dwithin", 34)):  # a wide avenue: its middle line lies far from the front, but the front looks at it
+            k = busy.geometries[k]
+            to_ = shapely.get_coordinates(shapely.shortest_line(mid_, k[np.argmin(shapely.distance(mid_, k))]))
+            to_ = to_[1] - to_[0]
+            shop = 128 * bool(to_ @ out_ > 0.75 * np.hypot(*to_))
         shop *= bool(np.ptp(mid) < max(0.7, 0.07 * l[s]))  # no shop window high above a steep street
         if l[s] > 5 and hall > 5 and not blind and not t.get("barrier") and not shed and road_near[int(mid_.y - Y0), int(mid_.x - X0)]:
             lamps.append((*(mid_.coords[0] - 0.95 * out_), mid[2] + 4.3, np.arctan2(out_[1], out_[0])))
-        bays = 0 if t.get("barrier") or shed or l[s] < 1.7 or hall < 2.6 else max(1, round(l[s] / 2.75))
+        bays = 0 if t.get("barrier") or shed or SMALL and HALL(g) and not modern or l[s] < 1.7 or hall < 2.6 else max(1, round(l[s] / 2.75))
+        bays = min(bays, 62) if modern else bays
         own = rich and not blind and bays > 0
         street_ = own and public[int(mid_.y - Y0), int(mid_.x - X0)]
         shop = 128 if street_ and where_ == "baixa" else shop  # shops and warehouses all along
         shop = 0 if look_ is not None else shop
         door = int(dice.integers(bays) if bays < 4 else dice.integers(1, bays - 1)) if own else 0
-        turn_u = (3 - door) % 8 if street_ else 4 if own else 0  # tiles.js draws a door in every window row 3, 11, 19... of the ground floor
+        turn_u = u0 if modern else (3 - door) % 8 if street_ else 4 if own else 0  # tiles.js draws a door in every window row 3, 11, 19... of the ground floor
         if own and hi.max() - eave < 0.95 and l[s] > 1:
             extra_ = True
             eaves_(c, e, l, s, turns[s], near_g=tree.geometries[near], eave=eave, slope=slope if planes else 0, look=look, deep=deep, colour=colour, roof=tint)
@@ -743,7 +904,7 @@ for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerat
                 uu = np.r_[r0, r1, ff] * bays + turn_u
                 vv = (eave - pts3[:, 2]) / step
                 n = len(ff)
-                code_ = min(rows_, 31) + style + (0 if covered else shop) if rows_ else 0
+                code_ = min(rows_, 31) + style + (0 if covered else shop) if rows_ else style if modern else 0
                 if split_ is not None:
                     foot_ = lambda z: rows_ - 1 + (split_ - z) / (room - (rows_ - 1) * step)
                     if rows_ == 1:
@@ -778,6 +939,26 @@ for cur, ((key, t, _), (g, c, foot, low, planes, slope, eave, near)) in enumerat
                                 quad(P0, P1, floor_ + 2.20, floor_ + 2.42, "plain", cloth)
                                 stats["awnings"] += 1
                     extra_ = False
+                if PIECE and modern and rows_ > 1 and not covered and base_ is None:
+                    d_, wide, floor_ = e[s] / l[s], l[s] / bays, eave - rows_ * step
+                    whole = range(int(np.ceil(r0 * bays - 0.01)), int(r1 * bays + 0.01))
+                    if colour == 30 and tone_ % 2 and l[s] > 6:  # over two windows each, where tiles.js draws the doors to them
+                        for w in whole:
+                            if (w + 1 + style // 32) % 4 == 2 and w + 1 in whole:
+                                for row in range(rows_ - 1):
+                                    balconies.append((cur, *(a + d_ * wide * (w + 1)), eave - (row + 1) * step, np.arctan2(d_[1], d_[0]) % (2 * np.pi), 2 * wide - 0.25, (20000 + 4 * tone_ + style // 32) / 1000))
+                                    stats["balconies on flats"] += 1
+                    if shop:
+                        for w in whole:
+                            if w % 3 == 0 and w + 2 in whole and zlib.crc32(f"{key} {s} {w}".encode()) % 10 < 4:
+                                extra_, cloth = True, AWNING[seed // 1024 % 3]
+                                p0, p1 = a + d_ * (wide * w + 0.35), a + d_ * (wide * (w + 3) - 0.35)
+                                P0, P1 = p0 + out_ * 1.2, p1 + out_ * 1.2
+                                slope_(P0, P1, p1, p0, floor_ + 2.42, floor_ + 2.95, "plain", cloth)
+                                slope_(p0, p1, P1, P0, floor_ + 2.93, floor_ + 2.40, "plain", cloth)
+                                quad(P0, P1, floor_ + 2.20, floor_ + 2.42, "plain", cloth)
+                                extra_ = False
+                                stats["awnings on flats"] += 1
                 add(
                     pts3,
                     [(0, 1, 1 + n)] + [(0, 2 + k + 1, 2 + k) for k in range(n - 1)],
@@ -932,7 +1113,7 @@ say(len(spots), "trees,", int(listed.sum()), "of them where the lists say")
 
 # ---------- write: whole houses in the tile of their middle
 c = np.array([shapely.get_coordinates(p[0].centroid)[0] for p in plans])
-balconies = np.array(balconies)
+balconies = np.array(balconies, float).reshape(-1, 7)
 tid = (((c[:, 0] - X0) // TILE) * 1000 + (c[:, 1] - Y0) // TILE).astype(int)
 tt = (((spots[:, 0] - X0) // TILE) * 1000 + (spots[:, 1] - Y0) // TILE).astype(int)
 start = np.searchsorted(O_, np.arange(len(plans) + 1))

@@ -22,7 +22,7 @@ BODY = U([Polygon(b.exterior) for b in BLOCK] + [CHURCH] + list(ROWS.values()) +
 OLD = [Polygon(a['rings'][0][0]) for k, a in M['areas'].items() if 'building' in a['tags']]
 PARK, BURRA = Polygon(L(23697561)), Polygon(L(412107418)); WATER = [Polygon(L(i)) for i in (160008714, 176070676, 215207938, 587885174, 1529641572)]
 PLAY = U([Polygon(L(i)) for i in (1302161151, 1529641571)])
-TRAM = [LineString(L(i)) for i in (149309275, 460588083, 183449016, 183449027, 28207961)]
+TRAM = [LineString(L(i)) for i in (149309275, 460588083, 183449016, 183449027, 28207961, 460529625, 460529626)]          # the last two: line 25 round the corner to Rua de Sao Jorge
 WIDTH = dict(primary=3.4, secondary=3.3, tertiary=3.6, residential=5., service=3.4, primary_link=3.3, secondary_link=3.4, tertiary_link=3.4)
 def roads():
     near = OUT.buffer(30); lines, area = [], []
@@ -38,7 +38,7 @@ def roads():
     r = U([p for p in parts if r.contains(p.representative_point()) and mid.intersection(p).length > max(1.2, .02 * p.area)]).buffer(.4).buffer(-.8).buffer(.4)
     isl = U([Polygon(L(i)) for i in (1150154823, 1150154824, 1150154825, 1150154826, 1565672002, 1565672003, 1293622018, 1293622019) if len(L(i)) > 3]); return (r - isl).simplify(.12)
 ROAD = roads() - rounded(21.2, 18.6, 8.); FLIGHT1 = [rounded(18.8 - .36 * k, 16.4 - .36 * k, 7.) for k in range(5)]; FLIGHT2 = [rounded(16.3 - .4 * k, 10.4 - .4 * k, 5.) for k in range(5)]          # two flights of steps before the church, widest ring first (photo 460)
-SETT = (U([t.buffer(1.45) for t in TRAM]) & (ROAD.buffer(1.5) | U([t.buffer(1.45) for t in TRAM[2:3]]))) - U([p.buffer(.5) for p in WATER])
+SETT = U([t.buffer(1.45) for t in TRAM]) - U([p.buffer(.5) for p in WATER])
 foot = [LineString(l['xy']) for i, l in M['lines'].items() if l['tags'].get('highway') in ('footway', 'steps', 'path') and len(l['xy']) > 1]; PATH = (U([f.buffer(1.7) for f in foot if f.intersection(PARK).length > 2] + [SMALL['w415289273'].buffer(5.5), SMALL['w1293269967'].buffer(7), SMALL['w412058424'].buffer(3), SMALL['w1302161150'].buffer(5)]) & PARK).simplify(.15)
 LAYERS = [('hole', BODY), *[(f'up{k}', FLIGHT2[k]) for k in (4, 3, 2, 1, 0)], *[(f'low{k}', FLIGHT1[k]) for k in (4, 3, 2, 1, 0)], *[(f'water{i}', w) for i, w in enumerate(WATER)], ('sett', SETT), ('road', ROAD), ('path', PATH), ('sand', PLAY & PARK), ('grass', U([PARK.buffer(-.6), BURRA]))]
 def level(name, h):
@@ -47,7 +47,7 @@ def level(name, h):
     if name[:3] == 'low': return np.maximum(TERRACE - .15 * (4 - int(name[3:])), h + KERB)
     if name[:5] == 'water': return np.full_like(h, POND[int(name[5:])])
     return h + (0. if name in ('road', 'sett') else KERB)
-MAT = lambda n: 'stone' if n[:2] == 'up' or n[:3] == 'low' else 'water' if n[:5] == 'water' else dict(pave='paving').get(n, n)
+MAT = lambda n: 'stone' if n[:2] == 'up' or n[:3] == 'low' else 'water' if n[:5] == 'water' else dict(pave='paving', grass_bank='grass').get(n, n)
 # heights ------------------------------------------------------------------
 X0, Y0, X1, Y1 = [math.floor(v / 2) * 2 for v in OUT.buffer(14).bounds]; GX, GY = np.meshgrid(np.arange(X0, X1 + 1, 2.), np.arange(Y0, Y1 + 1, 2.))
 def field():
@@ -60,7 +60,7 @@ def field():
     return gaussian_filter(s, .7)
 def even(h, r=5., out=6.):
     """A carriageway has no waves: every point of it lies on the plane that fits the road around it best; eased out over the pavements. Without this the laser's bumps of 0.3 m made the tram rails wave."""
-    way = ROAD | SETT; shapely.prepare(way); on = shapely.contains_xy(way, GX, GY); d = np.where(on, 0, shapely.distance(way, shapely.points(GX, GY))); P = np.c_[GX[on], GY[on]]; hp = h[on]; tree = cKDTree(P); new = h.copy()
+    way = ROAD | SETT; shapely.prepare(way); on = shapely.contains_xy(way, GX, GY); d = np.where(on, 0, shapely.distance(way, shapely.points(GX, GY))); mid = on & shapely.contains_xy(way.buffer(-2.6), GX, GY); P = np.c_[GX[mid], GY[mid]]; hp = h[mid]; tree = cKDTree(P); new = h.copy()          # not the outermost 2.6 m: there the blurred field already holds the ground beyond a wall, and pulled the avenue in the south down by up to .9 m under tram 25. Other margins, tried 25 December: cache/fit.py
     for i, j in np.argwhere(d < out):
         k = tree.query_ball_point((GX[i, j], GY[i, j]), 3 * r)
         if len(k) < 12: continue
@@ -70,6 +70,9 @@ H = even(field()); hat = lambda x, y: map_coordinates(H, [(np.atleast_1d(y) - Y0
 BANK = [float(np.median(hat(*np.array(w.exterior.segmentize(1.).coords).T))) for w in WATER]          # banks are level (photos 413, 447); the laser ground there is up to 1.3 m higher on one side: eased in over 10 m
 for w, b in zip(WATER, BANK): t = np.clip(1.2 - shapely.distance(w, shapely.points(GX, GY)) / 10, 0, 1) * shapely.contains_xy(PARK.buffer(-1), GX, GY); t = t * t * (3 - 2 * t); H[:] = H * (1 - t) + b * t
 POND = [round(float(np.min(hat(*np.array(w.exterior.segmentize(1.).coords).T))) - .15, 2) for w in WATER]
+# a bank steeper than any road is no carriageway: the map's kerbs close it in with the ramp behind the tram loop, and it stood there as a heap of asphalt (review, 25 December)
+_g = np.hypot(*np.gradient(H, 2.)); _on = (_g > .3) & shapely.contains_xy(ROAD, GX, GY); STEEP = U([Point(x, y).buffer(1.5, cap_style='square') for x, y in zip(GX[_on], GY[_on])] or [Polygon()]).buffer(1.5).buffer(-1.8); STEEP = U([p for p in shapely.get_parts(STEEP) if p.area > 15]) - SETT.buffer(.6)
+LAYERS.insert([n for n, _ in LAYERS].index('road'), ('grass_bank', STEEP))
 def city_at(P):
     """Height of the simple city's ground just outside our outline, nan where it has none."""
     sys.modules.setdefault('plan', types.SimpleNamespace(ROOT=ROOT, HERE=ROOT / 'parts/castle')); import importlib.util as il; sp = il.spec_from_file_location('castle_city', ROOT / 'parts/castle/city.py'); c = il.module_from_spec(sp); sp.loader.exec_module(c); x0, y0, x1, y1 = OUT.buffer(6).bounds; T, *_ = c.tiles(pathlib.Path(os.environ.get('CITY', ROOT)), x0, y0, x1, y1); T = T.astype(float)
@@ -85,11 +88,11 @@ def build():
     # heights at the border: the simple city's, or the ones agreed with Sao Bento
     ring = OUT.exterior; S = np.arange(0, ring.length, .5); bp = np.array([ring.interpolate(s).coords[0] for s in S]); a = np.array([ring.interpolate(s + .05).coords[0] for s in S]) - np.array([ring.interpolate(s - .05).coords[0] for s in S]); a /= np.linalg.norm(a, axis=1)[:, None] + 1e-9; nrm = np.c_[a[:, 1], -a[:, 0]]
     if not ring.is_ccw: nrm = -nrm
-    cz = city_at(bp + nrm * .15); b = np.array(BENTO); line = LineString(b[:, :2]); q = shapely.points(bp); on = shapely.distance(line, q) < .3; bs = np.r_[0, np.cumsum(np.hypot(*np.diff(b[:, :2], axis=0).T))]; cz[on] = np.interp(shapely.line_locate_point(line, q[on]), bs, b[:, 2]); tree = shapely.STRtree(q)
+    cz = city_at(bp + nrm * .15); b = np.array(BENTO); line = LineString(b[:, :2]); q = shapely.points(bp); on = shapely.distance(line, q) < .3; bs = np.r_[0, np.cumsum(np.hypot(*np.diff(b[:, :2], axis=0).T))]; cz[on] = np.interp(shapely.line_locate_point(line, q[on]), bs, b[:, 2]); tree = shapely.STRtree(q); rail = shapely.distance(SETT, q); by = np.clip(rail / 2, 0, 1)          # beside the tram the pull to the city's height ends before the tracks: a hump of the simple city at (-1694, 468) lifted one rail by 11 cm
     def z(n, p):
         h = hat(p[:, 0], p[:, 1]); own = level(n, h); d = shapely.distance(ring, shapely.points(p))
         if n[:2] in ('up', 'lo', 'wa') or d.min() > 14: return own
-        i = tree.nearest(shapely.points(p)); t = cz[i]; t = np.where(np.isnan(t) | (abs(t - own) > 4.5), own, t); w = np.clip(1 - d / np.maximum(5, 3 * abs(t - own)), 0, 1); return own + (t - own) * w * w * (3 - 2 * w)
+        i = tree.nearest(shapely.points(p)); t = cz[i]; t = np.where(np.isnan(t) | (abs(t - own) > 4.5), own, t); far = np.maximum(5, 3 * abs(t - own)); far = far + (np.minimum(far, np.maximum(rail[i], .5)) - far) * by[i]; w = np.clip(1 - d / far, 0, 1); return own + (t - own) * w * w * (3 - 2 * w)
     faces, sides, edges = {}, [], {}
     for g, n in zip(cells, name):
         t = shapely.get_parts(shapely.constrained_delaunay_triangles(g)); 

@@ -3,7 +3,7 @@
 python3 tools/slot.py uv run -q --with numpy --with scipy --with rasterio --with pyproj --with "shapely>=2.1" --with triangle python far/build.py
 1. every outline is drawn into one plan, 2. each piece of the plan gets one kind of surface (no overlaps, no gaps), 3. the plan is cut into triangles that follow the ground, tile by tile."""
 
-import collections, gzip, json, shutil, struct, time
+import collections, gzip, json, shutil, struct, sys, time
 import numpy as np, shapely, triangle
 from rasterio.features import rasterize, shapes
 from rasterio.transform import Affine
@@ -44,6 +44,7 @@ t0 = time.time()
 say = lambda *a: print(f"{time.time() - t0:5.0f} s", *a, flush=True)
 HIDE = json.loads((HERE / "data/hide.json").read_text())
 AREA = Polygon(CORNERS)
+SMALL = (HERE / "data/area.json").exists()  # a small city of its own (small.py): no live one before it, whose heights would have to stay
 PLACES = places(fresh=True)
 shapely.prepare(AREA)
 JOIN = lambda g: unary_union([x for x in g if x is not None and not x.is_empty], grid_size=1 / 16) if len(g) else Polygon()
@@ -82,6 +83,14 @@ rail = {
     and t.get("service") != "proposed"
 }
 BIG = ("motorway", "trunk", "primary", "secondary", "tertiary", "residential", "unclassified")
+roads = HERE.parent / "parts/edge/roads.json"  # the road team's plan for a piece (parts/roads_plan/FORMAT.md)
+ROADS = json.loads(roads.read_text()) if roads.exists() else {"ways": {}, "islands": []}
+PLAN = {int(k): v for k, v in ROADS["ways"].items() if int(k) in T}
+for i, v in PLAN.items():
+    if v.get("flat"):  # the map calls it a tunnel, but only a bridge crosses above
+        T[i] = {k: q for k, q in T[i].items() if k not in ("tunnel", "layer")}
+        if i not in street and kind(T[i]):
+            street[i] = kind(T[i])
 UNDER, OVER = [], set()  # a short tunnel of a street stays an open street; what crosses above it becomes a bridge
 ends = collections.Counter(n for i, k in street.items() if k == "car" for n in (REFS[i][0], REFS[i][-1]))
 for i, t in list(T.items()):
@@ -90,6 +99,7 @@ for i, t in list(T.items()):
         or t.get("highway", "").removesuffix("_link") not in BIG
         or L[i].length > 60
         or i in LEFT_OUT
+        or "z" in PLAN.get(i, {})  # the road team builds it (tubes.py)
         or not (ends[REFS[i][0]] and ends[REFS[i][-1]])
     ):
         continue
@@ -229,7 +239,7 @@ strip = lambda g, l, r, cap="round": (g if abs(l - r) < 0.1 else shapely.offset_
     (l + r) / 2, cap_style=cap, quad_segs=5
 )
 low_rails = collections.defaultdict(list)
-half, plan, passages, reach, n_kerb, cars = {}, collections.defaultdict(list), [], [], 0, {}  # half: way -> (left, right) as built
+half, plan, passages, reach, n_kerb, n_plan, cars = {}, collections.defaultdict(list), [], [], 0, 0, {}  # half: way -> (left, right) as built
 for i, k in street.items():
     t, g = T[i], L[i]
     if BRIDGE(t):
@@ -250,7 +260,10 @@ for i, k in street.items():
         w = min(max(lo, min(hi, F - 3.2)), F - 1.8) if small else min(lo, max(F - 2, 3))
         w = max(w, 2.8)
         m = mapped(g, 14 if big else 9)
-        if m and sum(m) > 2.5:
+        if "width" in (v := PLAN.get(i, {})):
+            half[i] = tuple(max(v["width"] / 2 + e * v.get("off", 0), 0.4) for e in (1, -1))
+            n_plan += 1
+        elif m and sum(m) > 2.5:
             half[i] = tuple(m)
             n_kerb += 1
         else:
@@ -294,7 +307,7 @@ for side in (0, 1):
         gap[ids[n], side] = (np.median(d[m]), ids[collections.Counter(b[m].tolist()).most_common(1)[0][0]]) if len(m) > 0.4 * total else None
 first_half = dict(half)
 for (i, side), v in gap.items():
-    if not v:
+    if not v or "width" in PLAN.get(i, {}):  # measured between kerbs: no need to make room
         continue
     d, j = v
     mine, other = first_half[i][side], sum(first_half[j]) / 2
@@ -314,7 +327,7 @@ track = lambda k: (
     [L[i].buffer(TRACK[k], cap_style="flat", quad_segs=4) for i, q in rail.items() if q == k and not BRIDGE(T[i])]
     + [g.buffer(TRACK[k], cap_style="flat") for g in low_rails[k]]
 )
-say(len(street), "streets,", n_kerb, "with mapped kerbs")
+say(len(street), "streets,", n_kerb, "with mapped kerbs,", n_plan, "with the road plan's width")
 
 
 # ---------- decks: bridges whose road lies well above the ground. Their height is the scan's top, cleaned of cars and lamps
@@ -608,14 +621,14 @@ for f in HIDE.get("edges", []):
         EDGE.append((line.buffer(1.2, cap_style="flat"), high, line, s_, top_, foot_))
         say(f"measured wall at {p[len(p) // 2].round().tolist()}: {line.length:.0f} m, up to {(top_ - foot_).max():.1f} m high, ground beside it moved by up to {np.abs(off).max():.1f} m")
 drops = [shapely.simplify(shapely.geometry.shape(g), 0.7).buffer(0.2, join_style="mitre") for g, v in shapes((face & way).astype(np.uint8), mask=face & way, transform=Affine(1, 0, X0 - 0.5, 0, 1, Y0 - 0.5))]
-near_ = shapely.STRtree(drops).query([L[i] for i in street], "dwithin", 3)[1]
+near_ = shapely.STRtree(drops).query(np.array([L[i] for i in street], object), "dwithin", 3)[1]
 drops = [drops[i] for i in np.unique(near_)]  # beside the middle of a street a drop is no wall of its own, but the triangles stop at its foot and at its top, or they lean metres into the street
 del way
 soft = nd.gaussian_filter(ground, 1.5)
 GX, GY = np.gradient(soft, axis=1).astype(np.float32), np.gradient(soft, axis=0).astype(np.float32)
 for f in (HERE.parent / f"parts/{k}/seam.json" for k in HIDE["seams"]):  # a place that tells its heights along its border: the ground runs to them over 12 m
     q = np.array(json.loads(f.read_text()), float)
-    q = q[shapely.contains_xy(AREA.buffer(-2), q[:, 0], q[:, 1])]
+    q = q[shapely.contains_xy(AREA.buffer(0.5 if SMALL else -2), q[:, 0], q[:, 1])]  # a piece of its own meets its neighbour at its very edge
     d = q[:, 2] - sample(ground, q[:, 0], q[:, 1])
     d = np.where(np.abs(d - KERB) < 0.07, d - KERB, d)  # measured on a pavement: ours is lifted later
     x0, y0, x1, y1 = (int(v) for v in (q[:, 0].min() - 14 - X0, q[:, 1].min() - 14 - Y0, q[:, 0].max() + 14 - X0, q[:, 1].max() + 14 - Y0))
@@ -686,22 +699,23 @@ def held(p, z):  # what the live ground says at p, the side of a wall that is ne
 
 
 EDGES = unary_union([g.boundary for g in PLACES.values() if g.intersects(AREA)], grid_size=1 / 64)
-HOLD = unary_union([g.boundary for k, g in PLACES.items() if g.intersects(AREA) and not k.startswith(tuple(HIDE.get("fitted_to_next", [])))], grid_size=1 / 64)  # some were made on the build to come, not on the live city
-q = shapely.get_coordinates(shapely.segmentize(shapely.line_merge(HOLD), 1))
-q = np.unique(q[shapely.contains_xy(AREA.buffer(-1), *q.T) & ~shapely.contains_xy(FREE, *q.T)], axis=0)
-d = held(q, sample(ground, *q.T)) - sample(ground, *q.T)
-q, d = q[~np.isnan(d)], d[~np.isnan(d)]
-SEAMS = unary_union([shapely.LineString([p[:2] for p in json.loads((HERE.parent / f"parts/{k}/seam.json").read_text())]).buffer(0.8) for k in HIDE["seams"]])
-d[shapely.contains_xy(SEAMS, *q.T)] = 0  # heights a place gave itself count, not those of the live city
-near_ = np.zeros((NY, NX), bool)
-near_[np.round(q[:, 1] - Y0).astype(int), np.round(q[:, 0] - X0).astype(int)] = True
-b, a = np.nonzero(nd.binary_dilation(near_, np.ones((3, 3), bool), iterations=16) & (ground > -8.55))
-off, n = cKDTree(q).query(np.column_stack([a + X0, b + Y0]), k=6, workers=2)
-w = 1 / np.maximum(off, 0.3) ** 2
-ground[b, a] += ((w * d[n]).sum(1) / w.sum(1) * np.clip((15 - off[:, 0]) / 12, 0, 1)).astype(np.float32)
-r = np.abs(held(q, sample(ground, *q.T)) - sample(ground, *q.T))
-say(f"ground of the live city kept along {len(q)} m of outlines: moved by up to {np.abs(d).max():.2f} m, {(np.abs(d) > 0.15).sum()} points over 15 cm; now {(r > 0.15).sum()}")
-del near_, a, b, off, n, w
+if not SMALL:
+    HOLD = unary_union([g.boundary for k, g in PLACES.items() if g.intersects(AREA) and not k.startswith(tuple(HIDE.get("fitted_to_next", [])))], grid_size=1 / 64)  # some were made on the build to come, not on the live city
+    q = shapely.get_coordinates(shapely.segmentize(shapely.line_merge(HOLD), 1))
+    q = np.unique(q[shapely.contains_xy(AREA.buffer(-1), *q.T) & ~shapely.contains_xy(FREE, *q.T)], axis=0)
+    d = held(q, sample(ground, *q.T)) - sample(ground, *q.T)
+    q, d = q[~np.isnan(d)], d[~np.isnan(d)]
+    SEAMS = unary_union([shapely.LineString([p[:2] for p in json.loads((HERE.parent / f"parts/{k}/seam.json").read_text())]).buffer(0.8) for k in HIDE["seams"]])
+    d[shapely.contains_xy(SEAMS, *q.T)] = 0  # heights a place gave itself count, not those of the live city
+    near_ = np.zeros((NY, NX), bool)
+    near_[np.round(q[:, 1] - Y0).astype(int), np.round(q[:, 0] - X0).astype(int)] = True
+    b, a = np.nonzero(nd.binary_dilation(near_, np.ones((3, 3), bool), iterations=16) & (ground > -8.55))
+    off, n = cKDTree(q).query(np.column_stack([a + X0, b + Y0]), k=6, workers=2)
+    w = 1 / np.maximum(off, 0.3) ** 2
+    ground[b, a] += ((w * d[n]).sum(1) / w.sum(1) * np.clip((15 - off[:, 0]) / 12, 0, 1)).astype(np.float32)
+    r = np.abs(held(q, sample(ground, *q.T)) - sample(ground, *q.T))
+    say(f"ground of the live city kept along {len(q)} m of outlines: moved by up to {np.abs(d).max():.2f} m, {(np.abs(d) > 0.15).sum()} points over 15 cm; now {(r > 0.15).sum()}")
+    del near_, a, b, off, n, w
 for f in HIDE["lower"]:  # a detailed place has its own steps or water there: ours lies under them
     g = Polygon(f["outline"])
     x0, y0, x1, y1 = (np.array(g.bounds) - (X0, Y0, X0 - 2, Y0 - 2)).astype(int)
@@ -802,6 +816,7 @@ LAYERS = [
     ("platform", areas(lambda t: t.get("railway") == "platform" and not str(t.get("layer", "0")).startswith("-") and not t.get("tunnel"))),
     ("wall", walls_),
     ("pillar", [Polygon(q).buffer(0.8, join_style="mitre") for q in HIDE.get("keep_free", [])]),
+    ("island", [Polygon(q).buffer(0) for q in ROADS["islands"]]),
     ("middle", cover(middle)),
     ("tram", track("tram")),
     ("asphalt", plan["asphalt"] + areas(lambda t: t.get("amenity") == "parking" and t.get("parking") in (None, "surface", "street_side", "lane"))),
@@ -853,7 +868,7 @@ faces, at = faces[keep], at[keep]
 on = {}
 for n, gs in LAYERS:
     m = np.zeros(len(faces), bool)
-    m[np.unique(shapely.STRtree(at).query(gs, "contains")[1])] = True
+    m[np.unique(shapely.STRtree(at).query(np.array(gs, object), "contains")[1])] = True
     on[n] = m
 del rings, plan_lines
 kinds = np.full(len(faces), -1)
@@ -879,6 +894,7 @@ give("cliff", (on["cliff"] & ~on["middle"] | on["wall"]) & ~on["tram"] & ~on["st
 give("steps", on["stairs"] & ~on["tram"] & ~on["asphalt"])
 give("ballast", on["ballast"] & ~road_here)
 give("pavement", on["pillar"] & road_here & ~on["tram"])  # a bridge pillar stands on an island, not on the lanes
+give("pavement", on["island"] & road_here & ~on["tram"])
 give("tram", on["tram"] & road_here)
 give("tram_up", on["tram"])
 give("asphalt", on["asphalt"] & ~(on["sett"] & passage))
@@ -926,7 +942,7 @@ say("surfaces in ha", {("river" if k == 99 else [*KINDS, "wall"][k]): round(g.ar
 
 # ---------- triangles
 def halve(seg, height, tol, longest):  # cuts lines until the straight piece is never more than tol away from the ground
-    done = []
+    done = [seg[:0]]
     seg = np.where(
         (seg[:, :1] > seg[:, 2:3]) | (seg[:, :1] == seg[:, 2:3]) & (seg[:, 1:2] > seg[:, 3:4]), seg[:, [2, 3, 0, 1]], seg
     )  # same cut from both sides
@@ -997,6 +1013,22 @@ def G(x, y):  # at a wall either the ground above or the ground below, nothing b
     return z
 
 
+TUBE, MOUTH = None, Polygon()
+if any("z" in v for v in PLAN.values()):  # road tunnels: the road team's floor, walls and roof; the ground is open at their mouths
+    sys.path.append(str(HERE.parent / "parts/edge"))
+    from tubes import layout, level, tubes
+
+    LAY = layout(ROADS, G)
+    ground[:] = level(LAY, ground, X0, Y0)  # the scan smears long ramps over the streets beside them
+    jump = nd.maximum_filter(ground, 2, origin=-1) - nd.minimum_filter(ground, 2, origin=-1) > 0.9
+    np.savez(HERE / "cache/graded.npz", z=ground)  # houses, trees and light stand on it
+    TUBE = tubes(ROADS, G, LAY)
+    MOUTH = unary_union(TUBE["open"])
+    EDGES = unary_union([EDGES, MOUTH.boundary], grid_size=1 / 64)  # kept exactly, like the outline of a detailed place
+    for k in whole:
+        if k != 99 and whole[k].intersects(MOUTH):
+            whole[k] = unary_union([q for q in shapely.get_parts(shapely.difference(whole[k], MOUTH)) if q.geom_type == "Polygon" and q.area > 0.01])
+    say(len(TUBE["X"]), "triangles of tunnels;", len(TUBE["open"]), "openings,", round(MOUTH.area), "m2;", *TUBE["notes"])
 TOL = np.append(np.where(np.isin(np.arange(len(KINDS)), STREETY), 0.1, 0.8), np.inf)
 drive = unary_union([whole[K[k]] for k in ("asphalt", "sett") if K[k] in whole])
 shapely.prepare(drive)
@@ -1022,12 +1054,13 @@ grid = (
     + [c.exterior for c in CUTS]
     + [q.exterior for q, _, _ in ZEBRA]
     + [g.boundary for g in drops]
+    + [MOUTH.boundary]
 )  # tile lines, the outlines of the hide list, zebra crossings and drops: no triangle crosses them
 lines = shapely.intersection(unary_union([g.boundary for g in whole.values()] + grid, grid_size=1 / 64), AREA.buffer(0.3))
 TR = [(i, L[i]) for i in rail if not BRIDGE(T[i])]
 near_t = shapely.STRtree([g for _, g in TR])
 halfway = []  # between two tracks that share their bed: every triangle belongs to one of them
-for a, b in zip(*near_t.query([g for _, g in TR], "dwithin", 1.9)):
+for a, b in zip(*near_t.query(np.array([g for _, g in TR], object), "dwithin", 1.9)):
     if a < b:
         s = np.arange(0, TR[a][1].length, 1.0)
         p = shapely.line_interpolate_point(TR[a][1], s)
@@ -1081,7 +1114,7 @@ for tx in range(X0, X1, TILE):
             k = np.full(len(x), -1)
             for kk, g in here:
                 k[shapely.contains_xy(g, x, y)] = kk
-            for i in np.flatnonzero((k < 0) & ~shapely.dwithin(river, shapely.points(x, y), 0.3) & shapely.contains_xy(AREA, x, y)):
+            for i in np.flatnonzero((k < 0) & ~shapely.dwithin(river, shapely.points(x, y), 0.3) & shapely.contains_xy(AREA, x, y) & ~shapely.contains_xy(MOUTH, x, y)):
                 d, kk = min((shapely.distance(g, shapely.Point(x[i], y[i])), kk) for kk, g in here)  # a crack between two surfaces, a hand wide
                 k[i] = kk if d < 0.2 else -1
             return k
@@ -1118,6 +1151,9 @@ single = start[count == 1]
 pair = start[count == 2]
 m = shapely.points((V[E[single, 0]] + V[E[single, 1]]) / 2)
 edge = shapely.dwithin(m, AREA.boundary, 0.3) | shapely.dwithin(m, river.boundary, 0.6) if len(m) else []
+if TUBE:
+    at_mouth = shapely.dwithin(m, MOUTH.boundary, 0.05)
+    single, m, edge = single[~at_mouth], m[~at_mouth], edge[~at_mouth]
 covered = np.abs(det(V[F])).sum() / 2
 want = sum(whole[k].area for k in land_kinds)
 (~edge).any() and say("open at", np.round(shapely.get_coordinates(m[~edge]), 2).tolist()[:12])
@@ -1228,10 +1264,35 @@ d = np.column_stack([-d[:, 1], d[:, 0]]) / np.maximum(np.hypot(*d.T), 1e-6)[:, N
 [np.add.at(inward, kerb_e[:, n], d) for n in (0, 1)]
 inner, next_ = (G(*(V + inward / np.maximum(np.hypot(*inward.T), 1e-6)[:, None] * q).T) for q in (0.9, 1.8))
 zv = np.where((np.abs(inner - zv) > 0.3) & (np.abs(next_ - inner) < 0.5 * np.abs(inner - zv)) & ~shapely.dwithin(EDGES, shapely.points(V), 0.03), inner, zv)  # beside a wall the kerb takes the height of its own street; on a steep street, which goes on climbing, it does not
-on_ = np.flatnonzero(shapely.dwithin(HOLD, shapely.points(V), 0.03) & ~shapely.contains_xy(unary_union([FREE, SEAMS, *(Polygon(f["outline"]).buffer(1) for f in HIDE["lower"])]), *V.T))
-h_ = held(V[on_], zv[on_])
-say(f"corners on the outlines: {len(on_)}, off by over 5 cm before: {(np.abs(h_ - zv[on_]) > 0.05).sum()}, over 15: {(np.abs(h_ - zv[on_]) > 0.15).sum()}")
-zv[on_] = np.where(np.isnan(h_), zv[on_], h_)
+if SMALL:  # exactly the heights the place gives along its outline, pavement and all, so that both edges meet; where a road comes up to it the road counts, and the pavement beside it keeps its kerb
+    for k in HIDE["seams"]:
+        q = np.array(json.loads((HERE.parent / f"parts/{k}/seam.json").read_text()))
+        line, own_ = LineString(q[:, :2]), Polygon(q[:, :2])
+        on_ = np.flatnonzero(shapely.dwithin(line, shapely.points(V), 0.12 if k == "edge" else 0.03))
+        if k == "edge":  # the big city's corners stand up to 5 cm beside the straight line
+            V[on_] = shapely.get_coordinates(shapely.line_interpolate_point(line, shapely.line_locate_point(line, shapely.points(V[on_]))))
+        out_ = ~shapely.contains_xy(own_, *V[F].mean(1).T)
+        low_ = np.full(len(V), KERB)
+        np.minimum.at(low_, F[out_].ravel(), np.repeat(lift[KI[out_]], 3))
+        if k == "edge":  # the big city's edge (small.py): heights of the ground under its pavements
+            low_[:] = 0
+        h_ = np.interp(shapely.line_locate_point(line, shapely.points(V[on_])), np.r_[0, np.cumsum(np.hypot(*np.diff(q[:, :2], axis=0).T))], q[:, 2]) - low_[on_]
+        say(f"corners on the outline of {k}: {len(on_)}, moved by at most {np.abs(h_ - zv[on_]).max():.2f} m")
+        zv[on_] = h_
+        if k != "edge":  # and from the outline an even bank to the ground of the scan, 1 to 6 m wide, three times as wide as it is high: no drop beside it
+            near_ = np.setdiff1d(np.flatnonzero(shapely.dwithin(line, shapely.points(V), 6)), on_)
+            h_ = np.interp(shapely.line_locate_point(line, shapely.points(V[near_])), np.r_[0, np.cumsum(np.hypot(*np.diff(q[:, :2], axis=0).T))], q[:, 2]) - low_[near_]
+            e_ = zv[near_] - h_
+            t_ = np.clip(shapely.distance(line, shapely.points(V[near_])) / np.clip(3 * np.abs(e_), 1, 6), 0, 1)
+            e_ = h_ + e_ * t_ * t_ * (3 - 2 * t_) - zv[near_]
+            road_ = np.isin(near_, F[np.isin(KI, [K["asphalt"], K["sett"], K["tram"], K["lane"]])])
+            say(f"bank along {k}: {len(near_)} corners, {(np.abs(e_) > 0.05).sum()} moved, by at most {np.abs(e_).max():.2f} m; corners of roads by at most {np.abs(e_[road_]).max(initial=0):.2f} m, {(np.abs(e_[road_]) > 0.3).sum()} over 30 cm")
+            zv[near_] += e_
+else:
+    on_ = np.flatnonzero(shapely.dwithin(HOLD, shapely.points(V), 0.03) & ~shapely.contains_xy(unary_union([FREE, SEAMS, *(Polygon(f["outline"]).buffer(1) for f in HIDE["lower"])]), *V.T))
+    h_ = held(V[on_], zv[on_])
+    say(f"corners on the outlines: {len(on_)}, off by over 5 cm before: {(np.abs(h_ - zv[on_]) > 0.05).sum()}, over 15: {(np.abs(h_ - zv[on_]) > 0.15).sum()}")
+    zv[on_] = np.where(np.isnan(h_), zv[on_], h_)
 for x, y, dz in HIDE.get("corners", []):  # single corners the scan has wrong
     zv[np.hypot(*(V - (x, y)).T) < 0.12] += dz
 slope = np.column_stack([-sample(GX, *V.T), -sample(GY, *V.T)])
@@ -1285,7 +1346,7 @@ m = V[e].mean(1)
 cell = (m // 18).astype(int)
 ok = (long_ > 0.8) & np.isin(KI[lower], [K["asphalt"], K["sett"]])
 if ZEBRA:
-    ok[shapely.STRtree(shapely.points(m)).query([q for q, _, _ in ZEBRA], "dwithin", 0.7)[1]] = False
+    ok[shapely.STRtree(shapely.points(m)).query(np.array([q for q, _, _ in ZEBRA], object), "dwithin", 0.7)[1]] = False
 c = np.flatnonzero(ok)
 c = c[np.lexsort((zv[e[c]].mean(1), cell[c, 1], cell[c, 0]))]  # the lowest kerb of every 18 m square
 c = c[np.unique(cell[c], axis=0, return_index=True)[1]]
@@ -1418,6 +1479,10 @@ for ds in up.values():
     low_ = (zz[e] - G(*v[e].reshape(-1, 2).T).reshape(-1, 2)).max(1) < 0.3  # where the deck meets the road: no kerb of stone
     wall(v[e[:, 0]], v[e[:, 1]], zz[e[:, 0]] - T_, zz[e[:, 1]] - T_, zz[e[:, 0]], zz[e[:, 1]], eo, np.where(low_, np.tile(k, 3)[m], K["stone"]))
     sheet((g3 - [0, 0, T_])[:, ::-1], K["stone"], o, np.zeros((len(f), 3, 2)) - 99)
+GROUND = sum(map(len, X))  # what lies below goes into the tiles only: houses, trees, light and the far view read the ground above it
+if TUBE:
+    down_ = np.cross(TUBE["X"][:, 1] - TUBE["X"][:, 0], TUBE["X"][:, 2] - TUBE["X"][:, 0])[:, 2] < -1e-3
+    sheet(TUBE["X"], np.array([K[k] for k in TUBE["kind"]]), -1, np.where(down_, -99.0, 0.0)[:, None, None] * np.ones((1, 3, 2)))
 X, KK, OO, NN = map(np.concatenate, (X, KK, OO, NN))
 MARK = np.zeros((len(X), 3))  # what the page draws on a surface without tracks: 1 to 4 zebra, metres across the road / 32 * 3 + 2.5; -2.3 to -1.7 a gully, metres along it - 2; 1 on a pool: river water
 MARK[GULLY : GULLY + 2 * GULLIES] = np.repeat([[-2.3, -1.7, -1.7], [-2.3, -1.7, -2.3]], GULLIES, 0)
@@ -1425,7 +1490,7 @@ m = np.flatnonzero(KK[: len(F)] == K["pool"])
 MARK[m[shapely.intersects(shapely.union_all(DOCKS), shapely.points(X[m][:, :, :2].mean(1)))]] = 1
 if ZEBRA:
     m = np.flatnonzero(np.isin(KK[: len(F)], [K["asphalt"], K["sett"]]))
-    z_, t = shapely.STRtree(shapely.points(X[m][:, :, :2].mean(1))).query([q for q, _, _ in ZEBRA], "contains")
+    z_, t = shapely.STRtree(shapely.points(X[m][:, :, :2].mean(1))).query(np.array([q for q, _, _ in ZEBRA], object), "contains")
     p, u = (np.array([q[n] for q in ZEBRA])[z_][:, None] for n in (1, 2))
     MARK[m[t]] = ((X[m[t]][:, :, :2] - p) * u).sum(2) * 3 / 32 + 2.5
 say(len(X), "triangles in all")
@@ -1524,6 +1589,6 @@ S_ = {i: [label_of(i), T[i].get("highway") or T[i].get("railway"), sorted(where[
     )
 )
 stands(T, L, A)
-np.savez_compressed(HERE / "cache/mesh.npz", X=X, K=KK, O=OO, names=np.array(names))
+np.savez_compressed(HERE / "cache/mesh.npz", X=X[:GROUND], K=KK[:GROUND], O=OO[:GROUND], names=np.array(names), tube=X[GROUND:], tube_kind=KK[GROUND:])
 say(len(index), "tiles,", round(total / 1e6, 2), "MB,", len({s[0] for s in S_.values()}), "street names")
 assert (~edge).sum() == 0 and abs(covered - want) < 50, "the ground has holes"

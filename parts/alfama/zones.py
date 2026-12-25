@@ -36,3 +36,22 @@ FORECOURT = [(591.1, -564.4), (614.1, -552.1), (628.5, -539.6), (622.3, -566.6),
 COURT = [(611.4, -562.6), (611.4, -556.0), (614.1, -552.1), (626.6, -551.8), (623.7, -564.8), (612.4, -565.0)]      # what is laid anew there
 FLIGHT = dict(x0=613.0, x1=622.2, y0=-562.5, y1=-559.4, low=33.62, high=38.06, steps=26)
 def z_court(x, y): return 33.60 + .033*(x - 612.)
+# Passage under the roof terrace from the stairs of Rua Norberto de Araujo to the stairs down to Beco de Santa Helena (map ways 142915529 and 142915538, 31 steps; the laser has the landing at 39.8 before it and 39.5 behind it). No photo: plain white walls are a guess
+PASSAGE = dict(west=(698.65, -438.05), east=(702.55, -435.0), half=.95, z=(40.0, 39.5), top=42.2)      # middle of both doors in the wall lines, half the width, floor, ceiling
+PASSAGE_STEPS = dict(line=[(702.75, -434.9), (711.9, -430.3)], width=2.4, s=[0, .6, 10.24], z=[39.5, 39.5, 34.15], n=31)
+# Yard behind the passage and the lane beside it (Beco de Santa Helena) down to the stairs in the south: one floor of small stones over scraps of lawn, path and strip of the simple city. Heights: the laser's lane, the yard flatter than the laser (a bank of 2.4 m there), at the open ends the simple city's
+YARD = [(700.4, -430.3), (707.4, -426.0), (706.8, -424.4), (709.95, -412.0), (711.75, -412.0), (711.95, -414.2), (711.6, -418.8), (713.2, -421.7), (718.3, -429.6), (714.3, -432.3), (714.9, -432.6), (707.7, -436.1), (710.1, -440.6), (709.3, -440.6), (706.3, -442.3), (702.7, -434.9)]
+YARD_Z = [(709.9, -412, 35.46), (711.8, -412, 35.46), (710.5, -416, 35.15), (710.2, -420, 34.85), (712.5, -423, 34.5), (715.5, -426.2, 33.95), (714, -428, 34.0), (713, -430.8, 33.95), (718, -429.6, 33.12), (716.2, -431, 33.15), (714.5, -432.4, 33.5), (701.2, -430.4, 35.5), (704, -428.4, 35.1), (707.2, -426.3, 34.8), (707.3, -424.4, 34.75), (703.3, -435.9, 34.75), (706.4, -441.9, 34.85), (709.8, -440.6, 34.1), (707.9, -436.3, 34.3), (711, -434.6, 34.05)]
+YARD_WALL = [(716.6, -428.2, 33.6), (712.55, -421.7, 34.6), (710.95, -419.0, 34.9), (711.5, -414.2, 35.3), (711.75, -410.9, 35.55)]      # low wall over the drop to the roofs, the lane on its left
+# Stairs from Portas do Sol down to the cafe terrace, between the ramp and the terrace (map way 1026211996; laser 43.2 at the top, 39.4 after 8.5 m): s down along the terrace's edge, o from it towards the ramp
+NORBERTO = [(693.7, -430.2), (696.8, -437.7), (706.9, -457.9)]      # stairs of Rua Norberto de Araujo, 2.6 m wide, the terrace's wall on their left
+def beside(s, o): return 694.3 + .4295*s - .9031*o, -355.9 - .9031*s - .4295*o
+FLIGHT_LOW = dict(length=8.4, width=2.65, steps=23)
+# Upper end of Beco de Santa Helena, beside the ramp: flat and then falling to the lane as in the laser; the simple city has a bump of 0.6 m and a hollow there
+HELENA = [(713.32, -398.5), (711.6, -404.3), (711.9, -406.4), (710.3, -408.4), (709.9, -410.4), (709.8, -412.0), (711.6, -412.0), (711.7, -410.8), (713.4, -410.3), (713.5, -404.3), (714.2, -399.0)]
+HELENA_Z = [(-412.0, 35.46), (-410.4, 35.76), (-408.4, 36.2), (-406.4, 36.5), (-404.3, 36.53)]
+# Rua Norberto de Araujo, soil between the steps and the garden's high wall: a planted bed behind a low wall (its outer edge first)
+STEPS_EDGE = [(696.1, -444.0), (706.95, -461.35), (703.9, -462.98), (703.46, -463.42)]
+STEPS_BED = [*STEPS_EDGE, (695.5, -449.1)]
+# Covered way from Rua do Chao da Feira into Patio de Dom Fradique (map: way 245963597, building_passage): middle of the opening in the front r3310878_6 and in the face towards the yard, half the width, clear height
+FRADIQUE = dict(west=(590.12, -351.31), east=(611.38, -343.93), half=1.3, high=3.0)

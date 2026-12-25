@@ -11,7 +11,7 @@ class Glb(glb.Glb):
     def picture(s, f):
         """Shared pictures of the other parts, made small enough: the ground is loaded with the light version (3 MB together)."""
         f = f[:-2] + '_c' if f.endswith('_b') else f; n = 512 if f.endswith('_n') else 768
-        if s.full: glb.TEX = HERE.parent; return super().picture(f)
+        if s.full: glb.TEX = HERE.parent; return super().picture(f if (glb.TEX / f'{f}.webp').exists() else f[:-2])          # the saints' colour picture has no _c
         glb.TEX = HERE / 'cache/small'; t = glb.TEX / f'{f}.webp'; t.parent.mkdir(parents=True, exist_ok=True); im = Image.open(HERE.parent / f'{f}.webp').convert('RGB'); im.thumbnail((n, n), Image.LANCZOS); im.save(t, quality=70 if f.endswith('_c') else 60, method=6); return super().picture(f)
     def mesh(s, name, T, col, mat, rough, uv=None, tex=None, smooth=False, normal=None):
         """As the shared writer, but normals can be given and a missing relief picture is left out."""
@@ -26,7 +26,7 @@ class Glb(glb.Glb):
         s.J['materials'].append(m); s.J['meshes'].append(dict(name=name, primitives=[dict(attributes=at, indices=s.acc(ix.reshape(-1).astype('u4'), 'SCALAR', 5125), material=len(s.J['materials']) - 1)])); s.J['nodes'].append(dict(name=name, mesh=len(s.J['meshes']) - 1)); s.J['scenes'][0]['nodes'].append(len(s.J['nodes']) - 1); return len(T)
 A = math.radians(13); C, S = math.cos(A), math.sin(A)
 # material: picture, metres per sheet, roughness, tint
-LOOK = dict(platform=('carmo/data/stones', 6.1, .88, (.80, .76, .68)), podium=('panteao/tex/stone', 6., .42, (.90, .84, .77)), step=('panteao/tex/stone', 6., .6, (.93, .90, .84)), stair=('panteao/tex/stone', 6., .8, (.90, .86, .79)), coping=('carmo/tex/dressed', 2.2, .85, (.84, .80, .73)), curb=('carmo/tex/lime', 5., .85, (.92, .90, .85)), wall=('panteao/tex/ivy', 5., .95, (.95, .93, .9)), grass=('panteao/tex/lawn', 3., .95, (.62, .60, .55)))
+LOOK = dict(platform=('carmo/data/stones', 6.1, .88, (.72, .715, .69)), podium=('panteao/tex/stone', 6., .42, (.90, .84, .77)), step=('panteao/tex/stone', 6., .6, (.93, .90, .84)), stair=('panteao/tex/stone', 6., .8, (.90, .86, .79)), coping=('carmo/tex/dressed', 2.2, .85, (.84, .80, .73)), curb=('carmo/tex/lime', 5., .85, (.92, .90, .85)), wall=('panteao/tex/ivy', 5., .95, (.95, .93, .9)), grass=('panteao/tex/lawn', 3., .95, (.62, .60, .55)))
 def lathe(prof, x, y, z, n):
     """Triangles (k, 3, 3) of a turned piece; prof from below upwards as (radius, height)."""
     a = np.arange(n + 1) * math.tau / n; P = np.array([[(x + r * math.cos(t), y + r * math.sin(t), z + h) for t in a] for r, h in prof]); p, q, r, s = P[:-1, :-1], P[:-1, 1:], P[1:, 1:], P[1:, :-1]; return np.concatenate([np.stack([p, q, r], 2).reshape(-1, 3, 3), np.stack([p, r, s], 2).reshape(-1, 3, 3)])

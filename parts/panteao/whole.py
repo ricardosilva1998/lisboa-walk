@@ -35,16 +35,21 @@ def finer(P, T, most):
     return np.concatenate([a for a, _ in done]), np.concatenate([b for _, b in done])
 def crust(p):
     """Black crust where the rain stands: on and under the cornices, on the scroll buttresses, the foot of the dome (photos 34, a153, a304)."""
-    u, v, z = p.T; r = np.hypot(u, v); q = np.maximum(np.interp(z, [45.9, 46.5, 47.1, 47.3, 48.6], [0, .55, 1., .6, 0]), .8 * np.interp(z, [57.6, 58.4, 59.15, 59.5, 60.6, 60.95], [0, .35, .8, .25, .1, .45])); on = (u < -20.5) & (abs(v) < 9.4) & (np.minimum(abs(abs(v) - 2.9), abs(abs(v) - 8.2)) < 1.)
-    q = np.maximum(q, on * np.interp(z, [46.9, 47., 49.6, 53.], [0, 1., .95, 0])); q = np.where(r > 14, q, np.where(z > 60, .5 * np.interp(z, [72.6, 73.6, 75.4, 76.4], [0, 1, .5, 0]), 0)); g = np.clip(.8 + .7 * noise(p, 5, 11) + .4 * noise(p, 1.3, 12), 0, 1.1); return np.clip(q * g, 0, .88)
+    u, v, z = p.T; r = np.hypot(u, v); q = np.maximum(np.interp(z, [45.9, 46.5, 47.1, 47.3, 48.6], [0, .55, 1., .6, 0]), .8 * np.interp(z, [57.6, 58.4, 59.15, 59.5, 60.6, 60.95], [0, .35, .8, .25, .1, .45])) 
+    q = np.where(r > 14, q, np.where(z > 60, .5 * np.interp(z, [72.6, 73.6, 75.4, 76.4], [0, 1, .5, 0]), 0)); g = np.clip(.8 + .7 * noise(p, 5, 11) + .4 * noise(p, 1.3, 12), 0, 1.1); return np.clip(q * g, 0, .88)
 def where(p, n, size, mat):
     """Picture coordinates: walls by the way they face, drum and dome round their axis."""
     mat = np.broadcast_to(mat, len(p))[:, None]; c = p.mean(1); r = np.hypot(c[:, 0], c[:, 1]); a = np.arctan2(c[:, 1], c[:, 0]); d = p - c[:, None]; round_ = ((r < 13.5) & (c[:, 2] > 59.6))[:, None]; flat = (abs(n[:, 2]) > .75)[:, None] & ~(round_ & (mat == 'dome'))
     turn = np.arctan2(p[..., 1], p[..., 0]); turn = a[:, None] + (turn - a[:, None] + np.pi) % (2 * np.pi) - np.pi; ring = np.maximum(np.where(c[:, 2] > 75.5, 10.75, np.round(r)), 1)[:, None]; side = np.where((abs(n[:, 0]) > abs(n[:, 1]))[:, None], p[..., 1] * np.sign(n[:, :1]), -p[..., 0] * np.sign(n[:, 1:2]))
     u = np.where(flat, p[..., 0], np.where(round_, turn * ring, side)); w = np.where(flat, p[..., 1], np.where(round_ & (p[..., 2] > 75.5) & (mat == 'dome'), 75.5 + 15.5 * np.arcsin(np.clip((p[..., 2] - 75.5) / 12.6, 0, 1)) / 1.4, p[..., 2])); return np.stack([u, -w], -1) / size
 def normals(P, s, W):
-    """Flat, or smooth: the mean at one place over the faces marked smooth that lie within 50 degrees."""
-    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); N = np.repeat(n[:, None], 3, 1)
+    """Faces marked smooth: the mean at one place over those within 50 degrees. The others: flat, but strips of a curved wall that meet within 25 degrees share their normal, each strip counted once."""
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); N = np.repeat(n[:, None], 3, 1); f = ~s & (np.linalg.norm(n, axis=1) > 1e-9)
+    if f.any():
+        own = np.repeat(n[f] / np.linalg.norm(n[f], axis=1)[:, None], 3, 0); _, at = np.unique(np.round(P[f].reshape(-1, 3), 3), axis=0, return_inverse=True); at = at.ravel()
+        k, one = np.unique(np.c_[at, np.round(own * 100)].astype(int), axis=0, return_index=True); dirs = own[one]; first = np.searchsorted(k[:, 0], np.arange(at.max() + 2)); total = np.zeros_like(own)
+        for j in range(np.diff(first).max()): i = first[at] + j; ok = i < first[at + 1]; d = dirs[np.where(ok, i, 0)]; total += d * (ok & ((d * own).sum(1) > .906))[:, None]
+        N[f] = total.reshape(-1, 3, 3)
     if s.any():
         q, i = np.unique(np.round(P[s].reshape(-1, 3), 3), axis=0, return_inverse=True); a = np.zeros((len(q), 3)); f = N[s].reshape(-1, 3); np.add.at(a, i.ravel(), f); b = a[i.ravel()]; ok = (b * f).sum(1) > .64 * np.linalg.norm(b, axis=1) * np.linalg.norm(f, axis=1); N[s] = np.where(ok[:, None], b, f).reshape(-1, 3, 3)
     return N / (np.linalg.norm(N, axis=2, keepdims=True) + 1e-20)
@@ -63,5 +68,10 @@ def main():
         w = (shade[:, None] * (1 - dirt[:, None] * np.array([.93, .96, 1.]))).reshape(P.shape) if pic else 1.; col = T * np.array(tint) * w; N = normals(P, sm, None); fn = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); fn /= np.linalg.norm(fn, axis=1)[:, None] + 1e-20
         if pic: uv = where(P, fn, size, mt if FAR else k)
         R = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]]); total += G.mesh('panteao_' + k, P @ R + (x, y, 0), col, 'panteao_' + k, rough, uv if pic else None, pic, normal=N @ R)
+    if not FAR:                                                 # the three saints over the arches, left to right (photo 34); origin at the back of the niche, front outwards: parts/statues/SAINTS.md
+        z = np.load(HERE.parent / 'statues/cache/saints.npz'); assert len(shape.NICHES) == 3; A, B = [], []
+        for (a, b, mid), (name, size) in zip(shape.NICHES, (('abbess', 1.2), ('friar', 1.25), ('founder', 1.15))):
+            e = (np.array(b) - a) / math.dist(a, b); out = np.array([e[1], -e[0]]); v = z['v_' + name] * size; A.append(np.c_[a + (mid + v[:, 1:2]) * e + (v[:, :1] - .6) * out, 39.62 + v[:, 2]][z['f_' + name]]); B.append(z['uv_' + name])
+        P, B = np.concatenate(A).astype(float), np.concatenate(B); total += G.mesh('panteao_saints', P @ R + (x, y, 0), np.full(P.shape, .95), 'panteao_saints', .8, B, 'statues/tex/saints', normal=normals(P, np.ones(len(P), bool), None) @ R)
     f = HERE / ('far.glb' if FAR else 'part.glb'); G.save(f); mb = f.stat().st_size / 1e6; print(f'\n{f.name}: {total} triangles, {mb:.2f} MB'); assert total < (26000 if FAR else 700000) and mb < (1.8 if FAR else 25)
 if __name__ == '__main__': main()

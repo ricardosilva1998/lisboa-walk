@@ -139,7 +139,8 @@ def main(folder, parts, ship):
         d = json.loads(f.read_text())
         ships = f.parent.name in ship
         (own if ships and not d.get("line") else later).extend(o for o in [d.get("outline") or []] if len(o) > 2)
-        (hide if ships else later).extend(o for o in d.get("hide") or [] if len(o) > 2)
+        if not d.get("marks"):  # marks: each hide area sits on the middle of one triangle that goes whole (alcantara/hide.py); a cut would leave the rest of it standing
+            (hide if ships else later).extend(o for o in d.get("hide") or [] if len(o) > 2)
     rings = own + hide + later
     AREA = shapely.STRtree([shapely.make_valid(Polygon(o)) for o in own + hide])  # only what the page uses (app/places.js): "later" gets its lines cut, but hides nothing in this package
     seg = np.array([(a, b) for o in rings for a, b in zip(o, [*o[1:], o[0]]) if a != b], float)[:, :, :2]

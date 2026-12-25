@@ -71,9 +71,10 @@ def cyl(cx, cy, z0, z1, r, c, n=12, r1=None):
     ring = lambda z, q: [(cx + q * math.cos(i / n * math.tau), cy + q * math.sin(i / n * math.tau), z) for i in range(n)]
     return flat(hull(ring(z0, r), ring(z1, r if r1 is None else r1)), c)
 def tube(path, r, c, n=6):
-    P = np.asarray(path, float); rings = []
+    P = np.asarray(path, float); rings = []; u = None
     for i, p in enumerate(P):
-        d = P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]; d /= np.linalg.norm(d); u = np.cross(d, (1, 0, 0) if abs(d[0]) < .9 else (0, 1, 0)); u /= np.linalg.norm(u); v = np.cross(d, u)
+        d = P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]; d /= np.linalg.norm(d)
+        u = np.cross(d, (1, 0, 0) if abs(d[0]) < .9 else (0, 1, 0)) if u is None else u - d * (u @ d); u /= np.linalg.norm(u); v = np.cross(d, u)      # u carried along: chosen anew at each point, the pipe folded flat in its bends
         rings.append([tuple(p + r * (u * math.cos(k / n * math.tau) + v * math.sin(k / n * math.tau))) for k in range(n)])
     T = [t for a, b in zip(rings, rings[1:]) for t in quads([[a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]] for k in range(n)])]
     return flat(T + fan(rings[-1]) + fan(rings[0][::-1]), c)

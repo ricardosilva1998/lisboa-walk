@@ -7,7 +7,7 @@ export function feet(T, city) {
   return { free, leads };
 }
 const KEEP = 20; // metres one may walk from where E was pressed early: stepping aside for the tram is not leaving
-const time = (s) => (s < 5 ? 'is coming' : s < 45 ? '1 min' : `${Math.round(s / 60)} min`);
+const time = (s) => (s < 5 ? 'is coming' : s < 90 ? `${Math.max(1, Math.round(s / 10)) * 10} sec` : `${Math.round(s / 60)} min`);
 
 // one for the whole visit, the place behind it opens and closes: enter.js has no way to take a vehicle out again
 let here = null, known = false; // here: { r: ride.js, tried, full, still, was }
@@ -29,13 +29,14 @@ function vehicle(walk) {
       const { free } = feet(globalThis.city.town, globalThis.city), w = r.open(x, y, z, free), was = here.offered, go = (o) => () => { here.offered = here.early = null; r.get(o); };
       if (here.early && Math.hypot(x - here.early.at[0], y - here.early.at[1]) > KEEP) here.early = null; // walked away
       if (w && here.early?.line === w.o.t.line) { here.early = null; walk.keys.clear(); r.get(w.o); return null; } // E was pressed before it stood
-      if (w) { const { o, far } = w; here.offered = { o, far, at: [x, y], stop: o.t.s }; return { far, door: [x, y, z], line: [((n) => ({ key: 'E', text: `Get on the ${n[0]}`, more: n.slice(1).join(' ') }))(r.name(o).split(' '))], go: go(o) }; } // ride.js has looked at the way, also round the end of a tram: app/enter.js, which only knows straight ones, need not. far: for when it chooses between a car and a tram
-      if (was && was.o.t.s === was.stop && r.late(was.o) && Math.hypot(x - was.at[0], y - was.at[1]) < 1) return { far: was.far, door: [x, y, z], line: null, go: go(was.o) }; here.offered = null; // its doors are shutting: no text any more, but E still works
-      const list = r.waiting(x, y, now - here.still[2] > 6000); const { early } = here, it = early ? list.find((q) => q.line === early.line) : list[0]; if (!it && !early) return null;
-      const n = early?.n ?? it.name.split(' ')[0], line = early?.line ?? it.line, ask = () => { here.early = here.early ? null : { line, n, at: [x, y] }; }, e = early ? { key: 'E', text: 'Stay here' } : { key: 'E', text: `Get on the ${n} when it stops` }; // E before it stands: one gets on by oneself when its doors open; E once more takes it back
-      if (r.blocked(x, y, line)) return { line: [{ text: `Step aside, so that the ${n} can reach the stop` }, e], due: true, go: ask };
-      if (early) return { line: [{ text: !it || it.open ? `You will get on the ${n} when it stops` : it.seconds < 5 ? `The ${n} is coming, you will get on` : `The ${n} comes in ${time(it.seconds)}, you will get on` }, e], due: true, go: ask };
-      return { line: [...list.slice(0, 3).map((q) => ({ text: q.name, more: q.open ? 'is here' : time(q.seconds) })), ...(it.open ? [] : [e])], due: it.seconds < 5, go: it.open ? null : ask }; // open: it stands here, but a wall or a railing is between
+      if (w) { const { o, far, at } = w; here.offered = { o, far, near: at, at: [x, y], stop: o.t.s }; return { far, at, door: [x, y, z], line: [((n) => ({ key: 'E', text: `Get on the ${n[0]}`, more: n.slice(1).join(' ') }))(r.name(o).split(' '))], go: go(o) }; } // ride.js has looked at the way, also round the end of a tram: app/enter.js, which only knows straight ones, need not. far: for when it chooses between a car and a tram
+      if (was && was.o.t.s === was.stop && r.late(was.o) && Math.hypot(x - was.at[0], y - was.at[1]) < 1) return { far: was.far, at: was.near, door: [x, y, z], line: null, go: go(was.o) }; here.offered = null; // its doors are shutting: no text any more, but E still works
+      const list = r.waiting(x, y, now - here.still[2] > 6000); const { early } = here, done = !!early || undefined, it = early ? list.find((q) => q.line === early.line) : list[0]; if (!it && !early) return null;
+      const n = early?.n ?? it.name.split(' ')[0], line = early?.line ?? it.line, ask = () => { here.early = here.early ? null : { line, n, at: [x, y] }; }, stands = it?.seconds === 0, e = early ? { key: 'E', text: 'Stay here' } : { key: 'E', text: `Get on the ${n}${stands ? '' : ' when it stops'}` }; // E before it stands: one gets on by oneself when its doors open; E once more takes it back
+      if (r.blocked(x, y, line)) return { line: [{ text: `Step aside, so that the ${n} can reach the stop`, done }, e], due: true, go: ask };
+      if (early) return { line: [{ text: !it || it.open ? `You will get on the ${n} when it stops` : stands ? `The ${n} is here, you will get on` : it.seconds < 5 ? `The ${n} is coming, you will get on` : `The ${n} comes in ${time(it.seconds)}, you will get on`, done }, e], due: true, go: ask };
+      const by = stands ? null : r.beside(x, y), [m, ...to] = by?.name.split(' ') ?? []; // a tram right beside one, and the line speaks of minutes: say what that one does
+      return { line: [...(by ? [{ text: by.left ? `This ${m} is leaving` : list.some((q) => q.name.split(' ')[0] === m) ? `This ${m} goes to ${to.join(' ')}` : `This ${m} does not stop here` }] : []), ...list.slice(0, by ? 2 : 3).map((q) => ({ text: q.name, more: q.seconds === 0 ? 'is here' : time(q.seconds) })), ...(it.open ? [] : [e])], due: it.seconds < 5, go: it.open ? null : ask }; // open: it stands here, but a wall or a railing is between
     },
     mode: 'ride', passing: (x, y) => here?.r.passing(x, y) ?? null, get inside() { return !!here?.r.on; },
     step(now) {
@@ -46,7 +47,7 @@ function vehicle(walk) {
     },
     line() {
       if (!here?.r.on) return null; const { r } = here, stop = r.next(); if (performance.now() - here.full < 6000) return [{ text: 'No room to get off here, at the next stop' }];
-      return r.want ? [{ text: stop ? `Getting off at ${stop}` : 'Getting off at the next stop' }, { key: 'E', text: 'Stay on' }] : [{ key: 'E', text: stop ? `Get off at ${stop}` : 'Get off at the next stop' }];
+      return r.want ? [{ text: stop ? `Getting off at ${stop}` : 'Getting off at the next stop', done: true }, { key: 'E', text: 'Stay on' }] : [{ key: 'E', text: stop ? `Get off at ${stop}` : 'Get off at the next stop' }];
     },
     leave() { here?.r.ask(); }, out() { here?.r.leave(); },
   };

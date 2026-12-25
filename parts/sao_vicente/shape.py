@@ -32,11 +32,11 @@ def gable(F, c, z, w, h, round_=False, mat='trim'):
 def surround(F, c, w, z0, z1, t=.24, d=.1, mat='trim'):
     if FAR: a, b = c - w / 2, c + w / 2; F.add([(d, a - t, z0), (d, a, z0), (d, a, z1), (d, b, z1), (d, b, z0), (d, b + t, z0), (d, b + t, z1 + t), (d, a - t, z1 + t)], [[0, 1, 2, 7], [7, 2, 3, 6], [3, 4, 5, 6]], mat); return
     box(F, 0, d, c - w / 2 - t, c - w / 2, z0, z1, mat); box(F, 0, d, c + w / 2, c + w / 2 + t, z0, z1, mat); box(F, 0, d, c - w / 2 - t, c + w / 2 + t, z1, z1 + t, mat)
-def statue(F, name, y, z, h, o=-.32, level=1):
-    """A carved saint of parts/jeronimos/figs in a niche, near version only."""
+SAINTS = []                                                      # (name, place along the front, foot): whole.py puts the figures of parts/statues in
+def statue(F, name, y, z):
+    """Block for a saint in a niche of the front, near version only."""
     if FAR: return
-    d = np.load(HERE.parent / f'jeronimos/figs/{name}.npz'); v = d[f'v{level}'] * h + (o, y, z); t = .40 + .60 * np.clip(d[f's{level}'] * 1.2, 0, 1)
-    F.add(v.tolist(), d[f'f{level}'].tolist(), 'figure', True, np.stack([t * .95, t * .93, t * .88], 1).tolist()); box(F, -.6, .05, y - .42, y + .42, z - .30, z + .01, 'trim')
+    SAINTS.append((name, y, z)); box(F, -.6, .05, y - .42, y + .42, z - .30, z + .01, 'trim')
 def broken(walls, d, closed=False):
     """Plan line along walls [(a, b, [(y0, y1), ...])] that steps out by d in front of the pilasters; a group that reaches a corner turns with it."""
     P, n = [], len(walls); side = []
@@ -49,7 +49,7 @@ def broken(walls, d, closed=False):
             if y1 <= w - .2: P += [a + t * y1 + o * d, a + t * y1]
         if k == n - 1 and not closed: P.append(a + t * w + (o * d if g and g[-1][1] > w - .2 else 0))
     return [tuple(q) for q in P]
-def lattice(F, y0, y1, z0, z1, o, step=.24, r=.014, mat='railing'):
+def lattice(F, y0, y1, z0, z1, o, step=.24, r=.02, mat='lead'):
     """Diagonal leading in front of a pane."""
     if FAR: return
     w, h = y1 - y0, z1 - z0; k = step * 1.41
@@ -66,7 +66,7 @@ def small_win(F, holes, c, z0, z1, w, grate=False, frame=.22):
     else: lattice(F, c - w / 2, c + w / 2, z0, z1, -.27, .16)
 def niche(F, holes, name, c, w, z0, z1, h, gab, gw, kind, pil=None, ledge=None):
     """Shell niche with a saint, side strips, pediment (1 pointed, 2 round) and ledge."""
-    holes.append((arched(c, w, z0, z1 - w / 2, z1, L(12, 6)), .62, 'niche')); name and statue(F, name, c, z0 + .02, h, -.34)
+    holes.append((arched(c, w, z0, z1 - w / 2, z1, L(12, 6)), .62, 'niche')); name and statue(F, name, c, z0 + .02)
     if not FAR:
         for i in range(9): a0, a1 = [math.pi * j / 9 for j in (i, i + 1)]; R = w / 2 - .02; zc = z1 - w / 2; F.add([(-.60, c, zc), (-.05, c + R * math.cos(a0), zc + R * math.sin(a0)), (-.18, c + R * .97 * math.cos((a0 + a1) / 2), zc + R * .97 * math.sin((a0 + a1) / 2)), (-.05, c + R * math.cos(a1), zc + R * math.sin(a1))], [[0, 1, 2], [0, 2, 3]], 'trim')
     q = pil or .42; e = w / 2 + .10 + q / 2
@@ -112,7 +112,7 @@ def cornices(m):
     skirt(m, BODY, [(.10, 81.8), (.10, 83.2), (.2, 83.28), (.2, 83.45), (-.45, 83.45)], 'stone', closed=True)
 def front(m):
     a, b = (U0, VN), (U0, VS); y = lambda v: VN - v; F, up, lo = Mesh(), [], []
-    for i, (v, kind, who) in enumerate(((AXIS + 4.85, 1, 'james'), (AXIS, 2, 'bishop'), (AXIS - 4.85, 1, 'andrew'))):         # doors, saints, windows
+    for i, (v, kind, who) in enumerate(((AXIS + 4.85, 1, 'deacon'), (AXIS, 2, 'bishop'), (AXIS - 4.85, 1, 'martyr'))):         # doors, saints, windows
         c = y(v); lo.append((arched(c, 2.85, FLOOR, 61.6, 63.02, L(18, 8)), 1.1, None)); lo.append((rect(c - .45, c + .45, 69.0, 69.38), .3, 'glass')); surround(F, c, .9, 69.0, 69.38, .14, .05)
         niche(F, lo, who, c, 1.05, 64.85, 67.2, 2.0, 67.95, 3.0, kind, .5, 3.7)
         ring = [(c + 1.72 * math.cos(t), 61.6 + 1.72 * math.sin(t)) for t in np.linspace(0, math.pi, L(18, 8))]; inn = [(c + 1.42 * math.cos(t), 61.6 + 1.42 * math.sin(t)) for t in np.linspace(0, math.pi, L(18, 8))]
@@ -122,7 +122,7 @@ def front(m):
         up.append((rect(c - .65, c + .65, 73.55, 73.95), .3, 'glass'))
         for s_ in (-1, 1): q = c + s_ * 1.36; box(F, 0, .22, q - .33, q + .33, 74.5, 79.15, 'trim'); box(F, 0, .30, q - .42, q + .42, 78.75, 79.15, 'trim'); box(F, 0, .34, q - .42, q + .42, 74.28, 74.5, 'trim'); box(F, 0, .26, q - .34, q + .34, 73.5, 74.28, 'trim')
         box(F, 0, .22, c - 1.7, c + 1.7, 79.15, 79.5, 'trim'); gable(F, c, 79.5, 4.0, 1.05, kind == 1)
-    for s_, low, high in ((1, 'paul', 'peter'), (-1, 'bart', 'elder')):                               # tower bays
+    for s_, low, high in ((1, 'anthony', 'founder'), (-1, 'priest', 'abbot')):                               # tower bays
         c = y(AXIS + s_ * 11.15); small_win(F, lo, c, 58.9, 59.95, 1.75, True); small_win(F, lo, c, 66.45, 67.5, 1.7); niche(F, lo, low, c, 1.25, 61.55, 64.3, 2.35, 64.85, 2.95, 2, .42, 2.6)
         niche(F, up, high, c, 1.35, 74.75, 78.3, 2.7, 79.65, 3.1, 1, .6); up.append((rect(c - .55, c + .55, 72.1, 72.6), .3, 'glass')); [box(F, 0, .26, c + e - .36, c + e + .36, 73.5, 74.5, 'trim') or box(F, 0, .36, c + e - .44, c + e + .44, 74.5, 74.72, 'trim') for e in (-1.08, 1.08)]
     for q, w0, w1 in zip(OFF, (1.2, 1.4, 1.4, 1.4, 1.35), (.95, 1.2, 1.2, 1.2, 1.3)):
@@ -187,6 +187,10 @@ def foot(m, a, b, groups, z0=52.6):
     """Tall moulded base along the street in the north, up to the level of the church floor; it steps out under the pilasters (photo panteao-118)."""
     G = lambda e: broken([(a, b, [(max(.02, y0 - e), min(math.dist(a, b) - .02, y1 + e)) for y0, y1 in groups])], .42)
     skirt(m, G(.12), [(.34, z0), (.34, 54.55), (.28, 54.62), (.30, 54.75), (.24, 54.86), (.14, 54.95), (.12, 55.05), (.12, 56.2), (.2, 56.3), (.42, 56.52), (.46, 56.55), (.46, 56.7), (0, 56.86)] if not FAR else [(.34, z0), (.34, 54.6), (.12, 55.), (.12, 56.2), (.46, 56.55), (0, 56.86)], 'trim')
+def base(m):
+    """Closed stone behind the moulded foot in the north, where the plan steps in and out, and under the monastery's west end, where the garden lies five metres lower."""
+    skirt(m, [(U1, 15.3), (11.4, 15.3), (11.4, 15.9), (-7.6, 15.9), (-7.6, 15.3), (-37.4, 15.3), (-37.4, 15.9), (U0 + .1, 15.9), (U0 + .1, 9.)], [(0, 52.4), (0, 56.85)], 'trim')
+    skirt(m, [(G0, VS), (G0, S0), (G0 + 8, S0)], [(.17, 47.4), (.17, 53.), (0, 53.02)], 'trim')
 def towers(m):
     for s in (-1, 1):
         v0, v1 = (VS, -5.9) if s < 0 else (6.9, VN); c = (-41.95, (v0 + v1) / 2); sq = [(U0, v0), (-37.4, v0), (-37.4, v1), (U0, v1)]
@@ -211,6 +215,7 @@ def towers(m):
             F = Mesh(); kit.box(F, 1.55, 2.12, -.13, .13, 95.95, 96.9, 'trim'); kit.box(F, 1.55, 1.84, -.11, .11, 96.9, 99.7, 'trim'); m.join(kit.out(Mesh(), F, c, math.degrees(math.atan2(y, x)))); pinnacle(m, f(1.72), 99.95, 1.75, .13)
         lathe(m, [(.30, 101.5), (.22, 101.62), (.40, 101.85), (.48, 102.12), (.40, 102.4), (.2, 102.6), (.14, 102.75), (.06, 103.9)], (*c, 0), 'trim', L(14, 6)); cross(m, c, 103.8, 1.5, .8, r=L(.035, .06))
 def roofs(m):
+    wall(m, (U0, VS), (-45.5, VS), 52.6, GALLERY)                    # the front stands half a metre before the monastery's wall: its open side showed the sky
     P = lambda q, z: plate(m, q, z, 'terrace'); P([(-37.4, -8.7), (-7.6, -8.7), (-7.6, 8.9), (-37.4, 8.9)], FLAT); P([(U0, -5.9), (-37.4, -5.9), (-37.4, 6.9), (U0, 6.9)], FLAT); P([(-7.6, VS), (11.4, VS), (11.4, VN), (-7.6, VN)], 82.5); P([(11.4, -8.7), (U1, -8.7), (U1, 8.9), (11.4, 8.9)], FLAT)
     pins = [(-27.8, 1), (-17.5, 1), (22., 1), (32., 1)]
     for s, v, side in ((-1, -8.7, VS), (1, 8.9, VN)):
@@ -247,6 +252,20 @@ VASE = [(.20, 0), (.20, .06), (.13, .10), (.33, .30), (.36, .42), (.30, .56), (.
 def volute(F, c, z, r0, s_, o=.22, turns=1.6, t0=0., mat='trim', r=.075):
     """Stone scroll lying on the wall, s_: side it turns to."""
     n = L(26, 9); a = np.linspace(0, math.tau * turns, n); q = r0 * (1 - .8 * a / a[-1]); tube(F, [(o, c + s_ * k * math.cos(t0 + t), z + k * math.sin(t0 + t)) for k, t in zip(q, a)], [r * (1 - .45 * i / n) for i in range(n)], mat, L(6, 4), True)
+def ribbon(F, A, B, o, s_, mat='trim'):
+    """Flat piece of carved stone, o thick, between two edges (A inside, B outside); s_ -1: mirrored."""
+    n = len(A); v = [(k, *q) for k in (o, 0) for q in (*A, *B)]; f = []
+    for i in range(n - 1): a, b = i, i + 1; f += [[a, a + n, b + n, b], [a + n, a + 3 * n, b + 3 * n, b + n], [b, b + 2 * n, a + 2 * n, a]]
+    F.add(v, [q[::s_] for q in f] + [q[::s_] for q in ([0, 2 * n, 3 * n, n], [2 * n - 1, 4 * n - 1, 3 * n - 1, n - 1])], mat)
+def scrolls(F, c, s_):
+    """Carved frame of the balcony window over the gate, one side (photo 344): a flat slab with a big scroll below and a small one above, then a broken gable curling inwards."""
+    y = lambda k: c + s_ * k; k = L(11, 3); t = np.linspace(-1.1, 1.75, k); u = np.linspace(-.9, 1.5, L(7, 2))
+    out = [(1.90, 63.86), (1.90, 64.34)] + [(1.52 + .46 * math.cos(a), 64.80 + .46 * math.sin(a)) for a in t] + [(1.30, 65.55)] + [(1.32 + .19 * math.cos(a), 65.95 + .19 * math.sin(a)) for a in u] + [(1.20, 66.44)]
+    ribbon(F, [(y(1.10), z) for _, z in out], [(y(q), z) for q, z in out], .20, s_)
+    e = np.linspace(-.12, 1.62, L(13, 3)); ribbon(F, [(y(1.08 + .42 * math.cos(a)), 66.72 + .66 * math.sin(a)) for a in e], [(y(1.08 + .70 * math.cos(a)), 66.72 + 1.02 * math.sin(a)) for a in e], .34, s_)
+    if FAR: return
+    e = np.linspace(-math.pi / 2, math.pi / 2, 9); ribbon(F, [(y(1.10 - .30 * math.cos(a)), 67.26 + .30 * math.sin(a)) for a in e], [(y(1.10 + .30 * math.cos(a)), 67.26 + .30 * math.sin(a)) for a in e], .38, s_)
+    volute(F, y(1.52), 64.80, .39, s_, .20, 1.9, r=.05); volute(F, y(1.32), 65.95, .14, s_, .20, 1.3, r=.035); volute(F, y(1.10), 67.26, .25, -s_, .38, 1.7, t0=math.pi / 2, r=.045); tube(F, [(.34, y(1.08 + .56 * math.cos(a)), 66.72 + .84 * math.sin(a)) for a in np.linspace(0, 1.5, 9)], .05, 'trim', 6, True)
 def portal(F, holes, c):
     """Gate of the monastery: fluted pilasters, consoles, heavy ledge with vases, balcony window and the arms between scrolls (photo 344)."""
     holes.append((arched(c, 3.3, FLOOR, 60.35, 62.0, L(20, 8)), 1.4, None)); box(F, 0, .10, c - 3.4, c + 3.4, 62.25, 62.6, 'trim'); G = Mesh()
@@ -263,22 +282,18 @@ def portal(F, holes, c):
             else: box(F, 0, .36, y - .25, y + .25, 60.36, 62.25, 'trim')
             box(F, 0, .34, y - .25, y + .25, 62.6, 63.1, 'trim'); box(F, .0, .62, y - .24, y + .24, 63.8, 64.25, 'trim'); lathe(F, [(a * 1.0, 64.25 + b * 1.04) for a, b in (VASE if not FAR else VASE[::3])], (.38, y, 0), 'trim', L(12, 5))
         run(F, [(.12, 63.08), (.40, 63.12), (.50, 63.3), (.78, 63.45), (.82, 63.7), (.92, 63.82), (0, 63.84)], c + (s_ * 2.62) - 1.28, c + (s_ * 2.62) + 1.28, 'trim', step=99); box(F, 0, .70, c + s_ * 2.62 - 1.2, c + s_ * 2.62 + 1.2, 63.10, 63.80, 'trim')
-        volute(F, c + s_ * 3.72, 64.3, .30, s_, .2); volute(F, c + s_ * 1.42, 64.75, .38, s_, .2, 1.8); [tube(F, [(.2, c + s_ * (1.20 + .13 * math.sin(k * 1.5)), 65.1 + k * .22) for k in range(6)], .07, 'trim', 6, True)] if not FAR else None
-        n = L(12, 5); tube(F, [(.26, c + s_ * (1.55 - .95 * (1 - math.cos(t)) * .5 - .5 * t / 1.6), 66.55 + 1.35 * math.sin(t)) for t in np.linspace(0, 1.45, n)], [.13 + .05 * math.sin(k * 1.9) * (not FAR) for k in range(n)], 'trim', L(8, 4), True); volute(F, c + s_ * .92, 67.6, .27, -s_, .3); volute(F, c + s_ * 1.52, 66.55, .2, s_, .28)
+        volute(F, c + s_ * 3.72, 64.3, .30, s_, .2); scrolls(F, c, s_)
     run(F, [(0, 63.1), (.2, 63.12), (.3, 63.4), (.46, 63.5), (.46, 63.72), (.5, 63.78), (0, 63.8)], c - 1.5, c + 1.5, 'trim', step=99); box(F, 0, .3, c - .24, c + .24, 61.95, 62.5, 'trim'); box(F, 0, .36, c - .24, c + .24, 62.6, 63.1, 'trim')
     holes.append((rect(c - .78, c + .78, 63.84, 66.1), .28, 'glass')); surround(F, c, 1.56, 63.84, 66.1, .34, .12); sashes(F, c, 1.56, 63.84, 66.1, -.26, 4, 6, s=.035); box(F, 0, .2, c - 1.25, c + 1.25, 66.45, 66.75, 'trim'); box(F, 0, .3, c - 1.4, c + 1.4, 66.75, 66.95, 'trim')
     if not FAR:
         for y0, y1, o0, o1 in ((c - 1.15, c + 1.15, .74, .74),): [lathe(F, [(.014, 0), (.014, .2), (.03, .24), (.014, .28), (.014, .5), (.03, .54), (.014, .58), (.014, .8)], (.74, y, 63.86), 'iron', 6) for y in np.linspace(y0 + .06, y1 - .06, 14)]
         [box(F, .70, .78, c - 1.17, c + 1.17, z, z + .05, 'iron') for z in (63.84, 64.5, 64.9)]; [box(F, .1, .75, c + s_ * 1.15 - .02, c + s_ * 1.15 + .02, z, z + .05, 'iron') for z in (63.84, 64.5, 64.9) for s_ in (-1, 1)]
-        shield = [(c - .33, 68.25), (c - .33, 67.55), (c - .18, 67.25), (c, 67.12), (c + .18, 67.25), (c + .33, 67.55), (c + .33, 68.25)]; prism(F, shield, .1, .44, 'trim', .05); [prism(F, [(c + y - .045, 67.75 + z + .06), (c + y - .045, 67.75 + z - .02), (c + y, 67.75 + z - .07), (c + y + .045, 67.75 + z - .02), (c + y + .045, 67.75 + z + .06)], .44, .47, 'trim') for y, z in ((0, 0), (-.12, 0), (.12, 0), (0, .15), (0, -.15))]
-        [volute(F, c + s_ * .30, 67.2, .24, s_, .34, 1.3) for s_ in (-1, 1)]; ball(F, (.42, c, 66.95), (.13, .12, .15), 'trim', 10, 8); [prism(F, [(c + s_ * .1, 66.9), (c + s_ * .62, 67.3), (c + s_ * .5, 66.85), (c + s_ * .1, 66.65)][::s_], .1, .3, 'trim') for s_ in (-1, 1)]
-        lathe(F, [(.28, 68.25), (.33, 68.32), (.30, 68.42), (.40, 68.62)], (.28, c, 0), 'trim', 12); [ball(F, (.28 + .36 * math.cos(t), c + .36 * math.sin(t), 68.66), (.06, .06, .10), 'trim', 6, 5) for t in np.linspace(-1.57, 1.57, 7)]; ball(F, (.28, c, 68.85), (.12, .12, .14), 'trim', 8, 6)
         for s_ in (-1, 1): d = np.load(HERE.parent / 'jeronimos/figs/child.npz'); v = d['v1'] * .95 * (1, s_, 1); F.add((v + (.30, c + s_ * .56, 67.0)).tolist(), [f[::s_] for f in d['f1'].tolist()], 'figure', True, np.repeat((.40 + .60 * np.clip(d['s1'] * 1.2, 0, 1))[:, None], 3, 1).tolist())
         q = [(c + k * math.cos(t), 60.35 + k * math.sin(t)) for k in (1.65,) for t in np.linspace(0, math.pi, 20)]; [tube(F, [(-.5, y, FLOOR), (-.5, y, 60.3 + (.75 if abs(y - c) < 1.3 else .3))], .016, 'iron', 5) for y in np.linspace(c - 1.6, c + 1.6, 21)]; [box(F, -.53, -.47, c - 1.65, c + 1.65, z, z + .06, 'iron') for z in (56.9, 57.6, 58.75, 60.3)]
     D = (.70, .68, .64); pane(F, rect(c - 1.65, c + 1.65, FLOOR, 62.05), [], -1.4, 'dark') if FAR else None
     if not FAR:
-        o = -1.4; w0, w1 = c - 2.6, c + 2.6; back = -6.5; pane(F, rect(w0, w1, FLOOR, 63.), [rect(c - 1.55, c - .55, FLOOR, 59.2), rect(c + .55, c + 1.55, FLOOR, 59.2)], back, 'plaster', D); [pane(F, rect(c + e - .5, c + e + .5, FLOOR, 59.2), [], back - .3, 'wood') for e in (-1.05, 1.05)]; [surround(F, c + e, 1., FLOOR, 59.2, .16, back + .06) for e in ()]
-        F.add([(o, w0, FLOOR), (back, w0, FLOOR), (back, w0, 63.), (o, w0, 63.)], [[0, 1, 2, 3][::-1]], 'plaster', tint=D); F.add([(o, w1, FLOOR), (back, w1, FLOOR), (back, w1, 63.), (o, w1, 63.)], [[0, 1, 2, 3]], 'plaster', tint=D); F.add([(0, w0, FLOOR + .01), (0, w1, FLOOR + .01), (back, w1, FLOOR + .01), (back, w0, FLOOR + .01)], [[0, 1, 2, 3]], 'paving'); F.add([(o, w0, 63.), (o, w1, 63.), (back, w1, 63.), (back, w0, 63.)], [[3, 2, 1, 0]], 'plaster', tint=D)
+        o = -1.4; w0, w1 = c - 2.6, c + 2.6; back = -6.5; pane(F, rect(w0, w1, FLOOR, 63.), [rect(c - 1.55, c - .55, FLOOR, 59.2), rect(c + .55, c + 1.55, FLOOR, 59.2)], back, 'plaster', D); [F.add([(k, *q) for k in (back, back - .3) for q in rect(c + e - .5, c + e + .5, FLOOR, 59.2)], [[i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i] for i in range(4)], 'trim', tint=D) for e in (-1.05, 1.05)]; [pane(F, rect(c + e - .5, c + e + .5, FLOOR, 59.2), [], back - .3, 'wood') for e in (-1.05, 1.05)]; [surround(F, c + e, 1., FLOOR, 59.2, .16, back + .06) for e in ()]
+        F.add([(o, w0, FLOOR), (back, w0, FLOOR), (back, w0, 63.), (o, w0, 63.)], [[0, 1, 2, 3]], 'plaster', tint=D); F.add([(o, w1, FLOOR), (back, w1, FLOOR), (back, w1, 63.), (o, w1, 63.)], [[3, 2, 1, 0]], 'plaster', tint=D); F.add([(0, w0, FLOOR + .01), (0, w1, FLOOR + .01), (back, w1, FLOOR + .01), (back, w0, FLOOR + .01)], [[0, 1, 2, 3]], 'paving'); F.add([(o, w0, 63.), (o, w1, 63.), (back, w1, 63.), (back, w0, 63.)], [[3, 2, 1, 0]], 'plaster', tint=D)
         pane(F, rect(w0, w1, FLOOR, 63.), [arched(c, 3.3, FLOOR, 60.35, 62.0, 20)], o, 'plaster', D, flip=True)
 def long_wall(m, a, b, z0, wins, bigs, strips, squares=True):
     """The white walls of the monastery: rows of small windows, pavilions with tall ones, stone strips, belts and cornice."""
@@ -346,4 +361,4 @@ def bollards(m):
     if FAR: return
     import json; c, s_ = math.cos(math.radians(PLACE[2])), math.sin(math.radians(PLACE[2]))
     for x, y, _, z, _ in json.loads((HERE / 'data/walk.json').read_text())['posts']: d, e = x - PLACE[0], y - PLACE[1]; lathe(m, [(.055, z - .1), (.055, z + .74), (.07, z + .76), (.07, z + .79), (.045, z + .82), (.075, z + .88), (.05, z + .94), (0, z + .955)], (d * c + e * s_, e * c - d * s_, 0), 'iron', 10)
-PARTS = dict(church=(front, nave, towers, cornices, roofs, crossing), monastery=(monastery, bridge, bollards))
+PARTS = dict(church=(front, nave, towers, base, cornices, roofs, crossing), monastery=(monastery, bridge, bollards))

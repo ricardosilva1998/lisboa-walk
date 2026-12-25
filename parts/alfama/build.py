@@ -49,7 +49,7 @@ for kind in sorted(set(KIND.values())):                                         
     if not m.any(): continue
     ob = coloured('light_' + kind, T[m], np.array([LOOK[k] for k in K[m]]), 'alfama_floor_' + kind, coll=L); bpy.context.view_layer.objects.active = ob; d = ob.modifiers.new('d', 'DECIMATE'); d.decimate_type = 'DISSOLVE'; d.angle_limit = math.radians(1.2 if OWN else 4); d.delimit = {'MATERIAL'}; light.append(ob)
 blocks = [(S['T'].astype(float), S['C'].astype(float))]
-for name in ('luzia_garden', 'luzia_pool', 'portas_edge', 'portas_lower', 'se_wall', 'saudade_wall', 'limoeiro') if OWN else ():     # only the big blocks: walls of the terraces
+for name in ('luzia_garden', 'luzia_pool', 'portas_edge', 'portas_lower', 'se_wall', 'saudade_wall', 'limoeiro', 'fradique') if OWN else ():     # only the big blocks: walls of the terraces
     m = bpy.data.objects[name].data; m.calc_loop_triangles(); V = np.array([v.co[:] for v in m.vertices]); f = np.array([t.vertices[:] for t in m.loop_triangles]); t = V[f]; a = np.linalg.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1)/2; blocks.append((t[a > 1.4], np.tile((.55, .53, .48), (int((a > 1.4).sum()), 1))))
 light.append(coloured('light_shell', *(np.concatenate(q) for q in zip(*blocks)), 'alfama_shell', coll=L))                # one mesh, one draw call
 d = light[-1].modifiers.new('d', 'DECIMATE'); d.decimate_type = 'DISSOLVE'; d.angle_limit = math.radians(1); d.delimit = {'MATERIAL'}

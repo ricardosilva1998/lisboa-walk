@@ -1,0 +1,272 @@
+{
+ "Avenues and new districts (new, `parts/props/road_kit.py`; photos: docs/objects-rest-of-lisbon.md)": [
+  [
+   "rk_lamp",
+   "Avenue lamp, one arm, 9.5 m",
+   "props/road_kit.glb#lamp",
+   "props/road_kit.glb#lamp_far",
+   "Av. da República",
+   "arm over the road (+Y)"
+  ],
+  [
+   "rk_lamp_double",
+   "Avenue lamp, two arms",
+   "props/road_kit.glb#lamp_double",
+   "props/road_kit.glb#lamp_double_far",
+   "Av. da República",
+   "for median strips"
+  ],
+  [
+   "rk_light_arm",
+   "Traffic light on a long arm",
+   "props/road_kit.glb#light_arm",
+   "props/road_kit.glb#light_arm_far",
+   "Av. Fontes Pereira de Melo",
+   "right kerb, signals look to -X"
+  ],
+  [
+   "rk_meter",
+   "Parking meter",
+   "props/road_kit.glb#meter",
+   "props/road_kit.glb#meter_far",
+   "Rua Rodrigo da Fonseca",
+   ""
+  ],
+  [
+   "rk_shelter",
+   "Bus shelter, light",
+   "props/road_kit.glb#shelter",
+   "props/road_kit.glb#shelter_far",
+   "Av. do Brasil",
+   "poster face plain"
+  ],
+  [
+   "rk_stop_post",
+   "Bus stop post",
+   "props/road_kit.glb#stop_post",
+   "props/road_kit.glb#stop_post_far",
+   "",
+   "no words"
+  ],
+  [
+   "rk_bench",
+   "Slatted bench, no back",
+   "props/road_kit.glb#bench",
+   "props/road_kit.glb#bench_far",
+   "Av. Fontes Pereira de Melo",
+   ""
+  ],
+  [
+   "rk_bench_back",
+   "Slatted bench with back",
+   "props/road_kit.glb#bench_back",
+   "props/road_kit.glb#bench_back_far",
+   "",
+   ""
+  ],
+  [
+   "rk_recycle_blue",
+   "Sunk recycling pillar, paper",
+   "props/road_kit.glb#recycle_blue",
+   "props/road_kit.glb#recycle_blue_far",
+   "Lisbon",
+   "1.7 m apart"
+  ],
+  [
+   "rk_recycle_yellow",
+   "Sunk recycling pillar, packaging",
+   "props/road_kit.glb#recycle_yellow",
+   "props/road_kit.glb#recycle_yellow_far",
+   "Lisbon",
+   ""
+  ],
+  [
+   "rk_recycle_green",
+   "Sunk recycling pillar, glass",
+   "props/road_kit.glb#recycle_green",
+   "props/road_kit.glb#recycle_green_far",
+   "Lisbon",
+   ""
+  ],
+  [
+   "rk_charger",
+   "Charging post",
+   "props/road_kit.glb#charger",
+   "props/road_kit.glb#charger_far",
+   "",
+   "size by norm, no photo"
+  ],
+  [
+   "rk_hydrant_light",
+   "Hydrant, light",
+   "props/road_kit.glb#hydrant_light",
+   "props/road_kit.glb#hydrant_light_far",
+   "",
+   "size by norm, no photo"
+  ],
+  [
+   "rk_metro_post",
+   "Underground post",
+   "props/road_kit.glb#metro_post",
+   "props/road_kit.glb#metro_post_far",
+   "Areeiro",
+   "no letter"
+  ],
+  [
+   "rk_metro_stairs",
+   "Underground stairs",
+   "props/road_kit.glb#metro_stairs",
+   "props/road_kit.glb#metro_stairs_far",
+   "Areeiro",
+   "the ground needs a hole 2.4 x 5.3 m"
+  ]
+ ],
+ "Terraces of the viewpoints (new, `parts/props/terrace_kit.py`)": [
+  [
+   "tk_pier",
+   "Stone pier of a parapet",
+   "props/terrace_kit.glb#pier",
+   "props/terrace_kit.glb#pier_far",
+   "bairro-alto-bica 643",
+   "`terrace_kit.pier()`, one at each joint and bend"
+  ],
+  [
+   "tk_panel",
+   "Cast-iron panel on stone, 1.5 m",
+   "props/terrace_kit.glb#panel",
+   "props/terrace_kit.glb#panel_far",
+   "bairro-alto-bica 643",
+   "`terrace_kit.panel(length)`"
+  ],
+  [
+   "tk_railing_frame",
+   "Steel frame railing, 2 m bay",
+   "props/terrace_kit.glb#railing_frame",
+   "props/terrace_kit.glb#railing_frame_far",
+   "graca 369",
+   "`terrace_kit.railing('frame', length)`"
+  ],
+  [
+   "tk_railing_pickets",
+   "Picket railing, 2 m bay",
+   "props/terrace_kit.glb#railing_pickets",
+   "props/terrace_kit.glb#railing_pickets_far",
+   "graca 270",
+   "`terrace_kit.railing('pickets', length)`"
+  ],
+  [
+   "tk_railing_post",
+   "Last post of a railing",
+   "props/terrace_kit.glb#railing_post",
+   "props/terrace_kit.glb#railing_post_far",
+   "graca 369",
+   ""
+  ],
+  [
+   "tk_round_bench",
+   "Slatted bench on an arc",
+   "props/terrace_kit.glb#round_bench",
+   "props/terrace_kit.glb#round_bench_far",
+   "bairro-alto-bica 713",
+   "`terrace_kit.round_bench(radius, angle)`"
+  ],
+  [
+   "tk_kiosk",
+   "Eight-sided kiosk, red",
+   "props/terrace_kit.glb#kiosk",
+   "props/terrace_kit.glb#kiosk_far",
+   "principe-real 181",
+   "`terrace_kit.kiosk(colour, shut)`, no name on it"
+  ],
+  [
+   "tk_kiosk_green",
+   "Eight-sided kiosk, green",
+   "props/terrace_kit.glb#kiosk_green",
+   "props/terrace_kit.glb#kiosk_green_far",
+   "",
+   ""
+  ],
+  [
+   "tk_view_panel",
+   "View painted on tiles",
+   "props/terrace_kit.glb#view_panel",
+   "props/terrace_kit.glb#view_panel_far",
+   "graca 370, 372",
+   "invented town"
+  ],
+  [
+   "tk_tiled_wall",
+   "Low wall in blue tiles, 2.4 m",
+   "props/terrace_kit.glb#tiled_wall",
+   "props/terrace_kit.glb#tiled_wall_far",
+   "alfama-castle 1017, 1030",
+   "lengths in steps of .6 m"
+  ],
+  [
+   "tk_telescope",
+   "Coin telescope",
+   "props/terrace_kit.glb#telescope",
+   "props/terrace_kit.glb#telescope_far",
+   "",
+   "no photo, from general knowledge"
+  ]
+ ],
+ "Bed plants (new, `parts/props/beds.py`; irregular places: `beds.scatter(corners, gap, seed)`)": [
+  [
+   "bed_strap_0",
+   "Bright strap leaves (clivia)",
+   "props/beds.glb#strap_0",
+   "props/beds.glb#strap_0_far",
+   "avenida 267",
+   "3 seeds; `beds.strap(seed)`"
+  ],
+  [
+   "bed_strap_dark_0",
+   "Dark drooping strap leaves",
+   "props/beds.glb#strap_dark_0",
+   "props/beds.glb#strap_dark_0_far",
+   "avenida 282",
+   "3 seeds"
+  ],
+  [
+   "bed_spider_0",
+   "Spider plants, patch",
+   "props/beds.glb#spider_0",
+   "props/beds.glb#spider_0_far",
+   "avenida 405",
+   "2 seeds"
+  ],
+  [
+   "bed_flax_0",
+   "Flax, tall clump",
+   "props/beds.glb#flax_0",
+   "props/beds.glb#flax_0_far",
+   "avenida 405",
+   "2 seeds"
+  ],
+  [
+   "bed_mound_0",
+   "Leafy cushion",
+   "props/beds.glb#mound_0",
+   "props/beds.glb#mound_0_far",
+   "avenida 264",
+   "2 seeds, .85 m apart closes"
+  ],
+  [
+   "bed_strelitzia_0",
+   "Giant strelitzia",
+   "props/beds.glb#strelitzia_0",
+   "props/beds.glb#strelitzia_0_far",
+   "avenida 405",
+   "2 seeds; a few, not a row"
+  ],
+  [
+   "bed_litter_0",
+   "Fallen plane leaves",
+   "props/beds.glb#litter_0",
+   "props/beds.glb#litter_0_far",
+   "avenida 267",
+   "2 seeds"
+  ]
+ ]
+}

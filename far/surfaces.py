@@ -41,8 +41,11 @@ for name, o in places().items():  # after hiding by the middle of each triangle 
     if off.sum() > max(5, 0.01 * o.length) or off.max() > 1:
         bad.append("hide list: " + name)
 
-tree = shapely.STRtree(shapely.polygons(X[flat][:, :, :2]))
-kinds, z = k[flat], X[flat][:, :, 2].mean(1)
+seen, seen_k = X[flat], k[flat]
+if "tube" in M:  # floors of road tunnels: not ground, but streets
+    seen, seen_k = np.concatenate([seen, M["tube"][M["tube_kind"] == K["asphalt"]]]), np.append(seen_k, M["tube_kind"][M["tube_kind"] == K["asphalt"]])
+tree = shapely.STRtree(shapely.polygons(seen[:, :, :2]))
+kinds, z = seen_k, seen[:, :, 2].mean(1)
 
 
 def at(p):  # surfaces at a point, lowest first

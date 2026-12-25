@@ -3,11 +3,16 @@
 //   far.glb and floor.glb stand at once and carry the walking; full() brings part.glb. Walls and posts: data/walk.json, made by floor.py
 import { joined } from '../restauradores/near.js';
 import { glaze } from '../windows/glass.js';
+import { clothe, apart } from '../walls/surfaces.js';
+import { lay } from '../ground/lay.js';
+import { age } from '../ground/age.js';
 
-const dress = (g) => { g.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); joined(g, (o) => (/glass/.test(o.material.name) ? 'glass' : '')); };      // the glass stays apart, glaze() finds it by its name
+const dress = (g) => { g.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); clothe(g, 'panteao'); joined(g, (o) => apart(o) || (/glass/.test(o.material.name) ? 'glass' : '')); };      // clothe: climbers on the high wall, rain runs on the stone (parts/walls); the glass stays apart, glaze() finds it by its name
 export async function addPanteao(scene, kit) {
-  const [walk, light, floor] = await Promise.all([fetch(new URL('./data/walk.json', import.meta.url)).then((r) => r.json()), kit.load('panteao/far.glb', { dress }), kit.load('panteao/floor.glb', { dress })]);
+  const [{ outline }, walk, light, floor] = await Promise.all([fetch(new URL('./place.json', import.meta.url)).then((r) => r.json()), fetch(new URL('./data/walk.json', import.meta.url)).then((r) => r.json()), kit.load('panteao/far.glb', { dress }), kit.load('panteao/floor.glb', { dress })]);
   const ground = kit.floor(floor, /panteao_(podium|step|stair|platform|grass)$/, { panteao_grass: 'green' });
+      // dirt at walls and kerbs, relaid pieces, hollows, moss (parts/ground)
+  lay(floor, { outline, walls: walk.walls.map(([ax, ay, bx, by]) => ({ ax, ay, bx, by })), posts: walk.posts.map(([x, y, r]) => ({ x, y, r })), use: 1, only: /^panteao_(platform|step|stair)$/ }); age(floor, { only: /^panteao_(platform|step|stair)$/, relaid: .3, sunk: .6, moss: .3 });
   scene.add(light, floor);
   // the city's own copy (far.js) makes way while the place stands
   let top = scene, near = null, job = 0; while (top.parent) top = top.parent;

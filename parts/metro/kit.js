@@ -31,7 +31,8 @@ const lineMap = here => canvas(1024, 512, g => {
   stops.forEach((s, i) => { const x = 60 + i * 75.3, me = s === here; g.fillStyle = me ? '#f2b705' : '#fff'; g.strokeStyle = '#00877a'; g.lineWidth = 7; g.beginPath(); g.arc(x, 327, me ? 19 : 12, 0, 7); g.fill(); g.stroke(); g.save(); g.translate(x + 6, 298); g.rotate(-.9); g.textAlign = 'left'; g.fillStyle = '#1b1d20'; g.font = font(me ? 30 : 25, me ? 800 : 500); g.fillText(s, 0, 0); g.restore(); if (me) write(g, 'está aqui', x, 376, 26, '#b4231f', 700); });
 });
 
-export function makeStation(scene, X, name, ends) {
+// async: working out the light takes 200 ms (Windows more), so it rests every 12 ms and the picture goes on
+export async function makeStation(scene, X, name, ends) {
   seed = 7;
   const floorTiles = ['#cfc7b4', '#d6cfbd', '#cbc3b0'];
   const T = {
@@ -49,7 +50,9 @@ export function makeStation(scene, X, name, ends) {
   const stop = (ax, ay, bx, by, z0, z1) => walls.push({ ax: X + ax, ay, bx: X + bx, by, z0, z1 });   // you stand on the left of a to b
   const solid = (x0, x1, y0, y1, z0, z1) => { stop(x0, y0, x0, y1, z0, z1); stop(x0, y1, x1, y1, z0, z1); stop(x1, y1, x1, y0, z0, z1); stop(x1, y0, x0, y0, z0, z1); };
   const skirt = (ax, ay, bx, by, z) => { const l = Math.hypot(bx - ax, by - ay), dx = -(by - ay) / l * .015, dy = (bx - ax) / l * .015; up(T.skirt, ax + dx, ay + dy, bx + dx, by + dy, z, z + .14, 1.2); };
-  const room = (mat, ax, ay, bx, by, z0, z1, tile) => { up(mat, ax, ay, bx, by, z0, z1, tile); stop(ax, ay, bx, by, z0, z1); skirt(ax, ay, bx, by, z0); };
+  // a wall stops you .35 m before it: the camera's near plane would cut a nearer wall open and show what lies behind the station
+  const keep = (ax, ay, bx, by, z0, z1) => { const l = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / l * .25, uy = (by - ay) / l * .25; stop(ax - ux - uy, ay - uy + ux, bx + ux - uy, by + uy + ux, z0, z1); };
+  const room = (mat, ax, ay, bx, by, z0, z1, tile) => { up(mat, ax, ay, bx, by, z0, z1, tile); keep(ax, ay, bx, by, z0, z1); skirt(ax, ay, bx, by, z0); };
   const add = o => { scene.add(o); loose.push(o); return o; }, at = (o, x, y, z) => (o.position.set(X + x, z, -y), o);
   // a round bar from a to b, shone from above: rails, legs, posts
   const tube = (a, b, r, colour = 0xd6dadd) => {
@@ -65,7 +68,8 @@ export function makeStation(scene, X, name, ends) {
   for (let x = 55; x < 151; x += 5) for (const y of [-2.7, -11.3]) places.push([x, x + 4.3, y, -4.34, 1.45, -8]);   // nearly one long line above each edge, as in the photos
   for (const [x0, x1, y, z, i] of places) for (let x = x0 + .3; x < x1; x += 1) lamps.push([x, y, z - .15, i, 3.2]);
   for (const q of [[1.5, 0, 2.3], [7, 0, .5], [49, 0, -2.4]]) lamps.push([...q, 2, 4]);
-  const white = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.6, 1.5) }), dark = flatc(0x07080a), day = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.1, 1.22, 1.35) });
+  lamps.push([-4.4, 0, 4.4, 2.6, 5]);      // daylight down the stair from the street
+  const white = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.6, 1.5) }), dark = flatc(0x07080a), day = new THREE.MeshBasicMaterial({ color: new THREE.Color(.34, .66, 1.25) });
   for (const [x0, x1, y, z] of places) { box(white, x0, x1, y - .07, y + .07, z - .07, z - .02, 0, true); box(T.steel, x0 - .08, x1 + .08, y - .14, y + .14, z - .02, z, 1); }
   // the floors are a little polished: the lamps again, soft, under a floor that lets a tenth through
   const soft = canvas(128, 64, g => { g.fillStyle = '#000'; g.fillRect(0, 0, 128, 64); const r = g.createRadialGradient(64, 32, 2, 64, 32, 32); r.addColorStop(0, '#fff'); r.addColorStop(.35, '#999'); r.addColorStop(1, '#000'); g.setTransform(2, 0, 0, 1, -64, 0); g.fillStyle = r; g.fillRect(0, 0, 128, 64); });
@@ -83,8 +87,11 @@ export function makeStation(scene, X, name, ends) {
     for (const y of [-1.38, 1.38]) { tube([x - .25, y, z + .95], [x, y, z + .95], .028); tube([x, y, z + .95], [x + 8, y, z - 3.05], .028); tube([x + 8, y, z - 3.05], [x + 8.3, y, z - 3.05], .028); for (let i = 0; i < 6; i++) { const a = x + .4 + i * 1.44, h = z - (a - x) / 2 + .95; tube([a, y, h - .04], [a, y + Math.sign(y) * .12, h - .1], .012, 0x8a9094); } }
   };
   stair(3, 0);
-  room(T.wall, 11, 1.5, 0, 1.5, -4, 2.6); room(T.wall, 0, -1.5, 11, -1.5, -4, 2.6); stop(0, 1.5, 0, -1.5, 0, 2.6);
-  up(day, 0, 1.5, 0, -1.5, 0, 2.3, 0, true); up(T.ceil, 0, 1.5, 0, -1.5, 2.3, 2.6, 1);
+  room(T.wall, 11, 1.5, 0, 1.5, -4, 2.6); room(T.wall, 0, -1.5, 11, -1.5, -4, 2.6); keep(0, 1.5, 0, -1.5, 0, 2.6);
+  // to look at only (keep above stops you): the stair goes on up, 16 steps to the open sky. E takes you there
+  for (let i = 1; i <= 16; i++) { const a = -i * .32, h = i * .16; flat(T.black, a, a + .32, -1.5, 1.5, h, 1, 1.5); up(T.wall, a + .32, 1.5, a + .32, -1.5, h - .16, h, 2); flat(nosing, a + .28, a + .32, -1.5, 1.5, h + .002, 1, 1); }
+  up(T.wall, 0, 1.5, -5.12, 1.5, 0, 5.2); up(T.wall, -5.12, -1.5, 0, -1.5, 0, 5.2); face(T.ceil, [0, -1.5, 2.6], [-5.12, 0, 2.56], [0, 3, 0], [-.447, 0, -.894], 1); up(day, -5.12, 1.5, -5.12, -1.5, 2.56, 5.2, 0, true);
+  for (const y of [-1.38, 1.38]) { tube([.25, y, .95], [0, y, .95], .028); tube([0, y, .95], [-5.12, y, 3.51], .028); for (const a of [.4, 1.84, 3.28, 4.72]) tube([-a, y, a / 2 + .91], [-a, y + Math.sign(y) * .12, a / 2 + .85], .012, 0x8a9094); }
   flat(T.ceil, 0, 3, -1.5, 1.5, 2.6, -1, 1); face(T.ceil, [3, -1.5, 2.6], [8, 0, -3.6], [0, 3, 0], [-.41, 0, -.91], 1);
 
   // ticket hall
@@ -93,7 +100,7 @@ export function makeStation(scene, X, name, ends) {
   flat(T.ceil, 11, 45, -9, 9, -1, -1, 1.2);
   room(T.patch, 11, -9, 45, -9, -4, -1, 2.4); room(T.wall, 45, 9, 11, 9, -4, -1);
   for (const [ax, ay, bx, by] of [[11, 9, 11, 1.5], [11, -1.5, 11, -9], [45, -9, 45, -1.5], [45, 1.5, 45, 9]]) room(T.wall, ax, ay, bx, by, -4, -1);
-  for (const x of [18, 24, 39]) for (const y of [-4, 4]) { box(T.pink, x - .35, x + .35, y - .35, y + .35, -4, -1, 1.5); box(T.skirt, x - .37, x + .37, y - .37, y + .37, -4, -3.86, 1); solid(x - .35, x + .35, y - .35, y + .35, -4, -1); }
+  for (const x of [18, 24, 39]) for (const y of [-4, 4]) { box(T.pink, x - .35, x + .35, y - .35, y + .35, -4, -1, 1.5); box(T.skirt, x - .37, x + .37, y - .37, y + .37, -4, -3.86, 1); solid(x - .55, x + .55, y - .55, y + .55, -4, -1); }
 
   // the gates: thin brushed cabinets, a card reader and a screen on each, dark glass doors that draw back as you come
   const glass = new THREE.MeshBasicMaterial({ color: 0x1c2b33, transparent: true, opacity: .55, side: THREE.DoubleSide, depthWrite: false }), edge = flatc(0x9aa1a5), doors = [];
@@ -126,7 +133,7 @@ export function makeStation(scene, X, name, ends) {
   bin(27, 8.4, -4); bin(64, 2.6, -8); bin(112, 2.6, -8);
 
   // stair down to the platforms
-  stair(45, -4);
+  stair(45, -4); flat(nosing, 44.9, 45, -1.5, 1.5, -3.995, 1, 0, true);   // the stair down to the platforms shows from the hall
   room(T.wall, 53, 1.5, 45, 1.5, -8, -1); room(T.wall, 45, -1.5, 53, -1.5, -8, -1);
   face(T.ceil, [45, -1.5, -1], [8, 0, -2.8], [0, 3, 0], [-.33, 0, -.94], 1);
 
@@ -178,9 +185,10 @@ export function makeStation(scene, X, name, ends) {
 
   // ---------- light
   // what is solid, in 0.2 m cells just behind every face
+  let due = 0; const breathe = async () => { if (performance.now() < due) return; await new Promise(f => setTimeout(f)); due = performance.now() + 12; }; await breathe();
   const C = .2, NX = 840, NY = 145, NZ = 70, full = new Uint8Array(NX * NY * NZ);
   const cell = (x, y, z) => { const i = Math.floor((x + 2) / C), j = Math.floor((y + 18) / C), k = Math.floor((z + 10) / C); return i < 0 || j < 0 || k < 0 || i >= NX || j >= NY || k >= NZ ? -1 : (i * NY + j) * NZ + k; };
-  for (const f of faces) if (!f.glow) { const nu = Math.ceil(Math.hypot(...f.u) / .15), nv = Math.ceil(Math.hypot(...f.v) / .15); for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const c = cell(...[0, 1, 2].map(k => f.o[k] + f.u[k] * i / nu + f.v[k] * j / nv - f.n[k] * .03)); if (c >= 0) full[c] = 1; } }
+  for (const f of faces) if (!f.glow) { await breathe(); const nu = Math.ceil(Math.hypot(...f.u) / .15), nv = Math.ceil(Math.hypot(...f.v) / .15); for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const c = cell(...[0, 1, 2].map(k => f.o[k] + f.u[k] * i / nu + f.v[k] * j / nv - f.n[k] * .03)); if (c >= 0) full[c] = 1; } }
   const shut = (p, n) => {   // 1 = open, less = in a corner
     const a = Math.abs(n[2]) < .9 ? [-n[1], n[0], 0] : [1, 0, 0], b = [n[1] * a[2] - n[2] * a[1], n[2] * a[0] - n[0] * a[2], n[0] * a[1] - n[1] * a[0]], q = [0, 1, 2].map(k => p[k] + n[k] * .23);
     let hit = 0;
@@ -199,7 +207,7 @@ export function makeStation(scene, X, name, ends) {
   for (const f of faces) {
     const lu = Math.hypot(...f.u), lv = Math.hypot(...f.v), us = f.glow ? [0, lu] : cuts(lu), vs = f.glow ? [0, lv] : cuts(lv), nu = us.length - 1, nv = vs.length - 1;
     if (!parts.has(f.mat)) parts.set(f.mat, { p: [], t: [], c: [], i: [] }); const m = parts.get(f.mat), base = m.p.length / 3;
-    for (const b of vs) for (const a of us) { const q = [0, 1, 2].map(k => f.o[k] + f.u[k] * a / lu + f.v[k] * b / lv), c = f.glow ? 1 : light(q, f.n); m.p.push(X + q[0], q[2], -q[1]); m.t.push(f.tile ? a / f.tile : a / lu, f.tile ? b / f.tile : b / lv); m.c.push(c, c * .985, c * .95); }
+    for (const b of vs) { await breathe(); for (const a of us) { const q = [0, 1, 2].map(k => f.o[k] + f.u[k] * a / lu + f.v[k] * b / lv), c = f.glow ? 1 : light(q, f.n); m.p.push(X + q[0], q[2], -q[1]); m.t.push(f.tile ? a / f.tile : a / lu, f.tile ? b / f.tile : b / lv); m.c.push(c, c * .985, c * .95); } }
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = base + j * (nu + 1) + i, b = a + 1, d = a + nu + 1, e = d + 1; m.i.push(a, b, e, a, e, d); }
   }
   for (const [mat, m] of parts) {

@@ -1,0 +1,22 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
+// node parts/sao_bento/rails.check.mjs      tram 28 (and 25) through Sao Bento and Estrela without a browser: the lines of parts/vehicles/lines.json every half metre over the floors as the page loads them. Kerb = under a wheel (.45 m) something else than road or setts, or 6 cm higher than the middle; under the body's edge (1.25 m) more than 18 cm higher (it hangs .21 m above the rail, and over kerbs in real life too); solid = a wall or post inside the body; jump = the height the wheels follow. Under a minute
+// Exit code 1 when a wall or post stands in the body, or the wheels jump more than 5 cm. WALK=<site folder> for another copy of the walk
+import { readFileSync } from 'node:fs'; import { resolve } from 'node:path';
+const ROOT = new URL('../..', import.meta.url).pathname, site = resolve(process.env.WALK ?? ROOT) + '/', OURS = ['sao_bento', 'estrela'], HALF = 1.25, read = f => JSON.parse(readFileSync(ROOT + f));
+process.env.WALK = site; globalThis.walk = { covered: true }; globalThis.location = { search: '?places=' + OURS };
+const { T } = await import('../../drive/route.mjs'), { away } = await import('/app/places.js'), { Vector3 } = await import('three'), { lines } = read('parts/vehicles/lines.json'), sheets = OURS.map(p => read(`parts/${p}/place.json`).outline), near = (x, y) => Math.min(...sheets.map(o => away(o, x, y)));
+let wrong = 0; const show = l => { const out = []; for (const [k, x, y, what] of l) { const o = out.at(-1); if (o && Math.hypot(x - o.x, y - o.y) < 3 && o.k === k) { o.n++; o.x = x; o.y = y; } else out.push({ k, x, y, x0: x, y0: y, what, n: 1 }); } for (const o of out) console.log(`   ${o.k} ${o.x0.toFixed(1)},${o.y0.toFixed(1)} to ${o.x.toFixed(1)},${o.y.toFixed(1)} (${o.n / 2} m): ${o.what}`); };
+for (const [name, line] of Object.entries(lines)) {
+  const way = []; for (let i = 1; i < line.points.length; i++) { const [a, b] = [line.points[i - 1], line.points[i]], d = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let t = 0; t < d; t += .5) way.push([a[0] + (b[0] - a[0]) * t / d, a[1] + (b[1] - a[1]) * t / d, (b[0] - a[0]) / d, (b[1] - a[1]) / d]); }
+  const ours = way.filter(([x, y]) => near(x, y) < 8); if (!ours.length) continue; const bad = []; let last = null, off = 0;
+  for (const [i, [x, y, dx, dy]] of ours.entries()) {
+    const eye = new Vector3(x, 5, -y), t0 = performance.now(), due = T.spots.all.filter(p => OURS.includes(p.folder) && away(p.outline, x, y) < 15);
+    if (i % 20 === 0) for (let k = 0, gone = 1; k < 3 || (gone || T.spots.busy || due.some(p => !p.up)) && performance.now() - t0 < 15000; k++) { gone = T.far.follow(eye, eye); T.spots.follow(eye, .1, t0 + k * 300, null); await new Promise(r => setTimeout(r, 10)); }
+    if (i % 20 === 0 && due.some(p => !p.up)) { bad.push(['NOT LOADED', x, y, due.filter(p => !p.up).map(p => p.folder)]); wrong++; }
+    const flat = f => f && { ...f, sx: f.sx ?? 0, sy: f.sy ?? 0 }, g = flat(T.under(x, y)); if (!g) { bad.push(['NO FLOOR', x, y, 'middle']); wrong++; last = null; continue; }
+    const step = last && Math.hypot(x - last[0], y - last[1]); if (step && step < 1.5 && Math.abs(g.z - last[2] - (last[3] * (x - last[0]) + last[4] * (y - last[1]))) > .05) { bad.push(['JUMP', x, y, `${(100 * (g.z - last[2])).toFixed()} cm`]); wrong++; } last = [x, y, g.z, g.sx, g.sy];
+    for (const s of [-HALF, -.45, .45, HALF]) { const px = x - dy * s, py = y + dx * s, f = T.under(px, py), rise = f && f.z - g.z - (g.sx * (px - x) + g.sy * (py - y)); if (!f) bad.push(['NO FLOOR', px, py, `${s} m beside`]); else if (Math.abs(s) === HALF ? rise > .18 : rise > .06 || !/asphalt|sett|road|tram/.test(f.kind)) bad.push([`kerb ${s}`, px, py, `${f.kind}, ${(100 * rise).toFixed()} cm`]); }
+    for (const p of T.spots.all) for (const o of p.solid?.(x, y, HALF) ?? []) if (o.z1 > g.z + .15 && o.z0 < g.z + 3.2) { bad.push(['SOLID', x, y, `${p.folder} ${o.r ? `post ${o.x.toFixed(1)},${o.y.toFixed(1)} r ${o.r}` : `wall ${[o.ax, o.ay, o.bx, o.by].map(v => v.toFixed(1))}`} z ${o.z0.toFixed(1)} to ${o.z1.toFixed(1)}, street ${g.z.toFixed(1)}`]); wrong++; } }
+  bad.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0); console.log(`${name}: ${ours.length} points over our ground, ${bad.length} remarks`); show(bad);
+}
+console.log(wrong ? `${wrong} faults` : 'tram passes'); process.exit(wrong ? 1 : 0);

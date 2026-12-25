@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 # Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Step 5 of docs/workflow.md, the machine check of one zone:     python3 tools/zonecheck.py <zone> [--no-browser] [--with a,b | --alone]     (--test: the rules, seconds)
+WALK=<site folder> before it: that test site instead of the project, as in tools/waysout.mjs (models, outline and everything in the browser; near.check.mjs, house rows, windows and names stay those of the project).
 One line per check: ok, BAD (with what and where), look (a person has to see it), ?? (could not measure) or none (not run). Exit code 0 no BAD, 1 BAD, 2 something could not be measured.
 First without a browser (under a minute): the zone's own near.check.mjs and house rows, the models, the public files, the outline against the simple city, names painted into pictures (a sheet).
 Then ONE --pics run (tools/zonecheck.mjs): borders (tools/seams.js), every street in and out, reach from the middle, page errors, triangles and draws the place adds, black or empty pictures.
 Not checked: speed (runs alone, its own lane), floating things, anything that only an eye finds (a blocked door, a one-sided chair, a blank wall).
-Pictures, sheet.jpg and report.json: tools/cache/zonecheck/<zone>/."""
+Pictures, sheet.jpg and report.json: tools/cache/zonecheck/<zone>/, with WALK <zone>-site/."""
 import re, json, os, pathlib, struct, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 import seams
+from seams import SITE
 BUDGET = 1_000_000, 250      # added by the place in any view
 BLOCK = 5.0      # m2 in one piece: simple city left inside the outline, or cut away outside it
 DARK, BLACK, FLAT = .05, .35, 6      # share of pixels as good as black: look, BAD; spread of brightness below which a picture is empty
@@ -25,12 +27,12 @@ def nodes(f):      # names of the nodes of a .glb; raises when the file is not w
     return [x.get('name', '') for x in json.loads(b[20:20 + struct.unpack_from('<I', b, 12)[0]]).get('nodes', [])]
 
 def files(zone, place):
-    folder = ROOT / 'parts' / zone
-    listed = {ROOT / 'parts' / f'{f}.glb' for f in place.get('files', [])}
-    bad, brands, stale = [f'{f.relative_to(ROOT)} is missing' for f in sorted(listed) if not f.exists()], 0, []
+    folder = SITE / 'parts' / zone
+    listed = {SITE / 'parts' / f'{f}.glb' for f in place.get('files', [])}
+    bad, brands, stale = [f'{f.relative_to(SITE)} is missing' for f in sorted(listed) if not f.exists()], 0, []
     for f in sorted({*folder.glob('*.glb'), *(f for f in listed if f.exists())}):
         try: brands += sum(n.startswith('brand_') for n in nodes(f)) if not f.stem.endswith('_public') else 0
-        except (ValueError, struct.error) as e: bad.append(f'{f.relative_to(ROOT)} {e}'); continue
+        except (ValueError, struct.error) as e: bad.append(f'{f.relative_to(SITE)} {e}'); continue
         plain = f.with_name(f.stem.removesuffix('_public') + '.glb')
         if f.stem.endswith('_public') and plain.exists() and plain.stat().st_mtime > f.stat().st_mtime + 60: stale.append(f'{f.name} {(plain.stat().st_mtime - f.stat().st_mtime) / 60:.0f} min older than {plain.name}')
     say('BAD' if bad or not (folder / 'near.js').exists() else 'ok', 'models', '; '.join(bad) or ('near.js is missing' if not (folder / 'near.js').exists() else 'whole'))
@@ -38,11 +40,11 @@ def files(zone, place):
 
 def outline(zone):      # run under uv (numpy, shapely): what parts/martim_moniz/live.py does, for any zone's place in the city
     import gzip, numpy as np, shapely
-    place = json.loads((ROOT / 'parts' / zone / 'place.json').read_text()); own = shapely.Polygon(place.get('ground', place['outline'])).buffer(0)
-    x0, y0, x1, y1 = own.bounds; index = json.loads((ROOT / 'far/data/index.json').read_text()); size = index['tile']; tri = []
+    place = json.loads((SITE / 'parts' / zone / 'place.json').read_text()); own = shapely.Polygon(place.get('ground', place['outline'])).buffer(0)
+    x0, y0, x1, y1 = own.bounds; index = json.loads((SITE / 'far/data/index.json').read_text()); size = index['tile']; tri = []
     for name, x, y in (t[:3] for t in index['tiles']):
         if not (x0 - 50 <= x + size and x <= x1 + 50 and y0 - 50 <= y + size and y <= y1 + 50): continue
-        b = gzip.decompress((ROOT / f'far/tiles/{name}.tile').read_bytes()); h = struct.unpack_from('<I', b)[0]; j = json.loads(b[4:4 + h]); n, m = j['n'], j['m']; o = 4 + h
+        b = gzip.decompress((SITE / f'far/tiles/{name}.tile').read_bytes()); h = struct.unpack_from('<I', b)[0]; j = json.loads(b[4:4 + h]); n, m = j['n'], j['m']; o = 4 + h
         p = np.frombuffer(b, '<u2', 4 * n, o).reshape(-1, 4)[:, :3].astype(float); i = np.frombuffer(b, '<u4' if n > 65535 else '<u2', m, o + 12 * n).reshape(-1, 3); q = p[i]
         tri.append(np.stack([q[..., 0] / 100 - 128 + x, q[..., 1] / 100 - 128 + y], -1))
     if not tri: return print(json.dumps(None))
@@ -147,10 +149,11 @@ def main(a):
     if a[:1] == ['--outline']: return outline(a[1])
     if a[:1] == ['--pixels']: return pixels(a[1:])
     zone = a[0] if a and not a[0].startswith('-') else ''
-    if not zone or not (ROOT / 'parts' / zone / 'place.json').is_file(): print(__doc__); return 2
-    place = json.loads((ROOT / 'parts' / zone / 'place.json').read_text())
+    if not seams.found(zone): print(__doc__) if SITE == ROOT else None; return 2
+    if SITE != ROOT: print(f'     site       {SITE}', flush=True)
+    place = json.loads((SITE / 'parts' / zone / 'place.json').read_text())
     beside = [] if '--alone' in a else a[a.index('--with') + 1].split(',') if '--with' in a else seams.neighbours(zone)
-    out = ROOT / 'tools/cache/zonecheck' / zone; out.mkdir(parents=True, exist_ok=True)
+    out = ROOT / 'tools/cache/zonecheck' / seams.folder(zone); out.mkdir(parents=True, exist_ok=True)
     cheap(zone, place, out)
     if '--no-browser' not in a: browser(zone, place, beside, out)
     else: say('none', 'browser', 'left out: borders, ways, reach, budget, pictures, errors')

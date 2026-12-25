@@ -21,7 +21,7 @@ for i, (x, y, t) in enumerate(spots):
     p = np.array([x, y]); g = (t.get('genus', '') + t.get('species', '')).lower(); big = x < 660 and clear(p) > 5.5
     if inside(p, np.array(Z.GARDEN)): continue                                         # the garden has its own planting
     k = i % 3; n = kind(f'palm', trees.washingtonia(0)) if 'washington' in g or 'phoenix' in g else kind(f'plane_{k % 2}', trees.plane(k % 2, height=13., spread=9., clear=3.8, trunk=.22)) if big else kind(f'nettle_{k % 2}', trees.nettle(k % 2, height=6.2, spread=5.6, clear=2.1, trunk=.10)); put(n, x, y, floor_z(x, y) - .05, R.uniform(0, 360))
-kind('palm_tall', trees.washingtonia(1)); put('palm_tall', 710.2, -419.5, 31.5, 40)            # the fan palm in front of the viewpoint (photos 1060, 1175, 1177), its foot below the wall
+kind('palm_tall', trees.washingtonia(1)); put('palm_tall', 708.3, -421.6, 32.3, 40, h=6)            # the fan palm in front of the viewpoint (photos 1060, 1175, 1177), beside the wall in Beco de Santa Helena
 sys.path.insert(1, str(HERE.parent / 'avenida')); import importlib.util; _s = importlib.util.spec_from_file_location('avenida_things', HERE.parent / 'avenida/things.py'); avenida = importlib.util.module_from_spec(_s); _s.loader.exec_module(avenida)
 for i, (x, y, big) in enumerate(((314.8, -583.6, 1), (332.2, -593.2, 0), (337.6, -596.4, 0), (343.2, -598.8, 0), (309.8, -571.0, 0))):      # the square before the Se: crowns in the laser along the retaining wall
     put(kind('plane_0', trees.plane(0, height=13., spread=9., clear=3.8, trunk=.22)) if big else kind('plane_low', trees.plane(1, height=10.3, spread=7.4, clear=3.2, trunk=.17)), x, y, floor_z(x, y, .8) - .05, 70*i)

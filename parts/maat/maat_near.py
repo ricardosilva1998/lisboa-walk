@@ -92,7 +92,7 @@ def skin(m):
     for p in (S['west'][-1], S['sill'][-1], S['east'][-1]): q = np.c_[p[:, :2] + left(p) * .1, p[:, 2]]; grid(m, np.stack([q + (0, 0, .1), q - (0, 0, .75)]), 'joint', smooth=False, flip=True)
 def hall(m, o, g, G):
     """What shows through the glass: a simple lit room, pale back wall with doorways, white columns and rows of lamps."""
-    n = left(g); d = 5. * np.clip((o - 153) / 9, 0, 1) * np.clip((205 - o) / 9, 0, 1); at = lambda p, k: p + np.c_[n * (d * k)[:, None], np.zeros(len(p))]; lo = at(g, 1.); hi = at(G, 1.); hi[:, 2] = np.maximum(G[:, 2] - .15, lo[:, 2] + .02); r = np.random.default_rng(8)
+    n = left(g); d = 5. * np.clip((o - 147) / 9, .1, 1) * np.clip((205 - o) / 9, 0, 1); at = lambda p, k: p + np.c_[n * (d * k)[:, None], np.zeros(len(p))]; lo = at(g, 1.); hi = at(G, 1.); hi[:, 2] = np.maximum(G[:, 2] - .15, lo[:, 2] + .02); r = np.random.default_rng(8)
     for i in range(len(o) - 1):                                             # back wall in bays of different tones, every few a dark way through
         k = (i // 6) % 5; t = (.35,) * 3 if k == 3 else (tone(np.random.default_rng(i // 6), .18)[0])
         grid(m, [[hi[i], hi[i + 1]], [lo[i], lo[i + 1]]], 'ceil', t, False, True)
@@ -104,7 +104,7 @@ def hall(m, o, g, G):
         q = at(G, k) - (0, 0, .13)
         for i in range(3, len(o) - 4, 5):
             if d[i] > 2. and i % 15 == 3: ribbon(m, q[i:i + 2], [(-.07, -.03), (.07, -.03), (.07, 0), (-.07, 0)], 'bulb')
-OPEN = 157.
+OPEN = 148.      # until 25 December 157: from the promenade the sky stood in the western third of the opening (photo 028: dark glass up to the tip); the glimpse of the station through it (photos 016, 062) is given up for that
 FL = -4.65                                                                    # floor of the passage = top of the front steps
 def opening(m):
     """The way in: a bowl of long narrow tiles that starts behind the low wall in the west and runs over the opening (photos 016, 061, 193), white ceiling, glass, low wall that ends like a ship's bow (photo 084)."""
@@ -112,11 +112,11 @@ def opening(m):
     w = I[np.searchsorted(o, 172)]; west = table([(148, 158.6, 16.4, -3.6), (152, 159.1, 16.5, -2.3), (156, 160.6, 16.6, -.9), (160, 163.3, 16.7, .12), (164, 167.2, 16.9, .62), (168, 170.6, 17.3, .84), (172, *w)]); k = o < 172; I[k] = west(o[k])
     c = (R + I) / 2 + np.c_[np.zeros((len(o), 2)), np.full(len(o), .3)] + np.exp(-((o - 148) / 9) ** 2)[:, None] * (-1.1, 1.0, .5); t = np.linspace(0, 1, 9)[:, None, None]; P = (1 - t) ** 2 * R + 2 * t * (1 - t) * c + t * t * I
     dim = lambda q: (lambda e: np.array([1, .95, .87]) * (.15 + .85 * math.exp(-e / 1.7)))(np.hypot(*(R[:, :2] - q[:2]).T).min())          # less and browner light the deeper in (photos 092, 193)
-    k0 = np.searchsorted(o, OPEN)          # west of this nothing closes the passage: the station shows through (photos 016, 062)
+    k0 = np.searchsorted(o, OPEN)          # bowl, ceiling, glass and hall from here on
     tiling(m, P[:, k0:][::-1].transpose(1, 0, 2), 'reveal', .21, .75, seed=31, gap=.003, spread=.05, shade=dim, relief=.3)
     s = sill(o); ns = left(s); shelf = 1.5 * np.clip((o - 149) / 8, 0, 1); fl = np.c_[s[:, :2] + ns * shelf[:, None], s[:, 2] + .004]; back = np.c_[s[:, :2] + ns * 3.3, s[:, 2]]; g = np.stack([np.interp(np.interp(o, [148, 165, 210], [159.5, 169, 210]), o, back[:, i]) for i in range(3)], -1)          # the glass starts where the bowl ends
     G = g.copy(); G[:, 2] = np.maximum(table([(148, -2.15), (153, -.5), (158, .5), (164, 1.15), (171, 1.5), (180, 1.45), (190, 1.0), (198, .25), (205, -.7), (210, -1.2)])(o)[:, 0], g[:, 2] + .02)
-    G[:, 2] = g[:, 2] + (G[:, 2] - g[:, 2]) * np.clip(.3 + (o - OPEN) / 9, 0, 1)          # the glass front starts low, no upright cut edge
+    G[:, 2] = np.maximum(np.minimum(G[:, 2], np.where(o < 172, I[:, 2] - .12, 9)), g[:, 2] + .02)          # in the west the glass goes to the bowl's edge and closes in a point with it
     q = np.linspace(0, 1, 11)[:, None, None]; e = (I + G) / 2 + (0, 0, .42); C_ = (1 - q) ** 2 * I + 2 * q * (1 - q) * e + q * q * G; deep = .95 - .68 * q[:, 0, 0] ** .8; grid(m, C_[:, k0:], 'ceil', np.repeat(np.stack([deep, deep * 1.012, deep * 1.035], -1), len(o) - k0, 0), flip=True); glasswall(m, g[k0:], G[k0:], 1.55, None, mat='clear'); hall(m, o[k0:], g[k0:], G[k0:])
     L1 = np.r_[0, np.cumsum(np.linalg.norm(np.diff(s[:, :2], axis=0), axis=1))]; uv = lambda a: np.stack([np.c_[L1, np.zeros(len(o))], np.c_[L1, a]]) / 3.; grid(m, np.stack([s + (0, 0, .004), fl]), 'marble', smooth=False, uv=uv(shelf)); grid(m, np.stack([fl - (0, 0, .006), back]), 'floor', tint=(.6, .58, .55), smooth=False)
     ribbon(m, s + (0, 0, .0), [(-.02, -.03), (.03, -.03), (.03, .012), (-.02, .012)], 'lip', smooth=True)                                                  # white edge of the low wall

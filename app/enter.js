@@ -1,6 +1,6 @@
 // Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // The one key E: getting in and out of car, trams, buses and boats, with the line of text for it, which the menu draws (walk.hint). app/game.js puts it on the walk as walk.enter; each kind of vehicle calls walk.enter.add(v) once and has no key, no text and no walk.beforeDraw of its own. v:
-//   offer(x, y, z)   four times a second on foot: null, or { door: [x, y, z], line, go() }. door: a free point just outside the door. far: metres to the vehicle, when door is not where it is (trams and buses: the visitor's own feet); the nearest is offered. line: [{ key, text, more }]. Without door it is only a notice, shown when nobody offers a door; go, if it has one, is what E does then; due: it matters at this moment (step aside, it is coming), not in some minutes
+//   offer(x, y, z)   four times a second on foot: null, or { door: [x, y, z], line, go() }. door: a free point just outside the door. far: metres to the vehicle, when door is not where it is (trams and buses: the visitor's own feet). at: [x, y], the point of the vehicle nearest to the visitor. What the visitor faces is offered first, the nearest of it; then a notice; then what is beside or behind. line: [{ key, text, more, done }], done: E has been pressed and holds. Without door it is only a notice; go, if it has one, is what E does then; due: it matters at this moment (step aside, it is coming), not in some minutes
 //   inside, step(now)   step runs before every picture, on foot too, and moves walk.camera while inside is true
 //   mode   'ride' or 'car', a name in MODES of app/keys.js: whose keys the menu shows on board
 //   passing(x, y)   may be left out: the name of one that drives by, null without
@@ -16,7 +16,9 @@ export function addEnter(walk, city) {
   const open = ([x, y, z], [a, b, c]) => {      // no wall between feet and door, by the walk's own answers
     const T = city.town, n = Math.ceil(Math.hypot(a - x, b - y) / STEP); if (Math.abs(c - z) > HIGH) return false;
     for (let i = 1; i <= n; i++) { const k = i / n, X = x + (a - x) * k, Y = y + (b - y) * k; if (T.detailed(X, Y) ? !city.free(X, Y) : T.shut(X, Y, z + (c - z) * k)) return false; } return true; };
-  const best = () => { const at = [...walk.at(), walk.feet], far = ({ door: [x, y], far: d = Math.hypot(x - at[0], y - at[1]) }) => d, offers = all.map(v => v.offer(...at)).filter(Boolean); return offers.filter(o => o.door).sort((a, b) => far(a) - far(b)).find(o => open(at, o.door)) ?? offers.find(o => !o.door) ?? null; };
+  const best = () => { const at = [...walk.at(), walk.feet], e = walk.camera.matrixWorld.elements, far = ({ door: [x, y], far: d = Math.hypot(x - at[0], y - at[1]) }) => d, offers = all.map(v => v.offer(...at)).filter(Boolean), doors = offers.filter(o => o.door).sort((a, b) => far(a) - far(b));
+    const faced = o => { if (!o.at || far(o) < .3) return true; const X = o.at[0] - at[0], Y = o.at[1] - at[1]; return X * -e[8] + Y * e[10] > .5 * Math.hypot(X, Y) * Math.hypot(e[8], e[10]); };      // within 60 degrees of the look; right against it the direction means nothing
+    return doors.find(o => faced(o) && open(at, o.door)) ?? offers.find(o => !o.door) ?? doors.find(o => open(at, o.door)) ?? null; };
   function press() {      // what E does; true when it did something. Also for the car's controller
     if (busy()) return false; const on = all.find(v => v.inside); if (on) { theirs(() => on.leave()); return true; }
     const o = best(); if (!o?.go) return false; walk.keys.clear(); theirs(() => o.go()); return true; }

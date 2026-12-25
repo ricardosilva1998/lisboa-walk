@@ -20,7 +20,7 @@ def load(*names):  # names of fetch.py's pieces; without any: all, the whole are
     for f in sorted(f for n in names or ("osm", "west", "north", "east") for f in (HERE / "cache").glob(f"{n}-*.json")):
         for e in json.loads(f.read_text())["elements"]:
             if e["type"] == "node":
-                nodes[e["id"]] = e
+                nodes[e["id"]] = e if "tags" in e or e["id"] not in nodes else nodes[e["id"]]
             elif e["type"] == "way":
                 ways[e["id"]] = e if "tags" in e or e["id"] not in ways else ways[e["id"]]
             else:

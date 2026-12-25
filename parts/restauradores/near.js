@@ -1,5 +1,6 @@
 // Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Praça dos Restauradores as a place of the shared walk (parts/sky/NOTES.md, "How a new place plugs in"). Floor, stairs and street things: square.py. Houses by hand: their own files. Plain rows: data/houses.json with parts/chiado/rows.js.
+import { rest } from '../ground/rest.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { addRows } from '../chiado/rows.js';
@@ -56,13 +57,14 @@ function leaf(m, defines) { // only for the test page view.html: matt leaves; a 
 
 // How much sky each point of the far tree crowns sees: rossio.js's crownShade, only for the boxes the points touch.
 // That one walks every 0.4 m box round the whole mesh: 20 million for crowns spread over the square, about 50 s before anything else of the place loads
-function crownSky(geometry) {
+async function crownSky(geometry) { // in short pieces: 57 ms at once on Windows
   const P = geometry.attributes.position, I = geometry.index, S = 0.4, STEP = 0.5;
   geometry.computeBoundingBox();
   const lo = geometry.boundingBox.min, n = geometry.boundingBox.max.clone().sub(lo).divideScalar(S).ceil().addScalar(1),
     at = (x, y, z) => (x < 0 || y < 0 || z < 0 || x >= n.x || y >= n.y || z >= n.z ? -1 : x + n.x * (y + n.y * z));
   const area = new Map(), [a, b, c] = [0, 0, 0].map(() => new THREE.Vector3());
   for (let i = 0; i < I.count; i += 3) {
+    if (i % 384 === 0) await rest();
     [a, b, c].forEach((v, k) => v.fromBufferAttribute(P, I.getX(i + k)));
     const m = a.clone().add(b).add(c).divideScalar(3).sub(lo).divideScalar(S).floor(), key = at(m.x, m.y, m.z);
     area.set(key, (area.get(key) ?? 0) + b.sub(a).cross(c.sub(a)).length() / 2);
@@ -83,6 +85,7 @@ function crownSky(geometry) {
   }
   const sees = new Float32Array(P.count);
   for (let i = 0; i < P.count; i++) {
+    if (i % 32 === 0) await rest();
     a.fromBufferAttribute(P, i).sub(lo).divideScalar(S).subScalar(0.5);
     const f = a.clone().floor();
     let s = 0, w = 0;
@@ -173,12 +176,14 @@ export async function addRestauradores(scene, kit) {
     for (let i = 0; i < I.count; i += 3) { v.fromBufferAttribute(P, I.getX(i)).applyMatrix4(o.matrixWorld); if (!EDGE.some((k) => Math.hypot(floorData.trees[k][0] - v.x, floorData.trees[k][1] + v.z) < 5)) keep.push(I.getX(i), I.getX(i + 1), I.getX(i + 2)); }
     o.geometry.setIndex(keep);
   });
+  const crowns = [];
   floor.traverse((o) => { // the far crowns are lit like leaves here: under a "leaf" name the page shades them itself, see crownSky
     if (!o.isMesh || o.material.name !== 'crown') return;
-    crownSky(o.geometry);
+    crowns.push(crownSky(o.geometry));
     Object.assign(o.material.defines ??= {}, { LEAF: '', LEAF_LIGHT: 'vec4(.6, .66, .6, .45)' });
     o.material.needsUpdate = true;
   });
+  await Promise.all(crowns);
   const kinds = [], green = new Map(); // names: tree_<shape>_<level>__<material>; the walk's own leaf materials (LEAF) stay as they are
   wood.updateMatrixWorld(true);
   wood.traverse((o) => {

@@ -14,7 +14,7 @@ def main():
         for a, b in zip(q, q[1:]):          # house on the left from a to b, so a is the left end seen from outside
             l = math.dist(a, b); t = (b - a) / (l or 1); n = np.array([t[1], -t[0]]); mid = (a + b) / 2
             if l < .4: continue
-            free = sum(not BODY.buffer(-.05).contains(Point(*(a + (b - a) * f + n * 1.6))) and G.OUT.buffer(.1).contains(Point(*(a + (b - a) * f + n * 1.6))) for f in (.25, .5, .75)) >= 2; edges.append([a, b, l, free and ROAD.distance(Point(mid)) < 24 and l > 1.6])
+            free = sum(not BODY.buffer(-.05).contains(Point(*(a + (b - a) * f + n * 1.6))) and G.OUT.buffer(.1).contains(Point(*(a + (b - a) * f + n * 1.6))) for f in (.25, .5, .75)) >= (2 if k != 'w476388068' else 0) and not BODY.buffer(-.05).contains(Point(*(mid + n * 1.6))); edges.append([a, b, l, free and ROAD.distance(Point(mid)) < 24 and l > 1.6])
         # pieces of one straight front that the map cuts in two
         run = []
         for e in edges:

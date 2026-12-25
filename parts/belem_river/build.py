@@ -19,6 +19,8 @@ def lean(T_, C_, share, err, prune=False):
 def noise(p, s, seed): r = np.random.default_rng(seed); k = r.normal(size=(7, 2)); k *= (2*np.pi/s*r.uniform(.6, 1.8, 7)/np.linalg.norm(k, axis=1))[:, None]; return np.sin(p @ k.T + r.uniform(0, 6.28, 7)).sum(-1)/2.6
 def up(t): n = F.normal(t); d = n[:, 2] < -.05*np.linalg.norm(n, axis=1); t = t.copy(); t[d] = t[d][:, ::-1]; return t
 def along(x, y): return x*.9962 - y*.0868, x*.0868 + y*.9962      # the bank's own direction, for pictures that must follow it
+def east(x, y): return np.clip((x + 5090)/130, 0, 1)*(y < -335)      # 1 at Junqueira's line, 0 from 170 m on
+JUNQ = np.array((.74, .70, .69)) - 1      # its asphalt against ours, measured in the same picture (25 December)
 def floor(fine):
     m = Model(not fine)
     if not fine:      # colour = kind: the kinds come back out of it
@@ -30,16 +32,17 @@ def floor(fine):
         for i in range(n):
             p, q = a + (c0 - a)*i/n, a + (c0 - a)*(i + 1)/n; h = [F.height(*(v - o*.12), -4.4) for v in (p, q)]
             if h[0] is None or h[1] is None or min(h[0][0], h[1][0]) < -8.6 or abs(h[0][0] - h[1][0]) > .5: continue
-            z = [v[0] - .03 for v in h]; w = [(*(p - o*.1), z[0]), (*(q - o*.1), z[1]), (*(q + o*.5), z[1]), (*(p + o*.5), z[0])]; k = h[0][1]; k = k if k in KIND else 'calcada'; m.tris(k if fine else 'floor_' + KIND[k], up(np.array([[w[0], w[1], w[2]], [w[0], w[2], w[3]]])), np.array(TINT[k] if fine else FAR[k])) if k != 'bank' else None
+            z = [v[0] - .03 for v in h]; w = [(*(p - o*.1), z[0]), (*(q - o*.1), z[1]), (*(q + o*.5), z[1]), (*(p + o*.5), z[0])]; k = h[0][1]; k = k if k in KIND else 'calcada'; m.tris(k if fine else 'floor_' + KIND[k], up(np.array([[w[0], w[1], w[2]], [w[0], w[2], w[3]]])), np.array(TINT[k] if fine else FAR[k])*(1 + (k == 'asphalt')*east(*p)*JUNQ)) if k != 'bank' else None
     for k in sorted(set(M)):
         t = up(T[M == k]) if fine else T2[K == k]; q = t.reshape(-1, 3); c = np.array(TINT[k] if fine else FAR[k])*np.ones((len(t), 3, 1)); uv = None
+        if k == 'asphalt': c = c*(1 + east(*q.T[:2])[:, None]*JUNQ).reshape(-1, 3, 3)
         if fine:
             c = c*(1 + .08*noise(q[:, :2], 11, 3) + .05*noise(q[:, :2], 3.1, 4)).reshape(-1, 3, 1)
             if k == 'lawn': w = np.clip(.5 + .5*noise(q[:, :2], 17, 8) + .3*noise(q[:, :2], 4.5, 9), 0, 1)[:, None]; c = c*(1 + w*(.75, .12, .25)).reshape(-1, 3, 3)      # dry patches
             if k in ('bank', 'edge'): u, v = along(q[:, 0], q[:, 1]); v = v/np.where(k == 'bank', .91, 1); uv = np.stack([u, v], -1)/MATS[k][4]
         m.tris(k if fine else 'floor_' + KIND[k], t, c, uv)
     return m
-def lanes(m):      # lane lines of both avenues, edge line of the cycle way: 6 mm above the asphalt
+def lanes(m, fine=True):      # lane lines of both avenues, edge line of the cycle way: 6 mm above the asphalt
     from shapely.geometry import LineString, Point; from shapely import union_all; import osm
     W = [(LineString(F.line(i)), w['tags']) for i, w in osm.W.items() if w.get('tags', {}).get('highway') == 'primary' and len(F.line(i)) > 1 and LineString(F.line(i)).intersects(F.LAND)]
     def strip(p, q, w, ok, c=(.62, .62, .60)):
@@ -49,8 +52,18 @@ def lanes(m):      # lane lines of both avenues, edge line of the cycle way: 6 m
         n = int(tags.get('lanes', 2) or 2)
         for s in np.arange(1, l.length - 3, 7.5):
             p, d, o = marks.way(l, s)
+            if not fine and p[0] < -5150: continue      # light version: only what Junqueira sees
             for k in range(1, n): strip(p + o*3.2*(k - n/2), p + o*3.2*(k - n/2) + d*3, .13, ('asphalt',))
             for k in (-1, 1): strip(p + o*3.2*k*n/2, p + o*3.2*k*n/2 + d*7.5, .12, ('asphalt',))
+    for l, side, first, end in ((marks.TRACKS[0], 1, 5.7, -5012), (marks.TRACKS[1], -1, 7.6 - 3.8, -4978)):      # the stored map lacks both avenues here: Junqueira's lines go on, measured from the tracks
+        for s in np.arange(1, l.length - 6, 6.):
+            p, d, o = marks.way(l, s); e, d2, o2 = marks.way(l, s + 6); f = side*(1 if o[1] > 0 else -1)
+            if p[0] < end: continue
+            for k in range(5):
+                if k and int(s/6) % 2: continue
+                a, b, w = p + o*f*(first + 3.3*k), e + o2*f*(first + 3.3*k), o*f*(2.9 if k else 1.); g = F.height(*(a + w), -5.9)
+                if g and g[1] == 'asphalt': strip(a, a + (b - a)*(.66 if k else 1), .12, ('asphalt',))
+    if not fine: return
     for i in (1393245850, 1393245854, 507133712): 
         l = LineString(F.line(i))
         for s in np.arange(1, l.length - 2, 4.): p, d, o = marks.way(l, s); strip(p, p + d*1.6, .1, ('cycle',))
@@ -77,6 +90,7 @@ TREES = json.loads((HERE / 'data/trees.json').read_text())
 def far_things(m):
     R = np.random.default_rng(4)
     for x, y, z, h, r, k in TREES:
+        if x > -5250: continue      # near.js shows these with leaves always (stretches -21 and -20)
         g = np.array((.07, .11, .032))*R.uniform(.75, 1.2)
         if k == 'palm': lathe(m, 'plain', [(.25, 0), (.3, 1.6)], (x, y, z), 3, (.14, .1, .06)); lathe(m, 'plain', [(r*.95, 1.7), (0, 3.)], (x, y, z), 5, g)
         else: beam(m, 'plain', (x, y, z - .1), (x, y, z + h*.4), .2, (.15, .125, .10), 3); lathe(m, 'plain', [(0, h*.24), (r*.95, h*.5), (r*.75, h*.82), (0, h)], (x, y, z), 5, g)
@@ -94,7 +108,7 @@ def stretch(m):
     return out
 if __name__ == '__main__':
     marks.WALLS.clear(); marks.POSTS.clear(); [v.clear() for v in marks.PROPS.values()]; m = Model(True); [f(m, False) for f in marks.MAKERS.values()]
-    far_things(m); marks.POSTS.extend([[x, y, .5 if k == 'palm' else .28, round(z - .3, 2), round(z + 1.8, 2)] for x, y, z, h, r, k in TREES]); (HERE / 'data/solid.json').write_text(json.dumps(dict(walls=marks.WALLS, posts=marks.POSTS), separators=(',', ':'))); fl = floor(False); print('light', fl.count() + m.count(), 'triangles;', len(marks.WALLS), 'walls', len(marks.POSTS), 'posts')
+    far_things(m); lanes(m, False); marks.POSTS.extend([[x, y, .5 if k == 'palm' else .28, round(z - .3, 2), round(z + 1.8, 2)] for x, y, z, h, r, k in TREES]); (HERE / 'data/solid.json').write_text(json.dumps(dict(walls=marks.WALLS, posts=marks.POSTS), separators=(',', ':'))); fl = floor(False); print('light', fl.count() + m.count(), 'triangles;', len(marks.WALLS), 'walls', len(marks.POSTS), 'posts')
     write('floor.glb', {'floor': fl}, pictures=False, prefix='belemr_'); write('marks_far.glb', {'marks': m}, pictures=False, prefix='belemr_')
     if '--light' not in sys.argv:
         W, P_ = list(marks.WALLS), list(marks.POSTS); a = Model(); at = {k: list(v) for k, v in marks.PROPS.items()}

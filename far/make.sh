@@ -9,7 +9,7 @@ if [ "$SLOT" != here ]; then SLOT=here exec python3 tools/slot.py sh far/make.sh
 run="uv run -q --with numpy --with scipy --with rasterio --with pyproj --with shapely>=2.1 --with triangle --with pillow python"
 cut() {
   [ -f far/cache/uncut/index.json ] || { echo "no far/cache/uncut: build the ground first"; exit 1; }
-  cp far/cache/uncut/*.tile far/tiles/ && cp far/cache/uncut/index.json far/data/ && $run far/cutlines.py far parts "${1:-app/places.json}" && $run far/columns.py far && $run far/hidden.py far || exit 1
+  cp far/cache/uncut/*.tile far/tiles/ && cp far/cache/uncut/index.json far/data/ && $run far/cutlines.py far parts "${1:-app/places.json}" && { [ -f far/data/area.json ] || $run far/columns.py far; } && $run far/hidden.py far || exit 1  # area.json: a small city (small.py), without the columns of our bridges
 }
 if [ "$1" = cut ]; then cut "$2"; exit; fi
 if [ "$1" = land ]; then $run far/around.py && $run far/outside.py && exec $run far/land.py; fi

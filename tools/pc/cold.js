@@ -1,0 +1,3 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
+// EXTRA=cold.js: a first visit. Every shader gets a number of its own that changes nothing in the picture, so neither Chrome nor the card's driver knows it from an earlier run
+{ const n = (Math.random() * 1e6 + 1e6).toFixed(3), P = WebGL2RenderingContext.prototype, was = P.shaderSource; P.shaderSource = function (s, t) { return was.call(this, s, this.getShaderParameter(s, this.SHADER_TYPE) === this.FRAGMENT_SHADER ? t.replace(/void\s+main\s*\(\s*(void)?\s*\)\s*\{/, `$& if (gl_FragCoord.x < -${n}) return;`) : t); }; }

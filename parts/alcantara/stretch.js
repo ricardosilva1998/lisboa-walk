@@ -16,9 +16,9 @@ const KITS = new URLSearchParams(globalThis.location?.search).has('kits');
 // quay: file of parts/props with this place's bollards and lamps, in the order of data/order_spots.json; heights from there, so they follow every build.
 // trees: file of parts/trees_lamps with trees of this place's own (nodes <kind> and <kind>_far); instead: the kinds of data/trees.json they stand for.
 const EDGE = [[-3018, -264.7], [-3000, -266.7], [-2980, -269.7], [-2960, -273.2], [-2940, -277.3], [-2920, -282.2], [-2909, -284.9]], worn = (a, b, width) => ({ path: [a, b], width, tone: [1.05, 1.03, .98], step: 4 });      // south edge of Avenida 24 de Julho at the museum
-const PAVED = { alcantara: { worn: [worn([-2875.62, -346.79], [-2870.52, -289.01], 25), worn([-3012.7, -324.63], [-2887.69, -335.68], 14)],      // round the Museu do Oriente, photo 802: setts and Portuguese paving instead of the port's slabs
+const PAVED = { alcantara: { worn: [worn([-2875.62, -346.79], [-2870.52, -289.01], 25), worn([-3012.7, -324.63], [-2887.69, -335.68], 14), { area: [[-3433.5, -548.62], [-3354.7, -555.59], [-3391.21, -522.24], [-3430.86, -518.74]], turn: -.0881, tone: [1.25, 1.22, 1.15] }],      // round the Museu do Oriente, photo 802: setts and Portuguese paving instead of the port's slabs; last one: the station's forecourt from ground/riverside.js up to the track, photo 806
   pale: [{ path: parallel(EDGE, -4.2), width: 7.6, step: 3 }, { path: [[-3012, -287.7], [-2892, -298.3]], width: 3.4, step: 3 }], kerb: [{ path: parallel(EDGE, -.2), width: .32, step: 3 }] } };
-const listed = folder => { const l = { ...LISTS[folder] }; for (const [k, v] of Object.entries(PAVED[folder] ?? {})) l[k] = [...(l[k] ?? []), ...v]; return l; };
+const listed = (folder, floor) => { const l = { ...LISTS[folder] }; for (const [k, v] of Object.entries(PAVED[folder] ?? {})) l[k] = [...(l[k] ?? []), ...v.map(s => s.area ? { ...s, of: floor } : s)]; return l; };
 export async function addStretch(scene, kit, folder, { trees: file, instead = [], quay } = {}) {
   const json = async f => { const r = await fetch(new URL(`../${folder}/data/${f}.json`, import.meta.url)); if (!r.ok) throw new Error(`${folder}/data/${f}.json: ${r.status}`); return r.json(); };
   const dress = g => wearModel(g, o => /^riv_plaster$/.test(o.material.name) && { kind: 'plaster', much: .8, ground: -6.2 });
@@ -31,7 +31,7 @@ export async function addStretch(scene, kit, folder, { trees: file, instead = []
   const light = () => { job++; trees.drop(); real?.forEach(g => kit.drop(g)); real = null; close(false); trees.set(eye0, false); };
   return {
     ground, walls: lines, posts,
-    async full(eye) { const my = ++job, got = await Promise.all([kit.load(`${folder}/part.glb`), kit.load(`${WOOD}near.glb`), ...(quay ? [kit.load(quay, { dress: stand })] : []), ...spread(kit, ground, listed(folder), { then: g => lay(g, { outline, walls: lines, posts, use: .7 }) })]); if (gone || my !== job) return got.forEach(g => kit.drop(g)); real = got; scene.add(got[0], ...got.slice(2)); trees.take(got[1]); close(true); trees.set(eye ?? eye0, true); },
+    async full(eye) { const my = ++job, got = await Promise.all([kit.load(`${folder}/part.glb`), kit.load(`${WOOD}near.glb`), ...(quay ? [kit.load(quay, { dress: stand })] : []), ...spread(kit, ground, listed(folder, far), { then: g => lay(g, { outline, walls: lines, posts, use: .7 }) })]); if (gone || my !== job) return got.forEach(g => kit.drop(g)); real = got; scene.add(got[0], ...got.slice(2)); trees.take(got[1]); close(true); trees.set(eye ?? eye0, true); },
     light, update: eye => !!real && trees.set(eye, true),
     dispose() { gone = true; light(); kit.drop(trees.group); kit.drop(wood); if (own) kit.drop(own); kit.drop(far); },
   };

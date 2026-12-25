@@ -9,13 +9,13 @@ HERE = pathlib.Path(__file__).resolve().parent; PARTS = HERE.parent; sys.dont_wr
 def load(name, f): s = importlib.util.spec_from_file_location(name, f); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 R_ = load('river_trees', HERE / 'river_trees.py'); G = load('lavra_trigo', HERE / 'lavra_trigo.py'); H = R_.H
 
-# cards, card size, crown radius and underside at 9 m height, where the trunk forks, leaf tint
+# cards, card size, crown radius and underside at 9 m height, where the trunk forks, leaf tint (25 December: 1.1 to 3.8 times lighter, matched to photos in the page; crowns were black, see NOTES.md)
 KINDS = dict(
-    plane=(300, (1.15, 1.75), 4.0, 3.0, 2.5, (.215, .32, .068)), lime=(300, (.85, 1.3), 3.0, 2.4, 2.0, (.17, .29, .055)), silver_lime=(300, (.85, 1.3), 3.0, 2.4, 2.0, (.27, .36, .19)),
-    celtis=(300, (1.0, 1.5), 3.6, 2.7, 2.3, (.20, .30, .08)), jacaranda=(230, (1.05, 1.55), 3.8, 3.3, 2.6, (.16, .26, .12)), dark=(320, (.9, 1.35), 3.3, 1.9, 1.6, (.085, .155, .04)),
-    olive=(220, (.85, 1.25), 3.2, 2.2, 1.6, (.24, .28, .17)), poplar=(240, (.8, 1.2), 1.7, 1.6, 1.4, (.20, .33, .07)), cypress=(320, (.6, .95), 1.1, -.8, .4, (.05, .09, .035)),
-    judas=(260, (.9, 1.3), 3.4, 1.8, 1.4, (.17, .27, .07)), casuarina=(240, (.6, 1.0), 2.2, 2.0, 1.8, (.18, .24, .15)),
-    pine=(300, (1.0, 1.45), 4.8, 6.3, 4.4, (.075, .135, .05)))
+    plane=(300, (1.15, 1.75), 4.0, 3.0, 2.5, (.312, .464, .099)), lime=(300, (.85, 1.3), 3.0, 2.4, 2.0, (.246, .420, .080)), silver_lime=(300, (.85, 1.3), 3.0, 2.4, 2.0, (.297, .396, .209)),
+    celtis=(300, (1.0, 1.5), 3.6, 2.7, 2.3, (.290, .435, .116)), jacaranda=(230, (1.05, 1.55), 3.8, 3.3, 2.6, (.232, .377, .174)), dark=(320, (.9, 1.35), 3.3, 1.9, 1.6, (.187, .341, .088)),
+    olive=(220, (.85, 1.25), 3.2, 2.2, 1.6, (.264, .308, .187)), poplar=(240, (.8, 1.2), 1.7, 1.6, 1.4, (.290, .478, .102)), cypress=(320, (.6, .95), 1.1, -.8, .4, (.130, .234, .091)),
+    judas=(260, (.9, 1.3), 3.4, 1.8, 1.4, (.246, .392, .102)), casuarina=(240, (.6, 1.0), 2.2, 2.0, 1.8, (.261, .348, .217)),
+    pine=(300, (1.0, 1.45), 4.8, 6.3, 4.4, (.285, .513, .190)))
 PALM_H = 6.2      # trunk of the tall date palm model; with its fronds about 8.5 m
 
 def cypress(cards, size):
@@ -27,7 +27,7 @@ def cypress(cards, size):
         a = i * 2.39996 + R.uniform(-.3, .3); out = np.array((math.cos(a), math.sin(a), 0.)); c = out * wide * .6 * R.uniform(.5, 1.) + (0, 0, z); w = R.uniform(*size) * (.45 + .55 * wide / .85)
         d = R_.unit(np.cross(R_.UP, out) + R.normal(0, .3, 3)); u = R_.unit(R_.UP + out * .25); u = R_.unit(u - d * (u @ d)); u0, v0 = .5 * R.integers(2), .0625 + .46875 * R.integers(2)
         q = [c - d * w / 2 - u * w * .8, c + d * w / 2 - u * w * .8, c + d * w / 2 + u * w * .8, c - d * w / 2 + u * w * .8]
-        R_.quad(t, 'kit_leaves_plane', q, [(u0, 1 - v0), (u0 + .5, 1 - v0), (u0 + .5, 1 - v0 - .46875), (u0, 1 - v0 - .46875)], np.array((.05, .09, .035)) * R.uniform(.75, 1.25), R_.unit(out + (0, 0, .35)))
+        R_.quad(t, 'kit_leaves_plane', q, [(u0, 1 - v0), (u0 + .5, 1 - v0), (u0 + .5, 1 - v0 - .46875), (u0, 1 - v0 - .46875)], np.array(KINDS['cypress'][5]) * R.uniform(.75, 1.25), R_.unit(out + (0, 0, .35)))
     return t
 
 def grown(kind, far):
@@ -42,6 +42,7 @@ def grown(kind, far):
 def meshed(t, tall):
     """One mesh of the tree, scaled so that its top is exactly at `tall`: near and far then change over at one height."""
     T, UV, C, N = (np.concatenate([q[i] if i != 1 else R_.placed(mat, q[1]) for mat, l in t.m.items() for q in l]) for i in range(4))
+    wood = np.concatenate([np.full(len(q[0]), 'bark' in mat) for mat, l in t.m.items() for q in l]); C = np.clip(np.where(wood[:, None, None], C * 1.4, C), 0, 1)      # the leaf material reflects half, the rest shines through: made up for on the trunk
     return T * (tall / T[..., 2].max()), UV, C, N
 
 def model(kind):
@@ -89,7 +90,7 @@ ZONES = ('estrela', 'sao_bento', 'principe_real', 'sao_roque', 'sao_carlos', 'ar
 
 def build(zone, made):
     rows = listed(zone); g = H.G.Glb(); R_.atlas(); H.G.TEX = HERE / 'cache'
-    g.J['materials'].append(dict(name='kit_leaves_zone', alphaMode='MASK', alphaCutoff=.42, doubleSided=True, extras=dict(leaf_light=[.75, .35, .42, .25]),
+    g.J['materials'].append(dict(name='kit_leaves_zone', alphaMode='MASK', alphaCutoff=.42, doubleSided=True, extras=dict(leaf_light=[.5, .87, .725, .435]),
                                  pbrMetallicRoughness=dict(roughnessFactor=.85, metallicFactor=0, baseColorTexture=dict(index=g.picture('river_atlas')))))
     near = far = 0
     for kind in sorted({r[4] for r in rows}):
@@ -98,7 +99,7 @@ def build(zone, made):
         at = np.array([(x, y, z, i * 2.39996, min(max(h, 3.), 25.) / tall) for i, (x, y, z, h, _) in enumerate(mine)])
         G.put(g, kind, *full, at=at); G.put(g, kind + '_far', *low, at=at)
         near += len(full[0]) * len(mine); far += len(low[0]) * len(mine)
-    g.save(HERE / f'trees_{zone}.glb'); kinds = {k: sum(r[4] == k for r in rows) for k in sorted({r[4] for r in rows})}
+    g.J['samplers'][0]['wrapS'] = 33071; g.save(HERE / f'trees_{zone}.glb'); kinds = {k: sum(r[4] == k for r in rows) for k in sorted({r[4] for r in rows})}
     print(zone, len(rows), 'trees', kinds, f'near {near // 1000}k far {far // 1000}k')
 
 if __name__ == '__main__':

@@ -38,7 +38,7 @@ export async function addCar(walk, city) {
     flat.matrixWorld.elements[13] -= T.drop(-cam.matrixWorld.elements[14]); flat.matrixWorldInverse.copy(flat.matrixWorld).invert();      // only the streets are built flat
     sky.visible = false; renderer.render(city.scene, flat); sky.visible = true; renderer.autoClear = autoClear; shadowMap.needsUpdate = due; };
   const held = [], stage = Object.assign(Object.create(T.scene), { add: (...o) => { held.push(...o); return stage; } });      // it goes to the graphics card piece by piece before anyone sees it, or the picture stands still for two seconds
-  const drive = await addDriving(walk, { at: START, also: { ground, solid }, draw, scene: stage }); for (const o of held) { T.scene.add(o); await Q.warm(o, T.scene, [T.sun, T.wide, T.light]); } drive.place(...START);
+  const drive = await addDriving(walk, { at: START, also: { ground, solid }, draw, scene: stage }); await drive.reflect([START[0], START[1], T.ground(START[0], START[1]) ?? 0]); for (const o of held) { T.scene.add(o); await Q.warm(o, T.scene, [T.sun, T.wide, T.light]); } drive.place(...START);
   (T.over = new THREE.Scene()).add(drive.shadow);      // painted last (walk.js): under Rossio and the streets it would vanish
   const map = document.querySelector('#lisboa-menu')?.shadowRoot?.querySelector('.mini'); if (map) setInterval(() => { map.style.translate = drive.inside && drive.view === 'seat' ? '0 calc(100% - 96px)' : ''; map.style.transition = 'translate .3s'; }, 200);      // from the seat the small map would cover the left mirror: only its top looks out
   const { sound } = drive, start = sound.start; sound.start = () => { if (!walk.paused) start.call(sound); };

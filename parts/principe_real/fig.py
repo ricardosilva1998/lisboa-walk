@@ -6,7 +6,7 @@ Shapes: photos 157, 167, 168; the crown's surface from data/scan.npz: it lies mo
 import math, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import cedar; from cedar import *
-AT = (-691., 549.); LEAF, BARK = (.034, .056, .021), np.array([.245, .215, .176])
+AT = (-691., 549.); LEAF, BARK = (.052, .104, .029), np.array([.245, .215, .176])
 VIEWS = {'157': ((-2.0, 7.2, 1.6), (.6, 0, 2.15), 28, 1280, 853, .5), '167': ((4.6, -4.4, 1.6), (-.9, 4.2, 2.35), 28, 1280, 853, .5), '168': ((-2.5, -11.5, 1.6), (-.2, 0, 3.0), 30, 1280, 853, .5), 'crown': ((16, -30, 1.7), (4, 0, 6.5), 28, 1280, 853, 0)}
 MID = np.array([4.3, 3.4]); SPREAD = (10.0, 9.0)                                     # middle and half width of the crown, from the laser
 # direction (degrees, 0 = east), reach, height at its end, height of the fork, thickness. The level one: photo 157 left; the two that rise like a V: 168

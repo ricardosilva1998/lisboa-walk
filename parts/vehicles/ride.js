@@ -38,8 +38,8 @@ function somebody() {
 export function riding({ all, run, tick, pose, ready }) {
   const { tracks } = run, side = (o, f, r) => [o.p[0] + o.u[0] * f + o.u[1] * r, o.p[1] + o.u[1] * f - o.u[0] * r], can = (o) => RIDES[o.n] && o.p && o.car?.group.visible;
   const last = (t) => { const T = tracks[t.line]; return !T.loop && T.length - t.s < .1; }; // the end of its line: all get off
-  // where somebody at x, y is, seen from o: metres in front of its middle, to the right of it (its doors are there), and from its nearest side
-  const seen = (o, x, y) => { const { front, back } = tracks[o.t.line].size, X = x - o.p[0], Y = y - o.p[1], f = X * o.u[0] + Y * o.u[1], r = X * o.u[1] - Y * o.u[0]; return { f, r, far: Math.hypot(Math.max(f - front, -back - f, 0), Math.max(Math.abs(r) - RIDES[o.n].half, 0)) }; };
+  // where somebody at x, y is, seen from o: metres in front of its middle, to the right of it (its doors are there), and from its nearest side; at: that nearest point
+  const seen = (o, x, y) => { const { front, back } = tracks[o.t.line].size, X = x - o.p[0], Y = y - o.p[1], f = X * o.u[0] + Y * o.u[1], r = X * o.u[1] - Y * o.u[0]; const h = RIDES[o.n].half; return { f, r, far: Math.hypot(Math.max(f - front, -back - f, 0), Math.max(Math.abs(r) - h, 0)), at: side(o, Math.max(-back, Math.min(front, f)), Math.max(-h, Math.min(h, r))) }; };
   // the way on foot from there to its door side: straight, round a bollard, or round one of its ends. free(x, y, top) as for spot(). True: nothing is between. The door point lies clear of the wall near.js puts round it (AIR)
   function way(o, x, y, z, free) {
     const { doors, half } = RIDES[o.n], { front, back } = tracks[o.t.line].size, { f, r } = seen(o, x, y), low = Math.min(...doors), high = Math.max(...doors), out = half + .4;
@@ -84,7 +84,7 @@ export function riding({ all, run, tick, pose, ready }) {
     open(x, y, z, free) {
       const near = all.filter((o) => can(o) && o.t.stands > 0 && o.t.doors > .9 && !last(o.t)).map((o) => [seen(o, x, y).far, o]).filter(([d]) => d < REACH).sort((a, b) => a[0] - b[0]);
       for (const [far, o] of near) { // the way costs some milliseconds: kept for two seconds while who asks and the vehicle stand still
-        const w = o.way, now = performance.now(); if (!w || w.s !== o.t.s || now - w.now > 2000 || Math.hypot(x - w.x, y - w.y) > .3) o.way = { x, y, s: o.t.s, now, free: way(o, x, y, z, free) }; if (o.way.free) return { o, far };
+        const w = o.way, now = performance.now(); if (!w || w.s !== o.t.s || now - w.now > 2000 || Math.hypot(x - w.x, y - w.y) > .3) o.way = { x, y, s: o.t.s, now, free: way(o, x, y, z, free) }; if (o.way.free) return { o, far, at: seen(o, x, y).at };
       } return null;
     },
     // it still stands where it was when E was offered, its doors shutting: who pressed a moment late gets on all the same
@@ -104,6 +104,15 @@ export function riding({ all, run, tick, pose, ready }) {
     },
     // the line of one that drives by, close enough to be noticed: '28', or null
     passing(x, y) { const o = all.find((o) => can(o) && o.t.v > 1 && seen(o, x, y).far < 25); return o ? title(o.t.line, o.t.s).split(' ')[0] : null; },
+    // one right beside somebody at a stop that cannot be got on: { name, left: it has just been there, or drives another way }. null: none, or it still comes to this stop
+    beside(x, y) {
+      const close = (T, s) => { const [a, b] = T.at(s); return Math.hypot(a - x, b - y) < STOP; };
+      for (const [far, o] of all.filter((o) => can(o)).map((o) => [seen(o, x, y).far, o]).sort((a, b) => a[0] - b[0])) {
+        const { t } = o, T = tracks[t.line]; if (far > 4) return null; if (t.stands > 0 && (t.stands < 10 || t.doors > .9)) continue; // it opens its doors, or they are open
+        const left = T.stops.some((s) => { const d = T.loop ? (t.s - s + T.length) % T.length : t.s - s; return d >= 0 && d < 25 && close(T, s); });
+        if (left || (t.v < 1 && !(t.stop >= 0 && close(T, T.stops[t.stop])))) return { name: title(t.line, t.s), left };
+      } return null;
+    },
     name: (o) => title(o.t.line, o.t.s),
     turn: (x, y) => me.turn(x, y),
     walk: (f, r, fast, dt) => me.walk(f, r, fast, dt),

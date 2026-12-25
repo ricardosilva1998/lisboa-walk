@@ -9,6 +9,7 @@ from elements import railing, lantern
 import zones as Z
 from place import local as SE_LOCAL
 R = np.random.default_rng(28); WALLS, POSTS = [], []
+LIME = (.66, .625, .54)      # old lime wash of the terrace walls, on the calm picture 'whitewash': 'plaster' brings big clouds that come back every 2.6 m (main, 25 December)
 WHITE, STONE, OLD, TIMBER, PAINT = (.86, .85, .81), (1, .985, .95), (.86, .83, .76), (.058, .042, .031), (1, .995, .97)
 def V(*p): return np.array(p, float)
 def left(d): return V(-d[1], d[0])
@@ -17,7 +18,7 @@ def upright(m, a, b, z0, z1, mat, s=0., tint=(1, 1, 1), step=2.6, v0=None):
     """Wall face from a to b, seen from the right-hand side."""
     a, b = V(*a), V(*b); L = np.hypot(*(b - a)); n = max(1, round(L/step)); v0 = z0 if v0 is None else v0
     for i in range(n):
-        p, q = a + (b - a)*i/n, a + (b - a)*(i + 1)/n; u0, u1 = s + L*i/n, s + L*(i + 1)/n; H = [z0, *(f for z in (Z.Z_GARDEN, Z.Z_POOL, Z.Z_MIRA, Z.Z_LOWER) for f in (z, z + .4) if z0 + .02 < f < z1 - .1 and z1 - z0 > .5), z1]      # a row of its own at the foot, for the dirt
+        p, q = a + (b - a)*i/n, a + (b - a)*(i + 1)/n; u0, u1 = s + L*i/n, s + L*(i + 1)/n; H = [z0, *sorted(f for z in (Z.Z_GARDEN, Z.Z_POOL, Z.Z_MIRA, Z.Z_LOWER) for f in (z, z + .4) if z0 + .02 < f < z1 - .1 and z1 - z0 > .5), z1]      # a row of its own at the foot, for the dirt
         for h0, h1 in zip(H, H[1:]): quad(m, [(*p, h0), (*q, h0), (*q, h1), (*p, h1)], mat, [(u0, v0 + h0 - z0), (u1, v0 + h0 - z0), (u1, v0 + h1 - z0), (u0, v0 + h1 - z0)], tint)
 def solid(m, a, b, t0, t1, z0, z1, mat, tint=(1, 1, 1), top=None, bottom=False, bevel=0., s=0.):
     """Block along a-b between two offsets to the left."""
@@ -121,7 +122,7 @@ def garden(M):
     m, g, z = M['luzia_garden'], M['luzia_plants'], Z.Z_GARDEN; line = [V(674.0, -482.1), V(688.2, -470.5), V(703.1, -463.1)]; H = .92
     for k, (a, b) in enumerate(zip(line, line[1:])):
         d = (b - a)/np.hypot(*(b - a)); n = left(d); L = np.hypot(*(b - a)); N = round(L/3.3); w = L/N
-        upright(m, a - n*.02, b - n*.02, 32., z + H - .10, 'plaster', tint=WHITE); stop(a, b, .97, z, z + 3)
+        upright(m, a - n*.02, b - n*.02, 32., z + H - .10, 'whitewash', tint=LIME); stop(a, b, .97, z, z + 3)
         for i in range(N):
             p, q = a + d*w*i, a + d*w*(i + 1); seat = i % 3 == 1; e0, e1 = p, q
             if seat:                                                                    # a tiled bench let into the planter
@@ -177,7 +178,7 @@ def garden(M):
     for foot, path in (((675.9, -458.4), [(-.2, .1, .9), (.3, .4, 2.0), (1.2, .8, 3.3), (2.6, 1.0, 4.3)]), ((676.3, -458.6), [(.25, .0, 1.0), (.2, .5, 2.2), (-.4, .7, 3.2)])):      # two old stems (photo 212)
         tube(g, [(*foot, z - .05)] + [(foot[0] + x, foot[1] + y, z + h) for x, y, h in path], [.12] + list(np.linspace(.09, .035, len(path))), 'timber', 7, tint=(.30, .24, .18)); POSTS.append([*foot, .14, z, z + 2])
     blossom(g, [(V(694.6, -452.2, z + 2.4), (1.7, 1.3, 1.1)), (V(696.0, -453.2, z + 1.9), (1.3, 1.2, .9))], 260, green=.40); tube(g, [(695.0, -452.4, z - .05), (694.8, -452.3, z + 1.7)], [.10, .06], 'timber', 7, tint=(.24, .19, .14))
-    a, b = V(703.1, -463.1), V(696.2, -450.4); solid(m, a, b, 0, .35, 34., z + .55, 'plaster', WHITE); solid(m, a, b, -.04, .39, z + .55, z + .63, 'coping', STONE, bevel=.012, bottom=True); railing(m, [tuple(a + left((b - a)/np.hypot(*(b - a)))*.17), tuple(b + left((b - a)/np.hypot(*(b - a)))*.17)], z + .63, .5, 'bars', 'iron'); stop(a, b, .35, z, z + 3)
+    a, b = V(703.1, -463.1), V(696.2, -450.4); solid(m, a, b, 0, .35, 32., z + .55, 'whitewash', LIME); solid(m, a, b, -.04, .39, z + .55, z + .63, 'coping', STONE, bevel=.012, bottom=True); railing(m, [tuple(a + left((b - a)/np.hypot(*(b - a)))*.17), tuple(b + left((b - a)/np.hypot(*(b - a)))*.17)], z + .63, .5, 'bars', 'iron'); stop(a, b, .35, z, z + 3)
 
 def pool(M):
     """The lower terrace with the long basin, its own pergola and the white wall under the cafe."""
@@ -221,18 +222,6 @@ def retaining(M, name='se_wall', heights='wall.json'):
         for h0, h1 in zip(H, H[1:]): k = .72 if h0 == lo else 1; quad(m, [(*(a + o), h0), (*(b + o), h0), (*(b + o), h1), (*(a + o), h1)], 'whitewash', [(s, h0), (s + L, h0), (s + L, h1), (s, h1)], tuple(k*t for t in T))
         solid(m, a, b, -.36, .10, z - .05, z + .12, 'coping', STONE, bottom=True, bevel=.012, s=s); railing(m, [tuple(a - n*.13), tuple(b - n*.13)], z + .12, .95, 'bars', 'iron'); stop(a, b, .14, z - 1, z + 3); stop(b, a, .36, lo, z + 1); s += L
 
-def feira(M):
-    """Chao da Feira: stone face just before the castle's terrace wall, whose far version is a blurred green picture close up. Heights: castle's plan.MOURA_TOP and our street.
-    shortcut: for as long as the castle's near version is not in the package; take `feira(M)` out when it comes (it has the real wall with ivy)."""
-    m = M['feira_wall']; P = [(479.4, -341.7), (499.2, -343.6), (522.0, -344.1), (544.1, -344.6), (566.9, -346.0)]; top = (70.4, 70.3, 69.8, 67.5, 65.2); low = (67.5, 64.2, 63.2, 62.9, 62.3); s = 0.
-    for i in range(4):
-        A, B = V(*P[i]), V(*P[i + 1]); L = float(np.hypot(*(B - A))); d = (B - A)/L; n = np.array([d[1], -d[0]]); k = max(1, round(L/2.8)); at = lambda v, t: v[i] + (v[i + 1] - v[i])*t; f = lambda t, o, z: (*(A + d*L*t + n*o), z)
-        for j in range(k):
-            t0, t1 = j/k, (j + 1)/k; z0, z1, l0, l1 = at(top, t0), at(top, t1), at(low, t0) - 1.2, at(low, t1) - 1.2; u0, u1 = s + L*t0, s + L*t1; g = 1 + .05*math.sin(2.3*j + 5*i)
-            for q0, q1, w in ((0, .42, .74), (.42, 1, 1)): a, b, c, e = l0 + (z0 - l0)*q0, l1 + (z1 - l1)*q0, l1 + (z1 - l1)*q1, l0 + (z0 - l0)*q1; quad(m, [f(t0, .14, a), f(t1, .14, b), f(t1, .14, c), f(t0, .14, e)], 'blocks', [(u0, a), (u1, b), (u1, c), (u0, e)], tuple(v*w*g for v in (.80, .74, .64)))
-            for r in (([f(t0, .24, z0), f(t1, .24, z1), f(t1, .24, z1 + .16), f(t0, .24, z0 + .16)]), ([f(t0, .24, z0 + .16), f(t1, .24, z1 + .16), f(t1, -.5, z1 + .16), f(t0, -.5, z0 + .16)]), ([f(t0, .14, z0), f(t1, .14, z1), f(t1, .24, z1), f(t0, .24, z0)])): quad(m, r, 'coping', [(u0, 0), (u1, 0), (u1, .4), (u0, .4)], STONE)
-        s += L
-
 def limoeiro(M):
     """Largo do Limoeiro: wall under the terrace, stair wall and railings (zones.FLIGHT; the laser gives places and heights, no photo: old sandstone, stone coping)."""
     m = M['limoeiro']; f = Z.FLIGHT; x0, x1, y0, y1, lo, hi = (f[k] for k in ('x0', 'x1', 'y0', 'y1', 'low', 'high')); T = (.86, .83, .76); foot = lo - .5; face = lambda y: 626.15 + (y + 552.23)*3.32/14.21 + .1      # the house front on the right
@@ -248,23 +237,85 @@ def limoeiro(M):
         stop((b, q), (a, q), .05, h0 - 1.2, h1 + .5); stop((a, o), (b, o), .05, foot, h0)
     solid(m, (x0 - .32, y1 - .06), (x0 + .02, y1 - .06), .0, .42, foot, lo + 1.02, 'blocks', T, bevel=.02); solid(m, (x0 - .36, y1 - .10), (x0 + .06, y1 - .10), .0, .50, lo + 1.02, lo + 1.12, 'coping', STONE, bottom=True, bevel=.015)      # post at its foot
 
+def door(a, b, half=0.):
+    """Where the passage under the roof terrace (zones.PASSAGE) meets the wall a-b: its two sides as distances along the wall, or None."""
+    p, q = V(*Z.PASSAGE['west']), V(*Z.PASSAGE['east']); d = (q - p)/np.hypot(*(q - p)); n = left(d); L = np.hypot(*(b - a)); e = (b - a)/L; k = e @ n
+    if abs(k) < .3 or min((a - p) @ d, (b - p) @ d) > np.hypot(*(q - p)) + 3 or max((a - p) @ d, (b - p) @ d) < -3: return None
+    t = sorted((s*Z.PASSAGE['half'] - (a - p) @ n)/k for s in (-1, 1)); t = [min(max(v, 0.), L) for v in t]; return t if t[1] - t[0] > .02 else None
+def under_terrace(m, a, b):
+    """Wall of the roof terrace, open where the passage goes through."""
+    L = np.hypot(*(b - a)); e = (b - a)/L; t = door(a, b); top = Z.Z_MIRA + .18
+    if t is None: solid(m, a, b, 0, .25, 30., top, 'whitewash', LIME); return
+    for u, v in ((0, t[0]), (t[1], L)):
+        if v - u > .02: solid(m, a + e*u, a + e*v, 0, .04, 30., Z.Z_MIRA - .1, 'whitewash', LIME, s=u); solid(m, a + e*u, a + e*v, 0, .25, Z.Z_MIRA - .1, top, 'whitewash', LIME, s=u)      # thin below: its end would stand in the slanting passage
+    solid(m, a + e*t[0], a + e*t[1], 0, .25, Z.PASSAGE['top'], Z.Z_MIRA - .1, 'whitewash', LIME, bottom=True, s=t[0]); solid(m, a + e*t[0], a + e*t[1], 0, .25, Z.Z_MIRA - .1, top, 'whitewash', LIME, s=t[0]);      # corners at the same heights as beside it: the dirt is reckoned per corner
+    solid(m, a + e*t[0], a + e*t[1], 0, .25, 30., min(Z.PASSAGE['z']) - .06, 'whitewash', LIME, s=t[0])
+def frames(m):
+    """Old stone round both mouths of the passage: jambs, lintel, threshold; and a stone string beside the stairs of Rua Norberto de Araujo, where loose cobbles showed between treads and wall."""
+    Q = [V(*c) for c in Z.MIRADOURO]; h, top = Z.PASSAGE['half'], Z.PASSAGE['top']; p, q = V(*Z.PASSAGE['west']), V(*Z.PASSAGE['east']); d = (q - p)/np.hypot(*(q - p)); n = left(d); w = .26
+    for a, b, c, z in ((Q[1], Q[2], p, Z.PASSAGE['z'][0]), (Q[6], Q[7], q, Z.PASSAGE['z'][1])):
+        e = (b - a)/np.hypot(*(b - a)); mid = a + e*((c - a) @ e); r = h/abs(e @ n)          # the passage crosses the wall at a slant
+        for s in (-1, 1): u, v = sorted((s*r, s*(r + w))); [solid(m, mid + e*u, mid + e*v, -.05, .16, z0, z1, 'coping', k, bevel=.012, s=s*3 + z0) for z0, z1, k in ((z - .7, z + .62, STONE), (z + .62, z + 1.5, OLD), (z + 1.5, top, STONE))]
+        solid(m, mid - e*(r + w + .06), mid + e*(r + w + .06), -.06, .16, top, top + .30, 'coping', OLD, bottom=True, bevel=.012); solid(m, mid - e*(r - .005), mid + e*(r - .005), -.10, .22, z - .7, z + .012, 'coping', STONE, bevel=.01)
+    a, b = Q[0], Q[1]; e = (b - a)/np.hypot(*(b - a)); g = left(e); T = FL['T'][np.isin(FL['M'], ('cubes', 'step'))].reshape(-1, 3); L = np.hypot(*(b - a)); z = []
+    ts = np.linspace(1.2, L, 9)
+    for t in ts: k = np.hypot(*(T[:, :2] - (a + e*t - g*.2)).T) < .55; z.append(T[k & (T[:, 2] < 43.2), 2].max() if (k & (T[:, 2] < 43.2)).any() else np.nan)
+    z = np.interp(ts, ts[np.isfinite(z)], np.array(z)[np.isfinite(z)]); z = np.polyval(np.polyfit(ts, z, 1), ts) + .10
+    for t0, t1, z0, z1 in zip(ts, ts[1:], z, z[1:]): c0, c1, f0, f1 = a + e*t0, a + e*t1, a + e*t0 - g*.34, a + e*t1 - g*.34; quad(m, [(*f0, z0), (*f1, z1), (*c1, z1), (*c0, z0)], 'coping', [(t0, 0), (t1, 0), (t1, .34), (t0, .34)], STONE); quad(m, [(*f0, z0 - .6), (*f1, z1 - .6), (*f1, z1), (*f0, z0)], 'coping', [(t0, -.6), (t1, -.6), (t1, 0), (t0, 0)], OLD)
+    quad(m, [(*f1, z1 - .6), (*c1, z1 - .6), (*c1, z1), (*f1, z1)], 'coping', [(0, 0), (.34, 0), (.34, .6), (0, .6)], OLD); print('stone string beside the stairs, slope', round(float((z[-1] - z[0])/(ts[-1] - ts[0])), 2), 'ends at', round(float(z[-1]), 2))
+def passage(m, m2):
+    """Walls and ceiling of the passage, painted darker towards the middle (the page lights every face with the whole sky); railings of the stairs behind it."""
+    p, q = V(*Z.PASSAGE['west']), V(*Z.PASSAGE['east']); d = (q - p)/np.hypot(*(q - p)); n = left(d); h, L, N = Z.PASSAGE['half'], np.hypot(*(q - p)), 6; z0, z1 = min(Z.PASSAGE['z']) - .3, Z.PASSAGE['top']; Q = [V(*c) for c in Z.MIRADOURO]; ends = []
+    for s in (-1, 1):                                                                        # where this side meets the terrace's walls
+        c = p + n*s*h; hits = []
+        for a, b in zip(Q, Q[1:] + Q[:1]):
+            e = b - a; k = d[0]*e[1] - d[1]*e[0]
+            if abs(k) > 1e-6:
+                t, u = ((a - c)[0]*e[1] - (a - c)[1]*e[0])/k, ((a - c)[0]*d[1] - (a - c)[1]*d[0])/k
+                if -.001 <= u <= 1.001: hits.append(t)
+        ends.append((max(v for v in hits if v < L/2), min(v for v in hits if v > L/2)))
+    at = lambda s, f: p + n*s*h + d*(ends[0 if s < 0 else 1][0]*(1 - f) + ends[0 if s < 0 else 1][1]*f); shade = lambda f: tuple(v*(.13 + .55*abs(2*f - 1)**1.6) for v in LIME)      # smooth from corner to corner: one tone per piece stood there as stripes
+    for i in range(N):
+        f, g = i/N, (i + 1)/N; k, l = shade(f), shade(g)
+        for s in (-1, 1):
+            a, b = (at(s, f), at(s, g)) if s < 0 else (at(s, g), at(s, f)); quad(m, [(*b, z0), (*a, z0), (*a, z1), (*b, z1)], 'whitewash', [(L*(g if s < 0 else f), z0), (L*(f if s < 0 else g), z0), (L*(f if s < 0 else g), z1), (L*(g if s < 0 else f), z1)], [l, k, k, l] if s < 0 else [k, l, l, k])
+        quad(m, [(*at(-1, f), z1), (*at(1, f), z1), (*at(1, g), z1), (*at(-1, g), z1)], 'whitewash', None, [k, k, l, l])
+    for s in (-1, 1): a, b = at(s, 0), at(s, 1); stop(*((a, b) if s < 0 else (b, a)), 0, z0, z1)
+    a, b = (V(*c) for c in Z.PASSAGE_STEPS['line']); d = (b - a)/np.hypot(*(b - a)); n = left(d); L = np.hypot(*(b - a)); w = Z.PASSAGE_STEPS['width']/2 - .07; zs = [v if v is not None else 35.6 for v in Z.PASSAGE_STEPS['z']]; f = lambda t: float(np.interp(t, Z.PASSAGE_STEPS['s'], zs)); ts = np.linspace(.3, L - .3, 10)
+    N = 31; o = n*(w + .085)
+    for i in range(N):      # closed below the treads: the yard lies up to 5 m lower
+        u, v = a + d*L*i/N, a + d*L*(i + 1)/N; z = f(L*(i + 1)/N) - .1
+        if z > 33.9: upright(m, u - o, v - o, 33.4, z, 'whitewash', L*i/N, LIME); upright(m, v + o, u + o, 33.4, z, 'whitewash', L*i/N, LIME)
+    for (x0, y0, z0), (x1, y1, z1) in zip(Z.YARD_WALL, Z.YARD_WALL[1:]):      # low wall between the lane and the roofs below
+        u, v = V(x0, y0), V(x1, y1); k = max(1, round(math.dist(u, v)/2.4))
+        for i in range(k): g, h_ = u + (v - u)*i/k, u + (v - u)*(i + 1)/k; t = max(z0 + (z1 - z0)*i/k, z0 + (z1 - z0)*(i + 1)/k) + .82; solid(m, g, h_, 0, .3, 30., t, 'whitewash', LIME); solid(m, g, h_, -.03, .33, t, t + .07, 'coping', STONE, bottom=True, bevel=.012)
+        stop(u, v, .33, z1 - 3, z1 + 3); stop(v, u, .05, 28, z1 + .8)
+    for s in (-1, 1):
+        ts = np.linspace(.3, L - (1.5 if s > 0 else .3), 10)      # the street leaves on the left, before the last treads
+        c = [(a + n*s*w + d*t, f(t)) for t in ts]
+        for up in (.92, .5): tube(m2, [(*u, z + up) for u, z in c], .02 if up > .9 else .012, 'iron', 6)
+        for u, z in c: tube(m2, [(*u, z - .15), (*u, z + .92)], .016, 'iron', 5)
+        for (u, z), (v, y) in zip(c, c[1:]): stop(*((u, v) if s < 0 else (v, u)), 0, min(z, y) - .4, max(z, y) + 1)
+
 def portas(M):
     """Portas do Sol: the open square's edge over the roofs, the roof terrace beside the stairs, the lower cafe terrace."""
     m = M['portas_edge']; zp = Z.z_portas
     E = [V(683.4, -367.7), V(710.5, -408.4), V(710.1, -411.3), V(706.8, -424.4), V(707.4, -426.0), V(701.8, -429.5), V(700.4, -430.3)]; E = E[::-1]
     for a, b in zip(E, E[1:]):
         d = (b - a)/np.hypot(*(b - a)); L = np.hypot(*(b - a)); N = max(1, round(L/6))
-        for i in range(N): p, q = a + d*L*i/N, a + d*L*(i + 1)/N; z = max(zp(*p), zp(*q)); solid(m, p, q, 0, .42, 30., z + .42, 'plaster', OLD); solid(m, p, q, -.05, .47, z + .42, z + .52, 'coping', STONE, bottom=True, bevel=.015); n = left(d); railing(m, [tuple(p + n*.21), tuple(q + n*.21)], z + .52, .56, 'bars', 'steelpost', .13)
+        for i in range(N): p, q = a + d*L*i/N, a + d*L*(i + 1)/N; z = max(zp(*p), zp(*q)); solid(m, p, q, 0, .42, 30., z + .42, 'whitewash', LIME); solid(m, p, q, -.05, .47, z + .42, z + .52, 'coping', STONE, bottom=True, bevel=.015); n = left(d); railing(m, [tuple(p + n*.21), tuple(q + n*.21)], z + .52, .56, 'bars', 'steelpost', .13)
         stop(a, b, .45, 40, 47)
     Q = [V(*q) for q in Z.MIRADOURO]; Q = Q if sum(a[0]*b[1] - b[0]*a[1] for a, b in zip(Q, Q[1:] + Q[:1])) > 0 else Q[::-1]
     for a, b in zip(Q, Q[1:] + Q[:1]):
         if np.hypot(*((a + b)/2 - V(697.6, -430.15))) < 1.5: continue                                                                 # open towards the square
-        solid(m, a, b, 0, .25, 30., Z.Z_MIRA + .18, 'plaster', WHITE); solid(m, a, b, -.03, .28, Z.Z_MIRA + .18, Z.Z_MIRA + .26, 'coping', STONE, bottom=True, bevel=.012); n = left((b - a)/np.hypot(*(b - a))); railing(m, [tuple(a + n*.12), tuple(b + n*.12)], Z.Z_MIRA + .26, .84, 'bars', 'steelpost', .12); stop(a, b, .27, Z.Z_MIRA, Z.Z_MIRA + 3)
+        under_terrace(m, a, b); solid(m, a, b, -.03, .28, Z.Z_MIRA + .18, Z.Z_MIRA + .26, 'coping', STONE, bottom=True, bevel=.012); n = left((b - a)/np.hypot(*(b - a))); railing(m, [tuple(a + n*.12), tuple(b + n*.12)], Z.Z_MIRA + .26, .84, 'bars', 'steelpost', .12); stop(a, b, .27, Z.Z_MIRA, Z.Z_MIRA + 3)
     m = M['portas_lower']; zl = Z.Z_LOWER; W = [V(713.8, -396.9), V(716.9, -403.5), V(727.9, -400.3), V(735.3, -397.7), V(731.4, -389.6), V(739.1, -385.9), V(735.2, -377.9), V(729.5, -366.9), V(725.5, -352.0)]
-    for a, b in zip(W, W[1:]): solid(m, a, b, 0, .3, 24., zl + .5, 'plaster', WHITE); solid(m, a, b, -.03, .33, zl + .5, zl + .58, 'coping', STONE, bottom=True, bevel=.012); n = left((b - a)/np.hypot(*(b - a))); railing(m, [tuple(a + n*.15), tuple(b + n*.15)], zl + .58, .48, 'bars', 'iron', .13); stop(a, b, .33, zl, zl + 3)
-    for a, b, h in ((V(725.5, -352.0), V(717.2, -354.36), 39.95), (V(717.2, -354.36), V(711.4, -356.0), 41.55), (V(711.4, -356.0), V(706.2, -352.14), 42.25), (V(706.2, -352.14), V(695.5, -344.2), 42.95)):      # its high side: retaining wall of the street above
-        solid(m, a, b, 0, .3, 34., h, 'plaster', WHITE); solid(m, a, b, -.03, .33, h, h + .08, 'coping', STONE, bottom=True, bevel=.012); n = left((b - a)/np.hypot(*(b - a))); railing(m, [tuple(a + n*.15), tuple(b + n*.15)], h + .08, .75, 'bars', 'iron', .13); stop(a, b, .33, zl, zl + 3); stop(b, a, .05, 34, h + 2)
-    a, b = V(696.4, -363.2), V(713.8, -396.9); solid(m, a, b, 0, .3, 34., zl + .5, 'plaster', WHITE); solid(m, a, b, -.03, .33, zl + .5, zl + .58, 'coping', STONE, bottom=True, bevel=.012); stop(a, b, .33, zl, zl + 3); stop(b, a, .05, 34, zl + .5)
+    for a, b in zip(W, W[1:]): solid(m, a, b, 0, .3, 24., zl + .5, 'whitewash', LIME); solid(m, a, b, -.03, .33, zl + .5, zl + .58, 'coping', STONE, bottom=True, bevel=.012); n = left((b - a)/np.hypot(*(b - a))); railing(m, [tuple(a + n*.15), tuple(b + n*.15)], zl + .58, .48, 'bars', 'iron', .13); stop(a, b, .33, zl, zl + 3)
+    for a, b, h in ((V(725.5, -352.0), V(717.2, -354.36), 39.95), (V(717.2, -354.36), V(711.4, -356.0), 41.55), (V(711.4, -356.0), V(706.2, -352.14), 42.25), (V(706.2, -352.14), V(695.5, -344.2), 42.95), *((V(*Z.LOWER[i]), V(*Z.LOWER[i - 1]), 43.05) for i in (3, 2, 1))):      # its high side: retaining wall of the street above
+        solid(m, a, b, 0, .3, 34., h, 'whitewash', LIME); solid(m, a, b, -.03, .33, h, h + .08, 'coping', STONE, bottom=True, bevel=.012); n = left((b - a)/np.hypot(*(b - a))); railing(m, [tuple(a + n*.15), tuple(b + n*.15)], h + .08, .75, 'bars', 'iron', .13); stop(a, b, .33, zl, zl + 3); stop(b, a, .05, 34, h + 2)
+    passage(m, m); frames(m)
+    for a, b in ((V(714.2, -399.0), V(713.5, -404.3)), (V(713.5, -404.3), V(713.4, -410.3)), (V(713.4, -410.3), V(711.75, -410.8))): solid(m, b, a, 0, .25, 34., 37.4, 'whitewash', LIME); solid(m, b, a, -.03, .28, 37.4, 37.48, 'coping', STONE, bottom=True, bevel=.012); stop(b, a, .28, 35, 39)      # over the drop beside the upper end of Beco de Santa Helena (laser: 2 to 6 m)
+    a, b = V(696.4, -363.2), V(713.8, -396.9); solid(m, a, b, 0, .3, 34., zl + .5, 'whitewash', LIME); solid(m, a, b, -.03, .33, zl + .5, zl + .58, 'coping', STONE, bottom=True, bevel=.012); stop(a, b, .33, zl, zl + 3); stop(b, a, .05, 34, zl + .5)
     m = M['portas_things']
     for c, t in (((693.5, -396.5), -1.17), ((699.2, -404.0), .9), ((688.6, -383.0), -1.17), ((697.5, -419.0), -1.3)): slab_bench(m, c, t, float(zp(*c)))
     for c in ((684.8, -372.6), (688.6, -386.5), (700.6, -416.6), (696.4, -426.0)): lamp(m, V(*c), float(zp(*c)), 3.9)
@@ -417,5 +468,55 @@ def palace(M):
     quad(m, [(*(a + u*s + o*t), B + h) for s, t, h in ((-.2, -.28, E + .18), (L + .2, -.28, E + .18), (L + .2, -.55, E + .62), (-.2, -.55, E + .62))], 'iron', None, (.16, .06, .035))
     s = L - 2.2; box(s - .55, s + .55, -1.9, -1.0, E + .6, E + 1.7, 'plaster', OLD); box(s - .34, s + .34, -1.0, -.97, E + .82, E + 1.55, 'iron', DARK); box(s - .02, s + .02, -.97, -.95, E + .82, E + 1.55, 'plaster', FRAME)
     for e in (-1, 1): quad(m, [(*(a + u*(s + x) + o*t), B + h) for x, t, h in ((e*.68, -.94, E + 1.66), (0, -.94, E + 2.06), (0, -2.1, E + 2.06), (e*.68, -2.1, E + 1.66))][::e], 'iron', None, (.22, .085, .045))
+def steps_bed(M):
+    """Top of Rua Norberto de Araujo: the garden's wall right out to the outline (the city's ground stuck out of it), low wall and bushes along the soil beside the steps."""
+    m, g, top = M['luzia_garden'], M['luzia_plants'], Z.Z_GARDEN + .82; w, e, c = V(689.06, -470.29), V(703.42, -463.50), V(703.1, -463.1)      # 14 cm over the outline: the lanes' border stones and a sliver of the city's ground stand there
+    for a, b in ((V(688.96, -470.1), w), (w, e), (e, c)): upright(m, a, b, 30., top, 'whitewash', tint=LIME)
+    quad(m, [(*q, top) for q in (w, e, c, V(689., -470.1))], 'coping', None, STONE); stop(w, e, 0, 28, 46)
+    P = [V(*q) for q in Z.STEPS_EDGE]
+    for a, b in zip(P, P[1:]):
+        L = np.hypot(*(b - a)); N = max(1, round(L/1.5)); n = left((b - a)/L); q = [a + (b - a)*i/N for i in range(N + 1)]; g_ = np.array([floor_z(*k, .7) for k in q]); h = np.maximum(np.convolve(np.pad(g_, 2, 'edge'), np.ones(5)/5, 'valid') + .55, g_ + .4)
+        for i, (c, d, u, v) in enumerate(zip(q, q[1:], h, h[1:])):
+            i_, o_ = c - n*.28, d - n*.28; s = L*i/N; t = L*(i + 1)/N
+            r = [(s, 0), (s, 1.3), (t, 1.3), (t, 0)]; quad(m, [(*c, u - 1.3), (*c, u), (*d, v), (*d, v - 1.3)], 'whitewash', r, LIME); quad(m, [(*i_, u - 1.3), (*i_, u), (*o_, v), (*o_, v - 1.3)][::-1], 'whitewash', r[::-1], LIME)
+            quad(m, [(*c, u), (*i_, u), (*o_, v), (*d, v)], 'coping', [(s, 0), (s, .28), (t, .28), (t, 0)], STONE)
+        for c, z_ in ((q[0], h[0]), (q[-1], h[-1])): f = [(*c, z_ - 1.3), (*(c - n*.28), z_ - 1.3), (*(c - n*.28), z_), (*c, z_)]; quad(m, f, 'whitewash', None, LIME); quad(m, f[::-1], 'whitewash', None, LIME)
+        stop(a, b, 0, min(h) - 2, max(h) + .4)
+    d = (P[1] - P[0])/np.hypot(*(P[1] - P[0])); n = left(d)
+    for k, o, r in ((2.2, 1.1, .62), (4.6, 1.3, .75), (7.2, 1.0, .55), (9.4, 1.5, .8), (11.8, 1.1, .65), (14., 1.7, .85), (15.6, 1.0, .5), (17.6, 1.6, .7), (19., 1.0, .45), (12.8, 3.0, .7), (16.6, 3.0, .65)):
+        c = P[0] + d*k - n*o
+        for j in range(9):      # leafy sprays that each stand in the soil, no dark ball
+            w = R.uniform(0, 6.28); e = c + V(math.cos(w), math.sin(w))*r*(0 if j == 0 else R.uniform(.25, .8)); rose(g, (*e, floor_z(*e, .6)), r*R.uniform(1., 1.5), 0)
+def fradique(M):
+    """Covered way from Rua do Chao da Feira into Patio de Dom Fradique: walls and ceiling with beams between the opening in the front (near.js) and a stone portal in the face towards the yard."""
+    m = M['fradique']; F = Z.FRADIQUE; w, e, h, high = V(*F['west']), V(*F['east']), F['half'], F['high']; L = np.hypot(*(e - w)); d = (e - w)/L; n = left(d); OCHRE = (.80, .60, .36); zw, ze = floor_z(*(w + d*.5), .9), floor_z(*(e - d*.5), .9)
+    fl = lambda t: zw + (ze - zw)*(t*L - .5)/(L - 1); dark = lambda t, k=1.: tuple(v*k*(.20 + .50*abs(2*t - 1)**1.5) for v in (.74, .64, .48)); N = 9; t0 = .28/L; ts = [t0 + (1 - t0)*i/N for i in range(N + 1)]
+    for u, v in zip(ts, ts[1:]):
+        a, b = w + d*L*u, w + d*L*v
+        for s in (-1, 1):
+            p, q = (a + n*s*h, b + n*s*h); rows = ((-.6, .0, .55), (.0, .7, .66), (.7, high + .05, 1.))
+            for lo, hi, k in rows:
+                f = [(*q, fl(v) + lo), (*p, fl(u) + lo), (*p, fl(u) + hi), (*q, fl(v) + hi)]; k1 = 1. if hi > 1 else k + .12; c = [dark(v, k), dark(u, k), dark(u, k1), dark(v, k1)]; r = [(L*v, lo), (L*u, lo), (L*u, hi), (L*v, hi)]      # darker at the foot
+                quad(m, f if s < 0 else f[::-1], 'whitewash', r if s < 0 else r[::-1], c if s < 0 else c[::-1])
+        c = fl(u) + high + .05, fl(v) + high + .05; quad(m, [(*(a - n*h), c[0]), (*(a + n*h), c[0]), (*(b + n*h), c[1]), (*(b - n*h), c[1])], 'whitewash', None, [dark(u, .8)]*2 + [dark(v, .8)]*2)
+    for i in range(11): t = .06 + .88*i/10; c = w + d*L*t; z = fl(t) + high + .06; solid(m, c + n*h, c - n*h, -.09, .09, z - .2, z, 'timber', tuple(v*(.7 + 1.1*abs(2*t - 1)) for v in TIMBER), bottom=True)
+    for s in (-1, 1): a, b = w + n*s*h, e + n*s*h; stop(*((a, b) if s < 0 else (b, a)), 0, ze - 2, zw + 4)
+    f_ = V(.2892, -.9573); solid(m, w - f_*h, w + f_*h, -.135, .10, zw - .4, 62.10, 'lioz', STONE, bevel=.012)      # threshold over the foot of the front
+    t = .42; c = w + d*L*t + n*h; z = fl(t); solid(m, c + d*.62, c - d*.62, 0, .07, z - .3, z + 2.25, 'lioz', dark(t, 1.5), bottom=True); solid(m, c + d*.47, c - d*.47, .05, .09, z - .3, z + 2.1, 'timber', (.055, .075, .06))      # a closed door halfway
+    # the house's face towards the yard: ochre lime wash with a grey foot, the portal, three windows
+    P = [V(611.13, -340.62), V(611.13, -341.9), V(611.75, -346.9), V(612.74, -351.25)]; o_ = lambda q: float((q - e) @ n); y = [o_(q) for q in P]
+    at = lambda s: V(np.interp(-s, [-v for v in y], [q[0] for q in P]), np.interp(-s, [-v for v in y], [q[1] for q in P])); g = lambda s: floor_z(*(at(s) - d*.2), .8); top = 71.45; H = ze + high; J = h
+    def face(s0, s1, lo, hi, tint, mat='whitewash'): upright(m, at(s0), at(s1), lo, hi, mat, s0, tint, 9.)
+    cuts = [y[3], y[2], -J, J, y[1], y[0]]; assert cuts == sorted(cuts), cuts
+    foot = {k: max(g(s) for s in cuts if s*k > 0) + .75 for k in (-1, 1)}
+    for s0, s1 in zip(cuts, cuts[1:]):
+        if s0 == -J: face(s0, s1, H, top, OCHRE); continue
+        z = foot[1 if s0 > 0 else -1]; face(s0, s1, ze - 3.5, z, (.46, .44, .40)); face(s0, s1, z, top, OCHRE)
+    for s in (-1, 1): a = at(s*(J + .11)); solid(m, a - n*.11, a + n*.11, -.07, .30, ze - .8, H, 'lioz', STONE)
+    a, b = at(-J - .22), at(J + .22); solid(m, a, b, -.09, .30, H, H + .26, 'lioz', STONE, bottom=True)
+    for s, z, b_, h_ in ((-4.6, ze + 1.35, .95, 1.25), (-4.6, ze + 5.2, 1., 1.6), (0., ze + 5.2, 1., 1.6)):
+        c = at(s); u = at(s + .4) - at(s - .4); u /= np.hypot(*u); solid(m, c - u*(b_/2 + .16), c + u*(b_/2 + .16), -.05, .02, z - .16, z + h_ + .16, 'lioz', STONE, bottom=True); solid(m, c - u*b_/2, c + u*b_/2, -.056, .0, z, z + h_, 'timber', (.016, .019, .022))
+        for k in (-.5, 0, .5): solid(m, c + u*(k*(b_ - .06) - .03), c + u*(k*(b_ - .06) + .03), -.075, .0, z, z + h_, 'timber', (.16, .06, .035))
+        for k in (0, .5, 1): solid(m, c - u*b_/2, c + u*b_/2, -.073, .0, z + k*(h_ - .06), z + k*(h_ - .06) + .06, 'timber', (.16, .06, .035), bottom=True)
 def make():
-    M = {k: Mesh() for k in ('luzia_garden', 'luzia_plants', 'luzia_pool', 'portas_edge', 'portas_lower', 'portas_things', 'wires', 'azurara_portal', 'se_wall', 'saudade_wall', 'feira_wall', 'portas_palace', 'limoeiro')}; feira(M); retaining(M); retaining(M, 'saudade_wall', 'wall_saudade.json'); limoeiro(M); garden(M); pool(M); portas(M); wires(M); portal(M); palace(M); return M
+    M = {k: Mesh() for k in ('luzia_garden', 'luzia_plants', 'luzia_pool', 'portas_edge', 'portas_lower', 'portas_things', 'wires', 'azurara_portal', 'se_wall', 'saudade_wall', 'portas_palace', 'limoeiro', 'fradique')}; retaining(M); retaining(M, 'saudade_wall', 'wall_saudade.json'); limoeiro(M); garden(M); pool(M); portas(M); wires(M); portal(M); palace(M); steps_bed(M); fradique(M); return M

@@ -36,7 +36,7 @@ const ROOT = new URL('..', import.meta.url).pathname,
 // ---------- the page's modules without a page: addresses from the root, no pictures, and drive.js (model, cameras) replaced by a stub that hands over ground and walls
 registerHooks({
   resolve(s, c, next) {
-    if (s === './drive.js') return { url: 'data:text/javascript,export const addDrive = async (o) => (globalThis.joined = o, { car: { p: [0, 0, 0] }, place: () => true, each() {}, veil() {}, inside: false, sound: { start() {} }, shadow: new o.scene.stub() })', shortCircuit: true };
+    if (s === './drive.js') return { url: 'data:text/javascript,export const addDrive = async (o) => (globalThis.joined = o, { car: { p: [0, 0, 0] }, place: () => true, each() {}, veil() {}, async reflect() {}, inside: false, sound: { start() {} }, shadow: new o.scene.stub() })', shortCircuit: true };
     if (s === 'three') return next(pathToFileURL(ROOT + 'node_modules/three/build/three.module.js').href, c);
     if (s.startsWith('three/addons/')) return next(pathToFileURL(ROOT + 'node_modules/three/examples/jsm/' + s.slice(13)).href, c);
     if (s.startsWith('/') && !s.startsWith(ROOT)) return { url: pathToFileURL(file(s.slice(1).split('?')[0])).href, shortCircuit: true, format: 'module' };
@@ -87,10 +87,10 @@ const { split, inside, works } = await import('/city/road.js'),
   street = new THREE.Scene(),
   camera = new THREE.PerspectiveCamera(50, 16 / 9, 0.1, 700),
   over = P.axis[1][0] - S.axis[1][0],
-  renderer = { autoClear: true, shadowMap: {}, xr: {}, render() {}, clearDepth() {}, clear() {}, getRenderTarget: () => null, setRenderTarget() {}, getDrawingBufferSize: (v) => v.set(1280, 720), getSize: (v) => v.set(1280, 720), getPixelRatio: () => 1, getViewport: (v) => v, setViewport() {}, properties: { get: (m) => ({ currentProgram: true, __version: m.version }) }, state: { buffers: { depth: { setMask() {} } } } },
+  renderer = { autoClear: true, shadowMap: {}, xr: {}, info: { programs: [] }, render() {}, compile: () => new Set(), compileAsync: async () => {}, clearDepth() {}, clear() {}, getRenderTarget: () => null, setRenderTarget() {}, getDrawingBufferSize: (v) => v.set(1280, 720), getSize: (v) => v.set(1280, 720), getPixelRatio: () => 1, getViewport: (v) => v, setViewport() {}, properties: { get: (m) => ({ currentProgram: true, __version: m.version }) }, state: { buffers: { depth: { setMask() {} } } } },
   sky = new THREE.Mesh(new THREE.SphereGeometry(1), new THREE.MeshBasicMaterial());
 sky.material.uniforms = { disc: { value: 0 } };
-THREE.PMREMGenerator.prototype.fromScene = () => ({ texture: null }); // the sky's light is only for the picture
+THREE.PMREMGenerator.prototype.fromScene = () => ({ texture: null, dispose() {} }); // the sky's light is only for the picture
 split(P.road.outline, [[-27, 165, -99.2, -700], [71, 165, -8, -99.2]], P.road.drop).forEach((g, i) => {
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial());
   m.name = i ? 'road' : 'pavement';

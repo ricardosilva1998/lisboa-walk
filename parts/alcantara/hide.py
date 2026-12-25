@@ -16,10 +16,10 @@ def parts(X):              # number of the piece that each triangle hangs togeth
 def piece(p, most): return lambda X, m: (lambda L: (lambda k: k if k.sum() < most else 1/0)(L == L[np.argmin(np.linalg.norm(m - p, axis=1))]))(parts(X))
 def under(X):              # sides and undersides of the biggest thing that hangs together above the street
     n = np.cross(X[:, 1] - X[:, 0], X[:, 2] - X[:, 0]); high = X[..., 2].max(1) > land.H(*X.mean(1)[:, :2].T) + .4; L = np.full(len(X), -1); L[high] = parts(X[high]); return (L == np.argmax(np.bincount(L[high]))) & (n[:, 2] < .3*np.linalg.norm(n, axis=1))
-def deck(c, w):            # what shows below or beside our deck: over 1 m above the ground, undersides and sides of the viaduct itself down to its foot
+def deck(c, w):            # what shows below, beside or on our deck (the city's own road lies up to 9 cm above ours): over 1 m above the ground, undersides and sides of the viaduct itself down to its foot
     c = decks.smooth(c); l = shapely.LineString(c[:, :2]); s = np.r_[0, np.cumsum(np.hypot(*np.diff(c[:, :2], axis=0).T))]
     def pick(X, m):
-        V = shapely.points(X[..., :2]); d = shapely.distance(V, l); z = np.interp(shapely.line_locate_point(l, V), s, c[:, 2]); return (d.min(1) < w/2 + 1.5) & (m[:, 2] > land.H(*m[:, :2].T) + np.where(under(X), .3, 1)) & (X[..., 2] < z + .3).all(1) & ((d.max(1) > w/2 + .02) | ((X[..., 2] - z).min(1) < -decks.DEEP[w]))
+        V = shapely.points(X[..., :2]); d = shapely.distance(V, l); z = np.interp(shapely.line_locate_point(l, V), s, c[:, 2]); return (d.min(1) < w/2 + 1.5) & (m[:, 2] > land.H(*m[:, :2].T) + np.where(under(X), .3, 1)) & (X[..., 2] < z + .3).all(1) & ((d.max(1) > w/2 + .02) | ((X[..., 2] - z).min(1) < -decks.DEEP[w]) | ((X[..., 2] - z).min(1) > -.1))
     return l.buffer(12).bounds, pick
 EDGE = shapely.Polygon([(-3394.1, -293.25), (-3393.5, -292.4), (-3392.6, -291.8), (-3387.8, -291.4), (-3387.8, -291.7), (-3391.9, -292.), (-3392.6, -292.4), (-3393.7, -293.3)])
 take('alcantara', 'footbridge', (-2800, -420, -2600, -200), piece((-2718.7, -304.4, -2.2), 200))
@@ -35,6 +35,6 @@ for p in shapely.get_parts(shapely.union_all([shapely.Polygon(x[:, :2]) for x in
     for v in q: near = left[np.hypot(*(left[:, :2] - v).T) < .06]; z.append(float(near[:, 2].max()) if len(near) else float(land.H(v[:1], v[1:])[0]))
     height = lambda v: z[int(np.argmin(np.hypot(*(q - v).T)))]; patch.append({'edge': q.round(3).tolist(), 'triangles': [[[round(float(a), 3), round(float(b), 3), round(height((a, b)), 3)] for a, b in shapely.get_coordinates(shapely.orient_polygons(k))[:3]] for k in shapely.get_parts(shapely.constrained_delaunay_triangles(p))]})
 (land.HERE/'data/patch.json').write_text(json.dumps(patch)); print('patches', [(round(shapely.Polygon(p['edge']).area, 1), len(p['triangles']), min(v[2] for k in p['triangles'] for v in k), max(v[2] for k in p['triangles'] for v in k)) for p in patch])
-take('junqueira', 'stairs west', (-4240, -520, -4080, -330), piece((-4157, -428, -3.5), 500)); take('junqueira', 'stairs east', (-4600, -480, -4450, -350), piece((-4524, -408, -4), 300))
+take('junqueira', 'stairs west', (-4240, -520, -4080, -330), piece((-4157, -428, -3.5), 500))          # the stairs at (-4524, -408) lie inside our line since 25 December: the page hides them with the ground
 take('rocha', 'dock mouth', (-2270, -620, -2235, -590), lambda X, m: np.hypot(*(m[:, :2] - (-2252, -603)).T) < 9)
 (land.HERE/'data/hide.json').write_text(json.dumps(out)); print({n: len(v) for n, v in out.items()})

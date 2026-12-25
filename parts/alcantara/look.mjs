@@ -5,7 +5,7 @@
 // --root: a trial package instead of the working folder (it is served on its own; walkpage.mjs only knows the working folder)
 import { spawn } from 'node:child_process'; import { existsSync, mkdirSync, readFileSync } from 'node:fs'; import { resolve } from 'node:path'; import { parseArgs } from 'node:util'; import { walkPage } from '../../tools/walkpage.mjs';
 const { values: o, positionals: [only] } = parseArgs({ allowPositionals: true, options: { places: { type: 'string', default: 'rocha,alcantara,docas,bridge,junqueira,maat,cordoaria' }, out: { type: 'string', default: 'parts/alcantara/cache/look' }, walk: { type: 'boolean' }, back: { type: 'boolean' }, root: { type: 'string' } } });
-const read = f => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8')), views = read('views.json'), names = Object.keys(views).filter(n => !only || only.split(',').some(k => n.startsWith(k))), size = { width: 1280, height: 853 };
+const read = f => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8')), views = read(process.env.VIEWS ?? 'views.json'), names = Object.keys(views).filter(n => !only || only.split(',').some(k => n.startsWith(k))), size = { width: 1280, height: 853 };
 if (o.root && !process.argv.includes('--places')) o.places = resolve(o.root).endsWith('without') ? 'vehicles' : 'rocha,alcantara,junqueira';          // r33: docks, bridge, MAAT and Cordoaria are only there from afar
 if (o.root && !existsSync(`${o.root}/city/index.html`)) throw new Error(`no city/index.html in ${o.root}`);
 const PORT = 50000 + process.pid % 8000, server = o.root && spawn('python3', ['tools/serve.py', PORT, resolve(o.root)], { cwd: new URL('../..', import.meta.url).pathname, stdio: 'ignore' }); process.on('exit', () => server?.kill());
@@ -28,7 +28,7 @@ try {
     for (const n of some) { await ready(views[n]); await w.shot(`${o.out}/${n}${kits}.jpg`, views[n].pos, views[n].look, views[n].mm); console.log(n + kits, n, JSON.stringify(await w.run(`city.square.town.spots.all.filter(p => p.up).map(p => p.folder + (p.full ? '*' : ''))`))); }
   }
   else await w.run('window.gaps = []; { let last = performance.now(); (function f() { const n = performance.now(); gaps.push(n - last); last = n; requestAnimationFrame(f); })(); }');
-  if (o.walk) for (const [n, way] of Object.entries(read('ways.json')).filter(([n]) => !only || only.split(',').some(k => n.startsWith(k)))) for (const back of o.back ? [0, 1] : [0]) {
+  if (o.walk) for (const [n, way] of Object.entries(read(process.env.WAYS ?? 'ways.json')).filter(([n]) => !only || only.split(',').some(k => n.startsWith(k)))) for (const back of o.back ? [0, 1] : [0]) {
     const p = back ? [...way].reverse() : way, g = (x, y) => w.run(`city.square.town.spots.ground(${x}, ${y}, 90)?.z ?? -6`), [x0, y0] = p[0]; await w.go([x0, y0, 20], [p[1][0], p[1][1], 20]); for (let i = 0; i < 120 && await w.run(`!city.square.town.spots.ground(${p[1][0]}, ${p[1][1]}, 90)`); i++) await new Promise(r => setTimeout(r, 500)); const z0 = await g(x0, y0); console.log('start', n, 'at', z0.toFixed(2));          // first go there and wait for the place's floor. The page sets a walker down on the LOWEST floor (T.ground in app/around.js): begin a way on the street, never on a deck, and keep legs over a street under 45 m
     await w.go([p[0][0], p[0][1], z0 + 1.62], [p[1][0], p[1][1], z0 + 1.62]); await w.run("city.keys.add('run')"); let ok = true, m, long = 0, where = '';
     for (const [k, [x, y]] of p.slice(1).entries()) {

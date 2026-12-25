@@ -12,6 +12,8 @@ from affine import Affine
 from rasterio.features import rasterize
 from ground import HERE, X0, Y0, NX, NY
 
+PIECE = (HERE / "data/area.json").exists() and "polygon" in json.loads((HERE / "data/area.json").read_text())  # a piece of the rest of Lisbon (small.py)
+
 T0 = time.time()
 say = lambda *a: print(f"{time.time() - T0:5.0f} s", *a, flush=True)
 SUN = np.array(json.loads((HERE.parent / "layout.json").read_text())["sun"]["to_sun_xyz"])
@@ -61,6 +63,7 @@ for f in sorted((HERE / "tiles").glob("*.house")):
     trees.append(np.column_stack([tr[:, :2] / 125 + at, tr[:, 2] / 250 - 20, tr[:, 3:] / 1000]))
 roofs, trees = np.concatenate(roofs), np.concatenate(trees)
 top = heights(roofs, ground)
+np.save(HERE / "cache/roofs.npy", top.astype(np.float32))  # tops of the finished tiles, for known.py
 if (f := HERE.parent / "parts/castle/far.bin").exists():  # the castle throws its shadow as well; layout of the file: parts/castle/far.js
     raw = f.read_bytes()
     n, m, t = struct.unpack("<3I", raw[:12])
@@ -110,6 +113,25 @@ layers = [
     np.round((half(round_)[::4, ::4] * 4).clip(0, 255)).astype(np.uint8),
     np.round(half(nd.uniform_filter(ground, 9))[::4, ::4] + 20).clip(0, 255).astype(np.uint8),
 ]
+# what lies on the ground, 2 m cells: 0 paved, 0.5 bare, 1 grass; tiles.js breaks the edges between them with it. Houses and water do not count: they take the value beside them
+m = np.cross(M["X"][:, 1] - M["X"][:, 0], M["X"][:, 2] - M["X"][:, 0])[:, 2] > 0
+o = np.flatnonzero(m)[np.argsort(M["X"][m][:, :, 2].mean(1), kind="stable")]
+kind_ = rasterize(zip(shapely.polygons(M["X"][o][:, :, :2].astype(float)), (M["K"][o] + 1).tolist()), (NY, NX), transform=PX, dtype=np.uint8)
+names = ["", *INDEX["kinds"]]
+open_ = (kind_ > 0) & (top < ground + 1.5) & (kind_ != names.index("pool"))
+if PIECE:  # nor does a road: grass and paving run on evenly to its kerb
+    open_ &= ~np.isin(kind_, [names.index(k) for k in ("asphalt", "sett", "tram", "rail", "ballast")])
+grows = (kind_ == names.index("green")) * 1.0 + (kind_ == names.index("block")) * 0.5
+if PIECE:  # nobody has bare earth right up to the wall: 2 m of paving along the houses, and rather more than half of the yards paved all over
+    block = kind_ == names.index("block")
+    yards = nd.label(block)[0]
+    lucky = np.random.default_rng(5).random(yards.max() + 1) < 0.6
+    lucky[np.bincount(yards.ravel(), minlength=len(lucky)) > 2500] = False
+    thin = block & ~nd.binary_opening(block, np.ones((5, 5), bool))  # what the map leaves between a road and its pavement
+    grows[block & (nd.binary_dilation(top > ground + 2.2, iterations=2) | lucky[yards] | thin)] = 0
+soft = lambda s: nd.gaussian_filter(np.where(open_, grows, 0).astype(np.float32), s) / np.maximum(nd.gaussian_filter(open_.astype(np.float32), s), 1e-6)
+grown = np.where(nd.gaussian_filter(open_.astype(np.float32), 0.7) > 0.02, soft(0.7), np.where(nd.gaussian_filter(open_.astype(np.float32), 2.0) > 0.001, soft(2.0), 0))
+layers.append((np.round(half(grown) * 15).clip(0, 15) * 17).astype(np.uint8))
 ny, nx = layers[0].shape
 out = b""
 for a in layers:  # difference to the left neighbour, high and low bytes apart

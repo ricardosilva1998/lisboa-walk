@@ -8,4 +8,4 @@ code = [f for f in own['alcantara'] if f.endswith('.js') and not f.endswith('/ne
 assert all((ROOT / f).exists() for f in files) and all(len(v) > 3 for v in own.values())
 for n, mine in own.items():
     rows = [f'{hashlib.sha256((ROOT / f).read_bytes()).hexdigest()[:12]}  {f}' for f in dict.fromkeys(mine + shared)]
-    (ROOT / f'parts/{n}/r34-files.txt').write_text(f'# {n}, on {base.split("/.public")[0]} with the city far-2200. "{n}" goes into app/places.json. The files outside parts/{n}/ are shared by alcantara, rocha and junqueira. junqueira goes in together with maat and belem_river. sha256 (first 12)  file in the repo\n' + '\n'.join(rows) + '\n'); print(n, len(rows), 'files')
+    (ROOT / f'parts/{n}/r34-files.txt').write_text(f'# {n}, on {base.split("/.public")[0]} with the city {os.environ.get("CITY", "far")}. "{n}" goes into app/places.json. The files outside parts/{n}/ are shared by alcantara, rocha and junqueira. junqueira goes in together with maat and belem_river. sha256 (first 12)  file in the repo\n' + '\n'.join(rows) + '\n'); print(n, len(rows), 'files')

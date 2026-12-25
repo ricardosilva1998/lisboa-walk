@@ -5,6 +5,7 @@ import json, math, sys
 import numpy as np, shapely
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
+from shapely import affinity
 from study import HERE
 from simple import houses
 O = json.loads((HERE / 'data/osm.json').read_text()); PLACE = json.loads((HERE / 'data/outline.json').read_text()); F = np.load(HERE / 'cache/floors.npz')
@@ -32,7 +33,7 @@ def outlines():
     return out
 SHOW = {'w98550211', 'w96633762', 'w98618192', 'w98618203', 'w98618262'}      # stand behind a yard or garden, but in full view of the street
 RED = '924340'      # wine red, both palaces alike (photo 31, soft light; 33)
-EXTRA = {'w211288159_5': ((543.31, -358.64), (546.99, -368.27)), 'w211288159_6': ((546.99, -368.27), (560.19, -366.55)), 'w211288192_5': ((560.76, -369.53), (566.35, -379.79)), 'w96322157_5': ((525.17, -561.56), (509.02, -553.67))}      # Travessa do Chao da Feira and Rua da Saudade: sides of slanted houses. Without a front there the tool's square box stood up to 3 m out in the lane, its blank back in the air
+EXTRA = {'w211288159_5': ((543.31, -358.64), (546.99, -368.27)), 'w211288159_6': ((546.99, -368.27), (560.19, -366.55)), 'w211288192_5': ((560.76, -369.53), (566.35, -379.79)), 'w96322157_5': ((525.17, -561.56), (509.02, -553.67)), 'r3310878_5': ((591.55, -356.6), (577.52, -360.16)), 'r3310878_6': ((589.4, -348.95), (591.5, -355.9))}      # Travessa do Chao da Feira and Rua da Saudade: sides of slanted houses. Without a front there the tool's square box stood up to 3 m out in the lane, its blank back in the air
 DEEP = {'w169236801_0': 8.6, 'w211288161_1': 7.2, 'r1391113_2': 8.4, 'w96595233_1': 5.4}      # real depth, for the same reason
 FACTS = {      # by house or by front; heights of floors above the base
     'w98550176': dict(plaster=RED, joinery='white', roof='tile', pitch=4.1, floors=[[4.35, 'lo'], [7.25, 'fr', 'e', 'bars']], dorm=[1, 3, 5, 7, 9, 11], strings=[[6.7, 6.95]], wear=.35, age='patches', trades='cCcaCccaCcCc'),      # photos 31, 111, 112
@@ -47,11 +48,11 @@ FACTS = {      # by house or by front; heights of floors above the base
     'w98618263': dict(plaster='b8684a', ground='plaster', upper=4, pitch=2.45, joinery='white', rail='iron', wear=.4), 'w98618208': dict(plaster='d6945a', ground='plaster', upper=3, pitch=2.3, floors=[[4.7, 'lo'], [7.5, 'lo'], [10.3, 'lo']], dorm=[1, 2, 3, 4], joinery='white', wear=.45, age='patches'), 'w98618198': dict(plaster='e8e6df', upper=3), 'w98618186': dict(plaster='e6d7a8'),      # photo 1111 (2017) and 325 (March 2022): orange, brown-red; photo 39 (2025) shows them painted pink and salmon later
     'w98618174': dict(plaster='e7e5de', wear=.55, age='damp'), 'w98618180': dict(plaster='e7e5de', wear=.12, age='damp'), 'w96322165': dict(plaster='d9d6c6', upper=3, tiles=[2, '4f8069'], wear=.4, age='streaks'), 'w98618249': dict(plaster='e3d9c0', wear=.6, age='patches'), 'w98618262': dict(plaster='d8b48c', wear=.55, age='patches'), 'w98618217': dict(plaster='e6e2d6', wear=.6, age='damp'), 'w98618199': dict(plaster='dfd3b6', wear=.6, age='patches'), 'w98550184': dict(plaster='e6e4dc', upper=2, wear=.5, age='patches'), 'w98550212': dict(plaster='ece9e0', upper=2, joinery='green', age='fresh'),      # photos 35, 91: white
     'r1391113': dict(plaster='e9e6de', upper=2, joinery='white', pitch=3.6, trades='xhxxx', age='fresh', wear=.15), 'w98618192': dict(plaster='e0cd9c', upper=4, joinery='white', pitch=3.7, trades='xxhxx', wear=.35), 'w98618203': dict(plaster='e4ddc9', upper=1, pitch=3.8, trades='xhx'),
-    'r3310878': dict(plaster='d9b98a', upper=3, pitch=3.5, trades='xhx', wear=.4), 'w96322148': dict(plaster='e3d3a2', upper=5), 'w96322144': dict(plaster='e7e3d8', upper=4), 'w96322157': dict(plaster='ebe8df', joinery='brown', upper=3), 'w96633772': dict(plaster='ecd9a0', upper=5), 'w98618222': dict(plaster='d7b07c', upper=4),      # 325: yellow house
+    'r3310878_6': dict(lane=True, shops=[[2.46, 2.6, 3.0, 'shutter'], [5.45, 1.25, 2.75, 'house']]), 'r3310878': dict(plaster='d9b98a', upper=3, pitch=3.5, trades='xhx', wear=.4), 'w96322148': dict(plaster='e3d3a2', upper=5), 'w96322144': dict(plaster='e7e3d8', upper=4), 'w96322157': dict(plaster='ebe8df', joinery='brown', upper=3), 'w96633772': dict(plaster='ecd9a0', upper=5), 'w98618222': dict(plaster='d7b07c', upper=4),      # 325: yellow house
     'w96322164': dict(plaster='e9e0c6', upper=5), 'w96322167': dict(plaster='dfb9a0', upper=3), 'w96322179': dict(plaster='e8e6df', upper=4, tiles=[2, '3c5aa8']), 'w96322146': dict(plaster='d9c08a', upper=5), 'w96322175': dict(plaster='dfa58c', joinery='green', upper=5), 'w96322155': dict(plaster='a9c0cf', upper=4, tiles=[1, '6d86b8']), 'w96595233': dict(plaster='e6dcc0', upper=4), 'w96595233_0': dict(z=[25.15, 25.15, 25.1, 24.6, 22.95, 22.62, 22.3, 22.15, 22.05]),      # its side lane: the simple city's step there is one spike, 2 m too high
    
     # Chao da Feira up to the castle gate: kinds and colours of 01 Rua do Chao da Feira.jpg and Lisbon, the Rua do Chao da Feira.JPG (Commons; ochre low house with green doors under a mansard, orange house, blue tiles, white); which house is which is a guess
-    'w211288159': dict(plaster='e8e6df', tiles=[2, '4a6a9c'], joinery='white', wear=.35, age='streaks'), 'w211288161': dict(plaster='d9bd72', joinery='green', roof='mansard', upper=1, dorm=[0, 1, 2], pitch=2.6, wear=.6, age='patches'), 'w98661517': dict(plaster='e6cf96', joinery='green', upper=1, wear=.55, age='damp'), 'w98661506': dict(plaster='d8984c', joinery='green', wear=.5, age='patches'), 'w98661523': dict(plaster='ead98e', joinery='white', wear=.35, age='streaks'), 'w98661509': dict(plaster='e9e6de', wear=.45, age='damp'),
+    'w211288159': dict(plaster='e8e6df', tiles=[2, '4a6a9c'], joinery='white', wear=.35, age='streaks'), 'w211288161': dict(plaster='d9bd72', joinery='green', roof='mansard', upper=1, dorm=[0, 1, 2], pitch=2.6, wear=.6, age='patches'), 'w98661517_0': dict(top=71.16), 'w98661517_1': dict(top=71.16), 'w98661517': dict(plaster='e6cf96', joinery='green', upper=1, wear=.55, age='damp'), 'w98661506': dict(plaster='d8984c', joinery='green', wear=.5, age='patches'), 'w98661523': dict(plaster='ead98e', joinery='white', wear=.35, age='streaks'), 'w98661509': dict(plaster='e9e6de', wear=.45, age='damp'),
     # the way up from Largo de Santa Luzia: no photo, Alfama's usual colours, no two neighbours alike
     'w1435675124': dict(plaster='d79f88', joinery='white', wear=.5, age='patches'), 'w98550242': dict(plaster='b9cad0', joinery='white', wear=.4, age='streaks'), 'w98550215': dict(plaster='e4c878', joinery='green', wear=.45, age='patches'), 'w244882169': dict(plaster='ece9e0', joinery='green', wear=.55, age='damp'), 'w98550223': dict(plaster='dcae7c', joinery='brown', wear=.5, age='streaks'), 'w211288168': dict(plaster='ebe8de', joinery='green', wear=.6, age='damp'), 'w211288192': dict(plaster='c88a70', joinery='white', wear=.45, age='patches'), 'w96633762': dict(plaster='c9cdb8', joinery='brown', wear=.45, age='streaks'),
 }
@@ -92,6 +93,8 @@ def shell(H, P, out):
         if k in SPECIAL: continue
         t, kind, _ = H[k]; mine = [(np.array(f['a']), np.array(f['b'])) for f in out if f['id'].rsplit('_', 1)[0] == k]; keep = np.ones(len(t), bool)
         for a, b in mine: d = (b - a)/np.hypot(*(b - a)); o = np.array([d[1], -d[0]]); q = (t[:, :, :2] - a) @ o; s = (t[:, :, :2] - a) @ d; keep &= ~((np.abs(q) < .7).all(1) & (kind == 0) & (s.mean(1) > -.5) & (s.mean(1) < np.hypot(*(b - a)) + .5))
+        if k == 'r3310878':      # behind the portal of view.py fradique(): the house's own bare face stood in the covered way
+            import zones; q = zones.FRADIQUE; e = np.array(q['east']); d = e - q['west']; d /= np.hypot(*d); s = (t[:, :, :2] - e) @ d; keep &= ~((s > -1.6).all(1) & (np.abs((t[:, :, :2] - e) @ np.array([-d[1], d[0]])) < 9).all(1) & (kind == 0))
         t = t.copy(); lift = .9 if mine else 0; t[:, :, 2] -= lift; c = FACTS.get(k, {}).get('plaster', 'ddd5c2'); wall = [(int(c[i:i + 2], 16)/255)**2.2*.9 for i in (0, 2, 4)]; T.append(t[keep]); C.append(np.where((kind == 1)[:, None], (.33, .125, .07), np.where((kind == 2)[:, None], (.38, .36, .33), wall))[keep])
     np.savez_compressed(HERE / 'cache/shell.npz', T=np.concatenate(T).astype('f4'), C=np.concatenate(C).astype('f4'))
 def fronts(show=False):
@@ -125,7 +128,7 @@ def fronts(show=False):
             new, cut, facts = SPLIT[f['id']]; a, b = np.array(f['a']), np.array(f['b']); m = [round(float(v), 2) for v in a + (b - a)*cut]; at = lambda t0, t1: [round(float(v), 2) for v in np.interp(np.linspace(t0, t1, 9), np.linspace(0, 1, 9), f['z'])]; assert math.dist(a, b) > 25, f['id'] + ': no longer the long front'
             fr = [q for q in fr if q is not f] + [{**f, 'b': m, 'z': at(0, cut)}, {**f, 'id': k + new, 'a': m, 'z': at(cut, 1), **facts}]
         for i, (a, b) in EXTRA.items():
-            if i.rsplit('_', 1)[0] == k: fr.append({**{q: v for q, v in fr[0].items() if q not in ('corner', 'deep')}, 'id': i, 'a': list(a), 'b': list(b), 'z': outside(a, b), 'depth': 9.})
+            if i.rsplit('_', 1)[0] == k: fr.append({**{q: v for q, v in fr[0].items() if q not in ('corner', 'deep')}, 'id': i, 'a': list(a), 'b': list(b), 'z': outside(a, b), 'depth': 9., **FACTS.get(i, {})})
         for f in fr:
             for g in fr:
                 if f is not g and np.hypot(*(np.array(f['b']) - g['a'])) < .4:
@@ -155,6 +158,8 @@ def main(show=False):
     for k in PLACE['houses']:
         if k in P and k not in {'w98550247', 'w1567237101', 'c4700504010001', 'c4700504011001'}:
             q = H[k][0].reshape(-1, 3); r = shapely.geometry.polygon.orient(P[k][0].simplify(.12)).exterior.coords; W += [[*(round(v, 2) for v in (*b, *a)), round(float(q[:, 2].min()) - 1, 1), round(float(q[:, 2].max()), 1)] for a, b in zip(r, r[1:])]
+    import zones; q = zones.FRADIQUE; way = LineString([q['west'], q['east']]); way = affinity.scale(way, 1.15, 1.15).buffer(q['half'], cap_style='flat'); n = len(W)      # the covered way to Patio de Dom Fradique is open at both ends
+    W = [w if not LineString([w[:2], w[2:4]]).intersects(way) else [*(round(v, 2) for v in (*g.coords[0], *g.coords[-1])), *w[4:]] for w in W for g in (lambda r: getattr(r, 'geoms', [r]))(LineString([w[:2], w[2:4]]).difference(way)) if not g.is_empty]; assert len(W) >= n
     from place import world, local
     n = len(W); W = [w for w in W if not all(.8 < u < 1.2 and -2.3 < v < 6.6 for u, v in (local(*w[:2]), local(*w[2:4])))]; assert len(W) < n, 'the Se no longer closes its porch: look at the outline'      # the porch of the Se is open: arch, side walls, funnel to the door (se.py)
     c = 2.18; q = [world(*v) for v in ((.98, -2.14), (.98, c - 3.45), (6.95, c - 3.45), (9.2, c - 1.8), (9.2, c + 1.8), (6.95, c + 3.45), (.98, c + 3.45), (.98, 6.46))]; W += [[*(round(v, 2) for v in (*e, *f)), 5.5, 34.7] for e, f in zip(q, q[1:])]

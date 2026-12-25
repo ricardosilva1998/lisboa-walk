@@ -1,0 +1,12 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
+// The top of the station's stair, as somebody sees it who wants to go up: does E still work there, is the way on closed? OUT=<pictures> ROOT=<site> python3 tools/slot.py --pics node parts/metro_trial/top.mjs
+import './macbook.mjs';      // CHROME: draws on the MacBook
+import assert from 'node:assert'; import { open, until, sleep, shot, URL0 } from '../sky/usability/lib.mjs';
+const { b, p } = await open(), took = async () => { await p.evaluate(() => { delete window.metroTook; }); await p.keyboard.press('e'); assert(await until(p, () => window.metroTook !== undefined, 60000) >= 0, 'E did nothing'); return p.evaluate(() => metroTook); };
+await p.setViewportSize({ width: 1280, height: 800 }); await p.goto(URL0, { waitUntil: 'commit' }); assert(await until(p, () => window.menu?.open && menu.screen == 'start' && window.walk && !document.querySelector('.loading'), 200000) >= 0, 'no start screen');
+await p.evaluate(() => document.querySelector('#lisboa-menu').shadowRoot.querySelector('[data-do=play]').click()); assert(await until(p, () => !menu.open, 200000) >= 0, 'never landed'); await p.mouse.click(640, 400); await sleep(800); await p.keyboard.press('Enter');
+await p.evaluate(() => walk.land({ x: 40.4, y: -19.3, look: [40.4, -10, .2] })); await sleep(2500); console.log('down ms', await took()); await sleep(1500);
+for (const [n, s] of [['1-from-the-hall', { x: 10016, y: 0, z: -3.9, look: [10003, 0, .6] }], ['2-half-way', { x: 10007, y: 0, z: -1.9, look: [10000, 0, 1.8] }], ['3-top', { x: 10002, y: 0, z: .1, look: [9995, 0, 2.6] }]]) { await p.evaluate(s => walk.land(s), s); await sleep(1500); await shot(p, n); }
+await p.keyboard.down('w'); await sleep(3000); await p.keyboard.up('w'); const x = await p.evaluate(() => walk.at()[0]); console.log('walked on as far as', x.toFixed(2)); await sleep(500); await shot(p, '4-as-far-as-it-goes');
+const up = await took(); await sleep(1500); await shot(p, '5-up'); const at = await p.evaluate(() => walk.at()); console.log('up ms', up, 'at', at.map(v => +v.toFixed(1)).join(), 'page errors', JSON.stringify(p.errs.filter(e => !e.startsWith('NAV'))));
+assert(x > 10000.2 && x < 10001, 'the way on is not closed'); assert(at[0] < 100, 'not up'); assert.deepEqual(p.errs.filter(e => !e.startsWith('NAV')), []); console.log('OK'); await b.close(); process.exit(0);

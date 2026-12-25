@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { lay, shade } from '../ground/lay-next.js';
 import { addRows } from '../chiado/rows.js';
+import { rest } from '../ground/rest.js';
 import { spread } from '../ground/strew.js';
 import { LISTS } from '../ground/baixa.js';
 import { clothe } from '../walls/surfaces.js';
@@ -31,9 +32,9 @@ export const cross = (place, furnished, also) => async (scene, kit) => {      //
   const json = async p => { const r = await fetch(new URL(`../${place}/${p}`, import.meta.url)); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); }, FLOOR = new RegExp(`^${place}_floor_(asphalt|sett|calcada|steps)`);
   const [{ outline }, houses, walls, far] = await Promise.all([json('place.json'), json('data/houses.json'), json('data/walls.json'), kit.load(`${place}/floor.glb`, grey)]);
   const kinds = {}; far.traverse(o => { if (o.isMesh && FLOOR.test(o.material.name)) kinds[o.material.name] = FLOOR.exec(o.material.name)[1]; });
-  const rows = houses.length ? addRows(scene, houses, { street: 9, wear: 1, windows: /^cross_/.test(place) ? 9 : undefined /* from afar with frames and rooms: our corner house opposite the lift was a blank box beside Rua Áurea (review, 24 December) */, roofs: await json('data/roofs.json') }) : null, ground = kit.floor(far, FLOOR, kinds); scene.add(far);
+  await rest(); const rows = houses.length ? addRows(scene, houses, { street: 9, wear: 1, windows: /^cross_/.test(place) ? 9 : undefined /* from afar with frames and rooms: our corner house opposite the lift was a blank box beside Rua Áurea (review, 24 December) */, roofs: await json('data/roofs.json') }) : null; await rest(); const ground = kit.floor(far, FLOOR, kinds); scene.add(far); await rest();
   const shops = rows && /^cross_/.test(place) ? shopfaces(rows, kit.defines) : null; if (shops) rows.far.add(shops);      // shown and hidden with the simple houses
-  const all = furnished ? await json('data/things.json') : [], list = all.filter(t => t[0] !== 'lamp'), props = list.length ? await kit.load('props/cafe_baixa.glb') : null, things = props && stand(props, list); if (things) scene.add(things);
+  const all = furnished ? await json('data/things.json') : [], list = all.filter(t => t[0] !== 'lamp'), props = list.length ? await kit.load('props/cafe_baixa.glb') : null; await rest(); const things = props && stand(props, list); if (things) scene.add(things);
   for (const [kind, x, y, z, turn] of all) if (kind === 'lamp') rows.spot('lamp', x, y, z, turn);
   const worn = g => { if (place === 'cross_vitoria') clothe(g, place); /* dirt on the church */ return lay(g, { outline, walls: [...(rows?.walls ?? []), ...walls.map(w => ({ ax: w[0], ay: w[1], bx: w[2], by: w[3] }))], only: /_floor_(asphalt|sett|calcada(_\w+)?)$/ }); };      // as Rua Áurea south beside it
   const paved = /^cross_/.test(place) ? await kit.load(`${place}/part.glb`, { dress: worn }) : null; if (paved) { scene.add(paved); far.visible = false; }      // the real floor from the start (1,000 to 10,000 triangles): only the two nearest places are shown in full, and one stood on bare grey in the middle of Assunção (24 December). Not for Áurea south and Douradores, which use this code too and were tested with the bare one

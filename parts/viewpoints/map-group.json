@@ -1,0 +1,9 @@
+[
+{"name": "Miradouro de Santa Catarina", "folder": "santa_catarina", "at": [-826, -227], "stand": [-826, -227], "look": [-900, -420, 10], "icon": "view", "group": "Viewpoints", "show": "online"},
+{"name": "Miradouro de São Pedro de Alcântara", "folder": "sao_roque", "at": [-350, 270], "stand": [-350, 270], "look": [200, 100, 60], "icon": "view", "group": "Viewpoints", "show": "online"},
+{"name": "Castelo de São Jorge", "folder": "castle", "at": [440, -240], "stand": [440, -240], "look": [180, -520, 52], "icon": "view", "group": "Viewpoints", "show": "online"},
+{"name": "Miradouro da Senhora do Monte", "folder": "monte", "at": [721.5, 379.5], "stand": [721.5, 379.5], "look": [640, 300, 80], "icon": "view", "group": "Viewpoints", "show": "when parts/monte is packed"},
+{"name": "Miradouro da Graça", "folder": "graca", "at": [730.4, 48], "stand": [730.4, 48], "look": [640, 20, 62], "icon": "view", "group": "Viewpoints", "show": "when parts/graca is packed"},
+{"name": "Miradouro das Portas do Sol", "folder": "alfama", "at": [701, -412], "stand": [701, -412], "look": [800, -430, 38], "icon": "view", "group": "Viewpoints", "show": "when parts/alfama is packed"},
+{"name": "Miradouro de Santa Luzia", "folder": "alfama", "at": [684, -462], "stand": [684, -462], "look": [800, -500, 30], "icon": "view", "group": "Viewpoints", "show": "when parts/alfama is packed"}
+]
