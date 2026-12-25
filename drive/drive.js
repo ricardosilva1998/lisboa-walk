@@ -204,7 +204,8 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.045, .045, .048), scraped); rough
       [w, h] = [(size.x * wide * near) / 2, (size.y * wide * near) / 2],
       cam = new THREE.PerspectiveCamera(),
       pixels = side === 'inside' ? 640 : 400,
-      target = new THREE.WebGLRenderTarget(pixels, Math.round((pixels * size.y) / size.x), { type: THREE.HalfFloatType, samples: 4 });
+      high = Math.round((pixels * size.y) / size.x),
+      target = new THREE.WebGLRenderTarget(pixels, high, { type: THREE.HalfFloatType, samples: 4, depthTexture: new THREE.DepthTexture(pixels, high, THREE.FloatType) }); // the same depth format as the page's picture, or the card builds every shader once more
     cam.matrixAutoUpdate = false;
     cam.far = 600;
     // three.js calls this again when the page keeps its depth reversed, and would put an ordinary lens in its place: then our own bonnet stands in the mirror

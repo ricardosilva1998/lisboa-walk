@@ -4,9 +4,14 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert';
 import { parseArgs } from 'node:util';
+import { execFileSync } from 'node:child_process';
+import { inHouse } from './zonecheck-rules.js';
 import { walkPage } from './walkpage.mjs';
-const { values: o } = parseArgs({ options: { test: { type: 'boolean' }, place: { type: 'string' }, places: { type: 'string' }, out: { type: 'string' }, views: { type: 'string', default: '24' } } });
+const { values: o } = parseArgs({ options: { test: { type: 'boolean' }, houses: { type: 'string' }, place: { type: 'string' }, places: { type: 'string' }, out: { type: 'string' }, views: { type: 'string', default: '24' } } });
 if (o.test) { (await import('./zonecheck-rules.js')).test(assert); console.log('ZONECHECK RULES OK'); process.exit(0); }
+const root = new URL('..', import.meta.url).pathname;
+const housed = found => { const at = found.filter(f => f.bad && (f.kind === 'gap' || f.kind === 'nofloor')).flatMap(f => [f.from, f.to]); return at.length ? inHouse(found, JSON.parse(execFileSync('uv', ['run', '-q', '--with', 'numpy', '--with', 'shapely', 'python', 'tools/houses.py'], { cwd: root, input: JSON.stringify(at), maxBuffer: 1e8 })), JSON.parse(readFileSync(join(root, 'far/cache/ways.json')))) : []; };
+if (o.houses) { const f = JSON.parse(readFileSync(o.houses)).seams.found, out = housed(f); console.log(`${out.length} of ${f.filter(q => q.bad).length} faults run inside mapped houses`); for (const i of out) console.log(' ', f[i].kind, f[i].next, f[i].from.map(Math.round).join(), 'to', f[i].to.map(Math.round).join()); process.exit(0); }      // --houses report.json: an old report, without a browser
 const report = { failed: {} }, save = () => writeFileSync(join(o.out, 'report.json'), JSON.stringify(report, null, 1));
 const w = await walkPage(o.places, { site: process.env.WALK, say: t => console.log(t) }), name = JSON.stringify(o.place);
 const ask = (file, call) => w.run(`import('/tools/${file}').then(m => m.${call})`);
@@ -16,6 +21,7 @@ try {
     const r = await ask('seams.js', `measure(${name}, t => console.log(t))`);
     report.seams = r; save();      // kept even if the look for walls fails
     for (const i of await ask('zonecheck.js', `walls(${name}, ${JSON.stringify(r.found)})`)) Object.assign(r.found[i], { bad: false, wall: true });
+    try { for (const i of housed(r.found)) Object.assign(r.found[i], { bad: false, wall: true, house: true }); } catch (e) { console.log('mapped houses not read, nothing excused:', String(e.message).split('\n')[0]); }
     for (const [i, f] of r.found.filter(f => f.bad).slice(0, 6).entries()) { f.picture = `border-${i + 1}-${f.kind}.jpg`; await w.shot(join(o.out, f.picture), f.camera.pos, f.camera.look); }
     report.seams = r;
   });

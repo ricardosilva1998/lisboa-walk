@@ -1408,6 +1408,8 @@ def plane(tri, p):  # height of triangle tri's plane at p
     A, z = V[F[tri]], zv[F[tri]]
     u, v, w = A[:, 1] - A[:, 0], A[:, 2] - A[:, 0], p - A[:, 0]
     d = u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]
+    w[np.abs(d) < 1e-6] = 0  # a triangle that is a line: the height of its first corner
+    d[np.abs(d) < 1e-6] = 1
     s, t = (w[:, 0] * v[:, 1] - w[:, 1] * v[:, 0]) / d, (u[:, 0] * w[:, 1] - u[:, 1] * w[:, 0]) / d
     return z[:, 0] + s * (z[:, 1] - z[:, 0]) + t * (z[:, 2] - z[:, 0])
 
@@ -1687,6 +1689,7 @@ S_ = {i: [label_of(i), T[i].get("highway") or T[i].get("railway"), sorted(where[
     )
 )
 stands(T, L, A)
+assert np.isfinite(X).all(), "corners without a height"
 np.savez_compressed(HERE / "cache/mesh.npz", X=X[:GROUND], K=KK[:GROUND], O=OO[:GROUND], names=np.array(names), tube=X[GROUND:], tube_kind=KK[GROUND:])
 say(len(index), "tiles,", round(total / 1e6, 2), "MB,", len({s[0] for s in S_.values()}), "street names")
 assert (~edge).sum() == 0 and abs(covered - want) < 50, "the ground has holes"

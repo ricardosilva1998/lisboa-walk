@@ -295,6 +295,18 @@ if PIECE:
             rows.append((f"{rows[i][0]}+{n}", *rows[i][1:]))
         many += bool(more_)
     say(many, "blocks of several heights cut into steps")
+    i = 0
+    while i < len(geo):  # a hall or canopy longer than a tile can hold (tile + 143 m): in halves
+        x0_, y0_, x1_, y1_ = geo[i].bounds
+        if max(x1_ - x0_, y1_ - y0_) > 250:
+            half = shapely.box(x0_, y0_, (x0_ + x1_) / 2, y1_) if x1_ - x0_ > y1_ - y0_ else shapely.box(x0_, y0_, x1_, (y0_ + y1_) / 2)
+            first_, *more_ = [q for g in (shapely.intersection(geo[i], half), shapely.difference(geo[i], half)) for q in shapely.get_parts(g) if q.geom_type == "Polygon" and q.area > 6]
+            geo[i] = first_
+            for n, g in enumerate(more_, 1):
+                geo.append(g)
+                rows.append((f"{rows[i][0]}+h{n}", *rows[i][1:]))
+        else:
+            i += 1
 geo = np.array(geo)
 
 # ---------- what the laser sees inside each outline

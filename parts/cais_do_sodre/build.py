@@ -6,7 +6,7 @@ python3 tools/slot.py blender -b --factory-startup -P parts/cais_do_sodre/build.
 import importlib, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from base import *
-ALL = ['ground', 'station', 'market', 'pink', 'duke', 'things']
+ALL = ['ground', 'station', 'market', 'pink', 'duke', 'things', 'palace', 'ware', 'port', 'kiosk']
 def main():
     only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None; b = Build(only or 'place'); mods = []
     for n in [only] if only else [n for n in ALL if (HERE / f'{n}.py').exists()]:

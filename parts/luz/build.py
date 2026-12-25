@@ -55,12 +55,12 @@ def blocks():          # closed concrete blocks between the glass bays, with lou
             add('n', 'lamp', np.concatenate([box(f + t*x + u*.12, t, .3, .2, z + 3., z + 3.12) for x in (-w*.33, w*.33)]), (1., .9, .7))
 def shell_out():          # rim, underside of the upper tier, front, posts
     for g, l in ((R.grid(4, *HEADS), 'n'), (R.grid(1), 'f')):
-        t = top(g); r = rim(g); free = ~R.inside(g, HEADS); add(l, 'paint', R.sweep(g, [(r, t - .8), (r, t + 1.5), (r + .3, t + 1.5), (r + .3, t - 1.5)]), (.72, .72, .70)); 
+        t = top(g); r = rim(g); free = ~R.inside(g, HEADS); add(l, 'paint', R.sweep(g, [(r, t - .8), (r, t + 1.5), (r + .3, t + 1.5), (r + .3, t - 1.5)] + [(r - .1, t - 1.5), (r - .1, t - .5)]*(l == 'n')), (.72, .72, .70))          # near: closed below, the rows end behind it
         if l == 'f': add(l, 'concrete', R.sweep(g, [(r + .3, t - 1.5), (24., UP0 + (24 - 18.5)/.8*RISE - 1.6)]), (.40, .39, .36))
         else:          # the rows seen from below
             for (d0, d1, h), (_, _, h1) in zip(up.rows, up.rows[1:] + [(0, 0, up.rows[-1][2] + RISE)]):
                 if d0 < 23.2: continue
-                a, b = np.minimum(d0, r + .3), np.minimum(d1, r + .3); add('n', 'concrete', R.sweep(g, [(b, h1 - .6), (b, h - .6)], (a[:-1] < b[:-1] - .05) & (free | (d0 > 28.5))), (.46, .45, .42)); add('n', 'concrete', R.sweep(g, [(b, h - .6), (a, h - .6)], (a[:-1] < b[:-1] - .05) & (free | (d0 > 28.5))), (.34, .33, .305))
+                a, b = np.minimum(d0, r + .1), np.minimum(d1, r + .1); add('n', 'concrete', R.sweep(g, [(b, h1 - .6), (b, h - .6)], (a[:-1] < b[:-1] - .05) & (free | (d0 > 28.5))), (.46, .45, .42)); add('n', 'concrete', R.sweep(g, [(b, h - .6), (a, h - .6)], (a[:-1] < b[:-1] - .05) & (free | (d0 > 28.5))), (.34, .33, .305))
         f = front(g); z = zg(g); k = R.inside(g, outs); 
     g = R.grid(4); q = R.pt(g, rim(g), 0); t = top(g); [wall(q[i], q[i + 1], t[i] - 1, t[i] + 1.8) for i in range(len(g) - 1)]
     teeth = np.arange(0, N, .1); r, t = rim(teeth), top(teeth); add('n', 'dark', np.concatenate([box(R.pt(s, a + .15, 0), R.out(s), .34, .28, b + .35, b + 1.52) for s, a, b in zip(teeth, r, t)]), (.16, .16, .16))

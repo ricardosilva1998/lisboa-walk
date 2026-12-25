@@ -8,6 +8,7 @@ export const TURN = { 736: 3300, 728: 2560, 759: 2700 }; // buses drive a loop: 
 const NAMES = { '28_west': '28 Prazeres', '28_east': '28 Martim Moniz', 12: '12 Martim Moniz', 25: '25 Pç. Figueira', 736: ['736 Odivelas', '736 Cais do Sodré'], 759: ['759 Estação Oriente', '759 Restauradores'] };
 export const title = (line, s) => { const n = NAMES[line] ?? line; return Array.isArray(n) ? n[s < TURN[line] ? 0 : 1] : n; };
 const EYE = 1.62, PACE = 1.3; // the eye of who stands; metres a second inside, twice that with Shift
+const PATIENT = 4; // seconds a vehicle stands before somebody until they are told
 const REACH = 10, STOP = 11, LANE = 2.4; // metres: from a standing vehicle to who gets on, from a stop to who waits there (each of them gets on too); beside it, in a lane without room for a point outside its door
 const NEVER = ['pool', 'block', 'rail', 'ballast', 'tram_up', 'stone'], ROAD = /asphalt|sett|tram|grass|green/; // kinds of ground: nobody can stand there; not where one gets off if there is pavement
 
@@ -102,6 +103,8 @@ export function riding({ all, run, tick, pose, ready }) {
       return all.some((o) => { if (!o.p || o.t.line !== line || o.t.stands > 0) return false; const left = i ? (((stop - o.t.s) % i) + i) % i : stop - o.t.s; if (left < .1 || left > 40) return false;
         for (let d = 0; d < Math.min(25, left + 4); d += .5) { const [a, b] = T.at(o.t.s + front + d); if (Math.hypot(a - x, b - y) < 1.8) return true; } return false; }); // 1.8: half a vehicle, half a person, and what the nose swings out in a bend
     },
+    // one that has stood for more than PATIENT seconds before who stands at x, y, or before the car: { n: '28', car, seconds, at: the middle of its nose }, or null. 15 m from its nearest side. Both would wait for ever
+    held(x, y) { const o = all.find((o) => o.p && o.t.waits > PATIENT && seen(o, x, y).far < 15); return o ? { n: title(o.t.line, o.t.s).split(' ')[0], car: o.t.car, seconds: o.t.waits, at: side(o, tracks[o.t.line].size.front, 0) } : null; },
     // the line of one that drives by, close enough to be noticed: '28', or null
     passing(x, y) { const o = all.find((o) => can(o) && o.t.v > 1 && seen(o, x, y).far < 25); return o ? title(o.t.line, o.t.s).split(' ')[0] : null; },
     // one right beside somebody at a stop that cannot be got on: { name, left: it has just been there, or drives another way }. null: none, or it still comes to this stop

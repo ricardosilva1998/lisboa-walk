@@ -11,6 +11,7 @@ if '--city' in sys.argv or not CITY.exists():
     shutil.rmtree(CITY, ignore_errors=True); [shutil.copytree(ROOT / 'far' / d, CITY / d, ignore=shutil.ignore_patterns('.*')) for d in ('tiles', 'data')]; [shutil.copyfile(ROOT / 'far' / f, CITY / f) for f in [g.name for g in (ROOT / 'far').glob('*.js')]]
 if SITE.exists(): shutil.rmtree(SITE)
 shutil.copytree(CITY, SITE / 'far')
+for d in re.findall(r"'/(far-\w+)/'", (SITE / 'far/tiles.js').read_text()): shutil.copytree(ROOT / d, SITE / d, ignore=shutil.ignore_patterns('.*'))      # the small cities tiles.js names (Luz, Alvalade); one that is missing stops the build
 def source(part):      # without brand names, when its team exports such a file
     f = ROOT / 'parts' / served(part); g = f.with_name(f.stem + '_public.glb'); return g if g.exists() else f
 def served(part): return part + '.glb' if '/' in part else part + '/part.glb'

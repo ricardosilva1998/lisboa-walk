@@ -23,7 +23,7 @@ const bar = (x) => Math.abs(x - .5) * BARS.step < BARS.thick / 2 ? 1 : 0;
 
 // Walls: the kerb's picture 2.4 m wide looked like marble from across the street (Praca da Alegria, 25 December). So: a third of its spots, laid in courses of .36 m with joints and a tone for each stone; joints fade out before they flicker
 const COURSES = `{ vec2 q = vMapUv * 2.4 / vec2(.78, .36), w = fwidth(q); /* before the shift of each course, which jumps */ float row = floor(q.y); q.x += .37 * mod(row * 1.7, 2.3) + .12 * sin(row * 5.1); vec2 cell = vec2(floor(q.x), row), e = abs(fract(q) - .5); float r = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
-    float j = max(smoothstep(.5 - .013 - w.x, .5 - .013 + w.x, e.x), smoothstep(.5 - .026 - w.y, .5 - .026 + w.y, e.y)) * (1. - smoothstep(.12, .45, max(w.x, w.y)));
+    float j = max(smoothstep(.5 - .006 - w.x, .5 - .006 + w.x, e.x), smoothstep(.5 - .013 - w.y, .5 - .013 + w.y, e.y)) * (1. - smoothstep(.12, .45, max(w.x, w.y)));
     diffuseColor.rgb = mix(diffuse * vColor.rgb * vec3(.581, .516, .447), diffuseColor.rgb, .32) * (.86 + .24 * r) * mix(vec3(1.), vec3(1.03, 1., .94), fract(r * 7.)) * (1. - .42 * j); }`;
 const CALM = 'diffuseColor.rgb = mix(diffuse * vColor.rgb * vec3(.581, .516, .447), diffuseColor.rgb, .45);';      // steps and copings: under half of the picture's blue and pink spots
 /** Materials of the kit. own: { stone, paving, wall, side, iron } as [r, g, b] (multiplies the picture) or a finished material. */

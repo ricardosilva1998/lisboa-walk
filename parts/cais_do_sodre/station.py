@@ -492,7 +492,7 @@ def age(ob, cell, grime=()):
     """Quieter than the ruin's weathering: smooth old plaster with slow clouds; the rain streaks are stain(). grime: bands (from z, to z, strength) under ledges, darkest at the top (market.py)."""
     from mathutils import Vector, noise
     if FAR: return
-    keep, carmo.noise = carmo.noise, type('N', (), dict(noise=staticmethod(lambda p: 0)))             # its cutting of big faces without its clouds
+    merge(ob); keep, carmo.noise = carmo.noise, type('N', (), dict(noise=staticmethod(lambda p: 0)))             # its cutting of big faces without its clouds
     try: carmo.weather(ob, cell)
     finally: carmo.noise = keep
     me = ob.data; a = me.color_attributes['Col']; c = np.empty(len(me.vertices) * 4, np.float32); a.data.foreach_get('color', c); c = c.reshape(-1, 4); n = noise.noise
@@ -524,7 +524,7 @@ def cheeks():
 WALLS = walls() + cheeks()
 def pieces(b):
     own(b)
-    for n, fs, cell in (('front', (middle, tops), .9), ('blocks', (lambda m: block(m, -BLOCK, False), lambda m: block(m, BLOCK, True)), 1.), ('wings', (wings,), 1.6)): age(b.piece('station_' + n, *map(place, fs), weather=False), cell)
+    for n, fs, cell in (('front', (middle, tops), 1.5), ('blocks', (lambda m: block(m, -BLOCK, False), lambda m: block(m, BLOCK, True)), 1.6), ('wings', (wings,), 2.6)): age(b.piece('station_' + n, *map(place, fs), weather=False), cell)
     b.piece('station_halls', place(halls), place(metro), cell=6.)
     if not FAR: b.piece('station_poles', place(poles), cell=0, lightmap=False)
     w = math.degrees(math.atan2(-(B[0] - A[0]), B[1] - A[1])); b.copies('station_mosaic', mosaic, [(*world(-.22, s * BLOCK), -2.095, w) for s in (-1, 1)], weather=False)

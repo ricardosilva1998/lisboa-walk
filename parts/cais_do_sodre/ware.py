@@ -10,7 +10,7 @@ H = [((-698.45, -750.65), (-709.01, -747.77), (-711.49, -773.83), (-700.71, -774
 FLOOR_AT = [(-760, -790), (-670, -790), (-670, -710), (-760, -710)]
 WALLS = [(*b, *a, Z0 - .5, Z0 + 5.) for a, b in ((H[0][1], H[0][0]), (H[1][1], H[1][0]), (H[2][1], H[2][0]), (H[2][2], H[2][1]), (H[2][3], H[2][2]), (H[1][3], H[1][2]), (H[0][3], H[0][2]), (H[0][0], H[0][3]))]
 EAVE, RIDGE, MON0, MON1, MW = 4.0, 6.7, 6.95, 7.75, 1.45                      # eave, where the two slopes would meet, eave and ridge of the raised middle, half its width
-BEAM, DOOR, STEEL = (.050, .036, .028), (.075, .032, .024), (.20, .21, .22); BRICKS = ((1.35, 1.05, .85), (1.2, .92, .78), (1.45, 1.0, .80))
+BEAM, DOOR, STEEL = (.050, .036, .028), (.075, .032, .024), (.20, .21, .22); BRICKS = ((.92, .76, .58), (.84, .70, .56), (1.0, .76, .60))
 rect = lambda y0, y1, z0, z1: [(y0, z0), (y1, z0), (y1, z1), (y0, z1)]
 slope = lambda y, w: EAVE + (RIDGE - EAVE) * (1 - abs(y - w / 2) / (w / 2))
 FRONTS = [('shop:PETISCOS:c8961c', 'grille', 'door', 'glass'), ('grille', 'door', 'door', 'brick'), ('brick', 'vent', 'cafe:CAFÉ DO RIO:14161a', 'window')]

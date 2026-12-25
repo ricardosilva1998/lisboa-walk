@@ -1,9 +1,9 @@
 // Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // How the trams run, without any drawing: places on the line, speed, stops, giving way. near.js draws them; run.check.mjs drives them for hours without a browser.
 // lines.json: lines { points [x, y], stops [metres, name], kind, apart, next: the line it goes on with at its end (itself: a loop) }; follow: stretches of two lines on the same rails; shared: places where one tram at a time has room. All places are those of the middle of the tram.
-const PULL = .8, BRAKE = .8, HARD = 2.5, FAST = 5.6, SIDE = .55, SLOW = 2.2;      // m/s2, m/s2, in need, m/s (20 km/h), sideways push in curves (m/s2), slowest in a curve
-const BUS = { fast: 7.5, side: .9, pull: 1, brake: 1.25, early: 7 };      // a bus on rubber tyres: 27 km/h, quicker in bends, 7 s less at a stop; what is missing for a tram is above
-export const SIZES = { 28: { front: 4.45, back: 4.4, hold: [.99, -.99] }, 15: { front: 12.1, back: 12.1, hold: [9.28, 2.07] }, b12: { front: 6, back: 6, hold: [3.3, -2.6], ...BUS }, b18: { front: 9, back: 9, hold: [6.3, .4], ...BUS } };      // the tram from its middle to its ends; hold: the two places on the rails that point its front body
+const PULL = .8, BRAKE = .8, HARD = 3, FOOT = 2.5, FAST = 5.6, SIDE = .55, SLOW = 2.2;      // m/s2, m/s2, in need for a car (assumed: rail brakes; a bus 6), for somebody on foot (harder only as `need` says: 6 put a bus into a runner), m/s (20 km/h), sideways push in curves (m/s2), slowest in a curve
+const BUS = { fast: 7.5, side: .9, pull: 1, brake: 1.25, hard: 6, early: 7 };      // a bus on rubber tyres: 27 km/h, quicker in bends, 7 s less at a stop; what is missing for a tram is above
+export const SIZES = { 28: { front: 4.45, back: 4.4, hold: [.99, -.99] }, 15: { front: 12.1, back: 12.1, hold: [9.28, 2.07], middle: 2.07 }, b12: { front: 6, back: 6, hold: [3.3, -2.6], ...BUS }, b18: { front: 9, back: 9, hold: [6.3, .4], tail: [[-1.46, -5.57]], ...BUS } };      // the tram from its middle to its ends; hold: the two places on the rails that point its front body; tail: the parts behind a joint: where the joint is, and the place on the rails that part points to; middle: half of the short middle part, which lies on its own bogie, the long ones hang between it and theirs (near.js, poseBig)
 const HALF = 1.3, LOOK = 25, SPACE = 4;      // half its path's width; how far it looks ahead, how far off it stops
 const STOP = { open: .8, opened: 2.4, shut: 17, gone: 19 };      // seconds after it stands at a stop
 const DWELL = 20, AGAIN = 2;      // seconds at a stop; after the path is clear
@@ -72,15 +72,20 @@ export function traffic({ lines, follow, shared, clash }) {
 
   // where the middle of the nose is when the tram stands at s, and which way it looks: in a bend it swings out beside the rails
   const nose = (T, s) => { const { front, hold } = T.size, a = T.at(s + hold[0]), b = T.at(s + hold[1]), l = Math.hypot(a[0] - b[0], a[1] - b[1]), u = [(a[0] - b[0]) / l, (a[1] - b[1]) / l]; return { at: [a[0] + u[0] * (front - hold[0]), a[1] + u[1] * (front - hold[0])], u }; };
+  // its parts from the front: the middle of the front end, which way it looks, how long; near.js sets them the same way
+  const bodies = (T, s) => (T.size.middle ? three(T, s) : chain(T, s)), to = ([a, b], [c, d]) => { const l = Math.hypot(c - a, d - b); return [(c - a) / l, (d - b) / l]; };
+  const three = (T, s) => { const { front, back, hold, middle: m } = T.size, [x, y] = T.at(s), u = to(T.at(s - .95), T.at(s + .95)), F = [x + u[0] * m, y + u[1] * m], R = [x - u[0] * m, y - u[1] * m], v = to(F, T.at(s + hold[0])), w = to(T.at(s - hold[0]), R); return [[[F[0] + v[0] * (front - m), F[1] + v[1] * (front - m)], v, front - m], [F, u, 2 * m], [R, w, back - m]]; };
+  const chain = (T, s) => { const { at, u } = nose(T, s), { front, back, tail = [] } = T.size, all = [[at, u, front - (tail[0]?.[0] ?? -back)]]; tail.forEach(([from, to], i) => { const [[a, b], v, l] = all[i], J = [a - v[0] * l, b - v[1] * l], q = T.at(s + to), n = Math.hypot(J[0] - q[0], J[1] - q[1]); all.push([J, [(J[0] - q[0]) / n, (J[1] - q[1]) / n], from - (tail[i + 1]?.[0] ?? -back)]); }); return all; };
   // metres that are free in front of it, at most LOOK, until somebody on foot or a car: [x, y, how wide to each side (.35: a person)]
   let guests = []; const person = (t) => guests.reduce((d, g) => Math.min(d, one(t, g)), Infinity);
   function one(t, visitor) {
     const wide = HALF + (visitor[2] ?? .35);
     const T = tracks[t.line], { front, back } = T.size, [x, y] = T.at(t.s);
     if (Math.hypot(visitor[0] - x, visitor[1] - y) > LOOK + front + 3) return Infinity;
-    const { hold } = T.size, long = hold[1] < 0 ? front + back : front - hold[1] + 2.5, seen = (s) => { const { at: [a, b], u } = nose(T, s), f = visitor[0] - a, g = visitor[1] - b; return [f * u[0] + g * u[1], Math.abs(f * u[1] - g * u[0])]; }, [along, off] = seen(t.s), beside = along <= 0 && along > -front - back && off < wide; // long: its front body, of one without a joint all of it: the tail swings out too
-    if (beside && off < HALF) return Infinity; // already within the body: it does not wait for them, they would lock each other
-    for (let d = 0; d <= LOOK; d += .5) { const [f, g] = seen(t.s + d); if ((!beside && Math.hypot(f, g) < wide) || (f <= 0 && f > -long && g < HALF)) return d; } // the nose, or in a bend its side, which swings in behind the nose
+    const seen = (s) => bodies(T, s).map(([[a, b], u, l]) => { const f = visitor[0] - a, g = visitor[1] - b; return [f * u[0] + g * u[1], Math.abs(f * u[1] - g * u[0]), l]; }), under = ([f, g, l]) => f <= 0 && f > -l && g < HALF, now = seen(t.s), [along, off] = now[0], beside = along <= 0 && along > -front - back && off < wide;
+    if (now.some((q) => under(q) && q[1] < HALF - .1)) return Infinity; // already within the body: it does not wait for them, they would lock each other
+    for (let d = 0; d <= LOOK; d += .5) { const all = seen(t.s + d); if ((!beside && Math.hypot(all[0][0], all[0][1]) < wide) || all.some((q, i) => under(q) && (!under(now[i]) || q[1] < now[i][1] - .03))) return d; } // a part they already touch goes by, unless it swings further in; the next one may still reach them
+    // the nose, or in a bend a side, which swings in behind the nose, or the tail out
     return Infinity;
   }
 
@@ -102,7 +107,7 @@ let next = null; // only the first one that is not its own yet: who holds the se
     want.sort(pairs ? (p, q) => p.t.asks.at - q.t.asks.at || p.d - q.d : (p, q) => p.d - q.d);
     want.forEach((w, i) => { w.waits = !free(w.t, w.z) || want.slice(0, i).some((o) => o.waits && bars(w.z, o.z)); if (!w.waits) taken[w.z.k].push(w); });
     for (const t of trams) {
-      const T = tracks[t.line], { pull = PULL, brake = BRAKE } = T.size, was = t.v, who = person(t);
+      const T = tracks[t.line], { pull = PULL, brake = BRAKE, hard = HARD } = T.size, was = t.v, who = person(t), waited = t.waits ?? 0; t.waits = 0; // waits: seconds it has stood before somebody or a car (ride.js, held)
       if (t.stands > 0) { // at a stop: doors, then on
         t.stands += dt;
         const [X, Y] = T.at(t.s), guest = t.doors === 1 && guests.some((g) => Math.hypot(g[0] - X, g[1] - Y) < GUEST); if (guest) t.until ??= clock + WAITS; // counted once a stop, or somebody who stays would hold it for ever
@@ -113,14 +118,14 @@ let next = null; // only the first one that is not its own yet: who holds the se
         if (q < DWELL) continue;
         t.stands = t.doors = 0; t.until = undefined;
       }
-      if (who < SPACE + 6 && t.v < .05) { t.hold = AGAIN; t.v = 0; t.brakes = true; continue; } // somebody stands in front: it waits, and two seconds longer
+      if (who < SPACE + 6 && t.v < .05) { t.hold = AGAIN; t.v = 0; t.brakes = true; t.waits = waited + dt; t.car = !guests.some((g) => g[2] === undefined && one(t, g) <= who); continue; } // somebody stands in front: it waits, and two seconds longer
       if (t.hold > 0 && t.v < .05 && who === Infinity) { t.hold -= dt; continue; }
       let { room } = first.get(t);
       for (const z of here[t.line]) { const d = lead(T, t.s, z.a); if (d < LOOK && d >= 0 && !mine(t, z)) room = Math.min(room, d + SPACE - 1); } // it stops one metre before the meeting place
       const next = t.stop < 0 ? Infinity : lead(T, t.s, T.stops[t.stop]), end = T.loop ? Infinity : T.length - t.s, i = Math.max(0, Math.min(T.most.length - 1, Math.floor(t.s)));
       const most = Math.min(T.most[i], roomFor(next, brake), roomFor(room - SPACE, brake), roomFor(end, brake), roomFor(who - SPACE, 1.4));
-      const onFoot = who < LOOK ? guests.reduce((d, g) => (g[2] === undefined ? Math.min(d, one(t, g)) : d), Infinity) : Infinity, need = onFoot < Infinity ? t.v * t.v / 2 / Math.max(.01, onFoot - .5) : 0; // who runs across right in front of it: it stops as hard as it must, or they were inside it
-      t.v += Math.max(-(who < Infinity ? Math.max(HARD, need) : brake * 1.5) * dt, Math.min(pull * dt, most - t.v));
+      const onFoot = who < Infinity ? guests.reduce((d, g) => (g[2] === undefined ? Math.min(d, one(t, g)) : d), Infinity) : Infinity, need = onFoot < Infinity ? t.v * t.v / 2 / Math.max(.01, onFoot - .5) : 0; // who runs across right in front of it: it stops as hard as it must, or they were inside it
+      t.v += Math.max(-(who < Infinity ? Math.max(who < onFoot ? hard : FOOT, need) : brake * 1.5) * dt, Math.min(pull * dt, most - t.v));
       if (t.v < 1e-3) t.v = 0;
       t.s += t.v * dt;
       t.went += t.v * dt;

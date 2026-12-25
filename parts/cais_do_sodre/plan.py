@@ -13,7 +13,7 @@ OURS = {'w285355889', 'w636432783', 'w636444743', 'w39729235', 'w708571908', 'c4
 # the street trees beyond the west end of the pink street: plain crowns of the simple city, seen down its middle; hidden, and ours stand there (places.py): x, y, z, scale
 ROW = [(-646.88, -513.69, -6.80, 1.0), (-650.98, -510.22, -6.78, 1.06), (-654.8, -506.95, -6.78, 1.2), (-657.95, -503.44, -6.76, 1.14), (-662.06, -499.59, -6.74, 1.2), (-666.02, -496.08, -6.73, 1.16), (-669.54, -492.74, -6.71, 1.14), (-673.16, -489.65, -6.62, 1.08), (-677.02, -486.12, -6.61, 1.02)]
 HIDE = [[[x - .15, y - .15], [x + .15, y - .15], [x + .15, y + .15], [x - .15, y + .15]] for x, y in [q[:2] for q in ROW]]      # the lamp at (-110.2, -756.7) is hidden by ribeira_das_naus
-TAKEN = ('w96321717', 'w96358489', 'w96358435', 'w285337618', 'w285337619', 'w285337622', 'r9423896', 'r3282334', 'w678738096', 'w678738097', 'w678738098', 'w689516036')      # simple houses built here since 25 December: hidden by a spot at their middle, so the outline and the cut of the city stay
+TAKEN = ('w96321717', 'w96358489', 'w96358435', 'w285337618', 'w285337619', 'w285337622', 'r9423896', 'r3282334', 'w678738096', 'w678738097', 'w678738098', 'w689516036', 'w96321684', 'w96321686')      # simple houses built here since 25 December: hidden by a spot at their middle, so the outline and the cut of the city stay
 def hidden():
     """Writes only "hide" of place.json: run alone (--hide) after a change of TAKEN or after far/tiles/*.house were built again."""
     import tiles

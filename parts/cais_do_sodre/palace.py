@@ -120,8 +120,14 @@ def on(a, b, *fs):
     def g(m):
         s = Mesh(); [f(s) for f in fs]; s.v = [(o, y, z + Z0) for o, y, z in s.v]; stand(m, s, a, b)
     return g
+SOOT = ((4.9, BELT, .20), (11.2, CORN, .26), (.9, 2.2, .14))
+def worn(b, name, *fns, bands=SOOT, z=Z0, cell=2., clouds=True):
+    """A wall with the light wear of its neighbours: soot under the ledges (bands above the pavement: from, to, strength), damp foot, soft clouds."""
+    from station import age, carmo
+    ob = b.piece(name, *fns, weather=FAR)
+    if not FAR: age(ob, cell, [(z + lo, z + hi, g) for lo, hi, g in bands]); clouds and carmo.weather(ob, 0)
 def pieces(b):
     back = [W * (i + .5) / 4 for i in range(4)]; west = [LONG - y for y in EAST]
-    b.piece('palace_front', on(C[0], C[1], front, *[lambda s, y=y, k=k: dormer(s, y, k) for y, k in ((W / 2 - 5.45, False), (W / 2, True), (W / 2 + 5.45, True))])); b.piece('palace_body', body); b.piece('palace_roof', roof, cell=4.)
+    worn(b, 'palace_front', on(C[0], C[1], front, *[lambda s, y=y, k=k: dormer(s, y, k) for y, k in ((W / 2 - 5.45, False), (W / 2, True), (W / 2 + 5.45, True))])); b.piece('palace_body', body); b.piece('palace_roof', roof, cell=4.)
     dorm = lambda ax: [lambda s, y=y, i=i: dormer(s, y, i % 3 != 1) for i, y in enumerate(ax[1::2])]
-    b.piece('palace_east', on(C[1], C[2], side(LONG, EAST, R, 0, 1), *dorm(EAST))); b.piece('palace_west', on(C[3], C[0], side(LONG, west[::-1], 0, R, 3), *dorm(west[::-1]))); b.piece('palace_north', on(C[2], C[3], side(W, back, seed=2)))
+    worn(b, 'palace_east', on(C[1], C[2], side(LONG, EAST, R, 0, 1), *dorm(EAST))); worn(b, 'palace_west', on(C[3], C[0], side(LONG, west[::-1], 0, R, 3), *dorm(west[::-1]))); worn(b, 'palace_north', on(C[2], C[3], side(W, back, seed=2)))

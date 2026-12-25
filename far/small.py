@@ -57,6 +57,9 @@ def edge(a, b, far=HERE):  # the big city's own ground, or that of the piece bui
     out = np.array(sorted(out))
     S, Z = out[:, 0], out[:, 3]
     deck = np.array([Z[(S < s - 0.05) & (S > s - 15)].min(initial=1e9) < z - 3 and Z[(S > s + 0.05) & (S < s + 15)].min(initial=1e9) < z - 3 for s, z in zip(S, Z)])
+    for g in np.split(np.flatnonzero(deck), np.flatnonzero(np.diff(np.flatnonzero(deck)) > 1) + 1) if deck.any() else []:  # the top of a bank is no bridge: a deck ends with a drop, on one side at least
+        i, j = max(g[0] - 1, 0), min(g[-1] + 1, len(S) - 1)
+        deck[g] = max((Z[g[0]] - Z[i]) / (S[g[0]] - S[i] + 0.1), (Z[g[-1]] - Z[j]) / (S[j] - S[g[-1]] + 0.1)) > 1
     if deck.any():  # lower ground close by on both sides: a bridge across the edge, no part of the ground
         print("edge: bridges left out at", sorted({round(float(s)) for s in S[deck]}))
         out = out[~deck]

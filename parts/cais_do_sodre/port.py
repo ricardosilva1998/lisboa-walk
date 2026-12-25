@@ -76,10 +76,11 @@ def house(m, line, h, wins=(), roof_='concrete'):
         l = math.dist(a, b)
         if l > 2.6 and (a in wins): t = Mesh(); k = max(1, round(l / 2.7)); [(t.add([(.01, *p) for p in rect(y - .42, y + .42, 1.35, 3.0)], [[0, 1, 2, 3]], 'glass'), trim_low(t, y)) for y in (l * (i + .5) / k for i in range(k))]; t.v = [(o, y, v + Z0) for o, y, v in t.v]; stand(m, t, a, b)
 def trim_low(t, y): FAR or [box(t, 0, .07, *q, 'stone', tint=PALE) for q in ((y - .58, y - .42, 1.2, 3.1), (y + .42, y + .58, 1.2, 3.1), (y - .58, y + .58, 3.0, 3.25), (y - .62, y + .62, 1.2, 1.35))] + [box(t, .01, .05, *q, 'paint', tint=(.75, .75, .72)) for q in ((y - .03, y + .03, 1.35, 3.0), (y - .42, y + .42, 2.4, 2.46))]
+DOWN = -.45      # the paving before the clock lies up to 18 cm below Z0
 def legal(m):
     """The clock house: two leaning piers, round clock under an arch, HORA LEGAL (photo apl-5)."""
-    w = math.dist(H[0], H[1]); c = w / 2; k = [(.0, 0), (w, 0), (w, 3.75), (0, 3.75)]; prism(m, k, -3.0, 0, 'stone', tint=STONE)
-    for s in (-1, 1): a, b = sorted((c + s * (c - .75), c + s * (c + .12))); prism(m, [(a - (.12 if s < 0 else 0), 0), (b + (.12 if s > 0 else 0), 0), (b, .95), (b, 3.4), (a, 3.4), (a, .95)], 0, .38, 'stone', b=.03, tint=PALE); box(m, -.6, .5, a - .06, b + .06, 3.4, 3.75, 'stone', b=.05, tint=PALE); box(m, -.6, .34, a + .08, b - .08, 3.75, 4.75, 'stone', b=.09, back=True, tint=PALE); FAR or [box(m, .37, .383, a, b, z, z + .025, 'stone', tint=P.GROOVE) for z in (1.4, 1.85, 2.3, 2.75)]
+    w = math.dist(H[0], H[1]); c = w / 2; k = [(.0, DOWN), (w, DOWN), (w, 3.75), (0, 3.75)]; prism(m, k, -3.0, 0, 'stone', tint=STONE)
+    for s in (-1, 1): a, b = sorted((c + s * (c - .75), c + s * (c + .12))); prism(m, [(a - (.12 if s < 0 else 0), DOWN), (b + (.12 if s > 0 else 0), DOWN), (b, .95), (b, 3.4), (a, 3.4), (a, .95)], 0, .38, 'stone', b=.03, tint=PALE); box(m, -.6, .5, a - .06, b + .06, 3.4, 3.75, 'stone', b=.05, tint=PALE); box(m, -.6, .34, a + .08, b - .08, 3.75, 4.75, 'stone', b=.09, back=True, tint=PALE); FAR or [box(m, .37, .383, a, b, z, z + .025, 'stone', tint=P.GROOVE) for z in (1.4, 1.85, 2.3, 2.75)]
     e = arc(c - 1.12, c + 1.12, 3.75, .75, L(12, 5)); prism(m, [(c - 1.12, 3.4), (c + 1.12, 3.4), *e[::-1]], -2.9, .14, 'stone', tint=PALE); f = arc(c - 1.2, c + 1.2, 3.85, .8, L(12, 5)); strip(m, [(.30, *p) for p in f], [(.30, p[0], p[1] + .2) for p in f], 'stone', tint=PALE); strip(m, [(-2.9, p[0], p[1] + .2) for p in f][::-1], [(.30, p[0], p[1] + .2) for p in f][::-1], 'stone', tint=STONE)
     prism(m, [(c - .95, 3.72), (c + .95, 3.72), *arc(c - .95, c + .95, 3.92, .42, L(10, 4))[::-1]], .14, .17, 'paint', tint=(.05, .06, .07)); FAR or K.text(m, 'HORA LEGAL', c, 3.86, .24, .176, 'paint', 'Georgia Bold.ttf', tint=(.70, .62, .38)); clock(m, c, 2.62, .74, .06)
     box(m, 0, .10, c - .72, c + .72, .25, 1.35, 'stone', b=.02, tint=STONE)
@@ -98,14 +99,19 @@ def modern(a, b, k):
             g = np.random.default_rng(k * 7 + int(z0)); ys = np.linspace(y0 + .04, y1 - .04, n + 1)
             if q is not low: [m.add([(d + .03, *p) for p in rect(u + .05, v - .05, z1 - h, z1 - .06)], [[0, 1, 2, 3]], 'paint', tint=(.70, .70, .67)) for u, v in zip(ys, ys[1:]) if (h := g.choice((0, 0, .5, .9, 1.6)))]
             else: [box(m, d - .02, -.12, y - .22, y + .22, z0 - .2, z1, 'concrete', tint=(.9, .9, .88)) for y in ys[2:-1:2]]
+        if k == 5 and not FAR:      # the door to the square: photo-less guess, between two window posts
+            z = low[0][1]; ys = np.linspace(low[0][0] + .04, low[1][0] - .04, max(2, round((low[1][0] - low[0][0]) / 2.6)) + 1); y0, y1 = ys[2] + .25, ys[3] - .06; DARK = (.10, .105, .11)
+            [box(m, d, .02, y - .06, y + .06, z - .3, z + 2.45, 'paint', tint=DARK) for y in (y0, (y0 + y1) / 2, y1)]; box(m, d, .02, y0, y1, z + 2.4, z + 2.52, 'paint', tint=DARK); m.add([(-.04, *p) for p in rect(y0, y1, z, z + 2.4)], [[0, 1, 2, 3]], 'glass')
+            [box(m, 0, .09, (y0 + y1) / 2 + s * .16 - .02, (y0 + y1) / 2 + s * .16 + .02, z + .7, z + 1.6, 'paint', tint=(.6, .6, .6)) for s in (-1, 1)]; box(m, -.3, 1.5, y0 - .4, y1 + .4, z + 2.62, z + 2.78, 'plaster', tint=(.86, .86, .85))
         if not FAR: [box(m, 0, .012, y, y + .015, z0, z1, 'plaster', tint=(.62, .62, .61)) for y in np.arange(5.4, l - 2, 5.4) for z0, z1 in ((4.1, 6.1), (7.85, 10.1), (11.85, HA))]
     return f
 def flat(m):
     c = np.mean(A, 0); q = [tuple(c + (np.array(p) - c) * .985) for p in A]; o = [np.array(p) for p in A]; court = [(-582, -768), (-566, -768.2), (-565.8, -745), (-578, -745)]; z = ZA + HA; n = len(A)
     m.add([(*p, z) for p in A] + [(*p, z) for p in q] + [(*p, z - .5) for p in q], [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)] + [[n + i, n + (i + 1) % n, 2 * n + (i + 1) % n, 2 * n + i] for i in range(n)], 'plaster', tint=WHITE); plate(m, q, z - .5, 'concrete', (.60, .60, .59)); K_ = [(*p, z - .45) for p in court]; m.add(K_ + [(*p, z + .5) for p in court], [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]], 'plaster', tint=WHITE); plate(m, court, z + .5, 'glass')
 WALLS = [(*b, *a, Z0 - .8, Z0 + 6) for L_ in (A, C, [p for p in ANNEX if p not in H], PORCH) for a, b in zip(L_, L_[1:] + L_[:1])] + [(*b, *a, Z0 - .8, Z0 + 6) for a, b in zip(H, H[1:] + H[:1])]
+worn = lambda *a: P.worn(*a, bands=((3.2, BELT, .20), (7.1, CORN, .28), (.9, 2., .14)), z=Z0)
 def pieces(b):
     c = N / 2; long_ = [(4.2, 2), (9.6, 1), (13.9, 1), (c, 1), (23.4, 1), (27.7, 1), (N - 4.2, 2)]; short = [(2.6, 1), (S / 2, 3), (S - 2.6, 1)]; ax = [y for y, _ in long_]
-    b.piece('port_north', on(C[0], C[1], side(N, long_, (c,), (4.2, c, N - 4.2)), gable, dorm([y for y in ax if y != c]))); b.piece('port_west', on(C[1], C[2], side(S, short, seed=2), dorm([3.3, S / 2, S - 3.3]))); b.piece('port_south', on(C[2], C[3], side(N, [(y, 1) for y in ax], (9.6,), seed=5), dorm(ax))); b.piece('port_east', on(C[3], C[0], side(S, short, seed=1), dorm([3.3, S / 2, S - 3.3]))); b.piece('port_body', body, cell=4.)
+    worn(b, 'port_north', on(C[0], C[1], side(N, long_, (c,), (4.2, c, N - 4.2)), gable, dorm([y for y in ax if y != c]))); worn(b, 'port_west', on(C[1], C[2], side(S, short, seed=2), dorm([3.3, S / 2, S - 3.3]))); worn(b, 'port_south', on(C[2], C[3], side(N, [(y, 1) for y in ax], (9.6,), seed=5), dorm(ax))); worn(b, 'port_east', on(C[3], C[0], side(S, short, seed=1), dorm([3.3, S / 2, S - 3.3]))); b.piece('port_body', body, cell=4.)
     b.piece('port_annex', lambda m: house(m, ANNEX, 3.7, ANNEX), lambda m: house(m, PORCH, 3.1, PORCH), on(H[0], H[1], legal), cell=4.)
-    q = A; b.piece('agency_walls', *[on(a, e, modern(a, e, i), z=ZA) for i, (a, e) in enumerate(zip(q, q[1:] + q[:1]))], cell=0); b.piece('agency_roof', flat, cell=0)
+    q = A; P.worn(b, 'agency_walls', *[on(a, e, modern(a, e, i), z=ZA) for i, (a, e) in enumerate(zip(q, q[1:] + q[:1]))], bands=((HA - 1.2, HA, .10),), z=ZA, cell=2.5, clouds=False); b.piece('agency_roof', flat, cell=0)

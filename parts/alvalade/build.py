@@ -109,7 +109,7 @@ def roof():
             w = np.arctan2(RP[:, 1, 1], RP[:, 1, 0]); w0 = np.arctan2(u[1], u[0])
             for dw, i in ((-.62, 1), (-.36, 1), (-.12, 1), (.12, 1), (.32, 1), (.52, 1), (-.30, 4), (.30, 4)): a = np.abs(np.angle(np.exp(1j*(w - w0 - dw)))).argmin(); K.append(tube([E + (0, 0, 1.5), np.r_[RP[a, i], RZ[a, i]]], .065, 4))
             for o in (-3., 3.): foot = at(134, z, o); K.append(tube([E + (0, 0, 1.5), foot], .08, 4)); add('n', 'concrete', box(foot, u, 1.6, 1.2, z - 1, z + .8), CONC); posts.append([*foot[:2].tolist(), .9, z - 1, z + 3])
-            add('n', 'metal', np.concatenate(K), (.10, .20, .13))
+            add('n', 'fine', np.concatenate(K), (.10, .20, .13))          # cables without shadow: it came out as rows of dashes
     for x, y in ((-37, 55), (37, -55)): u = -np.array((x, y))/np.hypot(x, y); t = np.array([-u[1], u[0]]); p = np.array((x, y)) - u*9; add('fn', 'dark', box(p, t, 10., .8, 17., 22.8), DARK); hangers(p, t, 5., 22.8, roof_z, GREEN); board_back(p, u, 5., 17.1, 22.7, (.10, .17, .13)); add('n', 'metal', box(p, t, 10.3, .9, 22.8, 23.05), GREEN)
 BUILT = []
 def arcade(e, base, on, z):          # ground floor of the shops: tiled pillars, folding doors, shutters, glazed ways in, pale wall with green foot (photos 63, 65); no word, no sign

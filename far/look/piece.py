@@ -112,7 +112,14 @@ put("      const d = Math.min(Math.hypot(eye.x - c.x, eye.z + c.y), goal", """  
           stands = reach.length > 0 && (c.group.visible || reach.every((t) => t.state === 'here'));
         c.group.visible = stands;
         cutFor(c.i, stands);
-        if (c.ends) c.group.add(fences(c.ends)), (c.ends = null);
+        if (c.ends) {
+          // where the next piece goes on, so does the street
+          const q = c.ends.filter(([x, y]) => !PIECES.some((_, i) => i !== c.i && outOf(i, x, -y) < 4));
+          c.fence = q.length ? fences(q) : null;
+          if (c.fence) c.group.add(c.fence);
+          c.ends = null;
+        }
+        if (c.fence) c.fence.visible = at < 400;
         if (wood.card && !c.wood.card) Object.assign(c.wood, { soft: wood.soft, card: lit(wood.card, c.own) });
         if (c.light && outOf(c.i, eye.x, eye.z) < 0) walker = c.light;
         continue;
@@ -217,6 +224,8 @@ for k, v in INSIDE.items():  # a stadium's small city goes when the piece round 
             whole, m = re.subn(rf"\['/far-{q}/', [^\]]*\]", f"['/far-{q}/', 1e7, 1e7, 0]", whole)
             assert m == 1
 (L / "piece-tiles.js").write_text(whole)
+if "release3" not in sys.argv:  # what follows is handed over for release 3 and write-protected
+    sys.exit()
 i, j = s.index("  PIECES = [\n"), s.index("  BELT = 600")
 (L / "small3-tiles.js").write_text(s[:i] + "  PIECES = [],\n" + s[j:])  # the same without pieces: for a package that has only the stadium cities. small2-tiles.js is the handed-in one (9bd317f83d43) and stays
 low = (L / "small3-tiles.js").read_text()  # and with engine's change for the houses that are only cut away when low (hide.json, houses_low)
@@ -224,3 +233,21 @@ for a, b in (("      if (hiding && (isGone(id) ||", "      if (hiding && ((!draw
     assert low.count(a) == 1
     low = low.replace(a, b)
 (L / "small3-low-tiles.js").write_text(low)
+
+# ---------- release 3: the same without the modern fronts in tiles.js. Only the houses round the stadiums use them (more than half of theirs): they get a material of their own, fetched and built when such a city opens, never at the start
+glsl = (pathlib.Path(__file__).parent / "modern.glsl").read_text().rstrip()
+assert "`" not in glsl and "${" not in glsl and "\\" not in glsl
+(L / "release3-fronts.js").write_text("// fronts of tower blocks, flats and offices (look/modern.glsl): tiles.js puts them into the houses of a small city\nexport default `\n" + glsl + "`;\n")
+for name in ("small3", "small3-low"):
+    t = (L / f"{name}-tiles.js").read_text()
+    for a, b in (
+        ("\n" + glsl, "${fronts}"),
+        ("          if (kind == 0 && k > 28) c = modern(k, f, int(mod(floor(raw / 32.), 4.)) + 4 * int(floor(vHouse.x / 64.)), step(128., raw));\n          else if", "          ${fronts && 'if (kind == 0 && k > 28) c = modern(k, f, int(mod(floor(raw / 32.), 4.)) + 4 * int(floor(vHouse.x / 64.)), step(128., raw)); else '}if"),
+        ("export function houseMaterial() {", "export function houseMaterial(fronts = '') {"),
+        ("    more = { value: MORE.map((c) => new THREE.Color('#' + c)) };\n", "    more = { value: MORE.map((c) => new THREE.Color('#' + c)) };\n  if (fronts) m.customProgramCacheKey = () => 'houses with modern fronts'; // three.js tells programs apart by the text of onBeforeCompile, the same for both\n"),
+        ("  async function openSmall(c) {\n    c.state = 'coming';\n    try {\n", "  let modern = null; // the houses of the small cities: with modern fronts\n  async function openSmall(c) {\n    c.state = 'coming';\n    try {\n      if (houses) modern ??= houseMaterial((await import('./fronts.js')).default);\n"),
+        ("t.piece?.brick ?? brick)", "t.city ? modern : brick)"),
+    ):
+        assert t.count(a) == 1, (t.count(a), a[:80])
+        t = t.replace(a, b)
+    (L / f"{name.replace('small3', 'release3')}-tiles.js").write_text(t)

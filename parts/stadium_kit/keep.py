@@ -3,7 +3,7 @@
 import pathlib
 from PIL import Image
 R = pathlib.Path(__file__).resolve().parents[1]
-LIST = dict(luz='pitch side top tunnel out gate corner air court block back near north halls_west s_west s_south s_north s_east', alvalade='pitch side top tunnel out gate corner air court block back near shops south s_west s_south s_north s_mall')
+LIST = dict(luz='pitch side top tunnel out gate corner air court block back near north halls_west s_west s_south s_north s_east s_yard s_yard2', alvalade='pitch side top tunnel out gate corner air court block back near shops south s_west s_south s_north s_mall s_street gate0')
 for p, names in LIST.items():
     for old in (R/p/'shots').glob('[0-9][0-9]-*.jpg'): old.unlink()          # our own, made anew here
     for i, n in enumerate(names.split(), 1): Image.open(R/p/'cache/city'/f'{n}.png').convert('RGB').save(R/p/'shots'/f'{i:02d}-{n}.jpg', quality=88)

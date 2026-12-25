@@ -79,7 +79,7 @@ def water(m):
 def pieces(b):
     kw = dict(lightmap=False, far='ground'); feet = []
     if EAST: b.piece('caldeirinha', water, cell=0, weather=False, lightmap=False)
-    for ob in filter(None, (b.piece('ground_floor', floor, rails, cell=5., **kw), b.piece('ground_slope', *([slope] if EAST else []), sides, cell=5., **kw), *([b.piece('ground_dock', dock, cell=3., **kw), b.piece('ground_beach', beach, cell=0, weather=False, **kw), b.piece('ground_bench', bench, cell=0, weather=False, **kw)] if EAST else []))):
+    for ob in filter(None, (b.piece('ground_floor', floor, rails, cell=5., merged=True, **kw), b.piece('ground_slope', *([slope] if EAST else []), sides, cell=5., **kw), *([b.piece('ground_dock', dock, cell=3., **kw), b.piece('ground_beach', beach, cell=0, weather=False, **kw), b.piece('ground_bench', bench, cell=0, weather=False, **kw)] if EAST else []))):
         if FAR:                                                    # exact copy for the feet (floor.glb, never drawn); the one that is drawn is coarse: no kerb faces, kinds welded, small bumps gone
             import bmesh; w = bpy.data.objects.new(ob.name + '_walk', ob.data.copy()); b.top.objects.link(w); feet.append(w); bm = bmesh.new(); bm.from_mesh(ob.data)
             bmesh.ops.delete(bm, geom=[f for f in bm.faces if abs(f.normal.z) < .05 and max(v.co.z for v in f.verts) - min(v.co.z for v in f.verts) < .3], context='FACES'); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.13); bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(1.5), use_dissolve_boundaries=False, verts=bm.verts, edges=bm.edges, delimit={'MATERIAL'}); bmesh.ops.triangulate(bm, faces=bm.faces); bm.to_mesh(ob.data); bm.free(); n = len(ob.data.polygons)

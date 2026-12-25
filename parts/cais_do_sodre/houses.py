@@ -75,6 +75,13 @@ def main():
         dict(look, id='w96321717_0', a=C[0], b=C[1], z=[-6.29, -6.23, -6.22, -6.21, -6.2, -6.17, -6.12, -6.09, -6.1], base=lane, corner=[True, False], floors=[[4.4, 'fr', 'e', 'lace'], [round(up - lane + .1, 2), 'fr', 'e', 'lace'], *[[round(h + up - lane, 2), *q] for h, *q in high]],
              shops=[[round((i + .5) * w, 2), 1.4 if i == 3 else 2.2, 3.2, ('display', 'cafe', 'shutter', 'house', 'cakes', 'display', 'clothesd')[i]] for i in range(n)]),
         dict(look, id='w96321717_2', a=C[2], b=C[3], z=[2.01, 2.1, 2.19, 2.28, 2.37, 2.46, 2.55, 2.64, 2.82], base=up, corner=[False, True], floors=high), dict(look, id='w96321717_3', a=C[3], b=C[0], z=[3.07, 3.06, 3.03, 2.95, 2.9, 2.9, 2.9, 2.9, 2.9], base=up, corner=[True, True], floors=high)]
+    # its two neighbours down the lane (photos c702, c709: pale cream, green windows, long iron balconies on two floors and again under the roof), with their backs on the street above
+    P, Q = [(-528.5, -574.4), (-520., -581.7), (-507.7, -567.1), (-516.2, -559.8)], [(-520., -581.7), (-505.7, -593.2), (-498.5, -574.8), (-507.7, -567.1)]
+    for k, c, col, dorm, low, high_, n in (('w96321684', P, 'e4dcc0', [1, 2], [-6.1] * 9, [1.93, 1.95, 1.97, 1.98, 2., 2.03, 2.06, 2.09, 2.11], 4), ('w96321686', Q, 'd9cfae', [0, 2, 4], [-6.09, -6.09, -6.08, -6.07, -6.07, -6.07, -6.06, -6.06, -6.05], [1.81, 1.82, 1.83, 1.85, 1.87, 1.88, 1.9, 1.92, 1.93], 6)):
+        top = round(far[k][3] + .2, 2); step = (top - up - 4.87) / 3; H3 = [round(4.12 + .45 + i * step, 2) for i in range(3)]; w = math.dist(c[0], c[1]) / n; look = dict(top=top, plaster=col, joinery='green', wear=.35, age='streaks')
+        res += [dict(look, id=k + '_0', a=c[0], b=c[1], z=low, base=lane, roof='mansard', dorm=dorm, corner=[False, False], floors=[[4.4, 'fr', 'c', 'lace'], [round(up - lane + .1, 2), 'fr', 'c', 'lace'], *[[round(h + up - lane - (.25 if bal else 0), 2), q, bal, 'lace'] for h, q, bal in zip(H3, ('sg', 'sg', 'fr'), (None, None, 'c'))]],
+                     shops=[[round((i + .5) * w, 2), 1.4 if i == n // 2 else 2.0, 3.2, ('display', 'cakes', 'house', 'cafe', 'shutter', 'clothesd')[i] if i != n // 2 else 'house'] for i in range(n)]),
+                dict(look, id=k + '_2', a=c[2], b=c[3], z=high_, base=2.0, corner=[False, False], floors=[[h, 'sg', None, 'lace'] for h in H3])]
     (HERE / 'data/houses.json').write_text(json.dumps(res, separators=(',', ':'))); (HERE / 'data/fronts.json').unlink(missing_ok=True); json.dump(sorted(own - {'tri'}), open(HERE / 'cache/rows.json', 'w')); return res
 if __name__ == '__main__':
     o = main(); print(len(o), 'fronts of', len({f['id'].rsplit('_', 1)[0] for f in o}), 'houses')

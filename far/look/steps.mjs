@@ -1,5 +1,6 @@
 // Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Views over the simple city in a finished package. VIEWS=name,name: only these. Run: STEPS=$PWD/far/look/steps.mjs ROOT=$PWD/far/cache/look/new python3 tools/slot.py --pics node parts/sky/cache/w/gshot_pub.mjs --shot <folder> --res 1280x800
+import { existsSync, readFileSync } from 'node:fs';
 const V = {
   portas: [[722, -398], [967, -186, 45], 24], luzia: [[690, -466], [950, -640, 5], 24],
   alcantara: [[-326, 270], [470, -180, 72], 24], monte: [[717, 380], [460, -180, 80], 24], monte_w: [[717, 380], [-300, 100, 40], 24], castle: [[418, -335], [0, -300, 20], 24],
@@ -27,6 +28,7 @@ avenida: [[-137, 391], [-142, 425, 9], 24], real: [[-690, 440], [-640, 540, 70],
   sa_tun: [[343, 2975], [354, 3080, 62], 24], sa_steep: [[-933, 2926], [-933, 2903, 68], 24], sa_wall: [[366, 3345], [386, 3372, 62], 24], sa_joao: [[500, 3072], [600, 3070, 62], 24], sa_fora: [[-182, 3492], [-200, 3450, 66], 24],
   high: [[387.6, -1554.2, 330], [101.6, -595.9, 58.6], 41.8], higher: [[0, -1500, 1100], [0, 0, 0], 28],
 };
+if (existsSync(new URL('../cache/look/wave1-views.json', import.meta.url))) Object.assign(V, JSON.parse(readFileSync(new URL('../cache/look/wave1-views.json', import.meta.url)))); // wave1views.py
 export default async ({ run, shot, sleep, log }) => {
   const wait = async (code, most) => { const t = Date.now(); while (Date.now() - t < most * 1000) { if (await run(`!!(${code})`)) return true; await sleep(100); } return false; };
   log('menu', await wait(`window.walk?.progress?.() >= 1 && document.querySelector('#lisboa-menu')?.shadowRoot?.querySelector('[data-do=play]')`, 90)); await run(`document.querySelector('#lisboa-menu').shadowRoot.querySelector('[data-do=play]').click()`);

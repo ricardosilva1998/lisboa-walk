@@ -1,0 +1,11 @@
+// Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
+// node parts/kerb/trial/tram_gap.mjs <place>      room in metres between every parked car of next/<place>/kerb.json and the trams and buses that pass (bodies on their two pivots, so they swing out in bends)
+import { readFileSync } from 'node:fs'; import { kerb } from '../kerb.js'; import { SIZES } from '../../vehicles/run.js';
+const read = f => JSON.parse(readFileSync(new URL(f, import.meta.url))), { lines } = read('../../vehicles/traffic.json'), place = process.argv[2], HALF = 1.2;
+const row = kerb(() => ({ z: 0 }), read(`../next/${place}/kerb.json`).lines), kinds = row.things.filter(t => t.under), cars = row.boxes.map((b, i) => ({ x: b.x, y: b.y, kind: kinds[i].kind, edge: row.walls.slice(4 * i, 4 * i + 4).flatMap(w => Array.from({ length: 12 }, (_, k) => [w.ax + (w.bx - w.ax) * k / 12, w.ay + (w.by - w.ay) * k / 12])) })), near = cars.map(() => [Infinity, '']);
+const gap = ([x, y, u, v, f, b, h], [px, py]) => { const a = (px - x) * u + (py - y) * v, c = Math.abs((py - y) * u - (px - x) * v); return Math.hypot(Math.max(0, a - f, -b - a), Math.max(0, c - h)); };
+for (const [name, l] of Object.entries(lines)) { const P = l.points, S = [0]; for (let i = 1; i < P.length; i++) S.push(S[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  const at = s => { let i = 1; while (i < P.length - 1 && S[i] < s) i++; const t = (s - S[i - 1]) / (S[i] - S[i - 1] || 1); return [0, 1].map(k => P[i - 1][k] + (P[i][k] - P[i - 1][k]) * t); }, z = SIZES[l.kind] ?? SIZES[28];
+  for (let s = 0; s < S.at(-1); s += .5) { const c = at(s); if (!cars.some(b => Math.hypot(b.x - c[0], b.y - c[1]) < 14)) continue; const p = at(s + z.hold[0]), q = at(s + z.hold[1]), d = Math.hypot(p[0] - q[0], p[1] - q[1]), body = [c[0], c[1], (p[0] - q[0]) / d, (p[1] - q[1]) / d, z.front, z.back, HALF];
+    cars.forEach((b, i) => { for (const k of b.edge) { const g = gap(body, k); if (g < near[i][0]) near[i] = [g, name]; } }); } }
+cars.map((b, i) => [near[i][0], `${near[i][0].toFixed(2)} m  ${b.kind}  at ${b.x.toFixed(1)}, ${b.y.toFixed(1)}  ${near[i][1]}`]).filter(r => r[0] < 3).sort((a, b) => a[0] - b[0]).slice(0, 12).forEach(r => console.log(r[1])); console.log(`${place}: ${cars.length} on wheels`);

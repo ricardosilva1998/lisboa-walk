@@ -10,7 +10,7 @@ def gate(ring, low, up, s, first, front, ground, z0, lobby=23.5, hull=16.9, c=(.
     # A: from outside to the walkway
     st = steps(m, z0, m + w, zc, .165); path = [(inner - .45, z0 - .01), *st, (df + .3, zc)]; f.floor('fn', A0, A1, path, c); ln = [(inner, z0), (m, z0), (m + w, zc), (df, zc)]; hi = [(d, z + H) for d, z in ln]
     over = [(d, z + H + 3.6) for d, z in ln]
-    if tidy: sleeve(f, (A0, A1), [float(front(ring_s(f, t, 32))) for t in (A0, A1)], ln, [(inner, z0 + 2.4), (m, z0 + 2.4), (m + w, zc + H), (df, zc + H + .3)], lobby + 2.6, c)
+    if tidy: sleeve(f, (A0, A1), [float(front(ring_s(f, t, 32))) for t in (A0, A1)], ln, [(inner, z0 + 2.4), (m, z0 + 2.4), (max(df, m + w), zc + H + .3)], lobby + 2.6, c)
     else: f.roof('n', A0, A1, [(inner, z0 + 2.4), (m, z0 + 2.4), (m + w, max(zc, z0 - 2) + H), (df, zc + H + .3)], c); f.side('n', A0, 1, ln, over, c)
     cut = [(d, z) for d, z in ln if d > lobby + 2.7]; f.side('n', A1, -1, [(inner, z0), (lobby, z0)], [(inner, z0 + H), (lobby, z0 + H)], c)
     if not tidy: f.side('n', A1, -1, [(lobby + 2.6, z0), *cut], [(lobby + 2.6, z0 + H + 3.6), *[(d, z + H + 3.6) for d, z in cut]], c)
@@ -33,8 +33,8 @@ def sleeve(f, ts, ends, ln, top, open_, c):          # side walls and ceiling of
 def jambs(f, a, b, d, z0, z1, c, w=.6, deep=.9):          # frame of a door: hides the slit where the straight passage meets the curved wall
     for t in (a - w/2, b + w/2): add('n', 'concrete', box(f.pt(t, d, 0), f.t, w, deep, z0, z1), c)
     add('n', 'concrete', box(f.pt((a + b)/2, d, 0), f.t, b - a + 2*w, deep, z1 - .02, z1 + .45), c)
-def frame_on(ring, f, a, b, d, front, z0, z1, c, w=.6, deep=.9):          # the same, but each post stands on the front where the front really is
-    q = [ring.pt(v, float(front(v)), 0)[:2] for v in (ring_s(f, t, d) for t in (a - w/2, b + w/2))]; t = q[1] - q[0]; l = float(np.hypot(*t)); t = t/l
+def frame_on(ring, f, a, b, d, front, z0, z1, c, w=.6, deep=.9):          # the same, but each post stands on the front where the front really is, 10 cm into the opening: that hides the edge of the front wall
+    q = [ring.pt(v, float(front(v)), 0)[:2] for v in (ring_s(f, t, d) for t in (a - w/2 + .1, b + w/2 - .1))]; t = q[1] - q[0]; l = float(np.hypot(*t)); t = t/l
     for p in q: add('n', 'concrete', box(p, t, w, deep, z0, z1), c)
     add('n', 'concrete', box((q[0] + q[1])/2, t, l + w, deep, z1 - .02, z1 + .45), c)
 def boards(x, y, tint, back=(.012, .013, .015)):          # low boards on three sides of the pitch, switched off, no word on them; the side of the benches stays open
@@ -78,8 +78,8 @@ def ground_ring(ring, L, inner, outer, z_in, m=4, c=(.30, .29, .27), mat='floor_
             if w.any(): X = T[w].reshape(-1, 3)[:, :2]; k = 1 + .10*glb.noise(X, 9, 3) + .06*glb.noise(X, 2.7, 4); add('n', mat_, T[w], np.clip(np.array(c_)*k.reshape(-1, 3, 1), 0, 1))
         assert not left.any()
     q[-1][:, 2] = z[-1]; return q[-1][:-1]
-def lamp_post(p, u, h=9., c=(.42, .43, .43)):          # tall street lamp with two arms along u
-    p = np.asarray(p, float); u = np.r_[np.asarray(u, float)[:2]/np.hypot(*u[:2]), 0]; add('n', 'metal', np.concatenate([tube([p - (0, 0, .3), p + (0, 0, h)], [.11, .06], 8), box(p[:2], u, .34, .34, p[2] - .2, p[2] + .22)] + [tube([p + (0, 0, h - .15), p + u*g*1.5 + (0, 0, h + .2)], .04, 5) for g in (-1, 1)] + [box(p[:2] + u[:2]*g*1.75, u, .75, .28, p[2] + h + .14, p[2] + h + .26) for g in (-1, 1)]), c); add('n', 'lamp', np.concatenate([box(p[:2] + u[:2]*g*1.75, u, .6, .2, p[2] + h + .11, p[2] + h + .135) for g in (-1, 1)]), (.9, .9, .85)); posts.append([*p[:2].tolist(), .2, p[2] - 1, p[2] + 3])
+def lamp_post(p, u, h=9., c=(.42, .43, .43)):          # tall street lamp with two arms along u; 'fine' casts no shadow: the page's shadow picture breaks thin poles into blobs
+    p = np.asarray(p, float); u = np.r_[np.asarray(u, float)[:2]/np.hypot(*u[:2]), 0]; add('n', 'fine', np.concatenate([tube([p - (0, 0, .3), p + (0, 0, h)], [.11, .06], 8), box(p[:2], u, .34, .34, p[2] - .2, p[2] + .22)] + [tube([p + (0, 0, h - .15), p + u*g*1.5 + (0, 0, h + .2)], .04, 5) for g in (-1, 1)] + [box(p[:2] + u[:2]*g*1.75, u, .75, .28, p[2] + h + .14, p[2] + h + .26) for g in (-1, 1)]), c); add('n', 'lamp', np.concatenate([box(p[:2] + u[:2]*g*1.75, u, .6, .2, p[2] + h + .11, p[2] + h + .135) for g in (-1, 1)]), (.9, .9, .85)); posts.append([*p[:2].tolist(), .2, p[2] - 1, p[2] + 3])
 def hurdle(a, b, c=(.50, .51, .52)):          # steel crowd barrier from a to b (photo 42)
     a, b = np.asarray(a, float), np.asarray(b, float); u = (b - a)/np.linalg.norm(b - a); n = np.array([-u[1], u[0], 0]); up = np.array((0, 0, 1.)); T = [beam(a + up*.2, a + up*1.1, .045), beam(b + up*.2, b + up*1.1, .045), beam(a + up*1.1, b + up*1.1, .045), beam(a + up*.22, b + up*.22, .035)] + [beam(a + (b - a)*v + up*.22, a + (b - a)*v + up*1.1, .02) for v in np.linspace(0, 1, 13)[1:-1]] + [beam(e - n*.3 + up*.03, e + n*.3 + up*.03, .045) for e in (a + u*.25, b - u*.25)] + [beam(e + up*.03, e + up*.22, .045) for e in (a + u*.25, b - u*.25)]; add('n', 'fine', np.concatenate(T), c); wall(a, b, a[2] - .5, a[2] + 1.2)
 def bollard(p, c=(.30, .31, .32)): p = np.asarray(p, float); add('n', 'metal', tube([p - (0, 0, .2), p + (0, 0, .95), p + (0, 0, 1.)], [.09, .09, .05], 8), c); posts.append([*p[:2].tolist(), .12, p[2] - 1, p[2] + 1.2])

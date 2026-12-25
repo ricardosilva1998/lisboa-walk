@@ -12,7 +12,7 @@ from affine import Affine
 from rasterio.features import rasterize
 from ground import HERE, X0, Y0, NX, NY
 
-PIECE = (HERE / "data/area.json").exists() and "polygon" in json.loads((HERE / "data/area.json").read_text())  # a piece of the rest of Lisbon (small.py)
+PIECE = (HERE / "data/area.json").exists()  # a piece of the rest of Lisbon or a small city round a stadium (small.py)
 
 T0 = time.time()
 say = lambda *a: print(f"{time.time() - T0:5.0f} s", *a, flush=True)

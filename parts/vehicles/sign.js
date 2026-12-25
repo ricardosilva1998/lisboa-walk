@@ -4,7 +4,7 @@ import * as THREE from 'three';
 const W = 128, H = 16, DOT = 8;      // dots across and down, pixels a dot
 export const words = name => !name || name === 'this stop' ? ['Próxima paragem'] : [`Próxima: ${name.toUpperCase()}`, name.toUpperCase(), name.toUpperCase().replace(/ (DO|DA|DE|DOS|DAS) /g, ' ')];      // the first that fits
 export function display(material) {
-  const small = Object.assign(document.createElement('canvas'), { width: W, height: H }), big = Object.assign(document.createElement('canvas'), { width: W * DOT, height: H * DOT }), a = small.getContext('2d', { willReadFrequently: true }), b = big.getContext('2d'), picture = new THREE.CanvasTexture(big); let said;
+  const small = Object.assign(document.createElement('canvas'), { width: W, height: H }), big = Object.assign(document.createElement('canvas'), { width: W * DOT, height: H * DOT }), a = small.getContext('2d', { willReadFrequently: true }), b = big.getContext('2d', { willReadFrequently: true }), picture = new THREE.CanvasTexture(big); let said;
   Object.assign(picture, { flipY: false, colorSpace: THREE.SRGBColorSpace, anisotropy: 4 });
   return name => {
     if (material.map !== picture) material.map = material.emissiveMap = picture;      // the page swaps the pictures of a file for sharper ones

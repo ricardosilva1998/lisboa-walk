@@ -63,7 +63,7 @@ globalThis.requestAnimationFrame ??= (f) => setTimeout(() => f(performance.now()
 globalThis.createImageBitmap ??= async () => ({ width: 1, height: 1, close() {} });
 const blank = { data: new Uint8ClampedArray(4 * 2048 ** 2), addColorStop() {} }, // one for all: some places read their pictures dot by dot
   context = new Proxy({}, { get: (t, k) => t[k] ?? (() => blank), set: (t, k, v) => ((t[k] = v), true) });
-globalThis.OffscreenCanvas ??= class { constructor(width, height) { Object.assign(this, { width, height }); } getContext() { return context; } };
+globalThis.OffscreenCanvas ??= class { constructor(width, height) { Object.assign(this, { width: Math.trunc(width), height: Math.trunc(height) }); } getContext() { return context; } };
 globalThis.document ??= {
   timeline: { currentTime: 0 },
   querySelector: () => null,
@@ -136,7 +136,7 @@ for (const name of [...json('app/walk.json').filter((n) => !/far$|^south/.test(n
   else if (/^(buildings|east)$/.test(name)) await block(root, /table|chair|parasol/);
   else if (name.startsWith('calcada')) await block(root, /ball/);
 }
-await T.join({ built: [-46.7, 48, -101.5, 99.6], height, paved: (x, y) => floor.at.get(floor.key(x, y)), environment: null, casts: [], load: (path) => part(path.replace(/\.glb(\?.*)?$/, '')), bring: async () => {}, unload() {}, survey() {}, warm: async () => {}, get: async (p) => json(p.slice(1)), filled: Promise.resolve() });
+await T.join({ built: [-46.7, 48, -101.5, 99.6], height, paved: (x, y) => floor.at.get(floor.key(x, y)), environment: null, casts: [], load: async (path, home, lamps, defines, { dress } = {}) => { const root = await part(path.replace(/\.glb(\?.*)?$/, '')); dress?.(root); return root; }, bring: async () => {}, unload() {}, survey() {}, warm: async () => {}, get: async (p) => json(p.slice(1)), filled: Promise.resolve() });
 T.far.setHiding(true);
 
 // ---------- the places that are switched on: the page's own code opens them, one after the other, from a spot within 400 m of the whole route
