@@ -204,6 +204,11 @@ def prepare(name):
     empty = json.loads((HERE / "data/hide.json").read_text())
     hide = {k: type(v)() for k, v in empty.items()} | {"note": f"the small city round {name}, written by small.py", "seams": [name], "stands": {name: {"place": name}}, "fitted_to_next": [p["name"]]}
     del hide["hold_to"]
+    corner = HERE / f"data/corner-{name}.json"  # one corner set by hand (corner.py)
+    if corner.exists():
+        c = json.loads(corner.read_text())
+        (root / "parts" / name / "walls.json").write_text(json.dumps(c["edges"]))
+        hide |= {"calm": c["calm"], "edges": [f"{name}/walls.json"]}
     (far / "data/hide.json").write_text(json.dumps(hide))
     # the map: what "stadiums" has fetched already (460 m to each side), and the city's open layers (CC0)
     every = {}

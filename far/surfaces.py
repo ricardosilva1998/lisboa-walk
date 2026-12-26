@@ -61,7 +61,7 @@ missing = total = 0
 where = []
 for i, t in T.items():
     q = kind(t)
-    if q not in OPEN or i in HIDE["left_out"] or L[i].length < 12:
+    if q not in OPEN or i in HIDE["left_out"] or (HERE / "data/area.json").exists() and t.get("highway") == "service" and str(t.get("level", "")).startswith("-") or L[i].length < 12:  # the last but one: a car park below ground, as in build.py
         continue
     ring = t.get("area") == "yes"  # a square: one point inside, not its edge
     for s in [6] if ring else np.arange(6, L[i].length - 5, 25):

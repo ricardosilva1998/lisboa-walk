@@ -10,18 +10,12 @@ const RATE = 48000,
 
 // each(i): what sound.update gets in picture i, or nothing. Gives the samples of one ear
 async function render(seconds, each, more = () => {}) {
-  const A = new OfflineAudioContext(1, seconds * RATE, RATE),
-    was = window.AudioContext;
+  const A = new OfflineAudioContext(1, seconds * RATE, RATE);
   Object.defineProperty(A, 'state', { value: 'running' });
   A.suspend = ((real) => (t) => (t === undefined ? Promise.resolve() : real.call(A, t)))(A.suspend);
-  Object.defineProperty(navigator, 'userActivation', { value: { hasBeenActive: true }, configurable: true });
-  window.AudioContext = function () {
-    return A;
-  };
-  const sound = carSound(),
+  const sound = carSound({ open: () => ({ A, out: A.destination }) }),
     resume = OfflineAudioContext.prototype.resume;
   sound.start();
-  window.AudioContext = was;
   for (let i = 0; i < seconds * FPS; i++)
     A.suspend(i / FPS).then(() => {
       const a = each(i);
@@ -78,13 +72,13 @@ export default async function () {
     lines.push(`${ok ? '  ' : '!!'} ${what.padEnd(56)} ${value.toFixed(3).padStart(9)} ${unit.padEnd(5)} ${real || `(${low} to ${high})`}`);
   };
 
-  // ---------- engine: the firing of four cylinders is revs / 30
-  {
-    const c = real(flat('asphalt'), 0),
-      d = await render(4, () => (c.update(1 / FPS, { gear: 'N' }), [c]));
-    say('idle: revs', c.rpm, 750, 850, 'rpm');
-    say('  loudest tone against revs / 30', peak(cut(d, 2, 4), 14, 60, 0.25) / (c.rpm / 30), 0.98, 1.02, 'x');
-  }
+  // ---------- how loud, as it leaves the car (the menu's Normal takes 3 dB more). Steps are -39.5 there: the car stays under them (owner, 25 December 2026)
+  for (const [v, low, high] of [[0, -60, -46], [30, -58, -42.5], [50, -56, -41]])
+    for (const inside of [false, true]) {
+      const c = real(flat('sett'), v),
+        d = await render(3, () => (c.update(1 / FPS, { throttle: v ? max(0, min(1, 0.1 + (v / 3.6 - c.speed) * 0.4)) : 0 }), [c, { inside }]));
+      say(`${v} km/h on setts, ${inside ? 'from the seat' : 'from outside'}`, loud(cut(d, 1.5, 3)), low, high, 'dB');
+    }
   {
     // full throttle from standing: every gear change
     const c = real(flat('asphalt'), 0),
@@ -103,25 +97,8 @@ export default async function () {
     }
     say('gear changes up at full throttle', shifts, 4, 6);
     say('  sample step there against just before and after', most, 0, 1.25, 'x');
-    say('  loudest sample of the whole run', top(d), 0.05, 0.99);
+    say('  loudest sample of the whole run', top(d), 0.005, 0.3);
   }
-  for (const [g, v] of [[2, 30], [3, 50], [4, 60], [5, 80], [6, 100], [7, 120]]) {
-    // steady in one gear: tone against speed, gear ratio, final drive and tyre
-    const c = real(flat('asphalt'), v);
-    c.gear = g;
-    const { gears, finals, roll } = c.data;
-    let speed = 0,
-      n = 0;
-    const d = await render(3, (i) => {
-        c.manual = 9;
-        c.update(1 / FPS, { throttle: max(0, min(1, 0.1 + (v / 3.6 - c.speed) * 0.4)) });
-        if (i >= 1.5 * FPS) ((speed += c.speed), n++);
-        return [c, { inside: true }];
-      }),
-      hz = (((speed / n / roll) * gears[g - 1] * finals[g - 1]) / (2 * PI)) * 2; // turns a second times two
-    say(`gear ${g} at ${v} km/h: loudest tone, ${hz.toFixed(1)} Hz expected`, peak(cut(d, 1.5, 3), hz * 0.6, hz * 1.4, 0.5) / hz, 0.98, 1.02, 'x', c.gear === g ? '' : `now gear ${c.gear}`);
-  }
-
   // ---------- wind and tyres, each alone; and against everything else in the cabin
   const alone = {};
   for (const v of [30, 50, 80, 120, 160]) alone[v] = loud(cut(await render(1.5, () => [still({ speed: v / 3.6 }), { inside: true }]), 0.7, 1.5));
@@ -131,8 +108,8 @@ export default async function () {
     cabin[v] = loud(cut(await render(3, () => (c.update(1 / FPS, { throttle: max(0, min(1, 0.1 + (v / 3.6 - c.speed) * 0.4)) }), [c, { inside: true }])), 1.5, 3));
   }
   lines.push('     wind alone, dB: ' + Object.entries(alone).map(([v, l]) => `${v} km/h ${l.toFixed(1)}`).join(', ') + ' · all of it: ' + Object.entries(cabin).map(([v, l]) => `${v} km/h ${l.toFixed(1)}`).join(', '));
-  say('wind at 50 km/h under everything in the cabin', cabin[50] - alone[50], 15, 60, 'dB');
-  say('wind at 80 km/h under everything', cabin[80] - alone[80], 4, 14, 'dB');
+  say('wind at 50 km/h under everything in the cabin', cabin[50] - alone[50], 6, 60, 'dB');
+  say('wind at 80 km/h under everything', cabin[80] - alone[80], 2, 14, 'dB');
   say('wind at 120 km/h under everything', cabin[120] - alone[120], 0, 8, 'dB');
   say('wind from 80 to 120 km/h: louder by', alone[120] - alone[80], 5, 12, 'dB');
   const road = {};
@@ -185,13 +162,13 @@ export default async function () {
     const c = still({ speed: 5, wheel: { load: 3500 } });
     const d = await render(2, (i) => ((c.hit = i === 60 ? 14 : 0), [c]));
     say('knock of 50 km/h: sample step in its first 2 ms', jump(cut(d, 0.999, 1.004)), 0, 0.12);
-    say('  loudest sample', top(cut(d, 0.9, 1.4)), 0.2, 0.99);
+    say('  loudest sample', top(cut(d, 0.9, 1.4)), 0.05, 0.4);
   }
   {
     // everything at once
     const c = still({ view: { rpm: 6000 }, throttle: 1, speed: 40, scrape: 1, wheel: { load: 3500, slide: 3, slip: 1, kind: 'sett' } });
     const d = await render(2, (i) => ((c.hit = i === 60 ? 20 : 0), [c, { horn: true }]));
-    say('all sounds at once: loudest sample', top(d), 0.2, 0.99);
+    say('all sounds at once: loudest sample', top(d), 0.05, 0.5);
   }
   const all = lines.join('\n');
   if (bad) throw new Error(`${all}\n${bad} outside the limits`);

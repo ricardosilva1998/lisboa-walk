@@ -18,7 +18,7 @@ def model(p): return f'parts/{p}.glb' if '/' in p else f'parts/{p}/part.glb'
 def missing(site):
     read = lambda f: json.loads((site / f).read_text()); want = {}
     for f in site.rglob('*.json'):
-        d = json.loads(f.read_text()); notes = {site / 'parts/figueira/ground.json': 'instances', site / 'far/data/hide.json': 'edges'}.get(f); d = {k: v for k, v in d.items() if k != notes} if notes else d      # these name where a piece came from; the pieces themselves are in things.glb (parts/figueira/things.mjs), the city's edges are cut in by its build
+        d = json.loads(f.read_text()); notes = {site / 'parts/figueira/ground.json': 'instances', **{site / d / 'data/hide.json': 'edges' for d in ('far', 'far-luz', 'far-alvalade')}}.get(f); d = {k: v for k, v in d.items() if k != notes} if notes else d      # these name where a piece came from; the pieces themselves are in things.glb (parts/figueira/things.mjs), the edges of the city and of the small cities are cut in by their build
         for n in names(d): want[n[1:] if n[0] == '/' else str((f.parent / n).relative_to(site))] = f
     for f in ('app/walk.json', 'app/later.json'): want.update({model(p): f for p in read(f)})
     for p in read('app/places.json'):

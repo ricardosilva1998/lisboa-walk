@@ -100,7 +100,9 @@ def sheds(m, G):
     i = 155614410; shed(m, HOUSE[i].exterior.coords, (-1496., -469.4), (-1445.2, -474.), 10.2, 5, add(i), 4.6, 6.4, wall=K('#cfcabd'), roof=(.60, .42, .34), holes=port(K('#3f6a56'), 2, False), paint=.5)
     i = 155614401; shed(m, HOUSE[i].exterior.coords, (-1479.3, -432.), (-1441., -435.7), 9.62, 4, add(i), 3.9, 5.2, wall=K('#d6d2c8'), roof=(.62, .42, .34), base=(.8, K('#3f6a56')), holes=port(K('#4c5a50'), 1, False), paint=.5)
     i = 242864972; shed(m, HOUSE[i].exterior.coords, (-1160.2, -545.5), (-1115.6, -549.6), 11.2, 4, add(i), wall=K('#c9c9c4'), roof=(.66, .60, .56), holes=port(K('#5b7a84'), 2))
-    i = 691543966; gable(m, i, add(i), 4.6, 5.0, wall=K('#cfcabd'), trim=K('#8f8b80'), roof=(.55, .53, .5), holes=lambda k, w, s: [(sq(w/2 - 1., w/2 + 1., 0, 2.4), 'gate', K('#4c5a50'))])
+    # traction substation of the railway: steel gates with air grilles beside and above them
+    bays = lambda k, w, s: [h for j in range(max(1, int(w//3.4))) for y in [w/2 + (j - (max(1, int(w//3.4)) - 1)/2)*3.4] for h in ([(sq(y - 1.05, y + 1.05, .02, 2.5), 'gate', K('#4f5f63')), (sq(y - 1.05, y + 1.05, 2.95, 3.65), 'shutter', K('#7c8486'))] if j % 3 == 1 else [(sq(y - .8, y + .8, 1.1, 1.9), 'shutter', K('#7c8486')), (sq(y - .8, y + .8, 2.95, 3.65), 'shutter', K('#7c8486'))])]
+    i = 691543966; gable(m, i, add(i), 4.6, 5.0, wall=K('#cfcabd'), trim=K('#8f8b80'), base=(.55, K('#8b8a84')), roof=(.55, .53, .5), holes=bays)
     return done
 def montemar(m, i, g):
     """Five brick bays, black steel and glass in the gables over a wide glass front (photo 150)."""
@@ -146,14 +148,38 @@ def edp(m, i, g, top, r):
         for y in np.linspace(.15, f.L - .15, max(2, round(f.L/1.36) + 1)):
             e = [0, *sorted(r.choice(np.arange(1, 7), 2, replace=False)), 7]
             for k, (z0, z1) in enumerate(zip(e, e[1:])): f.box('plain', y - .07, y + .07, levels[z0] - (.9 if k == 0 else 0), levels[z1] + (1.3 if k == 2 else 0), .06, (.42, .62, .34)[(k + int(y)) % 3], (.66, .67, .67))
+def street(f, g, plan, every, shops, stone):
+    """Ground floor to the square, one letter per axis: h house door, w shop window, s shop door. shops: {first letter's place: (how many, colour, awning)}. Returns the holes; name boards stay empty."""
+    at = [f.L/2 + (j - (len(plan) - 1)/2)*every for j in range(len(plan))]; own = {j: c for a, (n, c, _) in shops.items() for j in range(a, a + n)}; H = []; doors = []
+    for j, (y, t) in enumerate(zip(at, plan)):
+        r = .68 if t == 'h' else 1.08; z0, z1 = g + (.5 if t == 'w' else 0), g + (2.75 if t == 'h' else 2.8); h = box(y - r, z0, y + r, z1); H.append(h); e = np.array(shapely.geometry.polygon.orient(h).exterior.coords)
+        for a, b in zip(e, e[1:]): f.m.quad('plain', f.at(*a), f.at(*b), f.at(*b, -.2), f.at(*a, -.2), (.42, .40, .36))
+        if t != 'w': doors.append((y - r, y + r))
+        if t == 'h':      # boarded door with six panels, light over it, stone frame, step, number
+            c = K('#2f4a3c'); f.face('timber', box(y - r, g, y + r, g + 2.15), -.2, c); f.face('glass', box(y - r, g + 2.22, y + r, z1), -.2, PANE); f.box('plain', y - r, y + r, g + 2.13, g + 2.24, -.2, -.12, tuple(.7*v for v in c)); f.box('plain', y - .012, y + .012, g, g + 2.13, -.2, -.17, (.02, .03, .02))
+            for a in (-1, 1):
+                for u, v in ((.2, .75), (.88, 1.35), (1.48, 2.0)): f.box('plain', y + a*.35 - .2, y + a*.35 + .2, g + u, g + v, -.2, -.175, tuple(1.25*q for q in c))
+            f.box('plain', y + .07, y + .11, g + 1.02, g + 1.12, -.2, -.12, (.55, .42, .14)); f.surround('plain', list(h.exterior.coords)[:-1], .2, .06, stone); f.box('plain', y - .95, y + .95, g - .3, g + .13, -.2, .34, stone)
+            f.box('plain', y + 1.02, y + 1.28, g + 1.9, g + 2.1, 0, .02, K('#1f3f8a')); [f.box('plain', y + 1.02 + a, y + 1.02 + b, g + 1.9 + u, g + 1.9 + v, .02, .025, (.85, .85, .85), under=False) for a, b, u, v in ((.09, .18, .145, .17), (.155, .18, .03, .145))]
+            continue
+        c = own[j]; f.face('glass', box(y - r, z0, y + r, z1), -.2, PANE); bar = lambda a, b, u, v, o=-.12: f.box('plain', a, b, u, v, -.2, o, c)
+        bar(y - r, y - r + .07, z0, z1); bar(y + r - .07, y + r, z0, z1); bar(y - r, y + r, z1 - .08, z1); bar(y - r, y + r, z0, z0 + .09)
+        if t == 's':      # leaf in the middle: stiles, foot panel, rail over it, handle
+            bar(y - .52, y - .45, g, g + 2.8); bar(y + .45, y + .52, g, g + 2.8); bar(y - .52, y + .52, g + 2.15, g + 2.23); bar(y - .45, y + .45, g, g + .32, -.14); f.box('plain', y + .34, y + .38, g + .85, g + 1.35, -.2, -.07, (.62, .62, .60)); f.box('plain', y - .7, y + .7, g - .3, g + .06, -.2, .16, stone)
+    for a, (n, c, awn) in shops.items():      # name board over the whole shop, awning under it
+        y0, y1 = at[a] - 1.2, at[a + n - 1] + 1.2; f.box('plain', y0, y1, g + 2.95, g + 3.42, 0, .09, c); f.box('plain', y0, y1, g + 3.42, g + 3.48, 0, .14, tuple(.8*v for v in c))
+        if awn:
+            A, B, C, D = (y0 + .1, g + 2.93, .05), (y1 - .1, g + 2.93, .05), (y1 - .1, g + 2.45, 1.15), (y0 + .1, g + 2.45, 1.15); q = [f.at(y, z, o) for y, z, o in (A, B, C, D)]; f.m.quad('plain', q[3], q[2], q[1], q[0], awn); f.m.quad('plain', *q, tuple(.6*v for v in awn)); f.box('plain', y0 + .1, y1 - .1, g + 2.27, g + 2.46, 1.13, 1.15, awn)
+    x = [0., *[v for d in sorted(doors) for v in (d[0] - .2, d[1] + .2)], f.L]; [f.box('plain', a, b, g - .5, g + .46, 0, .05, stone, under=False) for a, b in zip(x[::2], x[1::2])]
+    return H
 def block(m, i, g, top, style):
     """Ordinary block: floors of real windows on every side longer than 3 m."""
-    s = dict(wall=CREAM, mat='plaster', w=1.3, h=1.7, every=3.2, storey=3.6, shop=4.2, frame=WHITE, sur=(.66, .62, .54), balcony=0, band=None, roof=None, arched=0) | style; s['wall'] = tone(s['mat'], s['wall']); P = shapely.geometry.polygon.orient(HOUSE[i].simplify(.4)); g = min(g, float(floors.H(*np.array(P.exterior.coords).T).min())); c = np.array(P.exterior.coords); up = top - (3.0 if s['roof'] else 1.); n = round((up - g - s['shop'])/s['storey']); n = n if n > 0 else int(s['shop'] <= 3); s['shop'] = s['shop'] if n else up - g; st = (up - g - s['shop'])/max(n, 1); head = min(3.1, up - g - .4)      # a low house: ground floor only
+    s = dict(wall=CREAM, mat='plaster', w=1.3, h=1.7, every=3.2, storey=3.6, shop=4.2, frame=WHITE, sur=(.66, .62, .54), balcony=0, band=None, roof=None, arched=0, street=None) | style; s['wall'] = tone(s['mat'], s['wall']); P = shapely.geometry.polygon.orient(HOUSE[i].simplify(.4)); g = min(g, float(floors.H(*np.array(P.exterior.coords).T).min())); c = np.array(P.exterior.coords); up = top - (3.0 if s['roof'] else 1.); n = round((up - g - s['shop'])/s['storey']); n = n if n > 0 else int(s['shop'] <= 3); s['shop'] = s['shop'] if n else up - g; st = (up - g - s['shop'])/max(n, 1); head = min(3.1, up - g - .4)      # a low house: ground floor only
     for p, q in zip(c, c[1:]):
         f = Front(m, p, q); k = int((f.L - .8)//s['every']) if f.L > 3 else 0; H = []
         for j in range(k):
             y = f.L/2 + (j - (k - 1)/2)*s['every']; a = s['w']/2
-            if s['shop'] > 3 or not n: H.append((arch(y - 1.05, y + 1.05, g + (.0 if j % 3 == 1 else .5), g + head, .5 if s['arched'] else 0), 'shop'))
+            if (s['shop'] > 3 or not n) and not (s['street'] and not m.light and f.o[0] > .7): H.append((arch(y - 1.05, y + 1.05, g + (.0 if j % 3 == 1 else .5), g + head, .5 if s['arched'] else 0), 'shop'))
             for l in range(n): z = g + s['shop'] + l*st; b = s['balcony'] and l % 2 == 0; H.append((arch(y - a, y + a, z + (.12 if b else .85), z + min(.85 + s['h'], st - .45), s['arched']), 'door' if b else 'window'))
         shape = box(0, g - .6, f.L, up + 1. if not s['roof'] else up); assert all(max(q[1] for q in h) < up for h, _ in H), ('opening above the wall', i)
         if m.light:
@@ -166,7 +192,8 @@ def block(m, i, g, top, style):
             for l in range(n + 1): z = g + s['shop'] + l*st; f.box(s['mat'], 0, f.L, z - .34, z + .16, -1.3, .04, s['wall']); l < n and (f.box('plain', .3, f.L - .3, z + 1.02, z + 1.07, -.08, -.02, DARK), [f.box('plain', y - .012, y + .012, z + .16, z + 1.02, -.06, -.035, DARK, ends=False, under=False) for y in np.arange(.3, f.L, .16)])
             for y in np.linspace(.2, f.L - .2, max(2, round(f.L/6.4) + 1)): f.box(s['mat'], y - .2, y + .2, g - .6, up + .3, -1.3, .05, s['wall'], under=False)
             f.box(s['mat'], 0, f.L, up, up + 1., -.3, .04, s['wall']); continue
-        f.face(s['mat'], shape.difference(shapely.union_all([Polygon(h) for h, _ in H])) if H else shape, 0, s['wall'])
+        low = street(f, g, *s['street'], s['sur']) if s['street'] and f.o[0] > .7 and f.L > 3 else []
+        f.face(s['mat'], shape.difference(shapely.union_all([*low, *[Polygon(h) for h, _ in H]])) if H else shape, 0, s['wall'])
         for h, kind in H:
             opening(f, h, 'window', PANE, .2, s['frame'] if kind != 'shop' else DARK)
             if s['sur'] and kind != 'shop': f.surround('plain', h, .16, .04, s['sur'])
@@ -179,7 +206,7 @@ def block(m, i, g, top, style):
             if np.hypot(*(q - p)) > 1: e = [np.r_[p, up + .2], np.r_[q, up + .2], np.r_[q + (o - d)*a, up + h], np.r_[p + (o + d)*a, up + h]]; m.quad('clay', *e, col=s['roof'])
         m.flat('clay', P.buffer(.05 - a, join_style='mitre'), up + h, s['roof'])
     else: m.flat('plain', P, up, (.36, .35, .33)); [[Front(m, q, p).box('plain', 0, np.hypot(*(q - p)), up, up + 1., -.25, 0, s['wall'], ends=False, under=False)] for p, q in zip(c, c[1:]) if np.hypot(*(q - p)) > .5 and not m.light]
-BLOCKS = {100545041: dict(wall=K('#3a3a3c'), storey=3.4, shop=4.2, w=2.2, h=1.8, every=2.6, sur=None), 696458614: dict(band=1, mat='plain', wall=K('#d9dad6'), storey=3.4), 96358484: dict(wall=K('#b9b9b2'), storey=4., arched=.35, h=2.1), 9679525: dict(wall=K('#d8b04a'), storey=3.5, balcony=1, roof=(.92, .60, .45), sur=(.72, .68, .58)), 9679524: dict(wall=K('#aeb6bd'), storey=4., arched=.5, h=2.2, w=1.5, every=3.3, balcony=1), 96358478: dict(wall=K('#c2c9cd'), storey=3.4, roof=(.92, .60, .45)), 696458611: dict(wall=K('#a9adb0'), storey=3.7, arched=.45, h=2.0, every=3.0), 96358437: dict(wall=K('#d6cdb8'), storey=3.5, balcony=1),
+BLOCKS = {100545041: dict(wall=K('#3a3a3c'), storey=3.4, shop=4.2, w=2.2, h=1.8, every=2.6, sur=None), 696458614: dict(band=1, mat='plain', wall=K('#d9dad6'), storey=3.4), 96358484: dict(wall=K('#b9b9b2'), storey=4., arched=.35, h=2.1), 9679525: dict(wall=K('#d8b04a'), storey=3.5, balcony=1, roof=(.92, .60, .45), sur=(.72, .68, .58)), 9679524: dict(wall=K('#aeb6bd'), storey=4., arched=.5, h=2.2, w=1.5, every=3.3, balcony=1), 96358478: dict(wall=K('#d8cba8'), storey=3.4, w=1.25, h=1.95, every=2.6, balcony=1, roof=(.92, .60, .45), sur=(.74, .70, .61), street=('wswhwssw', 2.6, {0: (3, K('#24463a'), K('#c9c2ae')), 4: (2, K('#6a2326'), None), 6: (2, K('#27374a'), K('#8c3a34'))})), 696458611: dict(wall=K('#a9adb0'), storey=3.7, arched=.45, h=2.0, every=3.0), 96358437: dict(wall=K('#d6cdb8'), storey=3.5, balcony=1),
     996748135: dict(wall=K('#cfc3ac'), storey=3.2, w=1.9, h=1.9, every=2.9, sur=None), 830436884: dict(wall=K('#d5cbb6'), storey=3.2, w=1.9, h=1.9, every=2.9, sur=None), 244350060: dict(wall=K('#cfc3ac'), storey=3.2, w=1.9, h=1.9, every=2.9, sur=None), 98390322: dict(wall=K('#c9b08a'), storey=3.4), 98390336: dict(wall=K('#d9d2c4'), storey=3.3),
     430399069: dict(wall=K('#c69a4c'), storey=3.4, shop=3.6, h=1.6, w=1.8, sur=K('#e2ddd0'), frame=WHITE), 714614150: dict(wall=K('#dcdad4'), storey=3.4, shop=3.), 1151175360: dict(wall=K('#a3322c'), storey=4.4, shop=0, sur=None, w=2.2, h=2.2, every=4.), 243066630: dict(wall=K('#e0dccf'), storey=3.4, shop=3.4), 243066631: dict(wall=K('#d8c9a4'), storey=3.4, shop=3.4), 243066629: dict(wall=K('#c9ccc9'), storey=3.4, shop=3.4)}
 if __name__ == '__main__':      # every wall looks away from the middle, every roof up; holes are really open

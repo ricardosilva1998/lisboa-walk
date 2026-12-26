@@ -165,6 +165,7 @@ export function createCar({ ground, solid = () => [], traffic, data: D = MEGANE 
       knock: null, // the hardest one since the page set it back: { v (m/s), x, y, nx, ny (from the obstacle to the car), wide (half the width that touched), other }, for the dents
       thump: 0, // a wheel over a kerb or a rail, 0 to 1, for sound; the page sets it back too
       scrape: 0,
+      most: () => Infinity, // m/s it is driven at most, asked once a picture; see gently()
       waits: false, // it brakes by itself behind a tram or a bus
       accel: [0, 0], // along and across, in g
     };
@@ -215,6 +216,15 @@ export function createCar({ ground, solid = () => [], traffic, data: D = MEGANE 
       a += k * 0.4;
     }
     return Infinity;
+  }
+  // No faster than car.most(): the last 13 km/h come ever more slowly, there is no wall. When the limit falls, the car eases down to it
+  let most = 0;
+  function gently(input, seconds) {
+    const goal = car.most(),
+      v = abs(car.speed);
+    if (goal === Infinity) return input;
+    most = toward(most || goal, goal, 1.5 * seconds);
+    return { ...input, throttle: min(input.throttle ?? 0, clamp(0.1 + (most - v) * 0.25, 0, 1)), brake: max(input.brake ?? 0, clamp((v - most - 0.6) * 0.15, 0, 0.3)) };
   }
   function wary(input) {
     const v = max(0, car.speed);
@@ -1001,6 +1011,7 @@ export function createCar({ ground, solid = () => [], traffic, data: D = MEGANE 
     heading: () => atan2(axes(car.q)[0][1], axes(car.q)[0][0]),
     upside: () => axes(car.q)[2][2] < 0.35,
     update(seconds, input = {}) {
+      input = gently(input, seconds);
       if (traffic) {
         input = wary(input);
         const was = passing;

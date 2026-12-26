@@ -40,8 +40,16 @@ const levels = [0, 1, 2].map(() => new Float32Array(W * H).fill(NaN)), // up to 
   step = CAR
     ? (x, y, z) => { const g = road.ground(x, y, z + 0.8); if (!g || abs(g.z - z) > 0.3 || hypot(g.sx, g.sy) > 0.5) return null; return road.solid(x, y, 0.95).some((o) => o.z1 > g.z + 0.15 && o.z0 < g.z + 1.2 && away(o, x, y) < 0.95) ? null : g.z; }
     : (x, y, z) => { const g = far.under(x, y, z + 1.1); if (!g || g.z < z - 1.2 || far.indoors(x, y, g.z) || ring.some(([a, b]) => far.indoors(x + a, y + b, g.z))) return null; return g.z; };
-async function near(x, y) { const eye = { x, y: 81, z: -y, clone: () => eye, distanceTo: () => 0 }; while (far.follow(eye)) await new Promise((r) => setTimeout(r, 2)); }
+async function near(x, y) { const eye = { x, y: 81, z: -y, clone: () => eye, distanceTo: () => 0 }; for (const f of open) delete f.loaded[Symbol.iterator]; while (far.follow(eye)) await new Promise((r) => setTimeout(r, 2));
+  for (const f of open) { const here = [...f.loaded].filter((t) => t.x > x - 460 && t.x < x + 204 && t.y > y - 460 && t.y < y + 204); f.loaded[Symbol.iterator] = () => here.values(); } } // the rules of tiles.js then look only at tiles that can matter in this square of 64 m: the same answers, sooner
 
+if (process.env.WHY) { // WHY=<way>,<way> or all: no spreading, only where and why the middle of these ways is shut
+  for (const r of ways.filter((q) => process.env.WHY === 'all' ? L.new.includes(q) : process.env.WHY.split(',').includes(String(q[0])))) {
+    const p = r[5], out = []; let z = null; console.log(r[0], r[1], r[2], p[0].map(round).join(), 'to', p.at(-1).map(round).join());
+    for (let i = 0; i + 1 < p.length; i++) { await near(...p[i]); const l = hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]); for (let s = 0; s < l; s += D) { const x = p[i][0] + (p[i + 1][0] - p[i][0]) * s / l, y = p[i][1] + (p[i + 1][1] - p[i][1]) * s / l, from = z ?? r[7]?.[i] ?? far.under(x, y, 1e3)?.z ?? 0, g = step(x, y, from); if (g !== null) { z = g; continue; }
+      const q = road.ground(x, y, from + 3), o = q && road.solid(x, y, 0.95).find((w) => w.z1 > q.z + 0.15 && w.z0 < q.z + 1.2 && away(w, x, y) < 0.95); out.push(`${x.toFixed(1)},${y.toFixed(1)}: ${!q ? 'no road' : abs(q.z - from) > 0.3 ? `step ${(q.z - from).toFixed(2)}` : hypot(q.sx, q.sy) > 0.5 ? `slope ${hypot(q.sx, q.sy).toFixed(2)}` : o ? `wall ${o.z0?.toFixed?.(1)} to ${o.z1?.toFixed?.(1)}, road ${q.z.toFixed(1)}` : '?'}`); z = q?.z ?? null; } }
+    console.log('  ', out.length ? `${out.length} spots: ` + out.slice(0, 6).join(' | ') : 'free all along'); }
+  process.exit(0); }
 const C = 64, todo = new Map(), put = (k, z) => { const i = k % W, j = floor(k / W), c = floor(i * D / C) + 1000 * floor(j * D / C); if (!todo.has(c)) todo.set(c, []); todo.get(c).push([k, z]); };
 const start = CAR ? [107.2, -150] : [-20, -10]; await near(...start); // the nearest free spot to it: the simple city's houses stand a little differently from the detailed ones
 { let k; for (let r = 0; r < 15 && k === undefined; r += D) for (let a = 0; a < 24 && k === undefined; a++) { const x = start[0] + r * cos(a * PI / 12), y = start[1] + r * sin(a * PI / 12), g = far.under(x, y); if (g && step(x, y, g.z) !== null) { k = at(x, y); mark(k, g.z); put(k, g.z); console.log('starts at', x.toFixed(1), y.toFixed(1), g.z.toFixed(2)); } } if (k === undefined) throw new Error('no free spot to start'); }

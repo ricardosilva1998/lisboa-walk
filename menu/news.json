@@ -1,5 +1,19 @@
 [
  {
+  "version": 11.6,
+  "date": "2026-12-26",
+  "when": "26 December, night",
+  "title": "A quieter car, and streets that are ready sooner",
+  "picture": "news-116.webp",
+  "lines": [
+   "The car is much quieter, and now follows the sound setting in the menu.",
+   "The fountains are much softer, and fade out as you walk away. Your steps are softer too.",
+   "The car drives at up to 50 km/h, as in the real city, and eases off when the street ahead is still loading.",
+   "The streets ahead of the car start loading earlier.",
+   "Next: Parque Eduardo VII, Príncipe Real, both big football stadiums, and parked cars along the streets."
+  ]
+ },
+ {
   "version": 11.5,
   "date": "2026-12-25",
   "when": "25 December, night",

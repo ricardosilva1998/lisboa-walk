@@ -13,6 +13,7 @@ from shapely import LineString, Polygon, box, unary_union
 from shapely.ops import substring
 from ground import CORNERS, HERE, NX, NY, RIVER, X0, X1, Y0, Y1, fill, sample
 import osm
+from even import even, key
 from osm import SETT, kind, load, number, places, width
 from stands import stands
 
@@ -74,6 +75,8 @@ for q in HIDE.get("level", []):  # where the laser could not see the ground: und
 say(len(T), "lines", len(A), "areas")
 BRIDGE = lambda t: t.get("bridge") not in (None, "no") and t.get("tunnel") is None
 LEFT_OUT = set(HIDE["left_out"])  # way numbers built elsewhere (the Ponte 25 de Abril)
+if SMALL:  # lanes of a car park below ground: three storeys lay on top of each other in the street at Vasco da Gama
+    LEFT_OUT |= {i for i, t in T.items() if t.get("highway") == "service" and str(t.get("level", "")).startswith("-")}
 street = {i: kind(t) for i, t in T.items() if kind(t) and i not in LEFT_OUT and not (t.get("area") == "yes")}
 rail = {
     i: ("tram" if t["railway"] == "tram" else "rail")
@@ -590,6 +593,70 @@ for g in areas(
     at_ = shapely.points(xx + X0, yy + Y0)
     dock = any(g.equals(q) for q in DOCKS)  # an old dock of the river: its water lies as low as the scan saw it, between its quays
     ground[y0:y1, x0:x1][shapely.dwithin(g, at_, 0.4 if dock else 1.3)] = np.median(sample(base, *shapely.get_coordinates(at_[shapely.contains(g, at_)]).T)) if dock else np.percentile(edge, 25)  # water lies level
+
+
+def even_roads(after):  # a piece only: every road for cars once more from end to end
+    if not SMALL or "circle" in json.loads((HERE / "data/area.json").read_text()):  # the stadiums' small cities are handed over
+        return
+    deep = {i for i, v in PLAN.items() if "z" in v}
+    pins = {}
+    for i, g, p, z, below, h in deck:
+        if street.get(i) == "car" and i not in OVER:
+            c = shapely.get_coordinates(g)
+            pins |= dict(zip(map(key, c), np.interp(shapely.line_locate_point(g, shapely.points(c)), shapely.line_locate_point(g, shapely.points(p)), z)))
+    for i in deep:
+        q = np.array(PLAN[i]["z"])
+        for e in (0, -1):
+            pins[key(q[e])] = float(q[e, 2])
+    if after:  # the neighbour's edge is held by the seam: what lies at it stays
+        for i, k in street.items():
+            if k == "car" and L[i].intersects(AREA.exterior):
+                for p in shapely.get_coordinates(shapely.segmentize(L[i], 1)):
+                    if shapely.dwithin(AREA.exterior, shapely.Point(p), 1.5) and i not in deep and not BRIDGE(T[i]):
+                        pins[key(p)] = float(sample(ground, *p))
+    big = ("motorway", "trunk", "primary", "secondary", "tertiary")
+    here = AREA.buffer(12)
+    ground[:] = even(
+        ground,
+        X0,
+        Y0,
+        sample,
+        [
+            (g, sum(half[i]) / 2, 0.1 if T[i].get("tunnel") or T[i].get("covered") else 3 if T[i].get("highway", "").removesuffix("_link") in big else 1)
+            for i, k in street.items()
+            if k == "car" and i in half and not BRIDGE(T[i]) and i not in deep
+            for g in shapely.get_parts(shapely.intersection(L[i], here))
+            if g.geom_type == "LineString" and g.length > 0.5
+        ],
+        [L[i] for i in rail if not BRIDGE(T[i])] + [LineString(np.array(PLAN[i]["z"])[:, :2]) for i in deep],
+        pins,
+        [substring(g, max(s[0] - 1, 0), s[-1] + 1).buffer(h, cap_style="flat") for _, g, _, z, below, h in deck if len(s := np.flatnonzero(z - below > 0.8))],
+        say,
+    )
+
+
+def calm():  # a corner set by hand (corner.py): inside an outline the ground runs through the given points, outside it comes back to its own within 4 m
+    if not HIDE.get("calm"):
+        return
+    from scipy.interpolate import LinearNDInterpolator
+
+    gs = [Polygon(q["outline"]) for q in HIDE["calm"]]
+    x0, y0, x1, y1 = (np.array(shapely.total_bounds(gs)) + (-6, -6, 7, 7) - (X0, Y0, X0, Y0)).astype(int)
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    p = shapely.points(xx + X0, yy + Y0)
+    off = np.array([shapely.distance(g, p) for g in gs])
+    n = off.argmin(0)
+    z = np.zeros(xx.shape)
+    for i, q in enumerate(HIDE["calm"]):
+        a = np.array(q["points"], float)
+        h = LinearNDInterpolator(a[:, :2], a[:, 2])(xx + X0, yy + Y0)
+        z = np.where(n == i, np.where(np.isfinite(h), h, a[cKDTree(a[:, :2]).query(np.column_stack([xx.ravel() + X0, yy.ravel() + Y0]))[1], 2].reshape(xx.shape)), z)
+    ground[y0:y1, x0:x1] += (z - ground[y0:y1, x0:x1]) * np.clip(1 - off.min(0) / 4, 0, 1)
+
+
+by_hand = unary_union([Polygon(q["outline"]) for q in HIDE.get("calm", [])]).buffer(3)
+even_roads(False)
+calm()
 # a retaining wall: the scan smears it over two or three metres. The ground stays level up to it, and it stands within one cell
 ways_here = [L[i].buffer(2.6 if k == "car" else 1.2) for i, k in street.items() if not BRIDGE(T[i])] + [L[i].buffer(3) for i in rail if not BRIDGE(T[i])] + [d[1].buffer(d[5] + 3.5) for d in deck] + [g for g in shapely.buffer(houses, -1.5) if not g.is_empty]
 way = rasterize([(g, 1) for g in ways_here], (NY, NX), transform=Affine(1, 0, X0 - 0.5, 0, 1, Y0 - 0.5), dtype=np.uint8) > 0
@@ -609,6 +676,9 @@ walls_ = [q for f in HIDE.get("edges", []) for q in json.loads((HERE.parent / "p
 if SMALL:  # the retaining walls of the map, where the scan shows a drop of 1 m or more: its ground 2 to 4 m to each side
     for i, g in L.items():
         if T.get(i, {}).get("barrier") != "retaining_wall" or g.is_ring or g.length < 6 or not AREA.buffer(-8).contains(g):
+            continue
+        g = max(shapely.get_parts(g.difference(by_hand)), key=lambda q: q.length, default=LineString())
+        if g.length < 6:
             continue
         g = shapely.segmentize(g.simplify(0.3), 2)
         p = shapely.get_coordinates(g)
@@ -743,6 +813,8 @@ for f in HIDE["lower"]:  # a detailed place has its own steps or water there: ou
     before = ground[y0:y1, x0:x1].copy()
     ground[y0:y1, x0:x1] = np.where(in_, np.minimum(before, most), before)
     say(f["name"], "pressed down by up to", round(float((before - ground[y0:y1, x0:x1]).max()), 2), "m")
+even_roads(True)
+calm()
 np.savez(HERE / "cache/graded.npz", z=ground)
 say("ground ready")
 
@@ -801,9 +873,9 @@ STAIRS = shapely.STRtree([L[i] for i, t in T.items() if t.get("highway") == "ste
 beside = np.array([g.area < 80 and len(STAIRS.query(g, "dwithin", 5)) > 0 for g in cliffs])
 stairs = [g for g, b in zip(cliffs, beside) if b]  # a short steep piece beside mapped stairs belongs to them
 cliffs = [g for g, b in zip(cliffs, beside) if not b]
-cliffs += faces_
+cliffs = [q for g in cliffs for q in shapely.get_parts(g.difference(by_hand)) if q.geom_type == "Polygon" and q.area > 1] + faces_
 walls_ = [shapely.simplify(shapely.geometry.shape(g), 0.8) for g, v in shapes(too_steep.astype(np.uint8), mask=too_steep, transform=Affine(1, 0, X0 - 0.5, 0, 1, Y0 - 0.5))]
-walls_ = [g for g in walls_ if g.area > 6]
+walls_ = [g for g in walls_ if g.area > 6 and not g.intersects(by_hand)]
 middle = JOIN(
     [L[i].buffer(1.6 if k == "car" else 1) for i, k in street.items() if k != "foot" and not BRIDGE(T[i])] + [d[1].buffer(d[5] + 2.5) for d in deck if d[0] in street]
 )
@@ -829,6 +901,7 @@ LAYERS = [
     ("cliff", cliffs),
     ("stairs", stairs),
     ("platform", areas(lambda t: t.get("railway") == "platform" and not str(t.get("layer", "0")).startswith("-") and not t.get("tunnel"))),
+    ("forecourt", [Polygon(q["paved"]) for q in HIDE.get("calm", []) if "paved" in q]),
     ("wall", walls_),
     ("pillar", [Polygon(q).buffer(0.8, join_style="mitre") for q in HIDE.get("keep_free", [])]),
     ("island", [Polygon(q).buffer(0) for q in ROADS["islands"]]),
@@ -902,6 +975,7 @@ def give(k, m):
 kinds[on["river"]] = 99
 give("rail", on["rail"])
 give("pavement", on["platform"])
+give("square", on["forecourt"])
 house_here = on["house"] & ~passage & ~on["open"]
 road_here = on["asphalt"] | on["sett"]
 give("pavement", on["foot"] & house_here)
@@ -1036,6 +1110,7 @@ if any("z" in v for v in PLAN.values()):  # road tunnels: the road team's floor,
 
     LAY = layout(ROADS, G)
     ground[:] = level(LAY, ground, X0, Y0)  # the scan smears long ramps over the streets beside them
+    even_roads(True)
     jump = nd.maximum_filter(ground, 2, origin=-1) - nd.minimum_filter(ground, 2, origin=-1) > 0.9
     np.savez(HERE / "cache/graded.npz", z=ground)  # houses, trees and light stand on it
     TUBE = tubes(ROADS, G, LAY)
