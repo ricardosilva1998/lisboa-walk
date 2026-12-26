@@ -57,7 +57,7 @@ def main():
         z = [v for v in f['z'] if v == v]
         if len(z) < 9: print('no ground', f['id'], f['a'], f['b'], len(z)); continue
         res.append(dict(id=f['id'], a=f['a'], b=f['b'], z=f['z'], top=round((far[k][3] if k in far else 12.9) + .2, 2), **H.get(k, {})))
-    for f in res:                                                    # a right-angled corner of one house: mouldings and roof run round it
+    for f in res:                                                    # a right-angled corner of one house: mouldings and roof run round it, and no side wall stands there. Sharp tips: prepare() in parts/chiado/rows.js, for every place
         for g in res:
             if f is not g and f['id'].rsplit('_', 1)[0] == g['id'].rsplit('_', 1)[0] and f['b'] == g['a']:
                 (a, b), (c, d) = ([(q['b'][i] - q['a'][i]) / math.dist(q['a'], q['b']) for i in (0, 1)] for q in (f, g))

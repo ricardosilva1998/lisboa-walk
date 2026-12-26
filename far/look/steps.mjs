@@ -27,6 +27,8 @@ avenida: [[-137, 391], [-142, 425, 9], 24], real: [[-690, 440], [-640, 540, 70],
   al_wall: [[52, 5480], [-60, 5560, 84], 24], al_court: [[-160, 5760, 87.06], [-140, 5660, 90], 30],
   au_top: [[60, -230, 170], [28, -139, 0], 24], sa_shop1: [[-150.3, 2741.6], [-153, 2724.3, 65.6], 30], sa_shop2: [[383.7, 2395.1], [397.3, 2384.1, 74.2], 30], sa_shop3: [[612.9, 2720.5], [626.7, 2709.8, 70.2], 30],
   sa_tun: [[343, 2975], [354, 3080, 62], 24], sa_steep: [[-933, 2926], [-933, 2903, 68], 24], sa_wall: [[366, 3345], [386, 3372, 62], 24], sa_joao: [[500, 3072], [600, 3070, 62], 24], sa_fora: [[-182, 3492], [-200, 3450, 66], 24],
+  // wave 1: a street and Joao XXI over the edge from Saldanha to Arroios, a tunnel at Nacoes, the mouth at Arroios
+  wf_pascoal: [[525, 1919], [600, 1885, 56], 24], wf_joao: [[895, 3044], [975, 3034, 75], 24], wt_nacoes: [[5658, 5253], [5625, 5170, -2.5], 24], wt_arroios: [[2130, 3215], [2170, 3172, 62], 24],
   high: [[387.6, -1554.2, 330], [101.6, -595.9, 58.6], 41.8], higher: [[0, -1500, 1100], [0, 0, 0], 28],
 };
 if (existsSync(new URL('../cache/look/wave1-views.json', import.meta.url))) Object.assign(V, JSON.parse(readFileSync(new URL('../cache/look/wave1-views.json', import.meta.url)))); // wave1views.py

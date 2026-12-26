@@ -1,9 +1,9 @@
 // Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
-// The bare side wall of a Lisbon house: old plaster, patches of cement, the line of a roof that once leaned on it, a rain pipe, a few small windows. One call closes any open side:
+// The bare side wall of a Lisbon house: old plaster, the line of a roof that once leaned on it, a rain pipe, a few small windows. One call closes any open side:
 //   import { sideWalls } from '../holes/side.js';   scene.add(sideWalls([{ a: [x, y], b: [x, y], z: -1.2, top: 16.4 }, …]));
 // a, b: map metres, left and right end as seen from outside. z: foot, a number or [at a, at b]; put it 30 cm into the ground. top: a number, or points [metres from a, height] from left to right (a gable: [[0, 12], [5, 15.5], [10, 12]]).
-// Free to leave out: paint ('d8cdb6'), seed (a number, else from the place), windows (how many; 0 for none), roof (line of a former roof: true, false, else on six walls of ten), pipe (false), patches (of new plaster, how many; 0 for a narrow strip beside a pilaster), wear (dirt of parts/walls, 0 to 1.6; 0 = none).
-// One mesh and one draw for all walls whose feet lie within a metre, up to 400 triangles a wall, no picture. Check: node parts/holes/side.check.mjs
+// Free to leave out: paint ('d8cdb6'), seed (a number, else from the place), windows (how many; 0 for none), roof (line of a former roof: true, false, else on six walls of ten), pipe (false), wear (dirt of parts/walls, 0 to 1.6; 0 = none).
+// One mesh and one draw for all walls whose feet lie within a metre, up to 450 triangles a wall, no picture. No patches of new plaster: a wall often stands a finger behind another one, and only the patches came through it, across its stones (docs/review/kit-2.md). Check: node parts/holes/side.check.mjs
 import * as THREE from 'three';
 import { wearModel } from '../walls/wear.js';
 const PAINT = ['d9d2c3', 'cfc6b2', 'd6c39c', 'cdb3a0', 'c9c8c2', 'd8cdb6', 'bfb8aa'], CEMENT = ['a8a49b', 'b5afa3', '9d9a93'], tone = (h, k = 1) => new THREE.Color('#' + h).multiplyScalar(k).toArray();
@@ -30,12 +30,11 @@ export function sideWall(w, out) {      // out: { pos, nor, col }, numbers one a
   }
   const many = w.windows ?? (H > 5 && L > 3 ? Math.floor(r() * Math.min(4, L * H / 45)) + 1 : 0); for (let i = 0, tries = 0; i < many && tries < 40; tries++) { const W = .55 + .25 * r(), h = .7 + .4 * r(), u = .5 + (L - 1 - W) * r(), z = highest(0, L) + 2.6 + 3.1 * Math.floor(r() * Math.max(1, (H - 3) / 3.1)); if (!free(u - .2, z - .2, u + W + .2, z + h + .2)) continue; i++;
     const c = tone('cbc5b8'), o = .07; box(u - .1, z - .1, u + W + .1, z, o + .02, c); box(u - .1, z + h, u + W + .1, z + h + .1, o, c); box(u - .1, z, u, z + h, o, c); box(u + W, z, u + W + .1, z + h, o, c); flat(u, z, u + W, z + h, .03, tone('1d2226')); box(u + W / 2 - .02, z, u + W / 2 + .02, z + h, .05, tone('d8d5cc')); }
-  for (let i = 0, tries = 0; i < (w.patches ?? Math.min(5, L * H / 28)) && tries < 30; tries++) { const W = .5 + 1.6 * r(), h = .4 + 1.3 * r(), u = .3 + (L - .6 - W) * r(), z = highest(0, L) + .2 + (H - h) * r(); if (!free(u, z, u + W, z + h)) continue; i++; const j = () => .12 * (r() - .5); slab([[u + j(), z + j()], [u + W + j(), z + j()], [u + W + j(), z + h + j()], [u + j(), z + h + j()]], .03, r() < .6 ? tone(cement, .9 + .15 * r()) : tone(paint, .8 + .08 * r())); }      // patches of new plaster
 }
 
 export function sideWalls(list, defines = { PLAIN: '' }) {      // PLAIN: else the page takes a wall at x -56 to -47 below z 4.5 for the shop rooms on Rossio and draws it nearly black (app/shaders.js; Comercio, 24 December)
   const root = new THREE.Group(), by = new Map(); root.name = 'side_walls';
   for (const w of list) { const z = Math.min(...[w.z].flat()), k = (w.wear ?? 1) + '|' + Math.round(z); if (!by.has(k)) by.set(k, { much: w.wear ?? 1, z, pos: [], nor: [], col: [] }); const q = by.get(k); sideWall(w, q); }
-  for (const [k, q] of by) { const g = new THREE.BufferGeometry(); for (const [name, v] of [['position', q.pos], ['normal', q.nor], ['color', q.col]]) g.setAttribute(name, new THREE.Float32BufferAttribute(v, 3)); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ name: 'side_plaster', vertexColors: true, roughness: .94, metalness: 0 })); Object.assign(m.material.defines, defines); m.name = 'side_wall_' + k; m.castShadow = m.receiveShadow = true; root.add(m); if (q.much) wearModel(root, o => o === m && { kind: 'plaster', much: q.much, ground: q.z + .3 }); }
+  for (const [k, q] of by) { const g = new THREE.BufferGeometry(); for (const [name, v] of [['position', q.pos], ['normal', q.nor], ['color', q.col]]) g.setAttribute(name, new THREE.Float32BufferAttribute(v, 3)); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ name: 'side_plaster', vertexColors: true, roughness: .94, metalness: 0 })); Object.assign(m.material.defines, defines); m.name = 'side_wall_' + k; m.castShadow = m.receiveShadow = true; root.add(m); if (q.much) wearModel(root, o => o === m && { kind: 'plaster', much: q.much, ground: q.z + .3, calm: .7 /* full rain streaks read as brown stripes on a bare wall */ }); }
   return root;
 }

@@ -13,7 +13,7 @@
   "cordoaria": {"houses": [[[-4961.1, -349.0], [-4561.6, -394.2], [-4552.6, -314.7], [-4952.1, -269.5]]]},
   "jeronimos": {"ids": ["r3258300", "r11318401", "r11318402", "r11318514", "r11317880", "r11317878", "r11317879"]},
   "carmo": {"ids": ["w96301719", "w96321694", "w1225126338", "w1225126349"]},
-  "panteao": {"place": "panteao"}
+  "sao_vicente": {"place": "sao_vicente"}, "parque": {"place": "parque"}, "panteao": {"place": "panteao"}
  },
  "seams": ["ccb", "municipio"],
  "floors": [{"name": "Rossio", "z": -0.06, "outlines": [

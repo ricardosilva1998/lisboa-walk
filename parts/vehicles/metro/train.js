@@ -170,7 +170,7 @@ void main() {
   float s = 0.; for (int i = 0; i < 2; i++) { vec2 d = vec2(i == 0 ? -2.7 : -11.3, -4.34) - vP.yz; float l = length(d); s += (.08 + .92 * max(0., dot(N.yz, d / l))) / (l + .25); }
   float day = (.13 + .8 * 3.1 * s / (1. + .8 * s * 3.1)) * mouth * pit, room = (.42 + .26 * abs(N.z) - .10 * abs(N.x)) * (1. - .42 * smoothstep(-6.4, -8., vP.z)) * (.86 + .2 * wear);
   vec3 light = mix(vec3(day) * vec3(1., .985, .95), vec3(room) * vec3(.97, 1., 1.02), ins), col = c * light, R = reflect(-V, N); float a = 1.;
-  float grazing = pow(1. - max(dot(N, V), 0.), 5.);
+  float grazing = pow(1. - clamp(dot(N, V), 0., 1.), 5.);
   if (k > 5.5) { float e = (vP.x - mid) * way; if (e > 45.) { k = 4.; c = vec3(1., .95, .8); } else if (e < -45. && k < 6.5) { k = 4.; c = vec3(.4, .012, .008); } else { k = 1.; metal = true; } }
   if (k > 3.5) col = c * 1.5;
   else if (metal && ins < .9) col = c * (light * .2 + around(vP, R) * mouth * pit * .95) * (.42 + 1.05 * smear) + c * lamps(vP, R, .13) * 1.6 * mouth;

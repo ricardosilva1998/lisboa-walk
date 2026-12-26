@@ -18,7 +18,8 @@ export function addEnter(walk, city) {
     for (let i = 1; i <= n; i++) { const k = i / n, X = x + (a - x) * k, Y = y + (b - y) * k; if (T.detailed(X, Y) ? !city.free(X, Y) : T.shut(X, Y, z + (c - z) * k)) return false; } return true; };
   const best = () => { const at = [...walk.at(), walk.feet], e = walk.camera.matrixWorld.elements, far = ({ door: [x, y], far: d = Math.hypot(x - at[0], y - at[1]) }) => d, offers = all.map(v => v.offer(...at)).filter(Boolean), doors = offers.filter(o => o.door).sort((a, b) => far(a) - far(b));
     const faced = o => { if (!o.at || far(o) < .3) return true; const X = o.at[0] - at[0], Y = o.at[1] - at[1]; return X * -e[8] + Y * e[10] > .5 * Math.hypot(X, Y) * Math.hypot(e[8], e[10]); };      // within 60 degrees of the look; right against it the direction means nothing
-    return doors.find(o => faced(o) && open(at, o.door)) ?? offers.find(o => !o.door) ?? doors.find(o => open(at, o.door)) ?? null; };
+    const near = doors.find(o => faced(o) && open(at, o.door)), note = offers.find(o => !o.door); if (near || note?.go) return near ?? note;
+    const beside = doors.find(o => open(at, o.door)); return note && beside ? { ...beside, line: [...note.line, ...beside.line ?? []] } : beside ?? note ?? null; };      // a notice for which E does nothing leaves E to the door beside: "Your car is in the way of the 28", E Drive
   function press() {      // what E does; true when it did something. Also for the car's controller
     if (busy()) return false; const on = all.find(v => v.inside); if (on) { theirs(() => on.leave()); return true; }
     const o = best(); if (!o?.go) return false; walk.keys.clear(); theirs(() => o.go()); return true; }

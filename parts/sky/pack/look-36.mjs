@@ -17,7 +17,7 @@ try {
   await w.run(`document.querySelectorAll('p').forEach(p => { p.style.display = 'none'; })`);
   for (const [n, [pos, look, mm, up]] of Object.entries(V)) {
     if (only && !only.split(',').some(k => n.startsWith(k))) continue; let [x, y, z] = pos, to = [...look]; to[2] ??= -1.2;
-    if (z === null) { await w.go([x, y, 90], [to[0], to[1], 80]); for (let i = 0; i < 150; i++) { z = await w.run(`city.square.town.spots.ground(${x}, ${y}, 199)?.z ?? null`); if (z !== null && await w.run(`!city.square.town.spots.coming(${x}, ${y})`)) break; await sleep(300); } if (z === null) { console.log('BAD ', n, 'no ground'); bad++; continue; } z += 1.62; if (up) to[2] += z; }
+    if (z === null) { await w.go([x, y, 90], [to[0], to[1], 80]); for (let i = 0; i < 150; i++) { z = await w.run(`city.square.town.spots.ground(${x}, ${y}, 199)?.z ?? city.square.town.ground(${x}, ${y})`); if (z !== null && await w.run(`!city.square.town.spots.coming(${x}, ${y}) && !city.square.town.missing`)) break; await sleep(300); } if (z === null) { console.log('BAD ', n, 'no ground'); bad++; continue; } z += 1.62; if (up) to[2] += z; }
     await w.go([x, y, z], [to[0] + .5, to[1] + .5, to[2]], mm);
     for (let i = 0; i < 100; i++) { if (await w.run(`(() => { const s = city.square.town.spots, l = [...s.all].sort((a, b) => a.d - b.d).slice(0, 2); return !s.busy && l.every(p => p.full || p.d > 150); })()`)) break; await sleep(300); }      // the two nearest places in full
     await sleep(1500); await w.shot(`${out}/${n}.jpg`, [x, y, z], to, mm);

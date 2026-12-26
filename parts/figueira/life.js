@@ -1,7 +1,7 @@
 // Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // What people hang out and put at the shop doors (photos 37, 88, 226): cloth blinds and banners on the first floor, boards over windows, dishes, card racks, clothes rails, menu stands. One mesh, one draw call, colours per point.
 // Fields in houses.json: cloths, banners, heads [floor, bay, colour], dish [floor, bay]. The stands follow from the kind of shop. No real names: banners carry plain shapes.
-import * as THREE from 'three';
+import * as THREE from 'three'; import { fitting } from '../windows/show.js';
 const TALL = { fr: 2.75, bk: 2.75, br: 2.75, re: 2.1, brw: 2.25, sg: 1.75, lo: 1.8 }, GAY = ['d8b02c', 'c94f3a', '3f8f5a', 'e3dccb', '2f6ca3', 'b5497e'];
 
 export function addLife(houses, floor) {
@@ -27,10 +27,10 @@ export function addLife(houses, floor) {
       else for (let i = 0; i < 9; i++) blob(y + (r() - .5) * 1.3, z0 + r() * .88, .12 + .22 * r(), .05 + .08 * r(), 6.3 * r(), hex(GAY[Math.floor(r() * 6)]).multiplyScalar(.75), .003 + .001 * i); }
     for (const q of h.dish ?? []) { const [y0, z, t] = at(q), y = y0 + .95, c = z + t * .4, ring = []; for (let i = 0; i < 14; i++) { const g = i / 14 * 6.283; ring.push([.42 + .10 * Math.cos(g), y + .34 * Math.cos(g), c + .36 * Math.sin(g)]); } face(ring, hex('d9d8d2')); face([...ring].reverse().map(p => [p[0] - .02, p[1], p[2]]), hex('8b8a85')); box(.02, .36, y - .02, y + .02, c - .02, c + .02, iron); box(.40, .72, y - .12, y - .10, c - .03, c - .01, iron); }
     if (h.id === 'ND' || h.lane) continue;
-    for (const [i, [y, w, , kind]] of h.shops.entries()) {      // at the doors
+    const goods = fitting(h).shops; for (const [i, [y, w, , kind]] of h.shops.entries()) {      // at the doors; goods: what the window behind really shows, no clothes rack before a shoe shop
       const side = i % 2 ? 1 : -1, sy = y + side * (w / 2 + .32), o = .62; if (sy < .5 || sy > L - .5 || !/^(souvenir|clothesd|cafe|cakes)/.test(kind) || Math.abs(sy - last) < 1.5) continue; const [e, k] = spot(o, sy), g = floor(e, k), G = (Number.isFinite(g) ? g : g?.z ?? h.base) - h.base, any = (k = .55) => hex(GAY[Math.floor(r() * 6)]).lerp(hex(['d8d2c4', '3a3d42', '8a7f70'][Math.floor(r() * 3)]), k).multiplyScalar(.55 + .3 * r());
       if (/^souvenir/.test(kind)) { box(o - .02, o + .02, sy - .02, sy + .02, G, G + 1.72, iron); box(o - .2, o + .2, sy - .2, sy + .2, G, G + .03, iron); for (let q = 0; q < 6; q++) for (const [a, b, c, d] of [[1, 0, 0, 1], [0, 1, -1, 0], [-1, 0, 0, -1], [0, -1, 1, 0]]) for (const t of [-.075, .075]) { const z = G + .42 + q * .21, P_ = (v, dz) => [o + a * (.17 - .3 * dz) + c * (t + v), sy + b * (.17 - .3 * dz) + d * (t + v), z + dz]; face([P_(-.06, 0), P_(.06, 0), P_(.06, .15), P_(-.06, .15)], any()); } }
-      else if (kind === 'clothesd') { const a = sy - .45, b = sy + .45; for (const v of [a, b]) { box(o - .012, o + .012, v - .012, v + .012, G, G + 1.50, iron); box(o - .22, o + .22, v - .012, v + .012, G, G + .025, iron); } box(o - .01, o + .01, a, b, G + 1.48, G + 1.50, iron); for (let v = a + .07; v < b - .05; v += .078) garment(o, v, G + 1.40, any(.45), .62 + .3 * r(), .10 * (r() - .5)); }
+      else if (goods[i][3] === 'clothesd') { const a = sy - .45, b = sy + .45; for (const v of [a, b]) { box(o - .012, o + .012, v - .012, v + .012, G, G + 1.50, iron); box(o - .22, o + .22, v - .012, v + .012, G, G + .025, iron); } box(o - .01, o + .01, a, b, G + 1.48, G + 1.50, iron); for (let v = a + .07; v < b - .05; v += .078) garment(o, v, G + 1.40, any(.45), .62 + .3 * r(), .10 * (r() - .5)); }
       else if (/^(cafe|cakes)/.test(kind) && i % 2 === 0) for (const d of [1, -1]) { const f = (v, z, q = 0) => [o + d * (.24 * (1 - z / 1.05) + .01 + q), sy + d * v, G + z]; face([f(-.27, 0), f(.27, 0), f(.27, 1.05), f(-.27, 1.05)], hex('4a3524')); face([f(-.22, .14, .006), f(.22, .14, .006), f(.22, .98, .006), f(-.22, .98, .006)], hex('20221f')); for (let q = 0; q < 7; q++) { const z = .84 - q * .09, l = .08 + .11 * r(); face([f(-.16, z, .012), f(-.16 + l * 1.5, z, .012), f(-.16 + l * 1.5, z + .03, .012), f(-.16, z + .03, .012)], hex(q ? 'b9b5a6' : 'd8b02c')); } }
       else continue; last = sy; stands.push([e, k]);
     }

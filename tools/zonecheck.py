@@ -28,7 +28,8 @@ def nodes(f):      # names of the nodes of a .glb; raises when the file is not w
 
 def files(zone, place):
     folder = SITE / 'parts' / zone
-    listed = {SITE / 'parts' / f'{f}.glb' for f in place.get('files', [])}
+    named = re.findall(r"['\"`]([\w-]+/[\w/-]+)\.glb['\"`]", (folder / 'near.js').read_text()) if (folder / 'near.js').exists() else []      # what near.js loads: a missing floor.glb passed as whole (26 December 2026, tools/faults.py)
+    listed = {SITE / 'parts' / f'{f}.glb' for f in [*place.get('files', []), *named]}
     bad, brands, stale = [f'{f.relative_to(SITE)} is missing' for f in sorted(listed) if not f.exists()], 0, []
     for f in sorted({*folder.glob('*.glb'), *(f for f in listed if f.exists())}):
         try: brands += sum(n.startswith('brand_') for n in nodes(f)) if not f.stem.endswith('_public') else 0

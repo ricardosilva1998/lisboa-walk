@@ -123,7 +123,10 @@ for s in json.loads((HERE.parent / 'parts/vehicles/ride_stops.json').read_text()
 out['stops'] = [['\u2002'.join(sorted(g[0], key=int)), *(round(float(v)) for v in np.mean(g[1], 0)), *min(zip(g[2], g[1]), key=lambda q: math.dist(q[1], np.mean(g[1], 0)))] for g in groups]
 lanes = [n[0] for n in out['names'] + out['spots'] if n[0].startswith(LANES)]; assert not lanes, lanes
 print(round(sum(g.area for g in land) / 1e6, 2), 'km2 of land,', len(out['names']), 'names'); assert 5e6 < sum(g.area for g in land) < 24e6 and len(out['names']) > 800 and any(n[0] == 'Rua Augusta' for n in out['names'])
-south = json.loads((FAR / 'data/map-south.json').read_text())      # the far bank round Cristo Rei (far/south.py): to look at only, so no net. Its small streets are the only ones drawn as lines
-for k, v in south.items(): out[k] = out.get(k, type(v)()) + v
+# beside the big city: the far bank round Cristo Rei, and the small cities round the stadiums (far/south.py [luz|alvalade]). To look at only, so no net; their small streets are the only ones drawn as lines
+for part in ('south', 'luz', 'alvalade'):
+    for k, v in json.loads((FAR / f'data/map-{part}.json').read_text()).items(): out[k] = out.get(k, type(v)()) + v
+# The stadiums lie 3 km north of the rest: the map reaches as far, with plain land between, else they are islands in blue water. Names of seven quarters more, where a card had none or a wrong one, good for 350 m round
+NORTH = [[-3398, 2360], [-3401, 6326], [866, 6581], [866, 4581], [541, 1832]]; out['edge'] += NORTH; out['land'] += d([shapely.Polygon(NORTH)]); out['quarters'] += [['Marquês de Pombal', [[-484, 1499]]], ['Alcântara', [[-3392, -600]]], ['Luz', [[-2401, 5326]]], ['Lumiar', [[-130, 5583]]], ['São Sebastião', [[-673, 2148]]], ['Alcântara', [[-2264, -590]]], ['Baixa', [[195, -852]]]]
 for name, data in (('map.json', json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode()), ('relief.webp', shade.getvalue())): new = HERE / (name + '.new'); new.write_bytes(data); new.replace(HERE / name)      # checked first, then swapped in whole: a page may be loading right now
 print({n: round(len(v) / 1000) if isinstance(v, str) else len(v) for n, v in out.items()}, 'k or items;', round((HERE / 'map.json').stat().st_size / 1e6, 2), 'MB, relief', round((HERE / 'relief.webp').stat().st_size / 1e3), 'kB')

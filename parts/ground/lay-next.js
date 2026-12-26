@@ -35,7 +35,7 @@ export function kerbsOf(floor) {      // the upright sides of kerbs in the floor
 }
 
 const HEAD = /* glsl */`
-uniform sampler2D groundFeet, groundGrain; uniform vec4 groundBox; varying vec2 vGround;
+uniform sampler2D groundFeet, groundGrain; uniform vec4 groundBox; uniform vec2 groundTurn; uniform float groundUse, groundFine; varying vec2 vGround;
 float gHash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float gNoise(vec2 p) { return textureLod(groundGrain, p / 64., 0.).a; }      // read, not calculated: about 24 of them for a point of asphalt
 float gStain(vec2 p, float cell) { vec2 i = floor(p / cell), c = (i + .25 + .5 * vec2(gHash(i + 7.), gHash(i + 19.))) * cell; float r = cell * mix(.03, .22, pow(gHash(i + 31.), 4.)); return step(.45, gHash(i + 43.)) * (1. - smoothstep(r * .5, r, length(p - c) * (.75 + .5 * gNoise(p / (r + .02) * 1.3)))); }
@@ -82,10 +82,11 @@ export function lay(floor, { outline, walls = [], posts = [], use = 1, shade = t
   const [ax, ay, bx, by] = outline.reduce((best, a, i) => { const b = outline[(i + 1) % outline.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return l > best[4] ? [...a, ...b, l] : best; }, [0, 0, 1, 0, 0]), long = Math.hypot(bx - ax, by - ay), way = [(bx - ax) / long, (by - ay) / long], sharp = box[2] / w < .35;      // repairs lie along the place's longest side; distances coarser than 35 cm have no thin joint
   if (!grain) keep(grainOf());
   const mine = new Set(); floor.traverse(o => { if (o.isMesh) for (const m of [o.material].flat()) if (only.test(m.name) && !skip.test(m.name) && !m.userData.laid) mine.add(m); });
-  for (const m of mine) { m.userData.laid = true; const make = m.onBeforeCompile, key = m.customProgramCacheKey(); m.customProgramCacheKey = () => `ground ${use} ${shade} ${m.name} ${way} ${sharp} ${key}`; m.needsUpdate = true;      // kit.load has made the shader already
-    m.onBeforeCompile = (s, r) => { make.call(m, s, r); s.uniforms.groundFeet = { value: feet }; s.uniforms.groundGrain = { value: grain }; s.uniforms.groundBox = { value: new THREE.Vector4(...box) };
+  const values = { groundUse: { value: +use.toFixed(2) }, groundFine: { value: sharp ? 1 : 0 }, groundTurn: { value: new THREE.Vector2(...way.map(v => +v.toFixed(5))) } };      // the place's own numbers are values, not source: all places share a few programs. Each used to have its own, about a second apiece for a graphics card on Windows
+  for (const m of mine) { m.userData.laid = true; const make = m.onBeforeCompile, key = m.customProgramCacheKey(); m.customProgramCacheKey = () => `ground ${shade} ${/kerb/i.test(m.name)} ${/asphalt/i.test(m.name)} ${key}`; m.needsUpdate = true;      // kit.load has made the shader already
+    m.onBeforeCompile = (s, r) => { make.call(m, s, r); s.uniforms.groundFeet = { value: feet }; s.uniforms.groundGrain = { value: grain }; Object.assign(s.uniforms, values); s.uniforms.groundBox = { value: new THREE.Vector4(...box) };
       s.vertexShader = put(put(s.vertexShader, '#include <common>', '#include <common>\nvarying vec2 vGround;'), '#include <project_vertex>', '#include <project_vertex>\n{ vec4 g = modelMatrix * vec4(transformed, 1.); vGround = vec2(g.x, -g.z); }');
-      s.fragmentShader = put(put(s.fragmentShader, '#include <common>', `#include <common>\n#define groundUse ${use.toFixed(2)}\n#define groundKerb ${/kerb/i.test(m.name)}\n#define groundAsphalt ${/asphalt/i.test(m.name)}\n#define groundFine ${sharp ? '1.' : '0.'}\n#define groundTurn vec2(${way.map(v => v.toFixed(5))})${HEAD}`), '#include <map_fragment>', `#include <map_fragment>${WEAR}`); if (/asphalt/i.test(m.name)) s.fragmentShader = put(s.fragmentShader, '#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(mix(nonPerturbedNormal, normal, .25));');      // the pictures' bumps look like leather close by
+      s.fragmentShader = put(put(s.fragmentShader, '#include <common>', `#include <common>\n#define groundKerb ${/kerb/i.test(m.name)}\n#define groundAsphalt ${/asphalt/i.test(m.name)}${HEAD}`), '#include <map_fragment>', `#include <map_fragment>${WEAR}`); if (/asphalt/i.test(m.name)) s.fragmentShader = put(s.fragmentShader, '#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(mix(nonPerturbedNormal, normal, .25));');      // the pictures' bumps look like leather close by
       if (shade) s.fragmentShader = put(s.fragmentShader, '#include <lights_fragment_end>', SHADE); }; }
   const [first] = mine; first?.addEventListener('dispose', () => feet.dispose()); return [...mine].map(m => m.name);
 }

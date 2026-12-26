@@ -21,4 +21,5 @@ for level in ('near', 'mid', 'far'):
     for name, (make, args, *_) in KINDS.items():
         e = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(e); n[name] = 0
         for k, me in enumerate(make(**args, level=level)): o = bpy.data.objects.new(f'{name}_{level}_{k}', me); o.parent = e; bpy.context.scene.collection.objects.link(o); me.calc_loop_triangles(); n[name] += len(me.loop_triangles)
+    for m in bpy.data.materials: m.node_tree and setattr(m.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'], 'default_value', .5)      # shortcut: the kit's 0 (no glint on leaves) makes another kind of surface, whose shader is not in app/first-data.js; take this line out when that file is recorded anew
     bpy.ops.export_scene.gltf(filepath=str(HERE / f'trees_{level}.glb'), export_format='GLB', export_yup=True, export_extras=True, export_image_format='WEBP', export_image_quality=80, export_tangents=False); print('GLB', level, round((HERE / f'trees_{level}.glb').stat().st_size/1e6, 2), 'MB', n)

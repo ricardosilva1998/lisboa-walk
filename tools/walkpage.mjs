@@ -24,7 +24,7 @@ export async function walkPage(places, { width = 960, height = 640, say = () => 
     await run(`document.querySelectorAll('p').forEach(p => { p.style.display = 'none'; })`);
     // pos, look: true heights (the street page leans its camera, so its own numbers differ)
     const go = (pos, look, mm = 24) => run(`(async () => { const t = city.square.town, d = t.drop(${pos[1]}), low = ([x, y, z]) => [x, y, z - d]; city.setCamera({ pos: low(${JSON.stringify(pos)}), look: low(${JSON.stringify(look)}), mm: ${mm} }); for (let i = 0; i < 300 && (i < 20 || t.spots.busy || !t.near(${pos[0]}, ${pos[1]}, 60)); i++) await new Promise(r => setTimeout(r, 100)); await new Promise(r => setTimeout(r, 1200)); })()`);
-    const shot = async (file, pos, look, mm) => { if (pos) await go(pos, look, mm); writeFileSync(file, Buffer.from((await cmd('Page.captureScreenshot', { format: 'jpeg', quality: 90 })).result.data, 'base64')); };
+    const shot = async (file, pos, look, mm) => { rmSync(file, { force: true }); if (pos) await go(pos, look, mm); writeFileSync(file, Buffer.from((await cmd('Page.captureScreenshot', { format: 'jpeg', quality: 90 })).result.data, 'base64')); };
     return { run, go, shot, errors, close };
   } catch (e) { await close(); throw e; }
 }

@@ -5,6 +5,7 @@ import { rest } from '../ground/rest.js';
 import { addRows, farMesh } from '../chiado/rows.js';
 import { meet } from '../comercio/near.js';
 import { lay } from '../ground/lay-next.js';
+import { kerb } from '../kerb/kerb.js';
 
 const KINDS = { fanqueiros_floor_asphalt: 'asphalt', fanqueiros_floor_calcada: 'calcada', fanqueiros_floor_calcada_stone: 'calcada', fanqueiros_floor_sett: 'sett', fanqueiros_floor_sett_rail: 'sett', fanqueiros_floor_key_calcada: 'calcada', fanqueiros_floor_key_wline: 'asphalt' };
 const LIFT = { fanqueiros_floor_asphalt: 0.005, fanqueiros_floor_key_wline: 0.006, fanqueiros_floor_sett_rail: 0.008 }; // as in ground.py; beyond y -640 the only asphalt is the rails' grooves
@@ -24,7 +25,7 @@ export function blocks(rows, defines, scene) {
 }
 
 export async function addFanqueiros(scene, kit) {
-  const [place, houses, open, posts, floor, wires] = await Promise.all([json('./place.json'), json('./data/houses.json'), json('./data/open.json'), json('./data/posts.json'), kit.load('fanqueiros/floor.glb'), kit.load('fanqueiros/wires.glb')]);
+  const [place, houses, open, posts, line, floor, wires] = await Promise.all([json('./place.json'), json('./data/houses.json'), json('./data/open.json'), json('./data/posts.json'), json('./kerb.json'), kit.load('fanqueiros/floor.glb'), kit.load('fanqueiros/wires.glb')]);
   // Side streets and the south end run down or up to the ground that is there. Neighbours load on their own, so the edges ask again; our own floor stays silent then, or it would answer itself
   let ground = null, known = '', wait = 1;
   const heights = () => open.edges.flatMap(([ax, ay, bx, by]) => { const l = Math.hypot(bx - ax, by - ay); return [0.1, 0.5, 0.9].flatMap((t) => [-0.3, 0.3].map((d) => kit.ground(ax + (bx - ax) * t + ((by - ay) / l) * d, ay + (by - ay) * t - ((bx - ax) / l) * d)?.z.toFixed(2))); }).join();
@@ -37,11 +38,12 @@ export async function addFanqueiros(scene, kit) {
   lay(floor, { outline: place.outline, walls: rows.walls, posts: posts.map(([x, y, r]) => ({ x, y, r })), use: 1 }); // worn asphalt and paving: parts/ground
   for (const [x, y, z, turn] of open.lamps) rows.spot('lamp', x, y, z, turn);
   scene.add(floor, wires);
+  const poles = posts.map(([x, y, r, z0, z1]) => ({ x, y, r, z0, z1 })), row = kerb((x, y, top) => ground?.(x, y, top), line.lines, { posts: poles, walls: rows.walls, open: line.open }); let job = 0; // parked cars, signs and bins: kerb.json, lines by parts/kerb/rows.py
   return {
-    ground: (x, y, top) => ground?.(x, y, top) ?? null, walls: rows.walls, posts: posts.map(([x, y, r, z0, z1]) => ({ x, y, r, z0, z1 })),
-    full: () => rows.full(),
-    light() { rows.light(); far.update(); },
-    update(eye, dt = 0) { if (todo.length) step(); else if ((wait -= dt) < 0) { wait = 1; join(); } const changed = rows.update(eye); far.update(); if (changed) for (const o of rows.group.children) if (GOODS.test(o.name)) o.castShadow = false; return changed; },
-    dispose() { far.drop(); rows.dispose(); kit.drop(floor); kit.drop(wires); },
+    ground: (x, y, top) => ground?.(x, y, top) ?? null, walls: [...rows.walls, ...row.walls], posts: [...poles, ...row.posts],
+    async full() { const my = ++job; await Promise.all([rows.full(), row.load(kit)]); if (my !== job) return row.drop(kit); scene.add(row.root); },
+    light() { job++; row.drop(kit); rows.light(); far.update(); },
+    update(eye, dt = 0) { if (todo.length) step(); else if ((wait -= dt) < 0) { wait = 1; join(); } const parked = row.update(eye), changed = rows.update(eye); far.update(); if (changed) for (const o of rows.group.children) if (GOODS.test(o.name)) o.castShadow = false; return changed || parked; },
+    dispose() { job++; row.drop(kit); far.drop(); rows.dispose(); kit.drop(floor); kit.drop(wires); },
   };
 }

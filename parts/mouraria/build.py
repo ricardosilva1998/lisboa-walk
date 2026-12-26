@@ -83,10 +83,10 @@ def low(T, K, up):
     print(n, 'corners of yards and banks lowered to the foot of a front'); return P.reshape(-1, 3, 3)
 def before(T):
     """Upright ground faces on the line of a front, up to .6 m before it, that rise over its foot: retaining walls of the yard behind."""
-    m = T.mean(1); out = np.zeros(len(T), bool)
+    m = T.mean(1); out = np.zeros(len(T), bool); scarp = shapely.dwithin(shapely.LineString(json.loads((HERE / 'cache/plan.json').read_text())['scarp']), shapely.points(m[:, :2]), .05)      # the wall between two streets begins at the corner of a front
     for f in json.loads((HERE / 'data/houses.json').read_text()):
         a, b = np.array(f['a']), np.array(f['b']); L = np.hypot(*(b - a)); d = (b - a)/L; s = (m[:, :2] - a) @ d; q = (m[:, :2] - a) @ np.array([d[1], -d[0]]); out |= (s > -.1) & (s < L + .1) & (q > -.5) & (q < .6) & (T[:, :, 2].max(1) > np.interp(s/L*8, range(9), f['z']) + .5)
-    return out
+    return out & ~scarp
 def clear(T, C):
     """The plain bodies of the houses that have no roof of their own (data/roofs.json brings back and party walls along), without the walls that stand less than a metre behind a door or window of its front."""
     e1, e2 = T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]; n = np.cross(e1, e2); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]; keep = ~shapely.contains(shapely.union_all([shapely.Polygon(r['ring']) for r in json.loads((HERE / 'data/roofs.json').read_text())]).buffer(.3), shapely.points(T.mean(1)[:, :2]))

@@ -26,6 +26,18 @@ FACTS['w96313014_0'] = dict(FACTS['w96313014'], upper=2)      # its back is only
 A.SPECIAL, A.FACTS = SPECIAL, FACTS
 PLASTER = ['ebe8df', 'e9e4d6', 'e6dcc0', 'eee9dc', 'e3d3a6', 'e0c890', 'e2bfa6', 'd9a58c', 'cfd8d8', 'e6e2d4', 'd8cfb4', 'ddb878']; TILE = ['4f7ba0', '5f8f78', 'c9b45c', '6d86b8', 'a7b9bd']
 SHOPS = ['display', 'display', 'souvenir', 'cafe', 'empty', 'shutter', 'shutter', 'clothes', 'display', 'souvenird']; SIGN = dict(display=['CANDEEIROS', 'FERRAGENS', 'ILUMINAÇÃO', 'PAPELARIA', 'TECIDOS', 'ELECTRICIDADE', 'BORRACHAS'], souvenir=['LEMBRANÇAS', 'MINIMERCADO', 'FRUTARIA'], cafe=['CAFÉ', 'PASTELARIA', 'BAR'], clothes=['RETROSARIA', 'MALHAS'])
+TRADE = lambda s: 'lamps' if s in ('CANDEEIROS', 'ILUMINAÇÃO', 'ELECTRICIDADE') else s      # the same window behind three signs
+def spread(fr, far=60.):
+    """The dice dealt four lamp shops into 110 m, and rubber shops facing each other: where one of these two trades stands within 60 m already, the sign becomes the one that stands furthest away. In place."""
+    done = []
+    for f in fr:
+        L = math.dist(f['a'], f['b'])
+        for s in f.get('shops', []):
+            if len(s) < 5 or s[4] not in SIGN.get(s[3], []): continue
+            at = [f['a'][i] + (f['b'][i] - f['a'][i])*s[0]/L for i in (0, 1)]; gap = lambda n: min((math.dist(at, q) for t, q in done if t == TRADE(n)), default=1e3)
+            if TRADE(s[4]) in ('lamps', 'BORRACHAS') and gap(s[4]) < far: s[4] = max(SIGN[s[3]], key=gap)
+            done.append((TRADE(s[4]), at))
+    return fr
 def look(k, tall, last):
     """What all fronts of one house share. last: plaster of the house next door."""
     r = np.random.default_rng(zlib.crc32(k.encode())); n = max(1, round((tall - 4.12 - .7)/3.45)); c = str(r.choice([p for p in PLASTER if p != last])); d = dict(plaster=c, upper=n, joinery=str(r.choice(['green', 'white', 'white', 'wine', 'brown'])), wear=round(float(r.uniform(.3, .7)), 2), age=str(r.choice(['streaks', 'patches', 'soot', 'damp', 'streaks'])), roof='mansard' if r.random() < .3 else 'tile', pitch=round(float(r.uniform(2.85, 3.3)), 2), ac=int(r.integers(0, 4)))
@@ -154,5 +166,5 @@ def main(show=False):
     (H / 'data/walls.json').write_text(json.dumps(W, separators=(',', ':'))); S.update({} if ALONE else {'w96313081': rear(cut_body(S['w96313081'], (197., -340.), (1, 0)))})      # one outline on the map, two houses in the laser scan: a low one on Rua dos Fanqueiros to x 193 (parts/fanqueiros has it), a yard, the tall one from x 197
     S['w96319771'] = nave(P['w96319771'][0]); e = np.subtract(place.NEXT, place.CHURCH[1]); S['w96319703'] = cut_body(S['w96319703'], place.NEXT, (-e[1], e[0]))
     front = [f for f in out if f['id'] == 'w96319771_1']; assert len(front) == 1; out.remove(front[0]); W.append([*place.CHURCH[0], *place.CHURCH[1], .2, 19.9]); W += [[*(round(float(v), 2) for v in (*p, *q)), 1., place.TERRACE + 1.] for r in (place.rail(), *place.guard()) for u, v in zip(r, r[1:]) for p, q in ((u, v), (v, u))]      # the church front is parts/carved/madalena.py, laid on by glb.py
-    (H / 'data/walls.json').write_text(json.dumps(W, separators=(',', ':'))); A.shell(S, P, out); cut(); out.append(rear_front()); (H / 'data/houses.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':'))); return out
+    (H / 'data/walls.json').write_text(json.dumps(W, separators=(',', ':'))); A.shell(S, P, out); cut(); out.append(rear_front()); (H / 'data/houses.json').write_text(json.dumps(spread(out), ensure_ascii=False, separators=(',', ':'))); return out
 if __name__ == '__main__': o = main('--list' in sys.argv); print(len(o), 'fronts of', len({f['id'].rsplit('_', 1)[0] for f in o}), 'houses, floors', {n: sum(f['upper'] == n for f in o) for n in range(1, 9)})

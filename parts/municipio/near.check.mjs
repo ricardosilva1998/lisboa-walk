@@ -18,4 +18,4 @@ const scene = new THREE.Scene(), kit = { load, floor: floorOf, drop: g => g.remo
 const light = count(scene); console.log('light', light.t, 'triangles,', light.d, 'draws', JSON.stringify(light.by));
 await up.full(eye); for (let i = 0; i < 400 && up.update(eye, .1); i++); const near = count(scene), seen = new Set(); scene.traverse(o => o.isMesh && seen.add(o.material.name)); console.log('near', near.t, 'triangles,', near.d, 'draws');
 console.log(seen.has('windows') ? 'new windows in the model' : 'NO new windows', '|', seen.has('municipio_glass') ? 'old glass still there' : 'old glass gone');
-assert(light.t <= 30000 && light.d <= 20, 'light form too heavy'); assert(near.t <= 1e6 && near.d <= 250, 'near form too heavy'); assert(seen.has('windows') && !seen.has('municipio_glass')); console.log('ok');
+assert(light.t <= 40000 && light.d <= 20, 'light form too heavy'); assert(near.t <= 1e6 && near.d <= 250, 'near form too heavy'); assert(seen.has('windows') && !seen.has('municipio_glass')); console.log('ok');

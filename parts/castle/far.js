@@ -112,7 +112,7 @@ export function softCrown(crown = { y: 0.64, h: 0.34, w: 0.93, size: 0.22, colou
 function sheet(CROWNS) {
   const canvas = document.createElement('canvas');
   [canvas.width, canvas.height] = [CELL * 3 * CROWNS.length, 768];
-  const c = canvas.getContext('2d');
+  const c = canvas.getContext('2d', { willReadFrequently: true });
   let seed = 7;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const clumps = (x, y, w, h, size, colour, narrow) => {

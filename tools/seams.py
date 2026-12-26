@@ -2,7 +2,7 @@
 # Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """The one check for borders: does a place's ground meet its neighbours?     python3 tools/seams.py <place> [--with a,b | --alone] [--near x,y,metres] [--lower .12] [--shots 6]     (WALK=<site folder> before it: that test site instead of the project, as in tools/waysout.mjs; python3 tools/seams.py --test: the rules, no browser)
 Opens the walk with the place and every neighbour that is built, looks straight down along the whole border (1 cm a point, as drawn) and compares it with the floor one walks on. Lists with position and camera:
-  BAD   nofloor  nothing to walk on beyond the border      gap  hole of 3 cm or more      step  10 cm or more that is no kerb
+  BAD   nofloor  nothing to walk on beyond the border, or a hole of up to 3 m on our side of it      gap  hole of 3 cm or more      step  10 cm or more that is no kerb
   look  over  the neighbour's floor lies on ours      twice  both drawn at one height: flicker      feet  drawn and walked floor over 5 cm apart      edge  step of 5 to 10 cm      colour  jump in brightness (over 1.3) or hue
 --with: only these neighbours, as in a release that brings only them; --alone: against Rossio, the street page and the simple city only. --near: only the border within so many metres of a point. --lower: measures a second time with the place sunk by so much, to see the check find it (seams-sunk.json). Not seen: slits under 3 cm, stone size, and what lies under tables, hedges and cars.
 Pictures and seams.json: parts/ground/cache/seams/<place>/, with WALK <place>-site/. Exit code 1 = BAD, 2 = could not measure. Goes through the --pics queue by itself."""

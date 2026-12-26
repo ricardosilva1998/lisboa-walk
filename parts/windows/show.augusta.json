@@ -2,7 +2,7 @@
  "city/main.js": [
   [
    "import { split, inside, works, church } from './road.js';",
-   "import { split, inside, works, church } from './road.js';\nimport { vary, only } from '/parts/windows/show.js';"
+   "import { split, inside, works, church } from './road.js';\nimport { vary, only, fitting } from '/parts/windows/show.js';"
   ],
   [
    "m.castShadow = b.part === 'solid'; m.receiveShadow = true; scene.add(m);\n}",
@@ -15,6 +15,10 @@
   [
    "function load(f, h) {\n",
    "function load(f, h) {\n  vary(h, f, P);      // the displays of parts/windows/show.js instead of the two dummies\n"
+  ],
+  [
+   "const both = [S, R], parts = [fronts(",
+   "for (const s of [S, R]) s.houses = s.houses.map(fitting);\nconst both = [S, R], parts = [fronts("
   ]
  ]
 }

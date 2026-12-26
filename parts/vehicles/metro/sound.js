@@ -4,8 +4,8 @@
 import { STAND } from './run.js';
 export function metroSound() {
   let A = null, master, noise, trains = [], heard = 0, dead = false;
-  const off = () => { try { return JSON.parse(localStorage.getItem('lisboa'))?.music === false; } catch { return false; } };      // the game has one switch for sound
-  let quiet = off(); const watch = setInterval(() => { quiet = off(); if (A && (quiet || window.walk?.paused || document.hidden || performance.now() - heard > 400)) master.gain.setTargetAtTime(0, A.currentTime, .08); }, 250);      // nobody calls play() any more: the visitor went up
+  const level = () => { try { const s = JSON.parse(localStorage.getItem('lisboa')) ?? {}; return s.sounds ?? (s.music === false ? 0 : 1); } catch { return 1; } };      // the menu's "Sounds"; before it came, "Music" was the one switch
+  let loud = level(), quiet = !loud; const watch = setInterval(() => { loud = level(); quiet = !loud; if (A && (quiet || window.walk?.paused || document.hidden || performance.now() - heard > 400)) master.gain.setTargetAtTime(0, A.currentTime, .08); }, 250);      // nobody calls play() any more: the visitor went up
   function start() {
     A = new AudioContext(); master = A.createGain(); master.gain.value = 0; const press = A.createDynamicsCompressor(); master.connect(press).connect(A.destination);
     noise = A.createBuffer(1, A.sampleRate * 3, A.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -22,7 +22,7 @@ export function metroSound() {
     get master() { return master; }, get context() { return A; },
     play(list) {
       heard = performance.now(); if (dead || quiet || window.walk?.paused || !navigator.userActivation?.hasBeenActive) return;      // browsers allow no sound before the first key
-      if (!A) start(); if (A.state === 'suspended') A.resume(); const t = A.currentTime, to = (p, x, s = .06) => p.setTargetAtTime(x, t, s); to(master.gain, .75, .15);
+      if (!A) start(); if (A.state === 'suspended') A.resume(); const t = A.currentTime, to = (p, x, s = .06) => p.setTargetAtTime(x, t, s); to(master.gain, .75 * loud, .15);
       list.forEach((q, i) => {
         const v = trains[i] ??= voice(); if (!q) { to(v.all.gain, 0); v.last = null; return; }
         const f = Math.min(1, q.v / 14), braking = q.s < 0; to(v.all.gain, (q.upstairs ? .3 : 1) / (1 + (q.d / 9) ** 1.4)); to(v.wall.frequency, q.upstairs ? 500 : 9000 / (1 + q.d / 25));

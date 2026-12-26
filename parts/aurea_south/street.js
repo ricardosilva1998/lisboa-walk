@@ -4,6 +4,7 @@
 import { addRows } from '../chiado/rows.js';
 import { glaze } from '../windows/glass.js';
 import { lay, shade } from '../ground/lay-next.js';
+import { key, keyStones } from '../ground/key.js';
 import { spread } from '../ground/strew.js';
 import crossings from '../ground/aurea.js';
 import { wearModel } from '../walls/wear.js';
@@ -14,13 +15,27 @@ const stone = (g) => wearModel(g, (o) => /_stone/.test(o.material.name) && { kin
 const LIGHTS = [-196.6, -249.4, -302.9, -359.6].flatMap((y) => [-41.14, -33.94].map((x) => ({ x: x + (y + 200) * .019394, y, r: .12 }))); // parts/trees_lamps/lights_aurea.glb: beside the kerb, before each crossing
 const json = async (p) => { const r = await fetch(new URL(p, import.meta.url)); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); };
 
+// the hill rises behind the west fronts, the shops' rooms (7 m deep) are level: without this the street's paving comes up through their floor, 1.4 m at the back. No triangle crosses these fronts
+function indoors(floor, houses) {
+  floor.updateMatrixWorld(true); const v = floor.position.clone();
+  floor.traverse((o) => {
+    if (!o.isMesh || !/_floor_calcada$/.test(o.material.name)) return; const p = o.geometry.attributes.position, old = o.geometry.index.array, keep = [];
+    for (let i = 0; i < old.length; i += 3) {
+      const t = [0, 1, 2].map((k) => { v.fromBufferAttribute(p, old[i + k]).applyMatrix4(o.matrixWorld); return [v.x, -v.z]; });
+      if (!houses.some(({ a, b }) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, along = t.map(([x, y]) => (x - a[0]) * ux + (y - a[1]) * uy), deep = t.map(([x, y]) => (y - a[1]) * ux - (x - a[0]) * uy); return Math.min(...along) > -.1 && Math.max(...along) < L + .1 && Math.min(...deep) > -.05 && Math.min(...deep) < 7.5; })) keep.push(old[i], old[i + 1], old[i + 2]);
+    }
+    o.geometry.setIndex(keep);
+  });
+}
+
 export async function addAureaSouth(scene, kit) {
-  const [{ outline }, all, sides, roofs, far, away] = await Promise.all([json('./place.json'), json('./data/houses.json'), json('./data/walls.json'), json('./data/roofs.json'), kit.load('aurea_south/floor.glb', { dress: (g) => shade(g) }), kit.load('aurea_south/hand_far.glb', { dress: stone })]), kinds = {};
+  const [{ outline }, all, sides, roofs, far, away] = await Promise.all([json('./place.json'), json('./data/houses.json'), json('./data/walls.json'), json('./data/roofs.json'), keyStones().then((stones) => kit.load('aurea_south/floor.glb', { dress: (g) => { shade(g); key(g, stones, { only: /_calcada_key$/, flat: true }); } })), kit.load('aurea_south/hand_far.glb', { dress: stone })]), kinds = {};
   const houses = all.filter((f) => f.id !== HAND), lions = all.find((f) => f.id === HAND);
   far.name = 'aurea_south_floor_near_or_far'; // parts/carmo_streets looks for this name: while it stands, their plain body of Grandella ends at x -57.5
+  const west = houses.filter((f) => f.id.endsWith('_ÁW')); indoors(far, west);
   far.traverse((o) => { if (o.isMesh && FLOOR.test(o.material.name)) kinds[o.material.name] = FLOOR.exec(o.material.name)[1]; });
-  const ground = kit.floor(far, FLOOR, kinds), rows = addRows(scene, houses, { near: 14, street: WIDE, windows: WIDE, wear: 1, roofs });
-  const worn = (g) => lay(g, { outline, walls: [...rows.walls, ...sides.map((w) => ({ ax: w[0], ay: w[1], bx: w[2], by: w[3] }))], use: 1, only: /_floor_(asphalt|calcada(_\w+)?)$/ }); // worn asphalt and dirt at the walls: parts/ground
+  const ground = kit.floor(far, FLOOR, kinds), rows = addRows(scene, houses, { near: 14, shows: 1, street: WIDE, windows: WIDE, wear: 1, roofs });
+  const worn = (g) => { indoors(g, west); shade(g, { only: /_asphalt_(white|yellow)$/, skip: /^$/ }); lay(g, { outline, walls: [...rows.walls, ...sides.map((w) => ({ ax: w[0], ay: w[1], bx: w[2], by: w[3] }))], use: 1, only: /_floor_(asphalt|calcada(_\w+)?)$/ }); }; // worn asphalt and dirt at the walls: parts/ground
   scene.add(far, away); let real = [], job = 0, gone = false;
   for (const f of houses) { // bracket lanterns on the walls of the long street, every 20 m, the two sides taking turns (photos 248, 260)
     const dx = f.b[0] - f.a[0], dy = f.b[1] - f.a[1], l = Math.hypot(dx, dy); if (Math.abs(dx) > 2 || f.a[0] > -25) continue;

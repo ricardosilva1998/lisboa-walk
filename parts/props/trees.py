@@ -159,20 +159,24 @@ def crook(rng, a, b, lift, amp, step=.5):
 def stem(rng, top, lean, bend, step=.35):
     """Trunk from the ground to height `top`"""
     n = max(4, round(top / step)); t = np.linspace(0, 1, n + 1); ph = rng.uniform(0, 6, 2); return np.c_[lean[0] * t ** 1.3 + bend * np.sin(t * 4 + ph[0]) - bend * np.sin(ph[0]), lean[1] * t ** 1.3 + bend * np.sin(t * 3.4 + ph[1]) - bend * np.sin(ph[1]), t * top]
-def branches(rng, trunk, limbs, pts, radius, tip, ex, thin, step=.4, kill=.6, reach=2.5, wob=.2, up=.05):
-    """Trunk, main limbs (index on the trunk, points), then growth towards the leaves (space colonisation, trees_lamps). Returns nodes, parents, radii"""
+def branches(rng, trunk, limbs, pts, radius, tip, ex, thin, step=.4, kill=.6, reach=2.5, wob=.2, up=.05, whole=False):
+    """Trunk, main limbs (index on the trunk, points), then growth towards the leaves (space colonisation, trees_lamps). Returns nodes, parents, radii. whole: no main limb is cut off where it gets thinner than `thin`, only what grew on it"""
     X = list(trunk); par = list(range(-1, len(trunk) - 1)); first = len(trunk)
     for at, P in limbs: ids = list(range(len(X), len(X) + len(P))); par += [at, *ids[:-1]]; X += list(P)
-    X, par = T.grow(rng, X, par, pts, step=step, kill=kill, reach=reach, wob=wob, up=up, first=first); r = T.radii(X, par, tip, ex, radius)[0]; X, par, r, *_ = T.prune(X, par, r, [], {}, thin); return T.smooth(X, par, r, {}, True), par, r
+    keep = [(i,) for i in range(first, len(X))] if whole else []
+    X, par = T.grow(rng, X, par, pts, step=step, kill=kill, reach=reach, wob=wob, up=up, first=first); r = T.radii(X, par, tip, ex, radius)[0]; X, par, r, *_ = T.prune(X, par, r, keep, {}, thin); return T.smooth(X, par, r, {}, True), par, r
 def rings(P, R, heights):
     """A trunk with a ring at each of these heights: T.spline leaves none on a straight stretch"""
     for z in heights:
         j = int(np.argmax(P[:, 2] > z))
         if j and np.abs(P[:, 2] - z).min() > .1: f = (z - P[j - 1, 2]) / (P[j, 2] - P[j - 1, 2]); P, R = np.insert(P, j, P[j - 1] + f * (P[j] - P[j - 1]), 0), np.insert(R, j, R[j - 1] + f * (R[j] - R[j - 1]))
     return P, R
+def on(Q, p):
+    """The point of the line Q nearest to p"""
+    d = np.diff(Q, axis=0); q = Q[:-1] + d * np.clip(((p - Q[:-1]) * d).sum(1) / np.maximum((d * d).sum(1), 1e-12), 0, 1)[:, None]; return q[np.linalg.norm(q - p, axis=1).argmin()]
 def boughs(M, rng, X, par, r, tile, col, high, knots=.03, foot=.45, flare=.42, sides=((.16, 8), (.075, 6), (.035, 4), (0, 3)), round_=14, tol=9., gnarl=None, knot=0.):
     """One tube per chain, each following its thickest child; col at the foot, high on thin wood; knot: height of the swelling where the limbs leave"""
-    kids = T.children(par); starts = [(0, None)]
+    kids = T.children(par); starts = [(0, None)]; drawn = {}                         # node -> middle line of its tube as drawn: spline() leaves points out, a slim limb then runs up to 11 cm beside its nodes and what grows on it hung in the air
     while starts:
         i, frm = starts.pop(); ch = [i]
         while kids[ch[-1]]: ks = sorted(kids[ch[-1]], key=lambda c: -r[c]); starts += [(k, ch[-1]) for k in ks[1:]]; ch.append(ks[0])
@@ -180,9 +184,9 @@ def boughs(M, rng, X, par, r, tile, col, high, knots=.03, foot=.45, flare=.42, s
         for _ in range(3): R[1:-1] = .5 * R[1:-1] + .25 * (R[:-2] + R[2:])
         n_ = min(3, len(R) - 1); R[len(R) - n_:] *= (.8, .55, .22)[3 - n_:]                  # no limb ends sawn off: the last pieces thin out to a point
         if frm is None: P[0, :2] = P[1, :2] * .3; P = np.r_[[P[0] - [0, 0, .3]], [P[0]], P[1:]]; R = np.r_[R[1], R[1], R[1:]]; P, R = T.spline(P, R, 2.5, 3)
-        else: P = np.r_[[X[frm]], P]; R = np.r_[R[0], R]; k = min(len(R), 4); R[:k] = np.maximum(R[:k], R[:k] + (min(.7 * r[frm], 2 * R[0]) - R[:k]) * np.array([1, .6, .2, .05])[:k]); R[:k] = np.minimum(R[:k], r[frm] * np.array([.68, .8, .9, 1.])[:k]); P, R = T.spline(P, R, tol, 4); e = unit(P[1] - P[0]); P = np.r_[[P[0] - e * .5 * R[0]], P]; R = np.r_[R[0] * .35, R]      # the closed end stays inside the parent
+        else: P = np.r_[[on(drawn[frm], X[frm])], P]; R = np.r_[R[0], R]; k = min(len(R), 4); R[:k] = np.maximum(R[:k], R[:k] + (min(.7 * r[frm], 2 * R[0]) - R[:k]) * np.array([1, .6, .2, .05])[:k]); R[:k] = np.minimum(R[:k], r[frm] * np.array([.68, .8, .9, 1.])[:k]); P, R = T.spline(P, R, tol, 4); e = unit(P[1] - P[0]); P = np.r_[[P[0] - e * .5 * R[0]], P]; R = np.r_[R[0] * .35, R]      # the closed end stays inside the parent
         if len(P) < 2: continue
-        big = R.max() if frm is not None else r[1]; s = round_ if frm is None else next(n for a, n in sides if big >= a); c = 2 * np.pi * big / tile
+        drawn.update(dict.fromkeys(ch, P)); big = R.max() if frm is not None else r[1]; s = round_ if frm is None else next(n for a, n in sides if big >= a); c = 2 * np.pi * big / tile
         if frm is None:
             P, R = rings(P, R, (.02, .20, .55))                                      # where the roots widen
             body = gnarl or (lambda th, d: 1 + knots * (np.sin(2 * th + ph[0] + 1.3 * d) + .6 * np.sin(3 * th + ph[1] - 2 * d))); fl = lambda th, d: body(th, d) + flare * np.clip(1 - (d - .3) / foot, 0, 1.4) ** 2 * np.maximum(.1, 1 + .7 * np.sin(4 * th + ph[2]) + .5 * np.sin(5 * th + ph[3])) + (.24 * np.exp(-((d - .3 - knot) / .4) ** 2) * (1 + .4 * np.sin(3 * th + ph[1])) if knot else 0)
@@ -243,7 +247,7 @@ def pine(rng, middle, wear, leaf, bark, height, spread, trunk, clear=.46):
     for at, q in limbs: ids.append(n0); n0 += len(q)
     for i, (at, q) in enumerate(list(limbs)):                                             # every limb forks once or twice on the way up
         for k in range(1 + i % 2): j = int(len(q) * rng.uniform(.25, .6)); b_ = math.atan2(*(q[-1] - q[0])[1::-1]) + rng.choice([-1, 1]) * rng.uniform(.6, 1.2); w = R * rng.uniform(.25, .4); e = q[j] + [w * np.cos(b_), w * np.sin(b_), 0]; e[2] = rim + rng.uniform(.45, .7) * deep; limbs.append((ids[i] + j, crook(rng, q[j], e, rng.uniform(.02, .1), .05)))
-    X, par, r_ = branches(rng, P, limbs, cloud(rng, c - [0, 0, .25], r, 6), trunk, .017, .47, .045, step=.45, kill=.62, reach=2.6, wob=.24, up=.02); M = Wood(); boughs(M, rng, X, par, r_, 2., bark, bark * [1.12, 1.0, .92], knots=.02, knot=fork - 1.2)
+    X, par, r_ = branches(rng, P, limbs, cloud(rng, c - [0, 0, .25], r, 6), trunk, .017, .47, .045, step=.45, kill=.62, reach=2.6, wob=.24, up=.02, whole=True); M = Wood(); boughs(M, rng, X, par, r_, 2., bark, bark * [1.12, 1.0, .92], knots=.02, knot=fork - 1.2)
     crown(Q, rng, (c, r), 19, 2900, .54, leaf, X, mid, up=.95, radial=.55, inside=.05, gaps=.10, base=lambda h: rim + .12 * deep * (h < R * .55)); return [M.mesh('wood', ['pine'], wear, rng), Q.mesh('leaves', 'leaf_pine')]
 def gnarled(rng, k):
     """Old olive trunk: uneven, three deep folds that wind about 40 degrees round it per metre"""

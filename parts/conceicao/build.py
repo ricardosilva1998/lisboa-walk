@@ -73,6 +73,11 @@ def join_keys(H):      # Áurea's two bands lie on the northern half's pattern, 
 GUTTERS = {k: [f(y, a, b, .5) for a, b in x for f, y in ((north, -417.55), (south, -421.75))] for k, x in dict(nicolau_west=[(-72, -48.5), (-35, -9.5), (-2, 7)], nicolau_east=[(126, 137), (144, 158)]).items()}      # photo 928: 2 m from the fronts
 def again(key):      # the two .glb once more, with the wires in the shell and the bands in the pavement
     C.H = R / 'parts' / key; src = strips.source((R / 'parts/crucifixo/glb.py').read_text()).replace('crucifixo_', key + '_'); g = dict(__name__='glb', __file__=str(R / 'parts/crucifixo/glb.py')); exec(compile(src, 'glb.py', 'exec'), g); strips.kinds(g); g['main']()
+def high_sill(H):      # the pavement of Rua da Prata goes on under this corner house and climbs to the north (city/main.js): its café floor lay up to 9 cm under it. All sills 11 cm up
+    f = H / 'data/houses.json'; d = json.loads(f.read_text())
+    for h in d:
+        if h['id'] == '97035239_JN': h['z'] = [round(v + .11, 2) for v in h['z']]
+    f.write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
 if __name__ == '__main__':
     F, G, rows = C.feet(), X.simple.ground(), json.loads((W / 'data/list.json').read_text()); F |= {f'w{k}': F.pop(f'r{k}') for k in (1396208, 1396217, 19291170)}
     from PIL import Image, ImageDraw
@@ -81,6 +86,7 @@ if __name__ == '__main__':
         now['key'] = key; now['o'] = box(P['ground'][0][0], -520, 156.9, -480).intersection(P['edge']); o, foot, S, K = X.make(key, P, F, G, rows); H = R / 'parts' / key
         if key in {**KEYS, **GUTTERS}: strips.put(H, KEYS.get(key, ()), GUTTERS.get(key, ()))
         if key == 'conceicao_west': join_keys(H)
+        if key == 'juliao_middle': high_sill(H)
         if key in GUTTERS: again(key)
         if key in WIRES:
             near = [f for q in ('crucifixo', 'fanqueiros') for f in json.loads((R / f'parts/{q}/data/houses.json').read_text()) if -510 < f['a'][1] < -494 and -510 < f['b'][1] < -494]

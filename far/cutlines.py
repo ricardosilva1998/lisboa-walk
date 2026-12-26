@@ -231,6 +231,8 @@ def main(folder, parts, ship):
         in_, gone = np.zeros(len(at), bool), np.zeros(len(at), bool)
         in_[q], gone[q[same]] = True, True
         s = np.unique(at[in_ & ~gone])
+        was = [np.arange(start[t], start[t] + many[t]) for f_, l in j.pop("stay", []) for t in range(f_, f_ + l)]
+        s = np.setdiff1d(np.concatenate([s, *was]), at[gone]).astype(int)
         if len(s):
             g = np.split(s, np.flatnonzero(np.diff(s) > 1) + 1)
             j["stay"] = [[int(x[0]), len(x)] for x in g]

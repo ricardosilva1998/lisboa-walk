@@ -48,6 +48,9 @@ calm = [
     {"outline": [q for q, _ in south[:10]], "points": [[*q, h] for q, h in south], "paved": [C, C0, (-16.2, 5650.9), (-9.6, 5643.3), (-2, 5642), (4, 5645), (6.3, 5647), E]},
     {"outline": west, "points": [[*q, edge(q)] for q in west], "paved": west},
 ]
+# south east corner (26 December): between the ramp up to the forecourt and the end of Rua Professor Moniz Pereira, which really goes in under it at 69.5, a trench 4 m deep was left in the grass where the border's height had been carried only half way. Our stadium has no passage there, so: an even bank from the border (its heights) to the street, tied to the good ground on both sides
+trench = [(-55, 5460.4, 73.8), (-48.5, 5464.5, 73.75), (-45.5, 5461, 72.75), (-46.5, 5457, 71.8), (-47.5, 5452.5, 70.45), (-48.5, 5449.5, 69.75), (-50.5, 5448.5, 70.1), (-53, 5448.5, 70.8), (-54, 5450.5, 71.6), (-54, 5452, 72.4), (-54, 5454, 72.95), (-54, 5457, 73.45)]
+calm.append({"fine": True, "late": True, "outline": [q[:2] for q in trench], "points": trench})
 walls = [
     {"line": [N, M, C], "top": [edge(q) for q in (N, M, C)], "foot": [street(q) for q in (N, M, C)], "high": "r"},
     {"line": [C, E, F, G], "top": [edge(C), 72.7, 71.4, 69.9], "foot": [street(C), street(E), 69.7, 69.7], "high": "r"},

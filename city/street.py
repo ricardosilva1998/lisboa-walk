@@ -139,7 +139,12 @@ def dress(found, hand, number):
             if r.random() < .22: h['leaves'] = list(range(1, len(h['floors'])))
     for h in H: h.pop('family', None)
     assert not hand, f'no house on the map for {list(hand)}'
+    known = {h['id'] for h in H if 'no' in h}
     for h in H: h.setdefault('no', max(1, round(number(h['y'][0]) / 2) * 2 - (h['side'] == 'W')))      # odd west, even east, falling to the arch: nos. 283, 254, 249 and 158 are known, the others in proportion
+    for side in 'EW':      # the known ones do not lie quite on that line: a house in proportion that comes out of order takes the middle between its neighbours
+        row = sorted((h for h in H if h['side'] == side), key=lambda h: -h['y'][0])
+        for p, h, q in zip(row, row[1:], row[2:]):
+            if h['id'] not in known and not p['no'] > h['no'] > q['no']: h['no'] = round((p['no'] + q['no']) / 4) * 2 - (side == 'W')
     for h in H:      # openings must fit between the house's ends and not overlap, or walls come out with holes in the wrong place
         s = sorted([[-q[0] - q[1] / 2, -q[0] + q[1] / 2] for q in h['shops']]); assert s[0][0] > -h['y'][0] + .1 and s[-1][1] < -h['y'][1] - .1 and all(a[1] + .25 < b[0] for a, b in zip(s, s[1:])), (h['id'], s, h['y'])
     return H
@@ -159,10 +164,12 @@ def piers(lamps, H):
     for side, y in lamps:
         h = min((h for h in H if h['side'] == side), key=lambda h: max(h['y'][1] - y, y - h['y'][0])); b = h['bays']; out.append([side, round(min([(p + q) / 2 for p, q in zip(b, b[1:])] or [h['y'][0] - .5], key=lambda v: abs(v - y)), 2)])
     return out
+# The pavement before the side fronts, 9 heights from the left end to the right, measured in the walk (26 December 2026, city.town.under .35 m before the wall). Level fronts are left out. Measure again when the ground there changes
+CLIMB = {"E1n": [-0.012, 0.028, 0.067, 0.1, 0.119, 0.113, 0.115, 0.115, 0.115], "E595n": [0.218, 0.152, 0.083, 0.019, 0, 0, 0, 0, 0], "W595n": [0, 0, 0, 0, 0, 0.021, 0.073, 0.125, 0.166]}
 def main():
     H = ledges(dress(houses(), HAND, lambda y: 283 + .58 * (y + 124.7)))
     lanes = [flank(h, h.pop('flank')) for h in H if 'flank' in h]; lamps = [[('W', 'E')[i % 2], round(-109.9 - 12.9 * i, 1)] for i in range(39)]; lamps = piers([l for l in lamps if not any(b - 1 < l[1] < a + 1 for a, b, _ in SIDES)], H)
     slope = .0119      # metres down per metre south. The straight line through GROUND gives .0111; .0119 meets the floor of Praça do Comércio at the big arch
-    D = dict(name='Rua Augusta', source='OpenStreetMap contributors, ODbL; heights: Direção-Geral do Território, CC BY 4.0; photos listed in docs/city/rua-augusta.md', ground=dict(from_y=-100, step=-10, z=GROUND), slope=slope, axis=AXIS, half=HALF, sides=SIDES, houses=H, lanes=lanes, lamps=lamps, laid=['271', -138.35], terraces=[[-105.5, -135.5, 'navy'], [-139.5, -150.0, 'pale'], [-155.5, -166.5, 'pale'], [-189.0, -212.0, 'navy'], [-268.0, -286.0, 'navy'], [-348.0, -362.0, 'pale'], [-397.0, -412.0, 'navy'], [-433.0, -447.0, 'pale'], [-509.0, -528.0, 'pale']], bands=[-103.4, -138.0, -172.3] + [round(v, 1) for (a, b, _), (end, _, _) in zip(SIDES, SIDES[1:] + [[-624, 0, '']]) for v in (b - 1.8, b - 36.0, b - 70.0) if v > end + 1.5], arch=[26.3, -634.0])
+    D = dict(name='Rua Augusta', source='OpenStreetMap contributors, ODbL; heights: Direção-Geral do Território, CC BY 4.0; photos listed in docs/city/rua-augusta.md', ground=dict(from_y=-100, step=-10, z=GROUND), slope=slope, axis=AXIS, half=HALF, sides=SIDES, houses=H, lanes=lanes, lamps=lamps, laid=['271', -138.35], terraces=[[-105.5, -135.5, 'navy'], [-139.5, -150.0, 'pale'], [-155.5, -166.5, 'pale'], [-189.0, -212.0, 'navy'], [-268.0, -286.0, 'navy'], [-348.0, -362.0, 'pale'], [-397.0, -412.0, 'navy'], [-433.0, -447.0, 'pale'], [-509.0, -528.0, 'pale']], bands=[-103.4, -138.0, -172.3] + [round(v, 1) for (a, b, _), (end, _, _) in zip(SIDES, SIDES[1:] + [[-624, 0, '']]) for v in (b - 1.8, b - 36.0, b - 70.0) if v > end + 1.5], arch=[26.3, -634.0], climb=CLIMB)
     p = pathlib.Path(__file__).parent / 'data/rua-augusta.json'; p.write_text(json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('{"id"', '\n{"id"')); print(p, len(H), 'houses', round(p.stat().st_size / 1e3, 1), 'kB')
 if __name__ == '__main__': main()

@@ -94,7 +94,7 @@ export async function addFarCristoRei(scene, { url = '/parts/cristo_rei/far.bin'
   southLand(scene.getObjectByName('far: land beyond the map')?.material);
   return mesh;
 }
-// The made-up land beyond the map (far/tiles.js) keeps its shape. South of the river it gets other colours: low towns with dull roofs, fields in strips, pine woods, and it goes blue sooner.
+// The made-up land beyond the map (far/tiles.js) keeps its shape. South of the river it gets other colours: low towns with dull roofs, fields in strips, pine woods, and it goes into the same haze sooner (haze: far/tiles.js).
 function southLand(m) {
   if (!m || m.userData.south) return;
   m.userData.south = true;
@@ -118,9 +118,10 @@ function southLand(m) {
           roof *= .82 + .3 * step(.5, fract(h.x)); roof = mix(roof, vec3(.15, .145, .13), max(step(.38, f.y), step(.36, f.x) * step(.4, southHash(c + 11.)))); vec3 town = mix(mean, roof, near_ * .8);
           float close = smoothstep(9000., 1500., length(p - vec2(-2400., 3300.))), built = southBumps(p / 1700. + 3.) * .50 + southBumps(p / 520. + 8.) * .38 + southBumps(p / 120.) * .12 + .11 * close, trees = southBumps(p / 760. + 21.) * .6 + southBumps(p / 210. + 4.) * .4;
           return mix(mix(field, wood, smoothstep(.56, .64, trees)), town, smoothstep(.61, .70, built) * .92); }`)
-      .replace('#include <alphamap_fragment>', `bool south = vSouth.z > 2300. && vSouth.x > -10700.; if (south) diffuseColor.rgb = southColour(vSouth.xz, length(fwidth(vSouth)));\n#include <alphamap_fragment>`)
+      .replace('#include <alphamap_fragment>', `bool south = vSouth.z > 800.; // all of the south bank: the line lies in the river. At 2300 it cut the bank at Trafaria in two, and from the viewpoints the pale half looked like water
+         if (south) diffuseColor.rgb = southColour(vSouth.xz, length(fwidth(vSouth)));\n#include <alphamap_fragment>`)
       .replace('#include <opaque_fragment>', `#ifdef USE_FOG
-        if (south) outgoingLight = mix(outgoingLight, fogColor * vec3(.80, .92, 1.04), 1. - exp(-pow(distance(vSouth, cameraPosition) / 19000., 1.5)));
+        if (south) outgoingLight = mix(outgoingLight, haze, 1. - exp(-pow(distance(vSouth, cameraPosition) / 19000., 1.5)));
         #endif\n#include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => key + ' south';

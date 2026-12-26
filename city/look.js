@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { paneShader } from '../parts/windows/glass.js';
 import { wearHouse } from '../parts/walls/wear.js';
+import { cloth, FOLD } from '../parts/windows/show.js';
 import { HELP, TILES, CHOOSE } from '../parts/walls/formulas.js';
 
 // Light from the sky and from the houses opposite: a grid of small probes along the street (main.js photographs it from the finished houses). Three textures, one per
@@ -41,8 +42,8 @@ const hook = (m, vertex, fragment, extra = {}, key = '') => {
 };
 
 // Everything solid. Vertices: acol = square root of the colour + shade, akind = detail map, roughness, plain/metal/light, takes the house's colour; alook (copies only) = that colour + a random number.
-const SOLID_V = s => put(s, '#include <common>', '#include <common>\nattribute vec4 acol, akind; varying vec4 vCol; varying vec4 vKind;\n#ifdef USE_INSTANCING\nattribute vec4 alook;\n#endif',
-  '#include <begin_vertex>', `#include <begin_vertex>\n vCol = vec4(acol.rgb * acol.rgb, acol.a); vKind = akind * 255.;\n#ifdef USE_INSTANCING\n if (akind.a > .5) vCol.rgb *= alook.rgb; else if (abs(akind.r * 255. - 1.) < .5) vCol.rgb *= (.76 + .18 * fract(alook.a * 7.3)) * (normal.z < -.5 ? .52 : 1.);      // stone brackets and slabs: each its own age, sooty underneath\n#endif`);
+const SOLID_V = s => put(s, '#include <common>', '#include <common>\nattribute vec4 acol, akind; varying vec4 vCol; varying vec4 vKind;\n#ifdef USE_INSTANCING\nattribute vec4 alook;\n' + cloth + '#endif',
+  '#include <begin_vertex>', `#include <begin_vertex>\n vCol = vec4(acol.rgb * acol.rgb, acol.a); vKind = akind * 255.;\n#ifdef USE_INSTANCING\n if (akind.a > .5) vCol.rgb *= alook.rgb; else if (abs(akind.r * 255. - 1.) < .5) vCol.rgb *= (.76 + .18 * fract(alook.a * 7.3)) * (normal.z < -.5 ? .52 : 1.);      // stone brackets and slabs: each its own age, sooty underneath\n ${FOLD}\n#endif`);
 const SOLID_F = s => put(s, '#include <common>', /* glsl */`#include <common>
 varying vec4 vCol, vKind; uniform highp sampler2DArray detail; uniform sampler2D wares; uniform float phase; varying vec2 vUv2;
 const float SIZE[4] = float[4](1.7, 2.6, .9, 1.1);

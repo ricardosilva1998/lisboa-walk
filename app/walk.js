@@ -158,7 +158,7 @@ export async function square({ renderer, camera: walker, slope = 0, town: city, 
   const filled = fill(); filled.then(go); const together = (async () => {
     if (!town) return; while (!town.ready) await new Promise(r => setTimeout(r, 100)); for (const g of [blocks.around, Q.others.hill]) g?.traverse(o => { if (o.isMesh) outside(o); });      // the hill: the simple city and parts/carmo have it
     list();
-    await town.join({ built: BUILT, height, paved: (x, y) => floor.at.get(floor.key(x, y)), environment: Q.scene.environment, casts: ['west', 'east', 'south', 'north'].map(n => blocks[n]).filter(Boolean), load: Q.load, warm: Q.warm, bring: Q.bring, unload: Q.unload, survey: Q.survey, get, filled: done });
+    await town.join({ built: BUILT, height, paved: (x, y) => floor.at.get(floor.key(x, y)), environment: Q.scene.environment, casts: ['west', 'east', 'south', 'north'].map(n => blocks[n]).filter(Boolean), load: Q.load, warm: Q.warm, bring: Q.bring, forget: Q.forget, unload: Q.unload, survey: Q.survey, get, filled: done });
   })().catch(e => console.error('the new places did not come', e));
   return { ...Q, filled, missing, together, town, draw, place, height, begins: -102.2, get moving() { return taa.uniforms.moving.value || Q.sharpening(); }, get sparing() { return Q.sparing; }, set sparing(on) { Q.sparing = on; }, cams: L.cameras };
 }

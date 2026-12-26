@@ -4,6 +4,7 @@
 //   or a whole piece of floor: { area: [[x, y], ...], of: root, only: /_asphalt$/, turn, tone }: a convex outline cut out of the floor's own triangles, follows every slope and kerb. root: the loaded floor.glb
 //   ground: what kit.floor() returned.   shapes: [{ path: [[x, y], ...], width, tone, wear, step, top, lift }] (lift .012 for a strip over another piece, or both flicker), metres of the project.   The models (one material each, one draw each): pale square basalt worn asphalt kerb paint rail
 import * as THREE from 'three';
+import { shade } from './lay-next.js';
 const SIZE = { pale: 3, square: 3, basalt: 3, worn: 3, asphalt: 3, kerb: 2.4, paint: 1, rail: 1 }, CLIFF = .04;      // metres of one picture; where the floor between the corners is further than CLIFF from straight there is a kerb or a stair: that piece is left out, nothing hangs over it
 const dice = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
 
@@ -51,7 +52,7 @@ export const strew = (ground, shapes, { then = null, lift } = {}) => g => {     
   g.traverse(o => { if (!o.isMesh) return; o.material.vertexColors = true; const kind = o.material.name.split('_').at(-1), made = strips(ground, shapes, SIZE[kind], lift), geometry = new THREE.BufferGeometry();
     for (const [name, k] of [['position', 3], ['uv', 2], ['color', 3]]) geometry.setAttribute(name, new THREE.Float32BufferAttribute(made[name], k));
     geometry.computeVertexNormals(); o.geometry.dispose(); o.geometry = geometry; o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1); o.castShadow = false; o.receiveShadow = true; Object.assign(o.material, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 }); });      // no flicker against the floor 8 mm below
-  then?.(g);
+  then?.(g); shade(g, { only: /_paint$/, skip: /^$/ });      // white lines were slate blue in the shade. The stones stay as the place wants them
 };
 // every list of a place at once: const got = await Promise.all(spread(kit, ground, { pale: [...], paint: [...] })); scene.add(...got).   place.json then needs "files": ["ground/pale", "ground/paint"], or publish/build.py does not find them
 export const spread = (kit, ground, lists, how) => Object.entries(lists).map(([model, shapes]) => kit.load(`ground/${model}.glb`, { dress: strew(ground, shapes, how) }));

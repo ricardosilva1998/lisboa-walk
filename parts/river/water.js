@@ -155,7 +155,7 @@ function makeCalm(outlines) {
     box = new THREE.Vector4(0, 0, 0, 0),
     c = document.createElement('canvas');
   c.width = c.height = 1;
-  const g = c.getContext('2d');
+  const g = c.getContext('2d', { willReadFrequently: true });
   if (all.length) {
     const xs = all.map((p) => p[0]),
       ys = all.map((p) => p[1]),
@@ -231,7 +231,8 @@ void main() {
   if (r < 500.) { vec2 q = p + bend(p + eye.xz); h = textureLod(wave0, tile(q, turn0) / ${TILES[0].size.toFixed(2)} + turn0.zw, log2(max(gap * ${(256 / TILES[0].size).toFixed(3)}, 1.))).z + textureLod(wave1, tile(q, turn1) / ${TILES[1].size.toFixed(2)} + turn1.zw, log2(max(gap * ${(256 / TILES[1].size).toFixed(3)}, 1.))).z * (1. - smoothstep(20., 60., r)); h *= 1. - smoothstep(200., 500., r);
     vec2 c = vec2(p.x + eye.x - box0.x, box0.y - p.y - eye.z) * box0.z + .5; if (box0.z > 0. && r < 90. && c == clamp(c, .01, .99)) { float deep = -textureLod(field0, c, 0.).r; h = mix(h, .075 * sin(time * .85 + 9. * textureLod(grain, (p + eye.xz) / 61., 2.).r) + .02 * sin(time * 1.9 + 14. * textureLod(grain, (p + eye.xz) / 23., 2.).g), fall(1.3, .3, deep) * step(-.5, deep)); } } up_ = h * rise;
   h *= 1. - textureLod(calmMap, (vec2(p.x + eye.x, -p.y - eye.z) - calmBox.xy) * calmBox.zw, 0.).r;
-  rel = vec3(p.x, level - eye.y + h * rise, p.y); gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * rel, 1.);
+  rel = vec3(p.x, level - eye.y + h * rise, p.y); if (position.z == 1.) rel.y = max(rel.y, .0002 * r); // the last ring stands up to the horizon: from a hill the underside of the sky showed there as a dark line
+  gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * rel, 1.);
 }`;
 const SURFACE_FS = /* glsl */ `
 uniform vec3 eye, toSun, sunLight, skyLight, haze; uniform float level, time, density, mirrorOn; uniform sampler2D wave0, wave1, wave2, grain, field0, field1, bed0, shade0, shade1, mirror, mirrorDepth; uniform samplerCube heaven;
@@ -258,7 +259,7 @@ float met(vec4 h, vec3 p, vec3 ray) { return h.w > 0. ? 1. - smoothstep(.12, .4,
 void main() {
   float dist = length(rel); vec3 v = -rel / dist; vec2 at = rel.xz + eye.xz;
   // no water under the city: without this it shows at the far horizon inland, and the whole river is worked out in Rossio for nothing
-  if (-at.y > shoreY_(at.x) + 8.) discard;
+  if (-at.y > shoreY_(at.x) + 8. && at.x > -17200.) discard; // west of Cascais there is only sea (the land of far/data/outside.json ends at -17180)
   // low down and well inland (Rossio), houses and hills hide the water far off, but its sliver at the horizon still counts as "in view". The hills keep it all
   if (dist > 3000. && eye.y - level < 30. && -eye.z > shoreY_(eye.x) + 200.) discard; vec2 along = vec2(dot(at, wind), dot(at, vec2(-wind.y, wind.x)));
   float px_ = length(fwidth(at)); bias_ = mix(-.65, .6, smoothstep(20., 160., dist)); // crisp close by, calm from afar
@@ -458,7 +459,8 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
     byHand = false,
     seen = true,
     near = [], // for each of them: did that picture start at your feet?
-    close = true, // water seen in such a picture
+    close = true, // water seen in two such pictures in a row
+    wet = true, // and in the last one
     busy = false,
     main = false;
   river.onBeforeRender = (renderer, _, camera) => {
@@ -525,7 +527,10 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
     const all = queries.slice(0, drawn);
     if (!all.every((q) => gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE))) return;
     seen = all.some((q) => gl.getQueryParameter(q, gl.QUERY_RESULT));
-    close = all.some((q, i) => near[i] && gl.getQueryParameter(q, gl.QUERY_RESULT));
+    // at the steps, facing the houses, a hair of water shows in 3 of 120 pictures, and each kept the mirror on for a second
+    const now = all.some((q, i) => near[i] && gl.getQueryParameter(q, gl.QUERY_RESULT));
+    close = now && wet;
+    wet = now;
     waiting = false;
     drawn = 0;
   }
@@ -689,7 +694,7 @@ export function addRiver(scene, { level = -10, toSun, sky, cull = null, mirrorRe
     queries = [];
     drawn = 0;
     asked = waiting = false;
-    seen = close = true;
+    seen = close = wet = true;
     charts.forEach((c) => c.forget());
   }
   const earlier = scene.onBeforeRender;

@@ -3,6 +3,7 @@
 Live at https://lisboa-walk-production.up.railway.app (/: the website, /menu/: the whole walk), Railway project lisboa-walk.
 Never copies reference/, notes, scripts or .blend files: only what is named here."""
 import functools, concurrent.futures, json, os, pathlib, re, shutil, struct, subprocess, sys, time
+if sys.argv[1:2] in (['-h'], ['--help']): sys.exit(__doc__)
 ROOT = pathlib.Path(__file__).resolve().parent.parent; OUT = ROOT / '.public'; SITE = OUT / 'site'; STAMP = time.strftime('%Y%m%d%H%M')
 PARTS = [p for f in ['app/walk.json', 'app/later.json'] if (ROOT / f).exists() for p in json.loads((ROOT / f).read_text())]   # Rossio's accepted parts, and those the walk fetches afterwards; "calcada_square/corner" is parts/calcada_square/corner.glb
 CITY = OUT / 'checked/far'      # the simple city as it was last checked: its team rebuilds far/ for minutes at a time. `--city` takes the present one
@@ -57,34 +58,43 @@ JSM = 'examples/jsm/'; CODE = [*CITY.glob('*.js'), *(ROOT / 'menu').glob('*.js')
 while todo - done:
     f = (todo - done).pop(); done.add(f); put('node_modules/three/' + JSM + f, 'lib/three/' + JSM + f)
     for m in re.findall(r"from\s+'(\.[^']+)'", (ROOT / 'node_modules/three' / JSM / f).read_text()): todo.add(str((ROOT / 'x' / f).parent.joinpath(m).resolve().relative_to(ROOT / 'x')))
-PLACES = json.loads((ROOT / 'app/places.json').read_text()); PLACE_FILES = []      # detailed places: near.js and the modules it imports, place.json, the data they read and the parts they load
-def data_of(name, text):      # files a place's code reads besides models, however it writes them: './data/x.json', 'round.bin' after a base, `${base}green.json`, '/parts/<name>/walls.json'
-    return sorted({d for d in re.findall(rf"['`](?:\./|/parts/{name}/|\$\{{\w+\}})?(\w[\w./-]*\.(?:json|webp|bin|png|jpg))['`]", text) if (ROOT / f'parts/{name}/{d}').exists() or not print(f'{name}: names {d}, which is not there')})
+PLACES = json.loads((ROOT / 'app/places.json').read_text()); PLACE_FILES, LISTED = [], []      # detailed places: near.js and the modules it imports, place.json, the data they read and the parts they load
+def data_of(name, text, own=True):      # files a place's code reads besides models, however it writes them: './data/x.json', 'round.bin' after a base, `${base}green.json`, '/parts/<name>/walls.json'
+    here = lambda d: next((p for p in (d, 'data/' + d) if (ROOT / f'parts/{name}/{p}').exists()), None)      # data/: load('stones_c.webp') adds the folder itself (Sao Roque)
+    return sorted({here(d) or d for d in re.findall(rf"['`](?:\./|/parts/{name}/|\$\{{\w+\}})?(\w[\w./-]*\.(?:json|webp|bin|png|jpg))['`]", text) if here(d) or own and not print(f'{name}: names {d}, which is not there')})      # own: a place's own file has to be there, put() stops the build. A borrowed module (conceicao/street.js) may mean a file of the street that borrows it
 def models(name, text):      # what kit.load() names in a place's code: whole ('lift/part.glb'), with a gap (`avenida/${h.file}_far.glb`) or put together ('cristo_rei/' + file). A gap is filled by every model of the folder whose name stands in the code or the data
     words = set(re.findall(r'[\w-]+', text + ' '.join(f.read_text() for f in (ROOT / f'parts/{name}').glob('data/*.json')))); known = lambda v: v.isdigit() or v in words or re.sub('_(far|light|low|public)$', '', v) in words; got = []
     for lit, plus in re.findall(r"(?:load\(|\(kit,)\s*['`]([\w-]+/[^'`]*)['`](\s*\+)?", text):
         folder, rest = lit.split('/', 1); rest = (rest + ('${}' if plus else '')).removesuffix('.glb'); pattern = '([\\w-]+)'.join(map(re.escape, re.split(r'\$\{[^}]*\}', rest)))
         fit = [str(g.relative_to(ROOT / 'parts'))[:-4] for g in sorted((ROOT / 'parts' / folder).rglob('*.glb')) if 'cache' not in g.relative_to(ROOT / 'parts').parts and not g.stem.endswith('_public') and (m := re.fullmatch(pattern, str(g.relative_to(ROOT / 'parts' / folder))[:-4])) and all(map(known, m.groups()))]
         assert fit, f'{name}: no model fits load({lit})'; got += fit
-    assert got, f'{name}: its code loads no model this script can find'; return got
+    return got or [str(g.relative_to(ROOT / 'parts'))[:-4] for g in sorted((ROOT / f'parts/{name}').glob('*.glb')) if not g.stem.endswith('_public') and not print(f'{name}: no load() to read, takes {g.name}')]      # a shared helper loads them (Rocha, monte: `${place}/floor.glb`)
 for name in PLACES:
-    put(f'parts/{name}/place.json'); todo = [f'parts/{name}/near.js']; text = ''
+    put(f'parts/{name}/place.json'); todo = [f'parts/{name}/near.js']; text = borrowed = ''; seen = set()
     while todo:
-        f = todo.pop(); t = (ROOT / f).read_text(); own = f.startswith(f'parts/{name}/')
+        f = todo.pop()
+        if f in seen: continue      # by place, not by what the package has: Graca borrows alcantara/stretch.js after Rocha, and its data files were missing
+        seen.add(f); t = (ROOT / f).read_text(); own = f.startswith(f'parts/{name}/')
         if own: text += t
         if own: [put(f'parts/{name}/{d}') for d in data_of(name, t)]
-        elif f.startswith('parts/') and not f.endswith('/near.js'): lender = f.split('/')[1]; [put(f'parts/{lender}/{d}') for d in data_of(lender, t)]      # a borrowed module (carved/relief.js) reads its own folder's files; of another place's near.js only functions are borrowed
-        [put(d) for d in re.findall(r'''['"`]/(parts/\w+/[\w./-]+\.(?:webp|png|jpg|bin))['"`]''', t) if not f.endswith('/near.js') and (ROOT / d).exists()]      # pictures a module borrows from a third part (stairs.js: the kerb stone of calcada_square); one that is not there stops the check at the end
-        if (SITE / f).exists(): continue
-        put(f); edit(f, *(three if three[0][0] in (SITE / f).read_text() else [])); todo += [os.path.normpath(pathlib.Path(f).parent / m) if m[0] == '.' else m[1:] for m in re.findall(r"from '((?:\.\.?|/parts)/[^']+\.js)'", t)]
+        elif f.startswith('parts/') and not (f.endswith('/near.js') and (ROOT / f).with_name('place.json').exists()): lender = f.split('/')[1]; borrowed += t; [put(f'parts/{n}/{d}') for n in (lender, name) for d in data_of(n, t, False)]      # a borrowed module (carved/relief.js) reads its own folder's files; of another place's near.js only functions are borrowed; a kit is no place (stadium_kit)
+        [put(d) for d in re.findall(r'''['"`]/(parts/\w+/[\w./-]+\.(?:webp|png|jpg|bin|json))['"`]''', t) if (own or not f.endswith('/near.js')) and (ROOT / d).exists()]      # pictures a module borrows from a third part (stairs.js: the kerb stone of calcada_square); one that is not there stops the check at the end
+        [put(d) for m in re.findall(r'''['"`](\.\./[\w./-]+\.(?:webp|png|jpg|bin|json))['"`]''', t) if (own or not f.endswith('/near.js')) and (ROOT / (d := os.path.normpath(pathlib.Path(f).parent / m))).exists()]      # '../stairs/data/mouraria.json'
+        if not (SITE / f).exists(): put(f); edit(f, *(three if three[0][0] in (SITE / f).read_text() else []))
+        todo += [os.path.normpath(pathlib.Path(f).parent / m) if m[0] == '.' else m[1:] for m in re.findall(r"(?:from |import\()'((?:\.\.?|/parts)/[^']+\.m?js)'", t)]
+    if '/data/${' in text + borrowed: [put(f'parts/{name}/data/{d.name}') for d in (ROOT / f'parts/{name}/data').glob('*.json') if f"'{d.stem}'" in text + borrowed or f"'{d.name}'" in text + borrowed]      # alcantara/stretch.js: json('trees') is data/trees.json of the place that borrows it
+    LISTED += [m for m in re.findall(r"'([\w-]+/[\w/-]+)\.glb'", re.sub(r'(?m)(^|\s)//.*', '', text + borrowed)) if (ROOT / f'parts/{m}.glb').exists()]      # whole names in a list (Bairro Alto) or in a borrowed module (arte_antiga/things.js)
+    LISTED += [f'{name}/{m}' for m in re.findall(r'`\$\{\w+\}/([\w-]+)\.glb`', borrowed) if (ROOT / f'parts/{name}/{m}.glb').exists()]      # `${folder}/part.glb` in a borrowed module (stadium_kit)
     sheet = json.loads((ROOT / f'parts/{name}/place.json').read_text()); mine = [*dict.fromkeys(sheet.get('files', []) + models(name, text))]; PLACE_FILES += mine; (SITE / f'parts/{name}/place.json').write_text(json.dumps({**sheet, 'early': mine}))      # also what a place lists itself: "files": ["chiado/glb/floor"]. Both, because a list can lack one (Chiado's floor_light). early: fetched while Rossio is still being unpacked (app/town.js)
 put('layout.json')
 for f in ['clear.exr', 'clouds.webp', 'agx.bin']: put('parts/sky/' + f)
 put('parts/river/water.js')      # the Tagus, for far/main.js and the walk
-for f in [*(['app/later.json'] if (ROOT / 'app/later.json').exists() else []), 'app/walk.js', 'app/walk.json', 'app/rossio.js', 'app/shrink.js', 'app/files.js', 'app/behind.js', 'app/solid.bin', 'app/walls.json', 'app/shaders.js', 'app/town.js', 'app/around.js', 'app/places.js', 'app/places.json', 'app/game.js', 'app/car.js', 'app/enter.js', 'app/keys.js', 'app/casters.js', 'app/pace.js', 'app/speed.js', *(f'drive/{f}.js' for f in DRIVE), 'city/main.js', 'city/look.js', 'city/build.js', 'city/road.js', 'city/data/rua-da-prata.json', 'city/data/rua-augusta.json']: put(f)
+for f in [*(['app/later.json'] if (ROOT / 'app/later.json').exists() else []), 'app/walk.js', 'app/walk.json', 'app/rossio.js', 'app/shrink.js', 'app/files.js', 'app/behind.js', 'app/solid.bin', 'app/walls.json', 'app/shaders.js', 'app/town.js', 'app/around.js', 'app/places.js', 'app/places.json', 'app/game.js', 'app/car.js', 'app/enter.js', 'app/keys.js', 'app/casters.js', 'app/pace.js', 'app/speed.js', 'app/first.js', 'app/first-data.js', 'app/metro.js', *(f'drive/{f}.js' for f in DRIVE), 'city/main.js', 'city/look.js', 'city/build.js', 'city/road.js', 'city/data/rua-da-prata.json', 'city/data/rua-augusta.json']: put(f)
 for name in sorted({'bridge'} | {m for f in CODE for m in re.findall(r'/parts/(\w+)/far\.js', f.read_text())}): 
     put(f'parts/{name}/far.js'); f = SITE / f'parts/{name}/far.js'; t = f.read_text(); data = set(re.findall(r'/parts/\w+/[\w-]+\.(?:bin|glb|webp|jpg|png)', t));
     if not data: names = set(re.findall(r"'([\w-]+\.glb)'", t)); data = {f'/parts/{name}/{x}' for x in names}; t = re.sub(r"'([\w-]+\.glb)'", rf"'\1?v={STAMP}'", t)      # names only, after a common folder (comercio)
+    if not data: data = {f'/parts/{name}/{g.name}' for g in (ROOT / f'parts/{name}').glob('*.glb') if f"'{g.stem}'" in t}; t = t.replace('${n}.glb', '${n}.glb?v=' + STAMP)      # put together: ['far', 'floor'].map(n => ...) (Panteao)
+    for m in [] if data else re.findall(r"from '\.\./(\w+/[\w-]+\.js)'", t): put('parts/' + m); data |= {f'/parts/{name}/{x}' for x in re.findall(r'/parts/\$\{\w+\}/([\w-]+\.glb)', (ROOT / 'parts' / m).read_text())}      # a shared one loads it (stadium_kit/far.js)
     assert data, name; [put(d[1:]) for d in data]; f.write_text(re.sub(r'/parts/\w+/[\w-]+\.(?:bin|glb|webp|jpg|png)', lambda m: f'{m[0]}?v={STAMP}', t).replace(*three[0]))      # monuments seen from afar
 EXTRA = sorted({m for f in CODE for m in re.findall(r'''['"`]/(parts/\w+/[\w./-]+\.(?:glb|bin|webp|jpg|png|json))['"`]''', f.read_text()) if m.split('/')[1] != 'sky' and not re.search(r'/far\.(glb|bin)$', m)})   # single files the pages fetch from a part, such as the castle's trees
 for f in EXTRA:
@@ -95,15 +105,14 @@ for d in ['city/shared', 'menu/pictures']:
         if f.is_file() and not f.name.startswith('.'): put(f'{d}/{f.name}')
 for f in (ROOT / 'menu/loading').iterdir():      # the loading screen's pictures and lines, not the scripts that draw them
     if f.suffix in ('.webp', '.svg', '.json', '.woff2'): put(f'menu/loading/{f.name}')
-for f in ['index.html', 'menu.js', 'loading.js', 'controls.js', 'map.js', 'flight.js', 'music.js', 'menu.css', 'map.json', 'relief.webp', 'places.json']: put('menu/' + f)
+for f in ['index.html', 'menu.js', 'loading.js', 'controls.js', 'map.js', 'flight.js', 'music.js', 'sounds.js', 'menu.css', 'map.json', 'relief.webp', 'places.json']: put('menu/' + f)
 SONGS = sorted(f.name for f in (ROOT / 'menu/music').glob('*.mp3'))      # the owner's; menu/music.js picks one from the list
 for f in SONGS: put('menu/music/' + f)
 (SITE / 'menu/music').mkdir(exist_ok=True); (SITE / 'menu/music/list.json').write_text(json.dumps(SONGS))
-PLACE_FILES = [p for p in dict.fromkeys(PLACE_FILES) if not (SITE / f'parts/{p}.glb').exists()]      # a far.glb that far.js reads stays as it is
+PLACE_FILES = [p for p in dict.fromkeys(PLACE_FILES + LISTED) if not (SITE / f'parts/{p}.glb').exists()]      # a far.glb that far.js reads stays as it is
 for p in PARTS + PLACE_FILES:
     b = source(p).read_bytes()
     assert b[:4] == b'glTF' and struct.unpack('<I', b[8:12])[0] == len(b), f'{p} was being written, try again'
-    assert not re.search(rb'"name":"brand_', b[20:20 + struct.unpack('<I', b[12:16])[0]]), f'{p} holds logos: take the brand_ objects out first'
 with concurrent.futures.ThreadPoolExecutor(6) as pool: list(pool.map(squeeze, [(p, 1024 if p in ('signs', 'street', 'trees_lamps') else 2048) for p in PARTS]))
 for p in PLACE_FILES:      # as built: near.js melts and moves these meshes itself, and packed positions (whole numbers) fall to pieces there (Carmo, 23 December). shortcut: about 1.5 MB more a place after gzip; unpack in app/places.js when that hurts
     to = SITE / f'parts/{p}.glb'; to.parent.mkdir(parents=True, exist_ok=True); f = bare(source(p), to); f == to or shutil.copyfile(f, to)

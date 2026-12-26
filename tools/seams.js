@@ -50,11 +50,15 @@ function wall({ T, Q }, q, z) {      // from above a wall without thickness cann
   return false;
 }
 
+function bare({ T, Q }, [x, y], z) {      // nothing drawn from 1.2 m above the floor to 25 cm below it. In a shop, where the border runs through its room, there is a counter or a floor
+  const list = []; for (const scene of [T.scene, Q.scene]) scene.traverseVisible(o => { if (o.isMesh && o !== T.dome) list.push(o); }); probe.set(new THREE.Vector3(x, z + 1.2, -y), new THREE.Vector3(0, -1, 0)); probe.far = 1.45; return !probe.intersectObjects(list, false).length;
+}
+
 export async function measure(folder, say = () => {}, near = null, lower = 0) {      // near: [x, y, metres], only the border there. lower: sinks the place by so many metres, a border known to be bad
   const A = await open(folder), { Q, T, P } = A, [cx, cy] = P.outline[0]; if (!await stand(A, cx, cy)) throw new Error(`${folder} did not come`);
   for (const g of P.mine) g.position.y -= lower;
   const free = walkable(A), blocked = (x, y, z) => T.detailed(x, y) ? !window.city.free(x, y) : T.far.indoors(x, y, z) || T.spots.solid(x, y, .25).some(t => t.z0 < z + 1.6 && t.z1 > z + .3), turn = P.outline.reduce((s, a, i) => { const b = P.outline[(i + 1) % P.outline.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0) > 0 ? 1 : -1;
-  const points = []; let whole = 0; P.outline.forEach((a, i) => { const [u, v, l] = vec(a, P.outline[(i + 1) % P.outline.length]), out = [v * turn, -u * turn]; whole += l; for (let s = STEP / 2; s < l; s += STEP) { const x = a[0] + u * s, y = a[1] + v * s, at = t => [x + out[0] * t, y + out[1] * t]; if (inside(P.outline, ...at(-.5)) && !inside(P.outline, ...at(.5)) && (free.at(...at(-.5)) || free.at(...at(-1))) && !(near && Math.hypot(x - near[0], y - near[1]) > near[2])) points.push({ x, y, out, at }); } });
+  const points = [], line = []; let whole = 0; P.outline.forEach((a, i) => { const [u, v, l] = vec(a, P.outline[(i + 1) % P.outline.length]), out = [v * turn, -u * turn]; whole += l; for (let s = STEP / 2; s < l; s += STEP) { const x = a[0] + u * s, y = a[1] + v * s, at = t => [x + out[0] * t, y + out[1] * t]; if (inside(P.outline, ...at(-.5)) && !inside(P.outline, ...at(.5)) && !(near && Math.hypot(x - near[0], y - near[1]) > near[2])) { const q = { x, y, out, at, z: P.up.ground(...at(-.5))?.z, on: free.at(...at(-.5)) || free.at(...at(-1)) }; line.push(q); if (q.on) points.push(q); } } });
   say(`${Math.round(whole)} m of border, ${Math.round(points.length * STEP)} m of it beside ground one can walk on (${Math.round(free.squares)} m2)`);
   const all = []; let last = null; for (let i = 0; i < points.length;) {      // as many points as fit one picture
     const some = []; let box = [Infinity, -Infinity, Infinity, -Infinity]; for (; i < points.length; i++) { const { x, y } = points[i], b = [Math.min(box[0], x), Math.max(box[1], x), Math.min(box[2], y), Math.max(box[3], y)]; if (Math.max(b[1] - b[0], b[3] - b[2]) > S - 2 * REACH - .3) break; box = b; some.push(points[i]); }
@@ -66,6 +70,10 @@ export async function measure(folder, say = () => {}, near = null, lower = 0) { 
       const found = { x: q.x, y: q.y, out: q.out, shut, ...judge({ a, b, rgb, walk: t => T.under(...q.at(t), q.zi + 1.2)?.z ?? NaN, kinds: [P.up.ground(...q.at(-.4))?.kind ?? 'calcada', zo?.kind ?? 'calcada'], shut }), next: next?.folder ?? who[n + 30] ?? (who.find(Boolean) || 'nothing') }; if (['nofloor', 'gap', 'step'].some(k => found.faults[k]) && wall(A, q, q.zi)) { found.shut = true; found.faults = {}; } all.push(found); }
     await wait(0);      // the page may breathe
   }
+  // our own floor missing for up to 3 m between two walkable stretches: such points count above as not walkable or shut, and a hole of 1 x 1 m passed (26 December 2026, tools/faults.py)
+  for (const [i, q] of line.entries()) { if (q.z !== undefined) continue; const [a, b] = [-1, 1].map(d => { for (let k = 1; k <= 12; k++) { const o = line[(i + d * k + 12 * line.length) % line.length]; if (o.on && o.z !== undefined) return o; } }); if (!a || !b || Math.hypot(a.x - b.x, a.y - b.y) > 3.3 || T.spots.solid(...q.at(-.5), .4).length) continue;
+    if (!last || Math.hypot(q.x - last[0], q.y - last[1]) > 25) { last = a.at(-1); if (!await stand(A, ...last)) say(`not everything came at ${last.map(Math.round)}`); }
+    const zo = T.under(...q.at(.5), a.z + 1.2)?.z; if (Math.abs(zo - a.z) < .3 && !blocked(...q.at(.5), zo) && bare(A, q.at(-.5), a.z) && !wall(A, q, a.z)) all.push({ x: q.x, y: q.y, out: q.out, faults: { nofloor: { value: 1 } }, next: 'itself, a hole' }); }
   const found = group(all, STEP); for (const f of found) { const t = T.ground(f.x, f.y), back = [4, 2.5, 1.5].find(m => { const x = f.x - f.out[0] * m, y = f.y - f.out[1] * m; return free.at(x, y); }) ?? 1; const d = T.under(f.x - f.out[0] * back, f.y - f.out[1] * back)?.z ?? t ?? 0; f.camera = { pos: [f.x - f.out[0] * back, f.y - f.out[1] * back, d + 1.62].map(v => +v.toFixed(2)), look: [f.x, f.y, t ?? d].map(v => +v.toFixed(2)) }; }
   const met = {}; for (const q of all) if (!q.shut) { const m = met[q.next] ??= { metres: 0, step: 0, at: null }; m.metres += STEP; if (Number.isFinite(q.step) && Math.abs(q.step) > Math.abs(m.step)) { m.step = q.step; m.at = [+q.x.toFixed(1), +q.y.toFixed(1)]; } }
   return { place: folder, border: Math.round(whole), judged: Math.round(all.filter(q => !q.shut).length * STEP), covered: Math.round(all.filter(q => q.covered).length * STEP), neighbours: met, found };

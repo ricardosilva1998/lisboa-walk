@@ -24,6 +24,13 @@ export function patchMaterials({ shadowSize, shadowRange, westWall }) {
 #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0 && defined(STANDARD)
   vec2 spiral(int i, int n, float phi) { float a = float(i) * 2.3999632 + phi; return sqrt((float(i) + .5) / float(n)) * vec2(cos(a), sin(a)); }
   float crownSun(sampler2D map, vec4 c) {   // is this tree in the sun at all? What stands within 6 m towards the sun does not count: those are its own leaves, and their light is what scatters on
+    #ifdef WIDE_SIZE
+      vec2 e = min(c.xy, 1. - c.xy); if (min(e.x, e.y) < .012) {      // the sharp map ends here
+        vec4 d = vDirectionalShadowCoord[1]; e = min(d.xy, 1. - d.xy); if (min(e.x, e.y) < .004) return 1.;
+        float far = 0.; for (int i = 0; i < 4; i++) far += step(d.z - 6. / WIDE_RANGE, textureLod(directionalShadowMap[1], d.xy + spiral(i, 4, 0.) * 1.2 / WIDE_SIZE, 0.).r);
+        return far / 4.;
+      }
+    #endif
     float lit = 0.; for (int i = 0; i < 4; i++) lit += step(c.z - 6. / SHADOW_RANGE, textureLod(map, c.xy + spiral(i, 4, 0.) * 1.2 / SHADOW_SIZE, 0.).r);
     return lit / 4.;
   }
@@ -157,6 +164,11 @@ export function patchMaterials({ shadowSize, shadowRange, westWall }) {
   ShaderChunk.uv_vertex += '\n#ifdef LEAF\n  vLeafSky = leafSky;\n#endif';
   ShaderChunk.uv_pars_fragment += '\n#ifdef LEAF\n  varying float vLeafSky; const float LEAF_GLOW = .17;\n#endif';
 
+  // A leaf card belongs to its crown: the side its normal points to is the lit one, however its corners run (half the kit's cards run the other way and took the light of the wrong side: black crowns).
+  patch('normal_fragment_begin', 'normal *= faceDirection;', `#ifdef LEAF
+      vec3 card = cross(dFdx(vViewPosition), dFdy(vViewPosition)); faceDirection = dot(card, vViewPosition) * dot(card, vNormal) < 0. ? -1. : 1.;
+    #endif
+    normal *= faceDirection;`);
   // Leaves: sun on the far side comes through yellower and brighter than what they reflect. They keep their coverage when the
   // texture gets small, or distant crowns would thin out.
   patch('lights_physical_pars_fragment', 'reflectedLight.directDiffuse += irradiance * diffuseBRDF * ( 1.0 - F );', /* glsl */`

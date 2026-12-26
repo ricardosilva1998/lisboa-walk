@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { paneShader } from './glass.js';
 import { wearHouse } from '../walls/wear.js';
+import { cloth, FOLD } from './show.js';
 import { HELP, TILES, CHOOSE } from '../walls/formulas.js';
 
 // Light from the sky and from the houses opposite: a grid of small probes along the street (main.js photographs it from the finished houses). Three textures, one per
@@ -41,8 +42,8 @@ const hook = (m, vertex, fragment, extra = {}, key = '') => {
 };
 
 // Everything solid. Vertices: acol = square root of the colour + shade, akind = detail map, roughness, plain/metal/light, takes the house's colour; alook (copies only) = that colour + a random number.
-const SOLID_V = s => put(s, '#include <common>', '#include <common>\nattribute vec4 acol, akind; varying vec4 vCol; varying vec4 vKind;\n#ifdef USE_INSTANCING\nattribute vec4 alook;\n#endif',
-  '#include <begin_vertex>', `#include <begin_vertex>\n vCol = vec4(acol.rgb * acol.rgb, acol.a); vKind = akind * 255.;\n#ifdef USE_INSTANCING\n if (akind.a > .5) vCol.rgb *= alook.rgb; else if (abs(akind.r * 255. - 1.) < .5) vCol.rgb *= (.76 + .18 * fract(alook.a * 7.3)) * (normal.z < -.5 ? .52 : 1.);      // stone brackets and slabs: each its own age, sooty underneath\n#endif`);
+const SOLID_V = s => put(s, '#include <common>', '#include <common>\nattribute vec4 acol, akind; varying vec4 vCol; varying vec4 vKind;\n#ifdef USE_INSTANCING\nattribute vec4 alook;\n' + cloth + '#endif',
+  '#include <begin_vertex>', `#include <begin_vertex>\n vCol = vec4(acol.rgb * acol.rgb, acol.a); vKind = akind * 255.;\n#ifdef USE_INSTANCING\n if (akind.a > .5) vCol.rgb *= alook.rgb; else if (abs(akind.r * 255. - 1.) < .5) vCol.rgb *= (.76 + .18 * fract(alook.a * 7.3)) * (normal.z < -.5 ? .52 : 1.);      // stone brackets and slabs: each its own age, sooty underneath\n ${FOLD}\n#endif`);
 const SOLID_F = s => put(s, '#include <common>', /* glsl */`#include <common>
 varying vec4 vCol, vKind; uniform highp sampler2DArray detail; uniform sampler2D wares; uniform float phase; varying vec2 vUv2;
 const float SIZE[4] = float[4](1.7, 2.6, .9, 1.1);
@@ -130,7 +131,7 @@ vec3 streetIn(vec3 R) {      // parasols and tables stand between the picture's 
   c = mix(c, textureLod(envMap, envMapRotation * R, roughnessToMip(.36)).rgb, lowHit);
 #endif
   return c; }`, '#include <aomap_fragment>', /* glsl */`{      // mirror the street in full sharpness, each pane a little out of true
-      vec3 V = normalize(vW - cameraPosition), N = normalize((vec4(normal, 0.) * viewMatrix).xyz); N = normalize(N + .0035 * vec3(sin(vW.z * 2.1 + vW.y * 1.3), sin(vW.y * 2.7 + vW.z * .9 + vW.x), sin(vW.x * 2.3 + vW.y * 1.1))); vec3 R = reflect(V, N); R = around(vW, R); reflectedLight.indirectSpecular = (.08 + .92 * pow(1. - abs(dot(V, N)), 5.)) * streetIn(R); vec2 g = vec2(vW.x + vW.z, vW.y); float dust = smoothstep(.46, .66, texture(detail, vec3(g * vec2(.9, .28), 1.)).b) * (.35 + .65 * smoothstep(1.5, .3, vW.y)) + .25 * smoothstep(.5, .7, texture(detail, vec3(g * 2.3, 0.)).b); reflectedLight.indirectSpecular += dust * .035 * volume(vW, N); }`), {}, 'citypane')      // dust: wiped, rained on, touched;
+      vec3 V = normalize(vW - cameraPosition), N = normalize((vec4(normal, 0.) * viewMatrix).xyz); N = normalize(N + .0035 * vec3(sin(vW.z * 2.1 + vW.y * 1.3), sin(vW.y * 2.7 + vW.z * .9 + vW.x), sin(vW.x * 2.3 + vW.y * 1.1))); vec3 R = reflect(V, N); R = around(vW, R); reflectedLight.indirectSpecular = (.08 + .92 * pow(1. - min(abs(dot(V, N)), 1.), 5.)) * streetIn(R); vec2 g = vec2(vW.x + vW.z, vW.y); float dust = smoothstep(.46, .66, texture(detail, vec3(g * vec2(.9, .28), 1.)).b) * (.35 + .65 * smoothstep(1.5, .3, vW.y)) + .25 * smoothstep(.5, .7, texture(detail, vec3(g * 2.3, 0.)).b); reflectedLight.indirectSpecular += dust * .035 * volume(vW, N); }`), {}, 'citypane')      // dust: wiped, rained on, touched;
 }
 
 // ---------- paving

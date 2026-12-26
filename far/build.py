@@ -635,19 +635,20 @@ def even_roads(after):  # a piece only: every road for cars once more from end t
     )
 
 
-def calm():  # a corner set by hand (corner.py): inside an outline the ground runs through the given points, outside it comes back to its own within 4 m
-    if not HIDE.get("calm"):
+def calm(last=False):  # a "late" one only at the last call: it closes a hole that the detailed places' borders, carried outwards, leave. A corner set by hand (corner.py): inside an outline the ground runs through the given points, outside it comes back to its own within 4 m
+    mine = [q for q in HIDE.get("calm", []) if last or not q.get("late")]
+    if not mine:
         return
     from scipy.interpolate import LinearNDInterpolator
 
-    gs = [Polygon(q["outline"]) for q in HIDE["calm"]]
+    gs = [Polygon(q["outline"]) for q in mine]
     x0, y0, x1, y1 = (np.array(shapely.total_bounds(gs)) + (-6, -6, 7, 7) - (X0, Y0, X0, Y0)).astype(int)
     yy, xx = np.mgrid[y0:y1, x0:x1]
     p = shapely.points(xx + X0, yy + Y0)
     off = np.array([shapely.distance(g, p) for g in gs])
     n = off.argmin(0)
     z = np.zeros(xx.shape)
-    for i, q in enumerate(HIDE["calm"]):
+    for i, q in enumerate(mine):
         a = np.array(q["points"], float)
         h = LinearNDInterpolator(a[:, :2], a[:, 2])(xx + X0, yy + Y0)
         z = np.where(n == i, np.where(np.isfinite(h), h, a[cKDTree(a[:, :2]).query(np.column_stack([xx.ravel() + X0, yy.ravel() + Y0]))[1], 2].reshape(xx.shape)), z)
@@ -655,6 +656,8 @@ def calm():  # a corner set by hand (corner.py): inside an outline the ground ru
 
 
 by_hand = unary_union([Polygon(q["outline"]) for q in HIDE.get("calm", [])]).buffer(3)
+fine_ = unary_union([Polygon(q["outline"]) for q in HIDE.get("calm", []) if q.get("fine")]).buffer(2)  # grass is cut 80 cm loose from its ground: a small ditch or bank became a row of folds
+shapely.prepare(fine_)
 even_roads(False)
 calm()
 # a retaining wall: the scan smears it over two or three metres. The ground stays level up to it, and it stands within one cell
@@ -814,7 +817,7 @@ for f in HIDE["lower"]:  # a detailed place has its own steps or water there: ou
     ground[y0:y1, x0:x1] = np.where(in_, np.minimum(before, most), before)
     say(f["name"], "pressed down by up to", round(float((before - ground[y0:y1, x0:x1]).max()), 2), "m")
 even_roads(True)
-calm()
+calm(True)
 np.savez(HERE / "cache/graded.npz", z=ground)
 say("ground ready")
 
@@ -1076,11 +1079,12 @@ def mesh(seg, label, height, tols, extra=None):  # seg: noded lines; label(x, y)
         q = v[f]
         p = LOOK @ q  # the middle, and in streets three points nearer to the corners: a dip beside the middle went unseen
         e = np.abs(height(p[..., 0], p[..., 1]) - height(q[..., 0], q[..., 1]) @ LOOK.T) / (1, 1.5, 1.5, 1.5)
-        e[tols[k] > 0.5, 1:] = 0
+        tol = np.where(shapely.contains_xy(fine_, *c.T), np.minimum(tols[k], 0.25), tols[k])
+        e[tol > 0.5, 1:] = 0
         c = p[np.arange(len(p)), e.argmax(1)]
         e = e.max(1)
         area = np.abs(det(q)) / 2
-        add = (e > tols[k]) & (area > 3)
+        add = (e > tol) & (area > np.where(tol < tols[k], 1, 3))
         more = np.unique(np.concatenate([more, np.round(c[add] * FINE).astype(np.int64)]), axis=0)
         if not add.any():
             return v, f, k, len(pts) + len(more)

@@ -30,7 +30,8 @@ if (!process.env.WAYSOUT_SLOT) {
 const ROOT = new URL('..', import.meta.url).pathname,
   MAIN = process.argv[1] === new URL(import.meta.url).pathname,
   COPY = resolve(ROOT, (MAIN && process.argv[2]) || process.env.WALK || '.') + '/', // the shared scene that is checked; WALK=folder for scripts that import this file
-  file = (p) => (!p.startsWith('drive/') && existsSync(COPY + p) ? COPY + p : ROOT + p), // the car's own files are always the ones in this folder
+  own = (p) => COPY !== ROOT && /^parts\/[^/]+\//.test(p) && existsSync(COPY + p.split('/', 2).join('/') + '/near.js'), // a place the copy has: what is missing there is missing online too, so it is not taken from the project (26 December 2026, tools/faults.py)
+  file = (p) => (!p.startsWith('drive/') && (existsSync(COPY + p) || own(p)) ? COPY + p : ROOT + p), // the car's own files are always the ones in this folder
   { hypot, atan2, abs, min, max, PI, cos, sin, round, ceil } = Math;
 
 // ---------- the page's modules without a page: addresses from the root, no pictures, and drive.js (model, cameras) replaced by a stub that hands over ground and walls

@@ -1,6 +1,8 @@
 // Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 // Praça dos Restauradores as a place of the shared walk (parts/sky/NOTES.md, "How a new place plugs in"). Floor, stairs and street things: square.py. Houses by hand: their own files. Plain rows: data/houses.json with parts/chiado/rows.js.
 import { rest } from '../ground/rest.js';
+import { shade } from '../ground/lay-next.js';
+import { mow } from '../avenida/lawn.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { addRows } from '../chiado/rows.js';
@@ -155,7 +157,15 @@ export async function addRestauradores(scene, kit) {
     near = new THREE.Group();
   scene.add(far, near);
   near.visible = false;
-  const get = async (f, to) => { const g = await kit.load('restauradores/' + f); to.add(g); return g; };
+  // no blue road, zebra stripes or kerb strip in the shade (parts/ground), and lawns without the picture's weave (parts/avenida)
+  const grey = {
+    dress(g) {
+      shade(g, { only: /^(asphalt|slab|sett|field|maze|kerb|ribbon|ship|paint|basalt)$/, skip: /^$/ });
+      mow(g);
+      g.traverse((o) => o.material?.name === 'basalt' && o.material.color.setRGB(0.053, 0.048, 0.04)); // the strip shines in the sky's blue, which shade() leaves alone
+    },
+  };
+  const get = async (f, to, how) => { const g = await kit.load('restauradores/' + f, how); to.add(g); return g; };
   const house = (n) => (g) => { joined(g, (o) => (PANE.test(o.material.name) ? 'glass' : '')); glaze(g, { match: PANE, across: n === 'largo' ? 20 : 60, defines: kit.defines }); return g; };
   const both = new THREE.Group(); scene.add(both);
   const theirs = sideWalls(SIDE.slice(0, THEIRS)).children.slice(), side = [...theirs, ...sideWalls(SIDE.slice(THEIRS)).children];
@@ -168,7 +178,7 @@ export async function addRestauradores(scene, kit) {
   theirs[0].geometry = mergeGeometries([theirs[0].geometry, pave]);
   for (const m of side) { Object.assign(m.material.defines ??= {}, kit.defines); both.add(m); }
   const give = () => { const stay = !scene.children.some((o) => o.name === 'unmirrored'); if (theirs[0].visible === stay) return false; for (const m of theirs) m.visible = stay; return true; }; // 'unmirrored': an object of São Domingos, in the scene as long as that place is
-  const [floor, wood, , ...plain] = await Promise.all([get('floor_light.glb', far), kit.load('restauradores/trees.glb'), get('hall.glb', both), ...BUILT.map((n) => get(n + '_far.glb', far).then(house(n)))]);
+  const [floor, wood, , ...plain] = await Promise.all([get('floor_light.glb', far, grey), kit.load('restauradores/trees.glb'), get('hall.glb', both), ...BUILT.map((n) => get(n + '_far.glb', far).then(house(n)))]);
   floor.updateMatrixWorld(true);
   floor.traverse((o) => { // the rough crowns and stems of EDGE go
     if (!o.isMesh || !/^(crown|bark)$/.test(o.material.name)) return;
@@ -262,7 +272,7 @@ export async function addRestauradores(scene, kit) {
     return changed;
   }
   async function build() {
-    const [fine, , stock, , ...houses] = await Promise.all([get('floor.glb', near), get('things.glb', near).then((g) => joined(g)), kit.load('restauradores/stock.glb'), rows.full(), ...BUILT.map((n) => get(n + '.glb', near).then(house(n)))]);
+    const [fine, , stock, , ...houses] = await Promise.all([get('floor.glb', near, grey), get('things.glb', near).then((g) => joined(g)), kit.load('restauradores/stock.glb'), rows.full(), ...BUILT.map((n) => get(n + '.glb', near).then(house(n)))]);
     instanced(joined(stock, kind), things.spots);
     flat = kit.floor(fine, FLOOR, KIND);
     trees = kinds.map((t) => { const many = new THREE.InstancedMesh(t.o.geometry, t.o.material, floorData.trees.length); many.castShadow = many.receiveShadow = true; many.frustumCulled = false; near.add(many); return { ...t, many }; });

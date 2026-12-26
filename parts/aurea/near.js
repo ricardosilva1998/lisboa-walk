@@ -4,8 +4,10 @@
 import * as THREE from 'three';
 import { meet } from '../comercio/near.js';
 import { glaze } from '../windows/glass.js';
+import { lay, shade } from '../ground/lay-next.js';
 
 const OPEN = [[-43.35, -179.4, -30.55, -179.4], [-43.3, -172.6, -43.35, -179.4], [-30.5, -173, -30.55, -179.4]]; // the street south, both mouths of Santa Justa. Not Rossio: our floor is built at its heights, and bent to the city's it left a white wedge at the kerb
+const OUTLINE = [[-41.9, -101.3], [-42.3, -123.6], [-43.35, -179.4], [-30.55, -179.4], [-29.5, -123.6], [-28.65, -101.3]];      // as place.json
 const KINDS = { asphalt: 'asphalt', lime: 'calcada', mortar: 'calcada', white: 'asphalt', wline: 'asphalt' };
 
 // What a pane mirrors: the eye's ray is thrown back at the pane and followed to the row opposite, whose picture far.glb wears (far.py: W in the lower half, E in the upper, 27 px a metre, foot -1.3). Idea: parts/carmo_streets/panes.js
@@ -40,7 +42,8 @@ function panes(root, picture, toSun) {
 
 export async function addAurea(scene, kit) {
   const get = fetch(new URL('./walk.json', import.meta.url)).then((r) => { if (!r.ok) throw new Error(`walk.json: ${r.status}`); return r.json(); });
-  const [walk, floor, far] = await Promise.all([get, kit.load('aurea/floor.glb'), kit.load('aurea/far.glb')]);
+  const walk = await get, worn = (g) => { lay(g, { ...walk, outline: OUTLINE, only: /^(calcada|lime|asphalt)$/ }); shade(g, { only: /^(wline|clay_mortar)$/, skip: /^$/ }); g.traverse((o) => o.material?.name === 'wline' && o.material.color.setRGB(1.16, 1.16, 1.28)); };      // white paint: olive in the shade without it      // one road with the stretch south of Santa Justa, which has it too
+  const [floor, far] = await Promise.all([kit.load('aurea/floor.glb', { dress: worn }), kit.load('aurea/far.glb')]);
   meet(floor, OPEN, kit.ground);
   const ground = kit.floor(floor, /./, KINDS);
   scene.add(floor, far);
