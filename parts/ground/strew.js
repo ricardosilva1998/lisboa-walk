@@ -54,5 +54,8 @@ export const strew = (ground, shapes, { then = null, lift } = {}) => g => {     
     geometry.computeVertexNormals(); o.geometry.dispose(); o.geometry = geometry; o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1); o.castShadow = false; o.receiveShadow = true; Object.assign(o.material, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 }); });      // no flicker against the floor 8 mm below
   then?.(g); shade(g, { only: /_paint$/, skip: /^$/ });      // white lines were slate blue in the shade. The stones stay as the place wants them
 };
+export const castIron = { then: g => g.traverse(o => { if (o.material?.name === 'ground_rail') Object.assign(o.material, { roughness: .85, metalness: .2 }); }) };      // how of spread(): covers are dull cast iron; as polished as a rail they mirrored the sky and lay there like white paper
 // every list of a place at once: const got = await Promise.all(spread(kit, ground, { pale: [...], paint: [...] })); scene.add(...got).   place.json then needs "files": ["ground/pale", "ground/paint"], or publish/build.py does not find them
+// what a street's data file names (parts/kerb/alecrim.py): iron covers [x, y, radius] and crossings [kerb, kerb]. of, only: the floor they lie on
+export const marks = ({ covers, zebra: over }, of, only) => ({ rail: covers.flatMap(([x, y, r]) => [{ area: round(x, y, r), of, only, lift: .012, tone: [.16, .17, .18] }, { area: round(x, y, r - .045), of, only, lift: .015, tone: [.36, .36, .36] }]), paint: over.flatMap(([a, b]) => zebra(a, b, { wide: 3, wear: .5, step: 1 })) });
 export const spread = (kit, ground, lists, how) => Object.entries(lists).map(([model, shapes]) => kit.load(`ground/${model}.glb`, { dress: strew(ground, shapes, how) }));

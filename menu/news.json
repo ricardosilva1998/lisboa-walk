@@ -1,5 +1,19 @@
 [
  {
+  "version": 12.2,
+  "date": "2026-12-27",
+  "when": "27 December, evening",
+  "title": "Rua do Alecrim comes closer to a photo, and loading is shorter",
+  "picture": "news-122.webp",
+  "lines": [
+   "Rua do Alecrim, Rua das Flores and the streets around São Carlos have worn roads, steel tram rails, parked cars, tram wires and stained walls.",
+   "The simple, flat houses that could stand right beside you in these streets are gone.",
+   "Loading is shorter. On our test computer the start took 15 seconds instead of 18, and a jump to Chiado 20 instead of 37.",
+   "Gaps between houses in Rua do Alecrim are closed, and long bare walls near São Carlos look like old garden walls.",
+   "Next: the streets between the avenue and the river, step by step closer to a photo."
+  ]
+ },
+ {
   "version": 12.1,
   "date": "2026-12-27",
   "when": "27 December, morning",

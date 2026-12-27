@@ -49,6 +49,8 @@ export function thinner(rows) {
   made.forEach((o, i) => {
     if (o.material !== rows.far.material) return; // per house rows.js adds: full wall, light wall, far version, sign boards
     const f = rows.list[houses.length];
+    const q = o.geometry.attributes.position;
+    if (Math.hypot(q.getX(0) - f.a[0], -q.getZ(0) - f.a[1]) > f.L + 16) console.error(`thinner: ${f.id} is not the house it stands for, rows.js no longer adds them in list order`);
     houses.push({ a: f.a, u: [(f.b[0] - f.a[0]) / f.L, (f.b[1] - f.a[1]) / f.L], L: f.L, step: -1, sides: made.slice(i - 2, i + 1), boards: [] });
   });
   houses.forEach((h, k) => { h.boards = made.slice(made.indexOf(h.sides[2]) + 1, k + 1 < houses.length ? made.indexOf(houses[k + 1].sides[0]) : undefined); });

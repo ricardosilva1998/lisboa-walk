@@ -31,7 +31,8 @@ OWN = {**{k: dict(shops=[], ground='plaster') for k in ('w96322581_3', 'w9632260
     'w96356476_1': dict(plaster='5e1c2a'), 'w708571910_1': dict(plaster='dea868', joinery='white'), 'w96897255_1': dict(plaster='dea868', joinery='white')}                                                               # the same for one front
 # Ground floors (the tool alone gives every house the same stone arcade): what photos show, the rest dealt out house by house, never like the neighbour's
 LOOK = {'w96897264': 'plaster', 'w96897260': 'smooth', 'w96322583': 'smooth', 'w96321720': 'plaster', 'w96358481': 'smooth', 'w96897248': 'plaster', 'w96592805': 'plaster', 'w96322610': 'plaster', 'w96322639': 'plaster', 'w243451547': 'stone', 'w243451392': 'granite', 'w243451543': 'plaster', 'w243451468': 'granite', 'w96356477': 'plaster', 'w96356482': 'plaster'}      # geo-098, 721, 723, 1402, geo-122, 678, 670
-BUSY = 'clothes cafe shutter cakes display cafe souvenir shutter empty clothesd cakesd shutter'.split(); QUIET = 'house house shutter house display house shutter house cafe'.split(); AWNING = ('1b2742', '7a1f1d', '1f4a34', 'c9b27a')
+BUSY = 'clothes cafe shutter cakes display cafe souvenir shutter empty clothesd cakesd shutter'.split(); QUIET = 'house house shutter house display house shutter house cafe'.split(); LIVELY = 'cafe house display shutter clothes house cafe display house souvenir cakesd shutter'.split(); ALECRIM = shapely.LineString([(-536.8, -525.5), (-420.8, -261.9)])      # Rua do Alecrim: shops, bars and awnings between the doors (geo-098, cais-do-sodre 684)
+AWNING = ('1b2742', '7a1f1d', '1f4a34', 'c9b27a')
 def ground_floors(res):
     """band, ground, head and the openings; doors and shutters at corners, where a shop's room would come out of the other front."""
     mid = {}; [mid.setdefault(f['id'].rsplit('_', 1)[0], []).append(((f['a'][0] + f['b'][0]) / 2, (f['a'][1] + f['b'][1]) / 2)) for f in res]; got = {}
@@ -44,12 +45,13 @@ def ground_floors(res):
                 g = look or own.choice(['plaster', 'plaster', 'plaster', 'smooth', 'smooth', 'granite', 'stone']); band = own.choice([3.4, 3.6, 3.8, 4.0, 4.2])
                 if (g, band) not in near and not (g == 'stone' and any(n[0] == 'stone' for n in near)): break
             got[k] = (g, band, own.random() < .82 if g != 'stone' else own.random() < .4, own.choice([2.6, 2.9, 3.2, 3.5]))
-        g, band, straight, pitch = got[k]; busy = mid[k][0][1] < -300 and max(f['z']) < -4.5
-        f['band'] = band; f['ground'] = {'stone': ''}.get(g, g); f['head'] = 'straight' if straight else 'cut'; f.setdefault('pitch', pitch); n = max(1, round(L / f['pitch'])); w = L / n; h = round(band - .8, 2); door = r.randrange(n); kinds = BUSY if busy else QUIET; s = r.randrange(len(kinds)); shops = []
+        g, band, straight, pitch = got[k]; lively = ALECRIM.distance(Point((f['a'][0] + f['b'][0]) / 2, (f['a'][1] + f['b'][1]) / 2)) < 14; busy = mid[k][0][1] < -300 and max(f['z']) < -4.5
+        f['band'] = band; f['ground'] = {'stone': ''}.get(g, g); f['head'] = 'straight' if straight else 'cut'; f.setdefault('pitch', pitch); n = max(1, round(L / f['pitch'])); w = L / n; h = round(band - .8, 2); door = r.randrange(n); kinds = BUSY if busy else LIVELY if lively else QUIET; s = r.randrange(len(kinds)); shops = []
         for i in range(n):
             y = (i + .5) * w; corner = f.get('corner') and (f['corner'][0] and y < 2.6 or f['corner'][1] and L - y < 2.6); kind = 'house' if i == door and n > 1 else ('shutter' if r.random() < .5 else 'house') if corner else kinds[(s + i) % len(kinds)]
-            wide = 1.15 if kind == 'house' else min(round(w - .85, 2), 1.35 if not busy and r.random() < .6 else 2.1); q = [round(y, 2), max(.95, round(wide, 2)), h, kind]
-            if busy and kind in ('cafe', 'cakes', 'clothes') and r.random() < .55: q += [None, 'stone', round(r.uniform(.9, 1.3), 2), r.choice(AWNING)]
+            wide = 1.15 if kind == 'house' else min(round(w - .85, 2), 1.35 if not (busy or lively) and r.random() < .6 else 2.1); q = [round(y, 2), max(.95, round(wide, 2)), h, kind]
+            if (busy or lively) and kind in ('cafe', 'cakes', 'clothes', *(['display', 'souvenir'] if lively else [])) and r.random() < .55: q += [None, 'stone', round(r.uniform(.9, 1.3), 2), r.choice(AWNING)]
+            elif lively and kind in ('cafe', 'clothes', 'souvenir', 'cakesd'): q[1], q[3] = 1.15, 'house'      # a furnished room only behind an awning: 17 of them round one point weighed 0.2 million triangles
             shops.append(q)
         f['shops'] = shops
 def level(T, d):

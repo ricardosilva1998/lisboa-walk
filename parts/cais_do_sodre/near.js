@@ -10,6 +10,13 @@ const FLOOR = /^cds_ground_(asphalt|sett|calcada|loose|grass|steps)/, NEAR = 32,
 // Cafe parasols before the pink corner house of the square (photo c244): copies of the shared pieces, no triangles of ours.
 const CAFE = [[-602.52, -618.11, -4.93], [-597.22, -619.55, -4.88], [-591.91, -620.99, -4.71]];
 
+// The bridge of Rua do Alecrim over Rua Nova do Carvalho: under the inner edge of its coping one saw the back of the yellow outer walls, a yellow strip below each railing (27 December). A stone face closes it there; pink.py builds it too from the next build on
+const CURBS = [[-562.5, -591.8, -565.6, -599.4, -.89], [-572.9, -595.9, -569.5, -588.1, -.69]];      // both faces of pink.py, left to right seen from the road, height of the wall
+function curbs() {
+  const pos = []; for (const [ax, ay, bx, by, top] of CURBS) { const L = Math.hypot(bx - ax, by - ay), n = [(by - ay) / L * .44, -(bx - ax) / L * .44], p = (x, y, z) => [x + n[0], z, -(y + n[1])], [a, b, c, d] = [p(ax, ay, top - .9), p(bx, by, top - .9), p(bx, by, top + .155), p(ax, ay, top + .155)]; pos.push(...a, ...b, ...c, ...a, ...c, ...d); }
+  const g = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ name: 'cds_curb', color: new THREE.Color(.40, .39, .36), roughness: .9 })); m.name = 'bridge_curbs'; m.receiveShadow = true; return m;
+}
+
 // Trees: every kind is there in three levels, one InstancedMesh per mesh. set(eye) deals the copies out again after 6 m of walking.
 function addTrees(places, mid = () => MID, close = NEAR) {      // mid(kind): metres from which only its far shape is left (small things have none)
   const kinds = {}, at = new THREE.Vector3(), turn = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), size = new THREE.Vector3(), m = new THREE.Matrix4(), all = new THREE.Group(), NAME = /^([a-z]+)_(near|mid|far)_/;
@@ -40,7 +47,7 @@ export async function addCaisDoSodre(scene, kit) {
   const kinds = {}; feet.traverse(o => { const k = o.isMesh && FLOOR.exec(o.material.name); if (k) kinds[o.material.name] = k[1]; });
   const ground = kit.floor(feet, FLOOR, kinds);      // the paving list below cuts its pieces out of this floor
   const rows = addRows(scene, houses, { near: 20 }); for (const [x, y, z] of CAFE) { rows.spot('parasol', x, y, z, 0, { tint: [.80, .78, .72] }); rows.spot('table', x + .9, y, z); for (const s of [-.6, .6]) rows.spot('chair', x + .9 + s, y, z, s < 0 ? 0 : Math.PI); }
-  const trees = addTrees(walk.trees), eye0 = new THREE.Vector3(-590, 0, 660); trees.take(forest); const small = addTrees(walk.small, k => /^(chair|table|bollard|dome)/.test(k) ? 90 : Infinity, 18); trees.set(eye0, false); scene.add(light, trees.group, small.group);
+  const trees = addTrees(walk.trees), eye0 = new THREE.Vector3(-590, 0, 660); trees.take(forest); const small = addTrees(walk.small, k => /^(chair|table|bollard|dome)/.test(k) ? 90 : Infinity, 18); trees.set(eye0, false); const curb = curbs(); scene.add(light, trees.group, small.group, curb);
   // market side (_w), station (_s) and port houses (_p) of part.glb: further off than SIDE metres their light shapes stand there instead
   const SIDE = 110, parts = {}, spot = new THREE.Vector3(); light.updateMatrixWorld(true); light.traverse(o => { if (!o.isMesh) return; const r = /_([wsp])$/.exec(o.material.name)?.[1] ?? 'rest', q = parts[r] ??= { light: [], near: [], box: new THREE.Box3(), on: false }; q.light.push(o); q.box.expandByObject(o); });
   function sides(eye) { let changed = false; for (const [r, q] of Object.entries(parts)) { const on = r === 'rest' || q.box.distanceToPoint(spot.set(eye.x, eye.y, eye.z)) < SIDE + (q.on ? 8 : 0); if (q.on === on && q.set) continue; q.on = on; q.set = changed = true; for (const o of q.light) o.visible = !on; for (const o of q.near) o.visible = on; } return changed; }
@@ -52,6 +59,6 @@ export async function addCaisDoSodre(scene, kit) {
     async full(eye) { const my = ++job, [g, wood, bits, box, ...paving] = await Promise.all([...['part', 'trees_near', 'small'].map(n => kit.load(`cais_do_sodre/${n}.glb`, { join: n === 'part' })), kit.load('cais_platforms/room.glb', { join: true }), kit.load('trees_lamps/cais_things.glb'), kit.load('trees_lamps/cais_bikes.glb'), ...spread(kit, ground, cds(ground, feet))]); await rows.full(eye); if (gone || my !== job) return [g, wood, bits, box, ...paving].forEach(free); g.traverse(o => { const r = o.isMesh && /_([wsp])$/.exec(o.material.name)?.[1]; if (r) parts[r].near.push(o); }); glaze(g, { across: 20, defines: kit.defines }); real = [g, wood, bits, box, ...paving]; room = box; room.visible = behind(); scene.add(g, box, ...paving); trees.take(wood); small.take(bits); sides(eye ?? eye0); trees.set(eye ?? eye0, true); small.set(eye ?? eye0, true); },
     light() { job++; trees.drop(); small.drop(); real?.forEach(free); real = room = null; rows.light(); for (const q of Object.values(parts)) { q.near = []; q.set = q.on = false; for (const o of q.light) o.visible = true; } trees.set(eye0, false); },
     update(eye) { const a = rows.update(eye), b = real && trees.set(eye, true), d = real && small.set(eye, true), c = dark(), e = real && sides(eye); return !!(a || b || c || d || e); },
-    dispose() { gone = true; this.light(); rows.dispose(); free(light); free(trees.group); free(small.group); free(forest); },
+    dispose() { gone = true; this.light(); rows.dispose(); free(light); free(trees.group); free(small.group); free(forest); scene.remove(curb); curb.geometry.dispose(); curb.material.dispose(); },
   };
 }

@@ -3,7 +3,7 @@
 // before: floors.py, houses.py, big.py, around.py (the simple city's ground at the ways out)
 import { existsSync, readFileSync } from 'node:fs';
 import assert from 'node:assert';
-import * as THREE from 'three';
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 const ROOT = new URL('../../', import.meta.url).pathname, here = (f) => new URL(f, import.meta.url), read = (f) => JSON.parse(readFileSync(here(f)));
@@ -12,7 +12,7 @@ globalThis.OffscreenCanvas = class { constructor(w, h) { this.width = w; this.he
 const file = (u) => { u = String(u); return u.startsWith('file:') ? new URL(u).pathname : ROOT + u.replace(/^\//, ''); };
 globalThis.fetch = async (u) => { const b = readFileSync(file(u)); return { ok: true, json: async () => JSON.parse(b), blob: async () => new Blob([b]), arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) }; };
 globalThis.requestAnimationFrame = (f) => setImmediate(() => f(0));
-globalThis.createImageBitmap = async () => ({ width: 4, height: 4, close() {} });
+globalThis.self ??= globalThis; globalThis.createImageBitmap = async () => ({ width: 4, height: 4, close() {} });
 THREE.TextureLoader.prototype.loadAsync = async () => new THREE.Texture();
 const { addSaoCarlos } = await import('./near.js'), { floorOf, obstacles } = await import('../../app/places.js');
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS), B = ([x, y, z]) => new THREE.Vector3(x, z, -y);
@@ -22,7 +22,7 @@ const soup = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', 
 const owners = [[existsSync(ROOT + 'parts/chiado/glb/floor_light.glb') ? floorOf(await load('chiado/glb/floor_light.glb'), /^far_/) : () => null], [floorOf(town, /city/)]].map(([f]) => f), edge = read('../chiado/place.json').outline, inChiado = (x, y) => { let on = false; edge.forEach(([a, b], i) => { const [c, e] = edge[(i + 1) % edge.length]; if (b > y !== e > y && x < a + ((y - b) / (e - b)) * (c - a)) on = !on; }); return on; }, around = (x, y, top) => { for (const f of inChiado(x, y) ? owners.slice(0, 1) : owners) { // the simple city is hidden inside a place's outline
     const g = f(x, y, top); if (g) return g; } return null; };
 THREE.TextureLoader.prototype.load = () => new THREE.Texture(); // the railing kit asks for pictures; not needed here
-const scene = new THREE.Scene(), kit = { defines: {}, toSun: new THREE.Vector3(1, 1, 1), far: { index: { river: -12 } }, load, drop: (g) => scene.remove(g), floor: floorOf, ground: around };
+const scene = new THREE.Scene(), kit = { defines: {}, toSun: new THREE.Vector3(1, 1, 1), far: { index: { river: -12 } }, load: async (name, how) => { if (!/^(kerb|vehicles|ground)\//.test(name)) return load(name); const b = readFileSync(ROOT + 'parts/' + name), g = (await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset, b.byteOffset + b.length), '')).scene; how?.dress?.(g); return g; } /* parked cars are made from the file as it is */, drop: (g) => scene.remove(g), floor: floorOf, ground: around };
 const place = await addSaoCarlos(scene, kit), hit = obstacles(place.walls, place.posts), start = [-325, -350], walk = read('./walk.json');
 // 1. walking: every 25 cm, a body of 30 cm, the ground looked at every 5 cm. Outside our floor the neighbours' ground counts
 const LOOK = [['Largo de São Carlos', -330, -345], ['under the arcade', -337.5, -365.5], ['terrace', -350, -336], ['Largo do Picadeiro', -378, -400], ['before São Luiz', -412, -392], ['Serpa Pinto south', -345, -520], ['Largo da Academia', -222, -470], ['Calçada de São Francisco', -213, -553]];

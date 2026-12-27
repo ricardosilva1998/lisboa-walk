@@ -110,7 +110,7 @@ def plain(poly, k, eave, rows, colour, step=3.3, foot='block', cap=.42, most=99.
                 if h1 - h0_ < .9 or wd < .5: continue
                 holes.append(w.window(t, wd, round(h0_, 3), h1, top)); n += 1
         door = np.argmin(abs(T - w.L*.5)); dz = ground(w, T[door])
-        w.sheet(0, w.L, low, eave, holes, W, colour); [w.box(0, w.L, h - .12, h + .12, 0, .09, CUTSTONE, STONE, 'tb') for h in bands if h > max(z) + .3]; w.cornice(0, w.L, eave, .42, .5)
+        w.sheet(0, w.L, low, eave, holes, W, colour); [w.box(0, w.L, h - .12, h + .12, 0, .09, CUTSTONE, STONE, 'tb') for h in bands if h > max(z) + .3]; w.cornice(0, w.L, eave, .42, .5) if cap else None      # cap 0: the wall goes on over it (the museum's terrace)
         if foot: 
             s = np.linspace(0, w.L, max(2, int(w.L/1.5) + 1)); y = np.array([ground(w, t) for t in s])
             for i in range(len(s) - 1): cut = [q for q in holes if q[0] < s[i + 1] and q[1] > s[i] and q[2] < max(y[i:i + 2]) + .75]; (w.face([(s[i], low, .05), (s[i + 1], low, .05), (s[i + 1], y[i + 1] + .7, .05), (s[i], y[i] + .7, .05)], (0, 0, 1), CUTSTONE, OLD), w.face([(s[i], y[i] + .7, .05), (s[i + 1], y[i + 1] + .7, .05), (s[i + 1], y[i + 1] + .7, 0), (s[i], y[i] + .7, 0)], (0, 1, 0), CUTSTONE, OLD)) if not cut else None

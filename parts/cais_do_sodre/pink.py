@@ -40,6 +40,7 @@ def arch_bridge(b, name, east, west, low, deck, span, spring, crown, wall, vault
             for z0, z1, o in ((-.30, -.20, .19), (-.20, -.06, .25), (-.06, .02, .30)): box(f, -.02, o, y0 - (o - .16), y1 + (o - .16), spring + z0, spring + z1, 'stone', .012, tint=(.52, .49, .44))
         if key: prism(f, [(c - .24, crown - .10), (c + .24, crown - .10), (c + .36, crown + .72), (c - .36, crown + .72)], .05, .30, 'stone', .03, (.40, .385, .36)); prism(f, [(c - .13, crown + .10), (c + .13, crown + .10), (c + .17, crown + .52), (c - .17, crown + .52)], .30, .34, 'stone', .02, (.34, .33, .31)); ball(f, (.18, c, crown + .84), .11, 'stone', L(10, 6), L(7, 4), (.45, .43, .40))
         run(f, [(-.05, top - .30), (.10, top - .30), (.14, top - .22), (.14, top - .06), (.20, top), (.20, top + .16), (-.45, top + .16)], 0, w, 'stone', (.46, .445, .41), 1.2)
+        f.add([(-.44, 0, top - .9), (-.44, w, top - .9), (-.44, w, top + .155), (-.44, 0, top + .155)], [[3, 2, 1, 0]], 'stone', tint=(.46, .445, .41))      # seen from the road, else the back of the yellow wall
         stand(m, f, a, e)
     def both(m): side(m, east, deck[0]); side(m, west, deck[1])
     def inside(m):
