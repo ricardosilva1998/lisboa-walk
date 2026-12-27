@@ -88,6 +88,10 @@ export function streets(far, extra = [], also = {}) {
         };
       }
     }
+    if (!best) {
+      const g = far.beyond?.(x, y, top); // past the last tile: the land there carries the car too
+      if (g) best = { z: g.z, sx: g.sx, sy: g.sy, kind: KIND[g.kind], rail: 0 };
+    }
     return best;
   }
 

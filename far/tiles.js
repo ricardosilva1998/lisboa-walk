@@ -468,7 +468,44 @@ const SMALL = [
   BELT = 600, // metres of land of its own round a piece (ring.py)
   RING = 1000,
   COME = 1800; // metres from the edge of its ground
-export async function openFar(scene, { hide = false, base = '/far/', houses = true, around = true } = {}) {
+// (x, y) -> { z, sx, sy } on a net of triangles seen from above (points: x, y, z one after the other), or null. Small triangles in cells of 32 m, large ones in cells of 512 m, sorted when first asked
+export function finder(P, T) {
+  let nets = null;
+  const sort = () => {
+    nets = [32, 512].map((size) => ({ size, cells: new Map() }));
+    for (let i = 0; i < T.length; i += 3) {
+      const q = [T[i], T[i + 1], T[i + 2]],
+        X = q.map((k) => P[3 * k]),
+        Y = q.map((k) => P[3 * k + 1]),
+        [x0, x1, y0, y1] = [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y)],
+        { size, cells } = nets[Math.max(x1 - x0, y1 - y0) < 64 ? 0 : 1];
+      for (let a = Math.floor(x0 / size); a <= x1 / size; a++)
+        for (let b = Math.floor(y0 / size); b <= y1 / size; b++) {
+          const k = a * 100003 + b;
+          if (!cells.has(k)) cells.set(k, []);
+          cells.get(k).push(i);
+        }
+    }
+  };
+  return (x, y) => {
+    if (!nets) sort();
+    let best = null;
+    for (const { size, cells } of nets)
+      for (const i of cells.get(Math.floor(x / size) * 100003 + Math.floor(y / size)) ?? []) {
+        const [a, b, c] = [3 * T[i], 3 * T[i + 1], 3 * T[i + 2]],
+          d = (P[b + 1] - P[c + 1]) * (P[a] - P[c]) + (P[c] - P[b]) * (P[a + 1] - P[c + 1]);
+        if (!d) continue;
+        const u = ((P[b + 1] - P[c + 1]) * (x - P[c]) + (P[c] - P[b]) * (y - P[c + 1])) / d,
+          v = ((P[c + 1] - P[a + 1]) * (x - P[c]) + (P[a] - P[c]) * (y - P[c + 1])) / d;
+        if (u < -1e-4 || v < -1e-4 || u + v > 1.0001) continue;
+        const [za, zb] = [P[a + 2] - P[c + 2], P[b + 2] - P[c + 2]],
+          z = P[c + 2] + u * za + v * zb;
+        if (!best || z > best.z) best = { z, sx: ((P[b + 1] - P[c + 1]) * za + (P[c + 1] - P[a + 1]) * zb) / d, sy: ((P[c] - P[b]) * za + (P[a] - P[c]) * zb) / d };
+      }
+    return best;
+  };
+}
+export async function openFar(scene, { hide = false, base = '/far/', houses = true, around = true, land = around } = {}) {
   const get = async (f, as, tries = 4) => {
       try {
         const r = await fetch(f[0] === '/' ? f : base + f, { cache: 'no-cache' });
@@ -520,7 +557,8 @@ export async function openFar(scene, { hide = false, base = '/far/', houses = tr
       }),
     ),
     outOf = (i, x, z) => Math.max(...sides.slice(5 * i, 5 * i + 5).map((q) => (x - q.x) * q.z + (z - q.y) * q.w)); // how far outside piece i
-  let ringOf = null;
+  let ringOf = null,
+    landAt = null; // height of the land beyond the map
   if (around) {
     // the land beyond the map: a hazy backdrop, no detail
     const landOf = (q, triangles, holes) => {
@@ -598,7 +636,9 @@ export async function openFar(scene, { hide = false, base = '/far/', houses = tr
     ringOf = (q, triangles, cut) => landOf(q, triangles, Object.assign([...noHoles], { cut: cut || PIECES.map(() => -1e9) }));
     const { points, triangles } = await get('data/outside.json', 'json');
     scene.add(landOf(points, triangles, holes));
+    landAt = finder(points, triangles);
   }
+  if (land && !around) landAt = await get('data/outside.json', 'json').then((q) => finder(q.points, q.triangles)); // a test without pictures
   // the picture of that land and plain blocks for its houses near the edge (land.py): fetched with the first tiles, and the start screen waits for them (owner, 23 December: nothing may pop up there)
   let landAsked = !around,
     landing = 0,
@@ -750,6 +790,7 @@ export async function openFar(scene, { hide = false, base = '/far/', houses = tr
       c.group.name = `far: round ${c.folder}`;
       c.group.add(ringOf(land_.points, land_.triangles, c.poly && beltCut[c.i]), blocksOf(raw, box, c.poly && beltCut[c.i]));
       c.group.visible = false;
+      c.landAt = finder(land_.points, land_.triangles);
       c.ends = ends;
       scene.add(c.group);
       c.state = 'here';
@@ -1542,7 +1583,38 @@ export async function openFar(scene, { hide = false, base = '/far/', houses = tr
     }
     return c;
   }
-  function under(x, y, top = Infinity) {
+  function beyond(x, y, top = Infinity) {
+    // the land behind the last tile: where a street ends at the edge of the map one drives and walks on over it (owner: every way out leads on; Fontes Pereira de Melo, 27 December). null inside the map: a hole there stays a hole
+    // shortcut: the plain blocks of houses out there have no walls; give them some when people drive that far
+    if (inside(x, y, index.area)) return null;
+    const c = small.find((q) => q.landAt && q.r && Math.hypot(x - q.x, y - q.y) < RING);
+    if (c && Math.hypot(x - c.x, y - c.y) < c.r - 5) return null;
+    const at = c?.landAt ?? landAt,
+      g = at?.(x, y);
+    if (!g) return null;
+    if (!c) {
+      // the last 14 m before the city take its own height, kerbs too: the drawn edge (meet.mjs) has a corner every 6 m only
+      let near = null;
+      index.area.forEach(([a, b], i) => {
+        const [A, B] = index.area[(i + 1) % index.area.length],
+          l = Math.hypot(A - a, B - b),
+          t = Math.min(l - 0.5, Math.max(0.5, ((x - a) * (A - a) + (y - b) * (B - b)) / l)),
+          q = [a + ((A - a) * t) / l, b + ((B - b) * t) / l],
+          d = Math.hypot(x - q[0], y - q[1]);
+        if (d < 14 && !(near?.d <= d)) near = { d, q, n: [(B - b) / l, (a - A) / l] };
+      });
+      if (near) {
+        const { d, q, n } = near,
+          k = inside(q[0] + n[0] * 0.3, q[1] + n[1] * 0.3, index.area) ? 0.3 : -0.3,
+          low = at(q[0] - n[0] * k * 0.2, q[1] - n[1] * k * 0.2),
+          city = low && surface(q[0] + n[0] * k, q[1] + n[1] * k, low.z + 2.5);
+        if (city && low.z - city.z < 2.5) g.z += (city.z - low.z) * (1 - d / 14); // more is a wall, a quay or a bridge
+      }
+    }
+    return g.z <= top && g.z > index.river + 1 ? { ...g, way: null, name: '', kind: 'path', open: true } : null;
+  }
+  const under = (x, y, top = Infinity) => surface(x, y, top) ?? beyond(x, y, top);
+  function surface(x, y, top = Infinity) {
     // highest surface not above top: { z, way, name, kind }, or null over the river and where nothing is loaded
     let best = null;
     for (const t of loaded) {
@@ -1665,6 +1737,7 @@ export async function openFar(scene, { hide = false, base = '/far/', houses = tr
     follow,
     cull,
     under,
+    beyond,
     indoors,
     radius,
     setHiding,

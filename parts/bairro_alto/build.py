@@ -1,11 +1,11 @@
 # Lisboa, a walk in your browser. Copyright 2026 ricardosilva1998, Apache-2.0: https://github.com/ricardosilva1998/lisboa-walk
 """Ground of the Bairro Alto -> near.glb, light.glb, by plain code, no Blender. First floors.py, floors.py light, floors.py view, backs.py, then
-uv run -q --with numpy --with scipy python parts/bairro_alto/build.py
+uv run -q --with numpy --with scipy --with "shapely>=2.1" python parts/bairro_alto/build.py
 Writer: glb.py (Bica's). Tints and mottling as parts/alfama/build.py floor(). The houses are not in here: near.js lets parts/chiado/rows.js build them."""
 import json, pathlib, sys
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; PARTS = HERE.parent; sys.dont_write_bytecode = True
-import glb
+import glb, oldwall
 from glb import Glb, noise
 A, S, C = PARTS / 'alfama/tex', PARTS / 'calcada_square/tex', PARTS / 'castle/tex'
 # picture of a material: files (colour, relief), metres it covers, roughness, round over soft edges
@@ -20,7 +20,7 @@ KINDS = dict(rail=('', 'asphalt', (.34, .33, .31), (.1, .1, .105)), groove=('', 
 def read(name):
     """Triangles, kind of each, level or upright, normal."""
     d = np.load(HERE / f'cache/{name}.npz'); X = np.array(json.loads((HERE / 'data/fill.json').read_text())).reshape(-1, 3, 3); T = np.concatenate([d['V'][d['F']].astype(float), X]); K = np.concatenate([d['mats'][d['M']].astype(str), ['calcada'] * len(X)])      # X: slivers between us and a neighbour (fill.py)
-    n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); a = np.linalg.norm(n, axis=1); q = a > 1e-6; T, K, n = T[q], K[q], n[q]/a[q][:, None]
+    n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); a = np.linalg.norm(n, axis=1); q = (a > 1e-6) & ~np.r_[oldwall.ours(d) if name == 'ground' else np.zeros(len(d['F']), bool), np.zeros(len(X), bool)]; T, K, n = T[q], K[q], n[q]/a[q][:, None]
     return T, K, n[:, 2] > .3, n
 def tidy(T, K, up, n):
     """Slivers between kerb and pavement that took the height of the yard, with the bit of wall that led up to them: they stood on the street like a board. Down to the ground beside them, and their walls away."""
@@ -40,6 +40,8 @@ for k in sorted(set(K)):
         for half in (0, 1):
             q = (K == k) & (up == flat) & (south == half)
             if q.any(): p = T[q]; w = p.reshape(-1, 3)[:, :2]; near.mesh(f'{name}_{k}_{half}', p, np.array(tint)*(1 + .10*noise(w, 9, 3) + .09*noise(w, 2.6, 4)).reshape(-1, 3, 1), 'alfama_' + {'step': 'lioz', 'yard': 'soil'}.get(pic, pic), rough, uvs(p, n[q], size), pic, smooth)
+for k, (t, c) in oldwall.walls().items():      # walls of courts, gardens and one-storey houses on a street, instead of the white ones taken out in read()
+    p = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); p /= np.linalg.norm(p, axis=1)[:, None]; near.mesh('oldwall_' + k, t, c, 'bairro_oldwall' + ('' if k == 'wall' else '_' + k), dict(wall=.94, stone=.85, wood=.6)[k], *([uvs(t, p, 2.4), 'kerb'] if k == 'stone' else []))
 near.mesh('core', np.load(HERE / 'cache/core.npz')['T'], np.zeros(3), 'bairro_core', 1.)      # throws the houses' shadow, never drawn (near.js)
 F, FK, fup, _ = tidy(*read('floor'))      # carries the walking all the time, never drawn (near.js)
 for g in sorted({KINDS[k][1] for k in set(FK)}):
@@ -47,5 +49,6 @@ for g in sorted({KINDS[k][1] for k in set(FK)}):
     if q.any(): far(light, 'walk_' + g, F[q], np.ones((q.sum(), 3)), 'bairro_floor_' + g)
 V, VK, vup, _ = read('view'); keep = vup | ~np.isin(VK, ('rubble', 'concrete')); V, VK = V[keep], VK[keep]      # from afar no yard walls: rounded off, they stood before the houses
 far(light, 'light_view', V, [KINDS[k][3] for k in VK], 'bairro_far')
-d = np.load(HERE / 'cache/backs.npz'); far(light, 'backs', d['V'][d['F']].astype(float), [((.52, .48, .41), (.30, .13, .07), (.50, .46, .39))[i] for i in d['M']], 'bairro_back')      # houses inside the blocks: near.js always shows them
+d = np.load(HERE / 'cache/backs.npz'); B = d['V'][d['F']].astype(float); tone = lambda i: np.array(oldwall.PAINT[i % 6])      # houses inside the blocks: near.js always shows them; every house its own dull colour, no longer all the same white (27 December)
+far(light, 'backs', B[d['M'] != 0], [((.30, .13, .07), (.50, .46, .39))[i - 1] for i in d['M'][d['M'] != 0]], 'bairro_back'); far(light, 'backs_wall', B[d['M'] == 0], [tone(i) for i in d['H'][d['M'] == 0]], 'bairro_back_wall')
 near.save(HERE / 'near.glb'); light.save(HERE / 'light.glb'); MB = [(HERE / f).stat().st_size/1e6 for f in ('near.glb', 'light.glb')]; print('MB', MB, 'triangles', len(T), len(F), len(V)); assert sum(MB) < 40

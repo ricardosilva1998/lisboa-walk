@@ -81,7 +81,8 @@ def layers():      # `under`: the pavement goes on 60 cm under the fronts; the y
             lay('kerb', q, lambda x, y, f=f: f(x, y) + .14, 'coping'); c = np.array(g.exterior.simplify(.3).coords)[:, :2]
             for a, b in zip(c, c[1:]):      # every straight piece of wall ends in a straight line, just above the ground behind it
                 if (l := np.linalg.norm(b - a)) > .8: straight(q.intersection(LineString([a, b]).buffer(.34, cap_style='flat')), a, (b - a) / l, l, f, .14, 'coping')
-    lay('calcada', union([walk, under]), pave, 'pavement'); lay('sett', hard.difference(tar), S, 'sett road'); lay('asphalt', hard.intersection(tar), S, 'asphalt road'); LIGHT or rails()
+    # steps: a flight's own line may end before its area does; what lay between it and the road got the yard's level, a slab 1.2 m high before the doors of Travessa dos Fiéis de Deus (27 December). Not at the church, whose landing is no street
+    lay('calcada', union([walk, under, steps.difference(LINES)]), pave, 'pavement'); lay('sett', hard.difference(tar), S, 'sett road'); lay('asphalt', hard.intersection(tar), S, 'asphalt road'); LIGHT or rails()
     LIGHT or lay('kerb', only(hard.buffer(.16, join_style='mitre').difference(hard).intersection(walk)), pave, 'kerb')      # 16 cm of pale stone (1097)
     if VIEW:      # from afar: corners less than 60 cm deep go, together for all kinds so that no gap opens between them; our border stays
         done = Polygon(); parts = []

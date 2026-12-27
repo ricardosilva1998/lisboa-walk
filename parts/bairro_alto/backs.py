@@ -53,21 +53,22 @@ def main():
     H = load('far/data/houses.json')['houses']; O = load('parts/bairro_alto/data/osm.json'); F = {f"w{w['id']}": Polygon(w['p']).buffer(0) for w in O['ways'] if 'building' in w['tags'] and len(w['p']) > 3} | {str(a['id']): Polygon(a['p'][0]).buffer(0) for a in O['areas'] if 'building' in a['tags']} | {'w' + k: Polygon(p) for k, p in LOST.items()}
     place = load('parts/bairro_alto/place.json'); area = shapely.union_all([Polygon(place['outline']), *map(Polygon, place['hide'])]); mine = {f['id'].split('_')[0] for f in load('parts/bairro_alto/data/houses.json')}
     others = [Point((f['a'][0] + f['b'][0]) / 2, (f['a'][1] + f['b'][1]) / 2) for p in ROOT.glob('parts/*/data/houses.json') if p.parents[1] != HERE for L in [json.loads(p.read_text())] if isinstance(L, list) for f in L if isinstance(f, dict) and 'a' in f and 'b' in f]
-    T, K, done, none = [], [], [], []
+    T, K, done, none, own = [], [], [], [], []      # own: a number a house, for its colour (build.py)
     for k, (x, y, lo, hi, *_) in H.items():
         if k.lstrip('w') in mine or hi - lo < 2.5 or not area.contains(Point(x, y)): continue
         P = F.get(k)
         if P is None: none.append(k); continue
         if any(P.distance(q) < 1.5 for q in others): continue      # a neighbour builds it
-        body(P, lo - 1.5, hi - .8, T, K); done.append(k)
+        body(P, lo - 1.5, hi - .8, T, K); done.append(k); own += [len(done)] * (len(T) - len(own))
     by, metres, C = {}, 0, []
     for f in load('parts/bairro_alto/data/houses.json'): by.setdefault(f['id'].split('_')[0], []).append(f)
     names = list(F); tree = shapely.STRtree([F[k] for k in names]); high = {k: min(f['top'] for f in by[k.lstrip('w')]) if k.lstrip('w') in by else H[k][3] if k in H else 0 for k in names}
     for k, fs in by.items():
         P = F.get(k if k[0] == 'r' else 'w' + k)
         if P is None or any(f.get('open') for f in fs): none.append(k); continue      # the arch house has its passage
+        if any(P.distance(q) < 1 for q in others): continue      # a neighbour's house of which we only have the recess on our street: it closes the rest
         walls = shapely.union_all([shapely.LineString([f['a'], f['b']]) for f in fs]).buffer(.3); shapely.prepare(walls); top = min(f['top'] for f in fs) - .3; solid = shapely.union_all([F[names[i]].buffer(-.02) for i in tree.query(P.buffer(1)) if high[names[i]] > top - .8 or F[names[i]] is P]); shapely.prepare(solid)      # a lower neighbour hides nothing above its roof
-        metres += sides(P, walls, solid, min(min(f['z']) for f in fs) - 1.5, top, T, K)
+        metres += sides(P, walls, solid, min(min(f['z']) for f in fs) - 1.5, top, T, K); own += [round(P.centroid.x) % 97] * (len(T) - len(own))
         q = P.buffer(-.8, join_style='mitre').simplify(.3)      # a dark core, never drawn: it only throws the shadow (near.js). Without it the low sun shone in at the back windows and out at the front, bright crosses on Calçada do Combro
         for g in getattr(q, 'geoms', [q]):
             if g.is_empty or g.area < 4: continue
@@ -76,8 +77,8 @@ def main():
             C += [tuple((x, y, top - .2) for x, y in t.exterior.coords[:3]) for t in shapely.constrained_delaunay_triangles(Polygon(g.exterior)).geoms]
     np.savez_compressed(HERE / 'cache/core.npz', T=np.array(C, float)); print('cores:', len(C), 'triangles')
     print('sides without a front closed:', round(metres), 'm')
-    passage({f['id']: f for f in load('parts/bairro_alto/data/houses.json') if f.get('open')}, T, K)
-    T, K = np.array(T, float), np.array(K); n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); a = np.linalg.norm(n, axis=1); T, K, n = T[a > 1e-6], K[a > 1e-6], n[a > 1e-6]
+    passage({f['id']: f for f in load('parts/bairro_alto/data/houses.json') if f.get('open')}, T, K); own = np.array(own + [0] * (len(T) - len(own)))
+    T, K = np.array(T, float), np.array(K); n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); a = np.linalg.norm(n, axis=1); T, K, n, own = T[a > 1e-6], K[a > 1e-6], n[a > 1e-6], own[a > 1e-6]
     assert (n[K == 'roof'][:, 2] > 0).all(), 'a roof looks down'; assert (abs(n[K == 'back'][:, 2]) < 1e-6).all(), 'a wall leans'
-    names = np.array(['back', 'roof', 'arch']); np.savez_compressed(HERE / 'cache/backs.npz', V=T.reshape(-1, 3), F=np.arange(len(T) * 3).reshape(-1, 3), M=np.array([names.tolist().index(k) for k in K]), mats=names); print(len(done), 'houses,', len(T), 'triangles; no outline known:', none, '\n', done)
+    names = np.array(['back', 'roof', 'arch']); np.savez_compressed(HERE / 'cache/backs.npz', V=T.reshape(-1, 3), F=np.arange(len(T) * 3).reshape(-1, 3), M=np.array([names.tolist().index(k) for k in K]), H=own, mats=names); print(len(done), 'houses,', len(T), 'triangles; no outline known:', none, '\n', done)
 if __name__ == '__main__': main()

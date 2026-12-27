@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { lay } from '../ground/lay.js';
 import { age } from '../ground/age.js';
 import { addRows } from '../chiado/rows.js';
+import { clothe } from '../walls/surfaces.js';
 const json = async p => { const r = await fetch(new URL(p, import.meta.url)); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); }, FLOOR = /^bairro_floor_(asphalt|sett|calcada|loose|grass|steps)/;
 const REACH = 45;      // metres to which posts are drawn
 
@@ -18,13 +19,13 @@ function stoneFoot(h) {
 }
 
 export async function addBairroAlto(scene, kit) {
-  const [{ outline }, houses, solid, { posts, poles }, far] = await Promise.all([json('./place.json'), json('./data/houses.json'), json('./data/solid.json'), json('./data/spots.json'), kit.load('bairro_alto/light.glb')]);
+  const [{ outline }, houses, solid, { posts, poles }, far] = await Promise.all([json('./place.json'), json('./data/houses.json'), json('./data/solid.json'), json('./data/spots.json'), kit.load('bairro_alto/light.glb', { dress: g => clothe(g, 'bairro_back') })]);
   const rows = addRows(scene, houses, { near: 12, dense: true, street: 7, reach: 115, dress: stoneFoot }), kinds = {};
   far.traverse(o => { const k = o.isMesh && FLOOR.exec(o.material.name); if (k) { kinds[o.material.name] = k[1]; o.visible = false; } }); scene.add(far);
   const plain = []; far.traverse(o => { if (o.isMesh && /^bairro_far/.test(o.material.name)) plain.push(o); }); const show = v => { for (const o of plain) o.visible = v; };      // the ground in plain colours; bairro_back (houses inside the blocks) always stays
   const iron = new THREE.MeshStandardMaterial({ color: 0x24272b, roughness: .55 }); Object.assign(iron.defines, kit.defines);
   const post = new THREE.InstancedMesh(new THREE.LatheGeometry([[.001, .92], [.036, .905], [.045, .87], [.045, .80], [.052, .79], [.052, .76], [.045, .75], [.045, 0]].map(p => new THREE.Vector2(...p)), 8), iron, 400), m = new THREE.Matrix4(); post.name = 'posts'; post.count = 0; post.frustumCulled = false; post.castShadow = post.receiveShadow = true; scene.add(post);      // plain iron posts (1097, 1103)
-  const worn = g => { g.traverse(o => { if (o.isMesh && o.material.name === 'bairro_core') { Object.assign(o.material, { colorWrite: false, depthWrite: false, side: THREE.DoubleSide }); o.receiveShadow = false; } }); lay(g, { outline, walls: [...rows.walls, ...solid.map(([ax, ay, bx, by]) => ({ ax, ay, bx, by }))], posts: posts.map(([x, y]) => ({ x, y, r: .06 })), use: 1.2, only: /^alfama_(asphalt|cubes|kerb|sett)$/ }); age(g, { only: /^alfama_sett$/, relaid: .7, sunk: .7, oil: .4, moss: .4 }); };      // dirt at walls and kerbs, relaid pieces, hollows, moss (parts/ground)
+  const worn = g => { g.traverse(o => { if (o.isMesh && o.material.name === 'bairro_core') { Object.assign(o.material, { colorWrite: false, depthWrite: false, side: THREE.DoubleSide }); o.receiveShadow = false; } }); lay(g, { outline, walls: [...rows.walls, ...solid.map(([ax, ay, bx, by]) => ({ ax, ay, bx, by }))], posts: posts.map(([x, y]) => ({ x, y, r: .06 })), use: 1.2, only: /^alfama_(asphalt|cubes|kerb|sett)$/ }); age(g, { only: /^alfama_sett$/, relaid: .7, sunk: .7, oil: .4, moss: .4 }); clothe(g, 'bairro_alto'); };      // dirt at walls and kerbs, relaid pieces, hollows, moss (parts/ground)
   let real = null, job = 0, gone = false, last = null;
   let built = -1e4;
   return {

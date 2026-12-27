@@ -128,5 +128,11 @@ for part in ('south', 'luz', 'alvalade'):
     for k, v in json.loads((FAR / f'data/map-{part}.json').read_text()).items(): out[k] = out.get(k, type(v)()) + v
 # The stadiums lie 3 km north of the rest: the map reaches as far, with plain land between, else they are islands in blue water. Names of seven quarters more, where a card had none or a wrong one, good for 350 m round
 NORTH = [[-3398, 2360], [-3401, 6326], [866, 6581], [866, 4581], [541, 1832]]; out['edge'] += NORTH; out['land'] += d([shapely.Polygon(NORTH)]); out['quarters'] += [['Marquês de Pombal', [[-484, 1499]]], ['Alcântara', [[-3392, -600]]], ['Luz', [[-2401, 5326]]], ['Lumiar', [[-130, 5583]]], ['São Sebastião', [[-673, 2148]]], ['Alcântara', [[-2264, -590]]], ['Baixa', [[195, -852]]]]
+# The land one can walk and drive on past the end of the map (far/data/outside.json), 4 km of it: only the small map in the walk shows it, there it was water (27 December)
+def beyond():
+    o = json.loads((FAR / 'data/outside.json').read_text()); p = np.array(o['points']).reshape(-1, 3); t = p[np.array(o['triangles']).reshape(-1, 3)]; river = json.loads((FAR / 'data/index.json').read_text())['river']
+    t = t[t[:, :, 2].min(1) > river + 1]; g = shapely.union_all(shapely.polygons(t[:, :, :2]), grid_size=1 / 16).intersection(shapely.box(-11500, -5500, 6500, 9000)).buffer(1).simplify(12)      # buffer: under the edge of the map itself, no blue line between
+    return [shapely.Polygon(q.exterior, [r for r in q.interiors if shapely.Polygon(r).area > 1e4]) for q in shapely.get_parts(g) if q.geom_type == 'Polygon' and q.area > 1e4]
+out['beyond'] = d(beyond())
 for name, data in (('map.json', json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode()), ('relief.webp', shade.getvalue())): new = HERE / (name + '.new'); new.write_bytes(data); new.replace(HERE / name)      # checked first, then swapped in whole: a page may be loading right now
 print({n: round(len(v) / 1000) if isinstance(v, str) else len(v) for n, v in out.items()}, 'k or items;', round((HERE / 'map.json').stat().st_size / 1e6, 2), 'MB, relief', round((HERE / 'relief.webp').stat().st_size / 1e3), 'kB')

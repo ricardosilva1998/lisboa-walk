@@ -92,6 +92,17 @@ export function wear(m, { much = 1, kind = 'plaster', ground = 0, under = null, 
     s.fragmentShader = swap(swap(s.fragmentShader, '#include <common>', `#include <common>\nvarying vec3 vWear; ${more && more + 'uniform sampler2D wearUnder;'}\n` + GLSL), '#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + text); });
 }
 
+// C. The gables of painted houses (paintMesh() of parts/chiado/rows.js): a house whose front nobody sees stays painted even close by, and its gable was one flat colour over the worn walls round it. Bare wall there: the lowest cell of the picture. gableDown: metres below the verge
+export function wearGables(m) {
+  if (off) return m; m.userData.wearMuch = { value: 1 };
+  return hooked(m, 'gables', s => {
+    s.vertexShader = swap(swap(s.vertexShader, '#include <common>', '#include <common>\nattribute float gableDown; varying vec4 vGable;'), '#include <project_vertex>', '#include <project_vertex>\n vGable = vec4((modelMatrix * vec4(transformed, 1.)).xyz, gableDown);');
+    s.fragmentShader = swap(swap(s.fragmentShader, '#include <common>', `#include <common>\nvarying vec4 vGable;\n${GLSL}vec4 pic(vec2 p) { return texture2D(wearPic, p); }\n${HELP}${WALLS}`), '#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+    if (vMapUv.y < .05) { vec3 face = inverseTransformDirection(normalize(vNormal), viewMatrix); if (abs(face.y) < .6) { vec2 p = vec2(dot(vGable.xz, normalize(vec2(-face.z, face.x))), vGable.y), w = fwidth(p); float e = .6 * max(w.x, w.y) + 1e-5; vec3 c = diffuseColor.rgb * vec3(1.45, 1.30, 1.28);      // lighter, or with the dirt on it the gable is an olive patch in the shade
+      c = sPlaster(c, p, 99., vGable.w, e, vec4(.42, .22, 1., .8), vec3(.485, .423, .314), vec3(.205, .168, .124)); c = sRuns(c, p, 99., vGable.w, e, vec4(0., .55, 0., 0.), 0.); diffuseColor.rgb = c * worn(vGable.xyz, face, 0., wearMuch, 2, .7, roughnessFactor); } }`);
+  });
+}
+
 // A whole model, before the graphics card gets it: kit.load(path, { dress: g => wearModel(g, o => options of wear() for this mesh, or nothing) }). Runs start by themselves below its sills, hoods, balconies and cornices
 export function wearModel(root, pick, { reach } = {}) {
   if (off) return; const picked = []; root.traverse(o => { const how = o.isMesh && !o.isInstancedMesh && pick(o); if (how) picked.push([o, how]); }); if (!picked.length) return;

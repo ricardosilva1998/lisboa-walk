@@ -7,7 +7,7 @@ import { flatWindows } from '../windows/glass.js';
 import { farShops } from '../windows/far_shops.js';
 import { B, hex, random, loadPieces, geometry, front, distant, windowed, others, corners, clearRooms } from '../../city/build.js';
 import { addRoofs } from '../roofs/roofs.js';
-import { everywhere } from '../walls/wear.js';
+import { everywhere, wearGables } from '../walls/wear.js';
 import { vary, only, cellOf, cloth, fitting } from '../windows/show.js';
 
 const TOP = 4.12, seed = s => [...s].reduce((a, c) => Math.imul(a, 31) + c.charCodeAt(0) | 0, 7), ROOM = /^(clothes|souvenir|gold|cafe|cakes|empty)d?$/;      // TOP: height of the ground floor in city/build.js; ROOM: windows with a room 7 m deep behind them
@@ -48,7 +48,8 @@ export function prepare(fronts) {
   for (const f of list) { const u = [(f.b[0] - f.a[0]) / f.L, (f.b[1] - f.a[1]) / f.L], at = p => [(p[0] - f.a[0]) * u[0] + (p[1] - f.a[1]) * u[1], (p[1] - f.a[1]) * u[0] - (p[0] - f.a[0]) * u[1]], lines = [...list, ...beside].filter(g => g !== f && Math.hypot(g.a[0] - f.a[0], g.a[1] - f.a[1]) < g.L + f.L + 9).map(g => [at(g.a), at(g.b)]);      // y along the front, d into the house
     const through = (y0, y1) => lines.some(([[p, d], [q, e]]) => { let t0 = 0, t1 = 1; for (const [s, w, lo, hi] of [[p, q - p, y0, y1], [d, e - d, .3, 7.3]]) { if (Math.abs(w) < 1e-9) { if (s < lo || s > hi) return false; continue; } const a = (lo - s) / w, b = (hi - s) / w; t0 = Math.max(t0, Math.min(a, b)); t1 = Math.min(t1, Math.max(a, b)); } return t0 < t1; });
     f.shops = f.shops.map(s => ROOM.test(s[3]) && through(s[0] - s[1] * .66, s[0] + s[1] * .66) ? windowed(s) : s);
-    const cot = (y, d) => d > .3 ? Math.min(3, Math.max(0, y / d)) : 0; f.cut = [0, 0, f.deep ?? 11]; for (const g of [...list, ...beside]) if (g !== f) { if (Math.hypot(g.b[0] - f.a[0], g.b[1] - f.a[1]) < .1) f.cut[0] = cot(...at(g.a)); if (Math.hypot(g.a[0] - f.b[0], g.a[1] - f.b[1]) < .1) { const [y, d] = at(g.b); f.cut[1] = cot(f.L - y, d); } }      // corners that are not right-angled, and houses less than 11 m deep: the back must not come out of the front round the corner
+    const cot = (y, d) => d > .3 ? Math.min(3, Math.max(0, y / d)) : 0; f.cut = [...f.skew ?? [0, 0], f.deep ?? 11];      // skew: the outline's own side where no front of the list stands (metres inwards a metre back)
+    for (const g of [...list, ...beside]) if (g !== f) { if (Math.hypot(g.b[0] - f.a[0], g.b[1] - f.a[1]) < .1) f.cut[0] = cot(...at(g.a)); if (Math.hypot(g.a[0] - f.b[0], g.a[1] - f.b[1]) < .1) { const [y, d] = at(g.b); f.cut[1] = cot(f.L - y, d); } }      // corners that are not right-angled, and houses less than 11 m deep: the back must not come out of the front round the corner
     for (const t of [.15, .5, .85]) for (const [[p, d], [q, e]] of lines) { const y = t * f.L, k = (y - p) / (q - p); if (k > 0 && k < 1 && d + (e - d) * k > .5) f.cut[2] = Math.min(f.cut[2], d + (e - d) * k); }
     // A front round a cut-off corner (it does not touch this one) lies in the line of our side wall: turn that wall in, half a metre behind the front, or it closes its windows
     for (const [[p, d], [q, e]] of lines) { if (Math.abs(e - d) < .95 * Math.hypot(q - p, e - d) || Math.hypot(p - f.L, d) < .1 || Math.hypot(q, e) < .1) continue;
@@ -129,7 +130,7 @@ export function farMesh(list, defines, across = 0) {      // across: metres to t
   const m = new THREE.Mesh(g, flatBars(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85 }))); Object.assign(m.material.defines, defines); if (across) { g.setAttribute('awin', new THREE.Float32BufferAttribute(win, 4)); g.setAttribute('awid', new THREE.Float32BufferAttribute(wid, 1)); flatWindows(m.material, across); } m.name = 'rows_far'; m.userData.spans = spans; m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; return m;
 }
 // With option reach: every house as a box of at most 16 triangles, windows and doors in one small picture (the grid of the Bairro Alto: 11,000 instead of 128,000). Seen from about 100 m and from the air
-const CLAY = hex('b4694a'), ROWS = 15;      // cells of the picture from below: plain wall, doors, six floors with balcony, seven without (the first of them has the cornice)
+const CLAY = hex('b4694a'), BARE = [99, 99, 99] /* only a triangle over the next house: no rain runs */, ROWS = 15;      // cells of the picture from below: plain wall, doors, six floors with balcony, seven without (the first of them has the cornice)
 function facade() {
   const c = new OffscreenCanvas(128, 128 * ROWS), x = c.getContext('2d'), box = (row, u, v, w, h, colour) => { x.fillStyle = colour; x.fillRect(u * 51, 128 * (ROWS - row) - (v + h) * 43, w * 51, h * 43); };      // metres in a cell of 2.5 by 3
   x.fillStyle = '#dedede'; x.fillRect(0, 0, 128, 128 * ROWS); box(1, .55, 0, 1.4, 2.75, '#fff'); box(1, .7, 0, 1.1, 2.6, '#33383a');
@@ -137,16 +138,16 @@ function facade() {
   const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 export function paintMesh(list, defines) {
-  const pos = [], nor = [], col = [], uv = [], idx = [], spans = [], p = new THREE.Vector3(), q = new THREE.Vector3(), sq = (c, k) => c.map(v => (v * k) ** 2 / .73);      // .73: the picture's wall is grey, so that window frames can be lighter than it
+  const pos = [], nor = [], col = [], uv = [], down = [], idx = [], spans = [], p = new THREE.Vector3(), q = new THREE.Vector3(), sq = (c, k) => c.map(v => (v * k) ** 2 / .73);      // .73: the picture's wall is grey, so that window frames can be lighter than it
   for (const f of list) {
     const from = idx.length, u = [(f.b[0] - f.a[0]) / f.L, (f.b[1] - f.a[1]) / f.L], L = f.L, T = f.base + f.eave, foot = [f.z[0] - .8, f.z.at(-1) - .8], mid = f.base + f.band, n = f.bays.length, up = Math.min(6, f.floors.length), rx = -Math.min(5, .45 * f.cut[2]), R = T + (f.roof === 'mansard' ? 4.6 : 2.9), wall = sq(hex(f.plaster).map((v, i) => f.tiles ? .56 * v + .44 * hex(f.tiles[1])[i] : v), .7), gable = sq(hex('cfc7b4'), .8), tile = f.roof === 'attic' ? [.005, .005, .007] : sq(CLAY, .8);
-    const at = (o, y, z, back) => { const [d, w] = within(f, o, y, back, back); return [f.a[0] + u[0] * w + u[1] * d, z, -(f.a[1] + u[1] * w - u[0] * d)]; }, face = (pts, c, cells) => { const i0 = pos.length / 3, P = pts.map(v => at(...v)); p.fromArray(P[1]).sub(q.fromArray(P[0])); const e = new THREE.Vector3().fromArray(P[2]).sub(q); p.cross(e).normalize(); P.forEach((v, i) => { pos.push(...v); nor.push(p.x, p.y, p.z); col.push(...c); uv.push(...cells ? [i % 3 ? cells[0] : 0, (i > 1 ? cells[2] : cells[1]) / ROWS] : [.5, .5 / ROWS]); }); for (let i = 2; i < P.length; i++) idx.push(i0, i0 + i - 1, i0 + i); };
+    const at = (o, y, z, back) => { const [d, w] = within(f, o, y, back, back); return [f.a[0] + u[0] * w + u[1] * d, z, -(f.a[1] + u[1] * w - u[0] * d)]; }, face = (pts, c, cells, low = []) => { const i0 = pos.length / 3, P = pts.map(v => at(...v)); p.fromArray(P[1]).sub(q.fromArray(P[0])); const e = new THREE.Vector3().fromArray(P[2]).sub(q); p.cross(e).normalize(); P.forEach((v, i) => { down.push(low[i] ?? 0); pos.push(...v); nor.push(p.x, p.y, p.z); col.push(...c); uv.push(...cells ? [i % 3 ? cells[0] : 0, (i > 1 ? cells[2] : cells[1]) / ROWS] : [.5, .5 / ROWS]); }); for (let i = 2; i < P.length; i++) idx.push(i0, i0 + i - 1, i0 + i); };
     face([[0, 0, foot[0]], [0, L, foot[1]], [0, L, mid], [0, 0, mid]], wall, [n, 1, 2]); face([[0, 0, mid], [0, L, mid], [0, L, T], [0, 0, T]], wall, [n, 9 - up, 9]); face([[-11, L, foot[1], 1], [-11, 0, foot[0], 1], [-11, 0, T, 1], [-11, L, T, 1]], gable, [n, ROWS - up - 1, ROWS]);      // 1: not in the windows of the house behind or round the corner, which may be built while this one is still painted, because nobody sees its front
     face([[0, 0, T], [0, L, T], [rx, L, R], [rx, 0, R]], tile); face([[rx, 0, R], [rx, L, R], [-11, L, T], [-11, 0, T]], tile);
-    const [c0, c1] = [0, 1].map(i => f.corner?.[i] || f.cover[i] && !f.slant[i]); face([...c1 ? [] : [[0, L, foot[1]], [-11, L, foot[1]]], [-11, L, T], [rx, L, R], [0, L, T]], gable); face([[0, 0, T], [rx, 0, R], [-11, 0, T], ...c0 ? [] : [[-11, 0, foot[0]], [0, 0, foot[0]]]], gable); spans.push([from, idx.length]);
+    const [c0, c1] = [0, 1].map(i => f.corner?.[i] || f.cover[i] && !f.slant[i]); face([...c1 ? [] : [[0, L, foot[1]], [-11, L, foot[1]]], [-11, L, T], [rx, L, R], [0, L, T]], gable, null, c1 ? BARE : [T - foot[1], T - foot[1]]); face([[0, 0, T], [rx, 0, R], [-11, 0, T], ...c0 ? [] : [[-11, 0, foot[0]], [0, 0, foot[0]]]], gable, null, c0 ? BARE : [0, 0, 0, T - foot[0], T - foot[0]]); spans.push([from, idx.length]);
   }
-  const g = new THREE.BufferGeometry(); for (const [k, a, s] of [['position', pos, 3], ['normal', nor, 3], ['color', col, 3], ['uv', uv, 2]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, s)); g.setIndex(idx);
-  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, map: facade(), roughness: .85 })); Object.assign(m.material.defines, defines); m.name = 'rows_far'; m.userData.spans = spans; m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; return m;
+  const g = new THREE.BufferGeometry(); for (const [k, a, s] of [['position', pos, 3], ['normal', nor, 3], ['color', col, 3], ['uv', uv, 2], ['gableDown', down, 1]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, s)); g.setIndex(idx);
+  const m = new THREE.Mesh(g, wearGables(new THREE.MeshStandardMaterial({ vertexColors: true, map: facade(), roughness: .85 }))); Object.assign(m.material.defines, defines); m.name = 'rows_far'; m.userData.spans = spans; m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; return m;
 }
 export const walls = list => list.map(f => ({ ax: f.b[0], ay: f.b[1], bx: f.a[0], by: f.a[1], z0: Math.min(...f.z) - 1, z1: f.base + f.eave }));
 

@@ -10,9 +10,9 @@ export const away = (poly, x, y) => inside(poly, x, y) ? 0 : Math.min(...poly.ma
 const plain = new URLSearchParams(globalThis.location?.search).has('nobrands');      // ?nobrands, and always in the public walk (publish/build.py): no real names
 export const nameless = (root, off = plain) => { if (off) { const out = []; root.traverse(o => { if (/^brand_/.test(o.name)) out.push(o); }); for (const o of out) { if (o === root) return null; o.removeFromParent(); } } return root; };
 
-export function floorOf(root, only, kinds = {}) {      // a ground() out of floor triangles: { z, sx, sy, kind }. kinds: material name -> kind
+export function floorOf(root, only, kinds = {}) {      // a ground() out of floor triangles: { z, sx, sy, kind }. kinds: material name -> kind; one that is not named there tells it by its own name (the whole Avenida was calçada for the car, 27 December)
   const grid = new Map(), p = [0, 1, 2].map(() => new THREE.Vector3()); root.updateMatrixWorld(true);
-  root.traverse(o => { if (!o.isMesh || !only.test(o.material.name)) return; const P = o.geometry.attributes.position, I = o.geometry.index, n = I ? I.count : P.count, kind = kinds[o.material.name] ?? 'calcada', copies = o.isInstancedMesh ? o.count : 1, m = new THREE.Matrix4();
+  root.traverse(o => { if (!o.isMesh || !only.test(o.material.name)) return; const P = o.geometry.attributes.position, I = o.geometry.index, n = I ? I.count : P.count, kind = kinds[o.material.name] ?? (/(^|_)(asphalt|road|paint)/.test(o.material.name) ? 'asphalt' : /(^|_)sett/.test(o.material.name) ? 'sett' : 'calcada'), copies = o.isInstancedMesh ? o.count : 1, m = new THREE.Matrix4();
     for (let c = 0; c < copies; c++) { m.copy(o.matrixWorld); if (o.isInstancedMesh) { const one = new THREE.Matrix4(); o.getMatrixAt(c, one); m.multiply(one); }
       for (let i = 0; i < n; i += 3) { p.forEach((v, k) => v.fromBufferAttribute(P, I ? I.getX(i + k) : i + k).applyMatrix4(m)); const [a, b, d] = p.map(v => [v.x, -v.z, v.y]), D = (b[1] - d[1]) * (a[0] - d[0]) + (d[0] - b[0]) * (a[1] - d[1]); if (Math.abs(D) < 1e-7) continue;      // upright: a kerb's side
         const sx = ((b[1] - d[1]) * (a[2] - d[2]) + (d[1] - a[1]) * (b[2] - d[2])) / D, sy = ((d[0] - b[0]) * (a[2] - d[2]) + (a[0] - d[0]) * (b[2] - d[2])) / D; if (Math.hypot(sx, sy) > 1.5) continue; const t = { a, b, d, D, sx, sy, kind };

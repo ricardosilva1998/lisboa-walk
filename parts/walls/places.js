@@ -16,6 +16,7 @@ export const LOOKS = {
   arch_plaster: { as: 'plaster', colour: 'd3cbbb', o: [.3, .15, 1, .7], A: 'bfb8aa', B: '9a9284', runs: [1, .7, .3, .2] },
   cream_retaining: { as: 'plaster', colour: 'ddd3ba', o: [.35, .25, 1, .8], A: 'c9bc9d', B: '9a8c72', runs: [.5, 1, .5, .5] },
   old_lime: { as: 'plaster', o: [.11, 0, .9, .5], A: 'b8937f', B: '86776a', runs: [.22, 0, .55, .3], show: '8e473a' },
+  bairro_garden: { as: 'plaster', o: [.42, .22, 1, .8], A: 'b9ae98', B: '7d7263', runs: [.45, .55, .7, .45], show: 'c8bda6' },
   lavra_garden: { as: 'plaster', colour: 'd9c9a3', o: [.45, .2, 1, .8], A: 'c3b08a', B: '8c7a60', runs: [.12, .15, .7, .4] },
   pink_garden: { as: 'plaster', colour: 'e3b3a8', o: [.10, .10, .6, .6], A: 'ecccc1', B: 'b9a68f', runs: [.6, .55, .5, .4] },
   pink_palace: { as: 'plaster', colour: 'e0a9a4', o: [.12, .1, .6, .7], A: 'eac8bd', B: 'c4a184', runs: [.6, 0, .55, .7] },
@@ -41,6 +42,8 @@ export const LOOKS = {
 };
 // Rows: material name (or /pattern/), look (or null: only the shared dirt), then: much and kind as in wear.js, foot: height of the ground (number, [z, slope east, slope north] or a function of x and y); mine: the material is on no other mesh and is changed itself, not a copy; edges: foot and top edge come from the wall itself (for walls that are simple upright strips); sunk: metres of the wall below the ground; top: height of the top edge, when it is straight; box: [x0, x1, y0, y1, z0, z1] in project metres, only this piece; tone: only these corner colours of the model; round: [x, y, radius], only the walls within 5 m of this circle
 export const PLACES = {
+  bairro_alto: [{ of: 'bairro_oldwall', look: 'bairro_garden', edges: true, mine: true, much: 1.1, calm: 1 }],      // walls of courts, gardens and low houses (oldwall.py): each keeps its own dull colour
+  bairro_back: [{ of: 'bairro_back_wall', look: 'bairro_garden', edges: true, mine: true, much: 1, calm: .7 }],      // houses inside the blocks
   duque: [{ of: /^duque_plaster_\d$/, look: 'old_lime', edges: true, much: 1, calm: 1 }],      // red garden wall, white foot, pale and yellow side walls: all keep their own colour
   lavra: [
     { of: 'lv_plaster', look: 'brown_wall', edges: true, sunk: 1, much: 1.2, box: [61.4, 73, 496, 504] },
